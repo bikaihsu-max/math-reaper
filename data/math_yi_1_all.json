@@ -1,0 +1,2206 @@
+[
+  {
+    "id": "CON-12Q-1-U01-01",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "數列的極限與無窮等比級數",
+    "section": "甲、無窮數列的極限",
+    "curriculumCodes": [
+      "N-12乙-2"
+    ],
+    "category": "定義",
+    "name": "無窮數列的極限、收斂與發散",
+    "enName": "Limit, Convergence & Divergence of an Infinite Sequence",
+    "symbol": "\\lim_{n \\to \\infty} a_n = L",
+    "statement": "對於無窮數列 $\\langle a_n \\rangle$，當項數 $n$ 無限增大時，若一般項 $a_n$ 會無限趨近於某個唯一的實數定值 $L$，則稱此數列為「收斂數列」且其極限為 $L$，記作 $\\lim_{n\\to\\infty} a_n = L$；若 $a_n$ 不會趨近於任何單一定值（例如數值無界趨向 $\\pm\\infty$，或以固定振幅來回震盪），則稱為「發散數列」。",
+    "conditions": "極限若存在必唯一；常數數列 $\\langle c \\rangle$ 必收斂至 $c$；極限只看 $n$ 足夠大時的長期趨勢，改變前面有限多項的數值不會影響收斂性與極限值。",
+    "explanation": "收斂的核心是「誤差可以縮到任意小」，不一定要求每一項單調靠近。即使數列在目標值上下震盪，只要振幅愈來愈小並趨近於 $0$，仍屬於收斂數列。",
+    "example": "數列 $a_n = 4 - \\dfrac{(-1)^n}{2n}$ 雖在 $4$ 上下擺動，但與 $4$ 的距離 $\\dfrac{1}{2n}$ 隨 $n\\to\\infty$ 趨近於 $0$，故收斂且 $\\lim_{n\\to\\infty} a_n = 4$；而 $b_n = 2(-1)^n$ 在 $-2$ 與 $2$ 之間定幅跳動，無法逼近單一定值，故發散。",
+    "pitfall": "兩大常見誤區：(1) 以為只要式子含有 $(-1)^n$ 就一定發散，忽略分母變大會讓振幅歸零；(2) 以為數列必須「永遠不等於極限」才算趨近，其實常數數列 $\\langle 5 \\rangle$ 每一項都等於 $5$，依然是收斂數列！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "下列哪一個無窮數列是「收斂數列」？",
+      "mcqCorrect": "$\\left\\langle 4 - \\dfrac{(-1)^n}{2n} \\right\\rangle$",
+      "mcqDistractors": [
+        "$\\langle 2(-1)^n \\rangle$",
+        "$\\langle 3n - 7 \\rangle$",
+        "$\\left\\langle (-1)^n \\cdot \\dfrac{n}{n+1} \\right\\rangle$"
+      ],
+      "clozeTemplate": "當無窮數列 $\\langle a_n \\rangle$ 在 $n \\to \\infty$ 時不會趨近於任何唯一實數定值（包含無界或定幅震盪），稱此數列為 {{blank}} 數列。",
+      "clozeAnswer": "發散",
+      "clozeOptions": [
+        "發散",
+        "收斂",
+        "常數",
+        "等比"
+      ],
+      "tfStatement": "若無窮數列 $\\langle a_n \\rangle$ 在定值 $L$ 上下交錯震盪，只要其振幅隨 $n \\to \\infty$ 趨近於 $0$，該數列仍為收斂數列且極限為 $L$。",
+      "tfAnswer": true,
+      "tfReason": "正確！收斂只要求 $|a_n - L|$ 隨 $n$ 增大而趨近於 $0$，不限制必須從單一方向逼近，例如 $4 - \\dfrac{(-1)^n}{2n}$ 即收斂於 $4$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U01-02",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "數列的極限與無窮等比級數",
+    "section": "甲、無窮數列的極限",
+    "curriculumCodes": [
+      "N-12乙-2"
+    ],
+    "category": "性質",
+    "name": "無窮等比數列 $\\langle r^n \\rangle$ 的收斂條件",
+    "enName": "Convergence Criterion of Geometric Sequence r^n",
+    "symbol": "\\langle r^n \\rangle \\text{ 收斂} \\iff -1 < r \\le 1",
+    "statement": "對實數公比 $r$ 所構成的無窮等比數列 $\\langle r^n \\rangle$：(1) 當 $|r| < 1$（即 $-1 < r < 1$）時收斂且 $\\lim_{n\\to\\infty} r^n = 0$；(2) 當 $r = 1$ 時數列恆為 $1$，收斂且 $\\lim_{n\\to\\infty} 1^n = 1$；(3) 當 $r > 1$ 或 $r \\le -1$ 時發散。因此 $\\langle r^n \\rangle$ 收斂的充要條件為 $-1 < r \\le 1$。",
+    "conditions": "務必留意左右端點差異：包含 $r = 1$，但不包含 $r = -1$（因 $\\langle (-1)^n \\rangle$ 在 $-1$ 與 $1$ 間震盪發散）。若是 $\\langle a_1 r^{n-1} \\rangle$，當首項 $a_1 = 0$ 時無論 $r$ 為何皆恆為 $0$ 而收斂。",
+    "explanation": "把 $|r| < 1$ 想成每年剩餘比例小於 $100\\%$（例如折舊率），連乘無數次必歸零；$r = 1$ 代表維持原狀不增不減，所以停在 $1$；一旦 $|r| > 1$ 就會爆炸發散。",
+    "example": "欲使無窮等比數列 $\\left\\langle \\left(\\dfrac{3x-4}{5}\\right)^n \\right\\rangle$ 收斂，須滿足 $-1 < \\dfrac{3x-4}{5} \\le 1$，同乘 $5$ 得 $-5 < 3x - 4 \\le 5$，移項整理得 $-\\dfrac{1}{3} < x \\le 3$。",
+    "pitfall": "最容易與下一節混淆的雙胞胎考點：無窮等比「數列」$\\langle r^n \\rangle$ 收斂條件是 $-1 < r \\le 1$（**含 $1$**）；無窮等比「級數」收斂條件則是 $-1 < r < 1$（**不含 $1$**），端點少寫或誤寫等號直接全錯！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "欲使無窮等比數列 $\\left\\langle \\left(\\dfrac{3x-4}{5}\\right)^n \\right\\rangle$ 為收斂數列，實數 $x$ 的範圍為何？",
+      "mcqCorrect": "$-\\dfrac{1}{3} < x \\le 3$",
+      "mcqDistractors": [
+        "$-\\dfrac{1}{3} < x < 3$",
+        "$-\\dfrac{1}{3} \\le x \\le 3$",
+        "$-3 \\le x < \\dfrac{1}{3}$"
+      ],
+      "clozeTemplate": "對於無窮等比數列 $\\langle r^n \\rangle$，當 $-1 < r < 1$ 時極限為 $0$；當 $r = 1$ 時收斂且極限為 {{blank}}；其餘情形皆發散。",
+      "clozeAnswer": "$1$",
+      "clozeOptions": [
+        "$1$",
+        "$0$",
+        "$-1$",
+        "不存在"
+      ],
+      "tfStatement": "無窮等比數列 $\\langle r^n \\rangle$ 只要收斂，其極限值就必定等於 $0$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！當公比 $r = 1$ 時，數列 $\\langle 1^n \\rangle = 1, 1, 1, \\dots$ 也是收斂數列，但它的極限值是 $1$ 而非 $0$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U01-03",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "數列的極限與無窮等比級數",
+    "section": "甲、無窮數列的極限",
+    "curriculumCodes": [
+      "N-12乙-2"
+    ],
+    "category": "性質",
+    "name": "數列極限的四則運算性質與分式極限求法",
+    "enName": "Limit Laws & Evaluation of Rational/Exponential Sequences",
+    "symbol": "\\lim_{n\\to\\infty} (a_n \\pm b_n) = \\lim_{n\\to\\infty} a_n \\pm \\lim_{n\\to\\infty} b_n",
+    "statement": "若數列 $\\langle a_n \\rangle$ 與 $\\langle b_n \\rangle$ 各自收斂至 $A$ 與 $B$，則對任意常數 $c$ 有 $\\lim_{n\\to\\infty}(ca_n)=cA$、$\\lim_{n\\to\\infty}(a_n \\pm b_n)=A \\pm B$、$\\lim_{n\\to\\infty}(a_n b_n)=AB$；且當 $b_n \\neq 0$、$B \\neq 0$ 時，$\\lim_{n\\to\\infty}\\dfrac{a_n}{b_n}=\\dfrac{A}{B}$。遇多項式分式型或指數分式型極限，則將分子分母同除以最高次方項 $n^k$ 或底數絕對值最大之指數項，化為收斂數列後再套用四則運算。",
+    "conditions": "四則運算性質必須在「有限個且各自收斂」的前提下才能拆分，除法另須確保分母極限 $B \\neq 0$。若原始分子分母各自發散，絕不可直接套用公式，必須先同除主導項化簡。",
+    "explanation": "多項式分式看最高次：分子次數小於分母次數得 $0$、次數相同看領導係數比、分子次數大於分母則發散；指數分式同理，只須盯緊「底數絕對值最大」的那一項，其餘小底數相除後皆歸零。",
+    "example": "(1) $\\lim_{n\\to\\infty} \\dfrac{6n^2 - 5n + 1}{2n^2 + 3n} = \\lim_{n\\to\\infty} \\dfrac{6 - \\frac{5}{n} + \\frac{1}{n^2}}{2 + \\frac{3}{n}} = \\dfrac{6}{2} = 3$；(2) $\\lim_{n\\to\\infty} \\dfrac{5^{n+1} - 2^n}{3 \\cdot 5^n + 4^n} = \\lim_{n\\to\\infty} \\dfrac{5 - \\left(\\frac{2}{5}\\right)^n}{3 + \\left(\\frac{4}{5}\\right)^n} = \\dfrac{5}{3}$。",
+    "pitfall": "兩大高頻扣分點：(1) 遇指數平移項如 $7^{n+1}$ 忘記改寫為 $7 \\cdot 7^n$，導致係數比算錯；(2) 誤以為兩發散數列相加減一定發散，未先合併化簡就直接寫「不存在」！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "計算指數分式型數列極限 $\\lim_{n \\to \\infty} \\dfrac{2 \\cdot 7^n + 3^{n+1}}{7^{n+1} - 5^n}$ 的值為何？",
+      "mcqCorrect": "$\\dfrac{2}{7}$",
+      "mcqDistractors": [
+        "$2$",
+        "$\\dfrac{5}{7}$",
+        "$0$"
+      ],
+      "clozeTemplate": "計算指數分式型數列極限時，標準作法是將分子與分母同除以 {{blank}}，使次要項化為公比絕對值小於 $1$ 的等比數列而趨近於 $0$。",
+      "clozeAnswer": "底數絕對值最大的指數項",
+      "clozeOptions": [
+        "底數絕對值最大的指數項",
+        "底數最小的指數項",
+        "常數項",
+        "分子與分母的最高次多項式項"
+      ],
+      "tfStatement": "若無窮數列 $\\langle a_n \\rangle$ 與 $\\langle b_n \\rangle$ 皆為發散數列，則兩數列相加所得之 $\\langle a_n + b_n \\rangle$ 也必定發散。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！例如 $a_n = n$ 與 $b_n = -n$ 皆發散，但 $a_n + b_n = 0$ 為常數數列，收斂於 $0$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U01-04",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "數列的極限與無窮等比級數",
+    "section": "甲、無窮數列的極限",
+    "curriculumCodes": [
+      "N-12乙-2"
+    ],
+    "category": "定理",
+    "name": "數列的夾擠定理",
+    "enName": "Squeeze Theorem for Sequences",
+    "symbol": "b_n \\le a_n \\le c_n \\text{ 且 } \\lim_{n\\to\\infty} b_n = \\lim_{n\\to\\infty} c_n = L \\implies \\lim_{n\\to\\infty} a_n = L",
+    "statement": "設有三無窮數列 $\\langle a_n \\rangle, \\langle b_n \\rangle, \\langle c_n \\rangle$。若存在正整數 $N$，使得對所有 $n \\ge N$ 皆滿足 $b_n \\le a_n \\le c_n$，且兩側數列同時收斂到相同的極限值 $\\lim_{n\\to\\infty} b_n = \\lim_{n\\to\\infty} c_n = L$，則中間數列 $\\langle a_n \\rangle$ 必收斂且 $\\lim_{n\\to\\infty} a_n = L$。",
+    "conditions": "不要求從 $n = 1$ 就開始成立，只需「對足夠大的 $n$」成立不等式即可；但關鍵是左右兩邊的極限必須「存在且相等」，若兩側極限不同則無法確定中間極限。",
+    "explanation": "又稱三明治定理：當目標數列 $a_n$ 結構複雜、不易直接求極限（或只知其上下界）時，只要用兩個較好算且會匯聚到同一點的上下界把它夾住，它就無處可逃，只能跟著收斂到同一個值。",
+    "example": "若對所有正整數 $n$ 恆有 $\\dfrac{4n-1}{n+2} \\le a_n \\le \\dfrac{4n+5}{n+1}$，因 $\\lim_{n\\to\\infty}\\dfrac{4n-1}{n+2} = 4$ 且 $\\lim_{n\\to\\infty}\\dfrac{4n+5}{n+1} = 4$，由夾擠定理立得 $\\lim_{n\\to\\infty} a_n = 4$。",
+    "pitfall": "若兩側不等式為嚴格小於 $b_n < a_n < c_n$，取極限後只能保證 $\\lim b_n \\le \\lim a_n \\le \\lim c_n$，等號可能出現！另外，若左界極限為 $2$、右界極限為 $5$，無法推論 $a_n$ 收斂（它可能在 $2$ 與 $5$ 間震盪）。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "若對所有正整數 $n$ 恆有 $\\dfrac{6n^2 - 1}{2n^2 + n} \\le a_n \\le \\dfrac{3n + 7}{n + 1}$，則 $\\lim_{n \\to \\infty} a_n$ 之值為何？",
+      "mcqCorrect": "$3$",
+      "mcqDistractors": [
+        "$6$",
+        "$0$",
+        "無法確定"
+      ],
+      "clozeTemplate": "套用夾擠定理判定 $\\lim_{n\\to\\infty} a_n = L$ 時，除了須對足夠大的 $n$ 滿足 $b_n \\le a_n \\le c_n$，還必須確認兩側數列的極限皆存在且 {{blank}}。",
+      "clozeAnswer": "相等於同一值 $L$",
+      "clozeOptions": [
+        "相等於同一值 $L$",
+        "皆等於 $0$",
+        "皆為正數",
+        "互為相反數"
+      ],
+      "tfStatement": "即使前 $100$ 項不滿足 $b_n \\le a_n \\le c_n$，只要從 $n \\ge 101$ 起恆成立且 $\\lim_{n\\to\\infty} b_n = \\lim_{n\\to\\infty} c_n = L$，仍可由夾擠定理推得 $\\lim_{n\\to\\infty} a_n = L$。",
+      "tfAnswer": true,
+      "tfReason": "正確！數列極限只取決於 $n$ 趨近無限大時的長期表現，前面有限多項（如前 $100$ 項）完全不影響夾擠定理的成立。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U01-05",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "數列的極限與無窮等比級數",
+    "section": "乙、無窮等比級數",
+    "curriculumCodes": [
+      "N-12乙-2"
+    ],
+    "category": "定義",
+    "name": "$\\Sigma$ 連加符號、部分和 $S_n$ 與無窮級數收斂",
+    "enName": "Sigma Notation, Partial Sums & Convergence of Infinite Series",
+    "symbol": "\\sum_{k=1}^{\\infty} a_k = \\lim_{n\\to\\infty} S_n,\\quad S_n = \\sum_{k=1}^{n} a_k",
+    "statement": "對於無窮數列 $\\langle a_k \\rangle$，以連加符號 $\\sum_{k=1}^{n} a_k$ 表示其前 $n$ 項和，稱為第 $n$ 部分和並記作 $S_n = a_1 + a_2 + \\cdots + a_n$。若由部分和構成的數列 $\\langle S_n \\rangle$ 收斂且 $\\lim_{n\\to\\infty} S_n = S$，則稱無窮級數 $\\sum_{k=1}^{\\infty} a_k$ 收斂且其和為 $S$；若 $\\langle S_n \\rangle$ 發散，則稱該無窮級數發散。",
+    "conditions": "無窮級數的總和是透過「部分和數列 $\\langle S_n \\rangle$ 的極限」所定義，切勿把無窮多項的加法誤當成一般有限項加法直接重排或分組。",
+    "explanation": "人無法真的把無限個數一個一個加完，所以先算前 $1$ 項和 $S_1$、前 $2$ 項和 $S_2$、前 $n$ 項和 $S_n$，再觀察累積總額 $S_n$ 會不會穩定逼近某個天花板 $S$。",
+    "example": "求無窮級數 $\\sum_{k=1}^{\\infty} \\dfrac{1}{k(k+1)}$ 之和：先拆項求前 $n$ 項部分和 $S_n = \\sum_{k=1}^{n}\\left(\\dfrac{1}{k} - \\dfrac{1}{k+1}\\right) = 1 - \\dfrac{1}{n+1}$，取極限得 $\\lim_{n\\to\\infty} S_n = 1$，故該級數收斂且和為 $1$。",
+    "pitfall": "最危險的邏輯倒置：若無窮級數收斂，確實必有 $\\lim_{n\\to\\infty} a_n = 0$；但反之不成立！看到每一項愈加愈小趨近 $0$，絕不能直接斷言級數收斂，必須看部分和 $S_n$ 的極限！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知某無窮級數 $\\sum_{k=1}^{\\infty} a_k$ 的前 $n$ 項部分和為 $S_n = \\dfrac{3n - 1}{n + 2}$，則此無窮級數的總和為何？",
+      "mcqCorrect": "$3$",
+      "mcqDistractors": [
+        "$-\\dfrac{1}{2}$",
+        "$\\dfrac{2}{3}$",
+        "發散"
+      ],
+      "clozeTemplate": "判定無窮級數 $\\sum_{k=1}^{\\infty} a_k$ 是否收斂，依定義必須檢驗其前 $n$ 項 {{blank}} 數列 $\\langle S_n \\rangle$ 是否收斂。",
+      "clozeAnswer": "部分和",
+      "clozeOptions": [
+        "部分和",
+        "一般項",
+        "公比",
+        "差數"
+      ],
+      "tfStatement": "只要無窮級數的一般項滿足 $\\lim_{n\\to\\infty} a_n = 0$，就可以保證此無窮級數必定收斂。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！一般項趨近 $0$ 只是收斂的必要條件而非充分條件；判斷級數收斂必須檢驗部分和數列 $\\langle S_n \\rangle$ 的極限，例如調和級數 $1 + \\frac{1}{2} + \\frac{1}{3} + \\cdots$ 即為發散。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U01-06",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "數列的極限與無窮等比級數",
+    "section": "乙、無窮等比級數",
+    "curriculumCodes": [
+      "N-12乙-2"
+    ],
+    "category": "公式",
+    "name": "無窮等比級數的收斂條件與求和公式",
+    "enName": "Convergence & Sum Formula of Infinite Geometric Series",
+    "symbol": "\\sum_{k=1}^{\\infty} a_1 r^{k-1} = \\frac{a_1}{1 - r} \\quad (-1 < r < 1)",
+    "statement": "對於首項為 $a_1$、公比為 $r$ 的無窮等比級數 $\\sum_{k=1}^{\\infty} a_1 r^{k-1}$：(1) 當 $a_1 \\neq 0$ 時，級數收斂的充要條件為 $-1 < r < 1$（即 $|r| < 1$），且收斂總和為 $S = \\dfrac{a_1}{1 - r}$；當 $r \\le -1$ 或 $r \\ge 1$ 時皆發散。(2) 當 $a_1 = 0$ 時，每一項皆為 $0$，恆收斂且和為 $0$。",
+    "conditions": "核心限制：當 $a_1 \\neq 0$ 時，公比嚴格限制在 $-1 < r < 1$，**絕不包含 $r = 1$**！套用公式 $\\dfrac{a_1}{1-r}$ 前務必先確認 $|r| < 1$。",
+    "explanation": "前 $n$ 項部分和為 $S_n = \\dfrac{a_1(1 - r^n)}{1 - r}$（$r \\neq 1$）。當 $|r| < 1$ 時 $r^n \\to 0$，於是部分和極限漂亮地化簡成「首項除以（$1$ 減公比）」；而當 $r = 1$ 時 $S_n = n a_1$，非零首項一直疊加自然奔向無限大而發散。",
+    "example": "求無窮等比級數 $6 - 2 + \\dfrac{2}{3} - \\dfrac{2}{9} + \\cdots$ 的總和：首項 $a_1 = 6$、公比 $r = -\\dfrac{1}{3}$，符合 $|r| < 1$，代入公式得 $S = \\dfrac{6}{1 - (-\\frac{1}{3})} = \\dfrac{6}{\\frac{4}{3}} = \\dfrac{9}{2}$。",
+    "pitfall": "三大考場失分陷阱：(1) 看到公比為負數（如 $r = -\\frac{1}{3}$），分母誤寫成 $1 - \\frac{1}{3}$ 漏了負負得正；(2) 未檢查 $|r| < 1$ 就硬代公式（例如對 $1 + 2 + 4 + \\cdots$ 竟算出 $\\frac{1}{1-2} = -1$ 的荒謬結果）；(3) 忘記檢查「首項 $a_1 = 0$」也會讓級數收斂！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "欲使無窮等比級數 $\\sum_{k=1}^{\\infty} \\left(\\dfrac{2x + 1}{3}\\right)^k$ 收斂，實數 $x$ 的範圍為何？",
+      "mcqCorrect": "$-2 < x < 1$",
+      "mcqDistractors": [
+        "$-2 < x \\le 1$",
+        "$-2 \\le x \\le 1$",
+        "$-1 < x < 2$"
+      ],
+      "clozeTemplate": "當首項 $a_1 \\neq 0$ 且公比滿足 $-1 < r < 1$ 時，無窮等比級數 $\\sum_{k=1}^{\\infty} a_1 r^{k-1}$ 收斂，其總和公式為 {{blank}}。",
+      "clozeAnswer": "$\\dfrac{a_1}{1 - r}$",
+      "clozeOptions": [
+        "$\\dfrac{a_1}{1 - r}$",
+        "$\\dfrac{a_1}{r - 1}$",
+        "$\\dfrac{a_1}{1 + r}$",
+        "$\\dfrac{1}{1 - r}$"
+      ],
+      "tfStatement": "當首項 $a_1 = 2$ 且公比 $r = 1$ 時，無窮等比級數 $2 + 2 + 2 + \\cdots$ 收斂且總和為 $2$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！此時部分和 $S_n = 2n$ 隨 $n \\to \\infty$ 趨向無限大，故該級數發散；$r = 1$ 收斂的是等比「數列」，不是等比「級數」。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U01-07",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "數列的極限與無窮等比級數",
+    "section": "乙、無窮等比級數",
+    "curriculumCodes": [
+      "N-12乙-2"
+    ],
+    "category": "方法",
+    "name": "循環小數化為有理數",
+    "enName": "Converting Repeating Decimals to Rational Numbers",
+    "symbol": "0.\\overline{9} = \\sum_{k=1}^{\\infty} \\frac{9}{10^k} = \\frac{0.9}{1 - 0.1} = 1",
+    "statement": "任何循環小數（無論純循環或混循環）皆可拆解為「有限小數部分」加上一個公比為 $10^{-m}$（$m$ 為循環節位數，滿足 $0 < 10^{-m} < 1$）的收斂無窮等比級數，因此必可化為分數 $\\dfrac{p}{q}$，證明所有循環小數都是有理數。",
+    "conditions": "辨識混循環小數時，必須先把前面「不循環部分」獨立出來，再從第一個循環節當作無窮等比級數的首項 $a_1$，公比則由循環節位數 $m$ 決定為 $10^{-m}$。",
+    "explanation": "透過無窮等比級數公式，我們也能嚴謹理解為什麼 $0.\\overline{9} = 1$：把 $0.999\\dots$ 拆成 $0.9 + 0.09 + 0.009 + \\cdots$，首項 $0.9$、公比 $0.1$，總和 $\\dfrac{0.9}{1-0.1} = 1$，兩者在數線上代表完全同一個點！",
+    "example": "將混循環小數 $0.1\\overline{23}$ 化為最簡分數：$0.1\\overline{23} = 0.1 + (0.023 + 0.00023 + \\cdots) = \\dfrac{1}{10} + \\dfrac{0.023}{1 - 0.01} = \\dfrac{1}{10} + \\dfrac{23}{990} = \\dfrac{122}{990} = \\dfrac{61}{495}$。",
+    "pitfall": "換算混循環小數 $0.1\\overline{23}$ 時，最常把首項寫成 $0.23$ 而忘了退一位（應為 $0.023$），或把兩位循環節的公比誤寫成 $0.1$（應為 $0.01$）。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "利用無窮等比級數求和公式，將混循環小數 $0.2\\overline{5}$ 化為最簡分數的結果為何？",
+      "mcqCorrect": "$\\dfrac{23}{90}$",
+      "mcqDistractors": [
+        "$\\dfrac{25}{99}$",
+        "$\\dfrac{25}{90}$",
+        "$\\dfrac{23}{99}$"
+      ],
+      "clozeTemplate": "將循環小數 $0.\\overline{36}$ 改寫為無窮等比級數 $0.36 + 0.0036 + \\cdots$ 時，此無窮等比級數的公比為 {{blank}}。",
+      "clozeAnswer": "$0.01$",
+      "clozeOptions": [
+        "$0.01$",
+        "$0.1$",
+        "$0.36$",
+        "$0.001$"
+      ],
+      "tfStatement": "在實數系中，循環小數 $0.\\overline{9}$ 與整數 $1$ 是完全相等的同一個數，而非略小於 $1$ 的近似值。",
+      "tfAnswer": true,
+      "tfReason": "正確！$0.\\overline{9} = \\sum_{k=1}^{\\infty} 9 \\cdot 10^{-k} = \\dfrac{0.9}{1 - 0.1} = 1$，兩者在實數系中完全相等。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U01-08",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "數列的極限與無窮等比級數",
+    "section": "乙、無窮等比級數",
+    "curriculumCodes": [
+      "N-12乙-2"
+    ],
+    "category": "方法",
+    "name": "無窮等比級數於幾何面積與經濟乘數效應的應用",
+    "enName": "Applications in Geometric Areas & Economic Multiplier Effect",
+    "symbol": "\\text{總支出增量} = \\Delta I \\cdot \\frac{1}{1 - c} \\quad (0 < c < 1)",
+    "statement": "無窮等比級數廣泛應用於兩大情境：(1) 相似圖形無窮求和：若相鄰相似圖形的邊長縮放公比為 $r$（$0 < r < 1$），則周長和公比為 $r$，而**面積和公比為 $r^2$**；(2) 經濟乘數效應：若社會邊際消費傾向（MPC）為 $c \\in (0,1)$，初始支出 $\\Delta I$ 經由無限輪「收入 $\\to$ 消費 $\\to$ 下一輪收入」循環後，創造的總經濟支出為 $\\Delta I(1 + c + c^2 + \\cdots) = \\dfrac{\\Delta I}{1 - c}$，其中 $\\dfrac{1}{1-c}$ 稱為消費乘數。",
+    "conditions": "幾何面積題務必區分「長度公比 $r$」與「面積公比 $r^2$」；經濟乘數模型假設邊際消費傾向 $c$ 固定且 $0 < c < 1$（其餘 $1 - c$ 為儲蓄或流出比率）。",
+    "explanation": "為什麼政府發放消費券或追加公共建設能帶動「好幾倍」的 GDP？因為你花掉的 $100$ 元變成店家的收入，店家再花掉其中的 $c$ 比例，滾雪球般形成無窮等比級數，最終把初始投入放大了 $\\dfrac{1}{1-c}$ 倍！",
+    "example": "(1) 經濟應用：若邊際消費傾向 $c = 0.75$，政府投入 $100$ 億元建設經費，帶動的總支出為 $\\dfrac{100}{1 - 0.75} = 400$ 億元（乘數為 $4$）。(2) 幾何應用：邊長為 $4$ 的正方形依序取各邊中點連成無窮多個內接正方形，邊長公比為 $\\dfrac{\\sqrt{2}}{2}$，面積公比為 $\\left(\\dfrac{\\sqrt{2}}{2}\\right)^2 = \\dfrac{1}{2}$，故總面積和為 $\\dfrac{16}{1 - \\frac{1}{2}} = 32$。",
+    "pitfall": "考場兩大高頻失分：(1) 求相似圖形面積總和時直接拿「邊長比 $r$」當公比，忘記平方成 $r^2$；(2) 經濟題若給的是「邊際儲蓄傾向 $s$」，須注意消費傾向 $c = 1 - s$，乘數為 $\\dfrac{1}{s} = \\dfrac{1}{1-c}$，切勿代錯！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在簡化的經濟乘數模型中，若某地民眾的邊際消費傾向 $c = 0.8$，政府追加 $50$ 億元公共支出，最終可帶動多少億元的總經濟支出？",
+      "mcqCorrect": "$250$ 億元",
+      "mcqDistractors": [
+        "$40$ 億元",
+        "$200$ 億元",
+        "$400$ 億元"
+      ],
+      "clozeTemplate": "若一系列無窮多個相似圖形的相鄰邊長縮放公比為 $r$（$0 < r < 1$），則計算這一系列圖形的「總面積和」時，所使用的公比應為 {{blank}}。",
+      "clozeAnswer": "$r^2$",
+      "clozeOptions": [
+        "$r^2$",
+        "$r$",
+        "$2r$",
+        "$\\sqrt{r}$"
+      ],
+      "tfStatement": "在簡化的經濟乘數模型中，當邊際消費傾向 $c \\in (0,1)$ 愈接近 $1$ 時，相同金額的政府初始支出所能帶動的總消費乘數效應 $\\dfrac{1}{1-c}$ 會愈大。",
+      "tfAnswer": true,
+      "tfReason": "正確！當 $c \\in (0,1)$ 愈大，儲蓄流出比例 $1 - c$ 愈小，消費乘數 $\\dfrac{1}{1-c}$ 的分母愈小、數值愈大，帶動的總經濟規模也愈大。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U02-01",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "函數與函數的極限",
+    "section": "甲、函數的基本概念",
+    "curriculumCodes": [
+      "F-12乙-1"
+    ],
+    "category": "定義",
+    "name": "函數的定義域、對應域、值域與鉛直線檢驗法",
+    "enName": "Domain, Codomain, Range & Vertical Line Test",
+    "symbol": "f : A \\to B,\\quad \\text{值域} = \\{ f(x) \\mid x \\in A \\} \\subseteq B",
+    "statement": "設 $A, B$ 為兩非空集合，若對應關係 $f$ 使集合 $A$ 中每一個元素 $x$ 都恰對應到集合 $B$ 中「唯一」一個元素 $y = f(x)$，則稱 $f$ 為從 $A$ 到 $B$ 的函數。其中 $A$ 稱為定義域，$B$ 稱為對應域，所有實際輸出值組成的集合稱為值域。在坐標平面上，一個圖形能表示函數 $y = f(x)$ 的充要條件為「任一條鉛直線 $x = k$ 與該圖形至多交於一點」（鉛直線檢驗法）。",
+    "conditions": "函數允許「多對一」（不同輸入有相同輸出），也允許對應域有未被對應到的元素（值域可真包含於對應域）；但嚴格禁止「一對多」與定義域元素「無對應」。",
+    "explanation": "把函數想成自動販賣機：按每一個商品鈕（輸入 $x$）一定會掉出唯一指定的飲料（輸出 $y$）；不同按鈕可以賣同一款飲料（多對一），但絕不能按一個鈕卻同時掉出兩款不同飲料（一對多）！",
+    "example": "函數 $f(x) = \\sqrt{x - 3} + 2$ 要求根號內 $x - 3 \\ge 0$，故自然定義域為 $[3, \\infty)$；因 $\\sqrt{x-3} \\ge 0$，故值域為 $[2, \\infty)$。相對地，圓 $x^2 + y^2 = 9$ 被鉛直線 $x = 0$ 交於 $(0,3)$ 與 $(0,-3)$ 兩點，故 $y$ 不是 $x$ 的函數。",
+    "pitfall": "最常見混淆：(1) 把「對應域」當成「值域」——例如 $f: \\mathbb{R} \\to \\mathbb{R}, f(x) = x^2$ 的對應域是 $\\mathbb{R}$，但值域只有 $[0, \\infty)$；(2) 求自然定義域時漏掉檢查「分母不可為 $0$」或「偶次根號內須大於等於 $0$」。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "下列哪一個方程式在坐標平面上的圖形，不能表示「$y$ 是 $x$ 的函數」？",
+      "mcqCorrect": "$x^2 + y^2 = 9$",
+      "mcqDistractors": [
+        "$y = x^2 - 4x + 1$",
+        "$y = |x - 2|$",
+        "$y = \\sqrt{x + 5}$"
+      ],
+      "clozeTemplate": "在坐標平面上，若任一條 {{blank}} 與某曲線圖形至多交於一點，則該圖形必可表示 $y$ 為 $x$ 的函數。",
+      "clozeAnswer": "鉛直線",
+      "clozeOptions": [
+        "鉛直線",
+        "水平線",
+        "過原點的直線",
+        "切線"
+      ],
+      "tfStatement": "若對應關係 $f$ 將兩個不同的輸入值 $x_1 \\neq x_2$ 對應到相同的輸出值 $f(x_1) = f(x_2)$，則 $f$ 不符合函數的定義。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！函數允許「多對一」（例如 $f(x) = x^2$ 中 $f(2) = f(-2) = 4$），函數只禁止「一對多」。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U02-02",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "函數與函數的極限",
+    "section": "甲、函數的基本概念",
+    "curriculumCodes": [
+      "F-12乙-1"
+    ],
+    "category": "性質",
+    "name": "函數的奇偶性與圖形對稱性",
+    "enName": "Even & Odd Functions and Graph Symmetry",
+    "symbol": "f(-x) = f(x) \\text{（偶）},\\quad f(-x) = -f(x) \\text{（奇）}",
+    "statement": "設函數 $f(x)$ 的定義域 $D_f$ 對稱於原點（亦即 $x \\in D_f \\iff -x \\in D_f$）。若對所有 $x \\in D_f$ 皆滿足 $f(-x) = f(x)$，稱 $f$ 為「偶函數」，其圖形對稱於 $y$ 軸；若對所有 $x \\in D_f$ 皆滿足 $f(-x) = -f(x)$，稱 $f$ 為「奇函數」，其圖形對稱於原點。",
+    "conditions": "判斷奇偶性的第一道關卡是「定義域必須對稱於原點」！例如 $f(x) = x^2$ 若把定義域限制在 $[-1, 3]$，因定義域不對稱於原點，就不再是偶函數。此外，大多數函數皆為「非奇非偶」。",
+    "explanation": "對多項式函數有超快辨識法：只含偶數次項（含常數項 $x^0$）就是偶函數；只含奇數次項（不含非零常數項）就是奇函數；奇偶次項混雜則非奇非偶。特別地，零函數 $f(x) = 0$ 是唯一同時為奇函數又是偶函數的函數。",
+    "example": "$f(x) = x^4 - 3x^2 + 5$ 滿足 $f(-x) = f(x)$，為偶函數；$g(x) = 2x^3 - 5x$ 滿足 $g(-x) = -g(x)$，為奇函數；$h(x) = x^2 + x$ 代入 $1$ 得 $2$、代入 $-1$ 得 $0$，既非奇函數也非偶函數。",
+    "pitfall": "兩大常見陷阱：(1) 看到常數項（如 $g(x) = x^3 + 1$）仍誤判為奇函數——其實 $g(0) = 1 \\neq 0$，違反奇函數過原點性質，它是非奇非偶函數！ (2) 忘記先檢查定義域是否對稱於原點。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "下列哪一個定義於全體實數的函數是「奇函數」？",
+      "mcqCorrect": "$f(x) = 2x^3 - 5x$",
+      "mcqDistractors": [
+        "$f(x) = x^3 + 1$",
+        "$f(x) = x^4 - 3x^2$",
+        "$f(x) = x^2 + x$"
+      ],
+      "clozeTemplate": "若實數函數 $f(x)$ 為偶函數，則其圖形必對稱於 {{blank}}；若為奇函數，則其圖形必對稱於原點。",
+      "clozeAnswer": "$y$ 軸",
+      "clozeOptions": [
+        "$y$ 軸",
+        "$x$ 軸",
+        "直線 $y = x$",
+        "直線 $y = -x$"
+      ],
+      "tfStatement": "若奇函數 $f(x)$ 在 $x = 0$ 處有定義，則其圖形必定通過原點，亦即必有 $f(0) = 0$。",
+      "tfAnswer": true,
+      "tfReason": "正確！將 $x = 0$ 代入奇函數定義 $f(-x) = -f(x)$，可得 $f(0) = -f(0)$，移項即得 $2f(0) = 0 \\implies f(0) = 0$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U02-03",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "函數與函數的極限",
+    "section": "甲、函數的基本概念",
+    "curriculumCodes": [
+      "F-12乙-1"
+    ],
+    "category": "性質",
+    "name": "函數的四則運算與合成函數",
+    "enName": "Algebraic Operations & Composition of Functions",
+    "symbol": "(f \\circ g)(x) = f(g(x))",
+    "statement": "設函數 $f, g$ 的定義域分別為 $D_f, D_g$，則四則運算 $(f\\pm g)(x) = f(x)\\pm g(x)$、$(fg)(x)=f(x)g(x)$ 的定義域皆為 $D_f \\cap D_g$，除法 $\\left(\\dfrac{f}{g}\\right)(x) = \\dfrac{f(x)}{g(x)}$ 須再排除 $g(x) = 0$ 之點。合成函數定義為 $(f \\circ g)(x) = f(g(x))$，其定義域須同時滿足 $x \\in D_g$ 且 $g(x) \\in D_f$。",
+    "conditions": "函數合成一般**不滿足交換律**，即通常 $f \\circ g \\neq g \\circ f$。求合成函數定義域時，不可只看最終化簡完的式子，還必須把內層函數 $g(x)$ 原有的定義域限制一併納入交集！",
+    "explanation": "把合成函數想成網購結帳的兩道優惠順序：先「折抵 $100$ 元」再「打八折」對應 $f(g(x))$，而先「打八折」再「折抵 $100$ 元」對應 $g(f(x))$，順序一換，最後結帳金額就不同！",
+    "example": "設 $f(x) = 0.8x$（打八折）、$g(x) = x - 100$（折抵 $100$ 元）。對原價 $1000$ 元商品，$(f \\circ g)(1000) = 0.8(1000 - 100) = 720$ 元，而 $(g \\circ f)(1000) = 0.8(1000) - 100 = 700$ 元，可見 $f \\circ g \\neq g \\circ f$。",
+    "pitfall": "兩大經典失誤：(1) 把 $(f \\circ g)(x)$ 搞錯順序算成 $g(f(x))$——記口訣「由右而左，內層先算」；(2) 求 $f(x)=x^2$ 與 $g(x)=\\sqrt{x}$ 合成之 $(f\\circ g)(x)=(\\sqrt{x})^2=x$ 時，誤以為定義域是全體實數，其實因內層 $g$ 要求 $x \\ge 0$，定義域僅為 $[0,\\infty)$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設 $f(x) = \\sqrt{x - 1}$，$g(x) = 2x + 3$，則合成函數 $(f \\circ g)(x)$ 的自然定義域為何？",
+      "mcqCorrect": "$x \\ge -1$",
+      "mcqDistractors": [
+        "$x \\ge 1$",
+        "$x \\ge -\\dfrac{3}{2}$",
+        "全體實數 $\\mathbb{R}$"
+      ],
+      "clozeTemplate": "計算合成函數 $(f \\circ g)(x) = f(g(x))$ 的定義域時，$x$ 除了須屬於 $g$ 的定義域外，其輸出值 $g(x)$ 還必須屬於 {{blank}}。",
+      "clozeAnswer": "$f$ 的定義域",
+      "clozeOptions": [
+        "$f$ 的定義域",
+        "$f$ 的值域",
+        "$g$ 的定義域",
+        "正實數集合"
+      ],
+      "tfStatement": "對任意兩個多項式函數 $f(x)$ 與 $g(x)$，合成函數皆滿足交換律 $(f \\circ g)(x) = (g \\circ f)(x)$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！例如 $f(x) = x^2$ 與 $g(x) = x + 1$，則 $(f \\circ g)(x) = (x+1)^2 = x^2 + 2x + 1$，而 $(g \\circ f)(x) = x^2 + 1$，兩者不相等。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U02-04",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "函數與函數的極限",
+    "section": "甲、函數的基本概念",
+    "curriculumCodes": [
+      "F-12乙-1"
+    ],
+    "category": "定義",
+    "name": "函數圖形的凹凸性幾何意義",
+    "enName": "Geometric Meaning of Concavity",
+    "symbol": "f\\!\\left(\\frac{x_1+x_2}{2}\\right) \\le \\frac{f(x_1)+f(x_2)}{2} \\text{（凹口向上）}",
+    "statement": "設函數 $f(x)$ 定義於區間 $I$ 上。若在圖形上任取相異兩點，連接此兩點的線段（割線）恆位於函數圖形的「上方」（中點函數值小於等於兩端函數值平均），稱 $f$ 在 $I$ 上**凹口向上**；若割線恆位於函數圖形的「下方」（中點函數值大於等於兩端函數值平均），稱 $f$ 在 $I$ 上**凹口向下**。",
+    "conditions": "凹凸性與「遞增／遞減」是彼此獨立的幾何特徵！例如函數可以同時「遞增且凹口向下」（成長速度愈來愈慢），也可以「遞減且凹口向上」（下降速度愈來愈緩）。",
+    "explanation": "直觀想像盛水的碗：碗口朝上（如 $y = x^2$）是凹口向上，切線斜率愈來愈大，對應經濟學的「邊際遞增」；碗口朝下（如 $y = \\sqrt{x}$）是凹口向下，切線斜率愈來愈小，完美刻畫經濟學「邊際報酬遞減」或「邊際效用遞減」現象！",
+    "example": "考量產出函數 $f(x) = \\sqrt{x}$（$x > 0$）：取投入量 $x_1 = 1, x_2 = 9$，則中點產出 $f(5) = \\sqrt{5} \\approx 2.24$ 大於兩端平均 $\\dfrac{f(1)+f(9)}{2} = \\dfrac{1+3}{2} = 2$，曲線高於割線，呈現凹口向下（投入愈多，每增一單位帶來的額外產出愈少）。",
+    "pitfall": "最容易看圖誤判的觀念：把「凹口向下」誤以為「函數一定遞減」！其實 $f(x) = \\sqrt{x}$ 或對數函數 $f(x) = \\log x$ 都是「嚴格遞增」，但因為增幅愈來愈慢，它們的圖形都是「凹口向下」！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "經濟學中常見「邊際報酬遞減」現象——投入 $x$ 增加時總產出 $f(x)$ 持續上升，但每增加一單位投入所帶來的產出增幅愈來愈小。此產出函數的圖形應具備何種特徵？",
+      "mcqCorrect": "遞增且凹口向下",
+      "mcqDistractors": [
+        "遞增且凹口向上",
+        "遞減且凹口向下",
+        "遞減且凹口向上"
+      ],
+      "clozeTemplate": "若函數 $f(x)$ 在區間 $I$ 上的圖形呈現「凹口向上」，則在該區間圖形上任取相異兩點所連成的割線段，必位於曲線的 {{blank}}。",
+      "clozeAnswer": "上方",
+      "clozeOptions": [
+        "上方",
+        "下方",
+        "左側",
+        "內部重疊"
+      ],
+      "tfStatement": "若某工廠的總成本函數 $C(x)$ 圖形呈「凹口向上」，代表隨著產量 $x$ 增加，多生產一單位的邊際成本呈現遞增趨勢。",
+      "tfAnswer": true,
+      "tfReason": "正確！凹口向上代表圖形愈往右愈陡峭（切線斜率遞增），對應到總成本函數即表示每多生產一單位所需的額外成本愈來愈高。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U02-05",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "函數與函數的極限",
+    "section": "乙、函數的極限",
+    "curriculumCodes": [
+      "F-12乙-2"
+    ],
+    "category": "定義",
+    "name": "函數在 $x=a$ 的極限與左右極限存在條件",
+    "enName": "Limit of a Function & One-Sided Limits",
+    "symbol": "\\lim_{x \\to a} f(x) = L \\iff \\lim_{x \\to a^-} f(x) = \\lim_{x \\to a^+} f(x) = L",
+    "statement": "當 $x$ 從小於 $a$ 的方向逼近 $a$ 時，若 $f(x)$ 趨近定值 $L_1$，稱為左極限 $\\lim_{x\\to a^-} f(x) = L_1$；從大於 $a$ 的方向逼近 $a$ 時趨近 $L_2$，稱為右極限 $\\lim_{x\\to a^+} f(x) = L_2$。函數在 $x = a$ 的極限存在且等於 $L$，其充要條件為「左極限與右極限皆存在且同時等於 $L$」。",
+    "conditions": "求極限 $\\lim_{x\\to a} f(x)$ 時只檢視 $x$ 靠近 $a$ 但「**$x \\neq a$**」的附近行為，完全與 $f(a)$ 本身有沒有定義或數值為何無關！",
+    "explanation": "把 $x = a$ 想成地圖上的一座橋：從左岸走近橋頭看到的海拔高度是左極限，從右岸走近橋頭看到的高度是右極限；只要左右兩岸對齊同一高度，極限就存在——就算橋面正中央破了一個空洞（$f(a)$ 沒定義或跳開），也不影響極限存在！",
+    "example": "設電商運費函數為 $f(x) = \\begin{cases} 60, & 0 < x < 5 \\\\ 100, & x \\ge 5 \\end{cases}$（$x$ 為包裹公斤數）。在 $x = 5$ 處，左極限 $\\lim_{x\\to 5^-} f(x) = 60$，右極限 $\\lim_{x\\to 5^+} f(x) = 100$，因左右極限不等，故 $\\lim_{x\\to 5} f(x)$ 不存在。",
+    "pitfall": "遇含有絕對值（如 $\\dfrac{|x-2|}{x-2}$）或高斯符號、分段函數時，絕不可直接代值，務必拆成「左極限 $x \\to a^-$」與「右極限 $x \\to a^+$」分別檢驗是否相等！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "考慮函數 $f(x) = \\dfrac{|x - 2|}{x - 2}$，下列關於其在 $x = 2$ 處極限的敘述何者正確？",
+      "mcqCorrect": "左極限為 $-1$、右極限為 $1$，故 $\\lim_{x\\to 2} f(x)$ 不存在",
+      "mcqDistractors": [
+        "左極限與右極限皆為 $1$，故 $\\lim_{x\\to 2} f(x) = 1$",
+        "左極限為 $1$、右極限為 $-1$，故 $\\lim_{x\\to 2} f(x) = 0$",
+        "因 $f(2)$ 無定義，故左極限與右極限皆不存在"
+      ],
+      "clozeTemplate": "函數 $f(x)$ 在 $x = a$ 處的極限 $\\lim_{x \\to a} f(x) = L$ 存在之充要條件為：左極限與右極限皆存在且 {{blank}}。",
+      "clozeAnswer": "皆等於 $L$",
+      "clozeOptions": [
+        "皆等於 $L$",
+        "皆等於 $f(a)$",
+        "互為相反數",
+        "至少有一個等於 $L$"
+      ],
+      "tfStatement": "若函數 $f(x)$ 在 $x = a$ 處沒有定義，則極限 $\\lim_{x \\to a} f(x)$ 必定不存在。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！極限只關心 $x$ 趨近 $a$ 但 $x \\neq a$ 的趨勢，例如 $f(x) = \\dfrac{x^2-1}{x-1}$ 在 $x=1$ 處無定義，但 $\\lim_{x\\to 1} f(x) = 2$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U02-06",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "函數與函數的極限",
+    "section": "乙、函數的極限",
+    "curriculumCodes": [
+      "F-12乙-2"
+    ],
+    "category": "方法",
+    "name": "不定型 $\\frac{0}{0}$ 函數極限的化簡求解",
+    "enName": "Evaluating 0/0 Indeterminate Form Limits",
+    "symbol": "\\lim_{x \\to a} \\frac{(x - a)p(x)}{(x - a)q(x)} = \\lim_{x \\to a} \\frac{p(x)}{q(x)}",
+    "statement": "當 $x \\to a$ 使分式 $\\dfrac{f(x)}{g(x)}$ 的分子與分母同時趨近於 $0$ 時，稱為「$\\dfrac{0}{0}$ 不定型」。因取極限過程中 $x \\neq a$，可透過「因式分解約去公因式 $(x-a)$」或「根式有理化」消除造成零的因子後再求極限。反之，若 $\\lim_{x\\to a} \\dfrac{f(x)}{g(x)} = L$ 存在且 $\\lim_{x\\to a} g(x) = 0$，則必可推得 $\\lim_{x\\to a} f(x) = 0$。",
+    "conditions": "約去 $(x - a)$ 的合法依據是極限過程永遠保持 $x \\neq a$（即 $x - a \\neq 0$）；若分子趨近非零常數而分母趨近 $0$，則非 $\\frac{0}{0}$ 型，該極限必不存在。",
+    "explanation": "看到分母代進去變 $0$ 別慌！先檢驗分子是不是也同時變 $0$：如果分子也是 $0$，代表 $(x - a)$ 是藏在分子與分母裡的公敵，想辦法因式分解或乘共軛根式把它約掉，答案就會浮現。",
+    "example": "(1) $\\lim_{x\\to 3}\\dfrac{x^2 - x - 6}{x - 3} = \\lim_{x\\to 3}\\dfrac{(x-3)(x+2)}{x-3} = 3 + 2 = 5$；(2) $\\lim_{x\\to 4}\\dfrac{\\sqrt{x} - 2}{x - 4} = \\lim_{x\\to 4}\\dfrac{\\sqrt{x}-2}{(\\sqrt{x}-2)(\\sqrt{x}+2)} = \\dfrac{1}{2+2} = \\dfrac{1}{4}$。",
+    "pitfall": "段考必考反推題：已知 $\\lim_{x\\to 2} \\dfrac{x^2 + ax - 6}{x - 2} = b$ 存在，先利用「分母趨近 $0$ 且極限存在 $\\implies$ 分子必趨近 $0$」列式 $4 + 2a - 6 = 0$ 解出 $a = 1$，再分解約分得 $b = 5$；若只顧著硬除而忘記這個定理就會卡關！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知 $\\lim_{x \\to 2} \\dfrac{x^2 + ax - 6}{x - 2} = b$ 為一有限實數，則數對 $(a, b)$ 為何？",
+      "mcqCorrect": "$(1, 5)$",
+      "mcqDistractors": [
+        "$(1, 3)$",
+        "$(-1, 5)$",
+        "$(2, 6)$"
+      ],
+      "clozeTemplate": "計算 $\\lim_{x \\to 4} \\dfrac{\\sqrt{x} - 2}{x - 4}$ 時，因直接代入為 $\\dfrac{0}{0}$ 不定型，將分子分母化簡約去因子後可得極限值為 {{blank}}。",
+      "clozeAnswer": "$\\dfrac{1}{4}$",
+      "clozeOptions": [
+        "$\\dfrac{1}{4}$",
+        "$\\dfrac{1}{2}$",
+        "$0$",
+        "不存在"
+      ],
+      "tfStatement": "若多項式函數 $f(x)$ 滿足 $\\lim_{x \\to 2} \\dfrac{f(x)}{x - 2} = 7$，則必定有 $f(2) = 0$。",
+      "tfAnswer": true,
+      "tfReason": "正確！因 $f(x) = \\dfrac{f(x)}{x-2} \\cdot (x - 2)$，兩因子在 $x \\to 2$ 時極限皆存在，故 $f(2) = \\lim_{x\\to 2} f(x) = 7 \\times 0 = 0$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U02-07",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "函數與函數的極限",
+    "section": "乙、函數的極限",
+    "curriculumCodes": [
+      "F-12乙-2"
+    ],
+    "category": "定理",
+    "name": "函數極限的運算性質與夾擠定理",
+    "enName": "Limit Laws & Squeeze Theorem for Functions",
+    "symbol": "g(x) \\le f(x) \\le h(x) \\text{ 且 } \\lim_{x\\to a} g(x) = \\lim_{x\\to a} h(x) = L \\implies \\lim_{x\\to a} f(x) = L",
+    "statement": "(1) 四則運算性質：若 $\\lim_{x\\to a} f(x) = L$ 與 $\\lim_{x\\to a} g(x) = M$ 皆存在，則加減、常數倍與乘積之極限等於各極限的對應運算；若 $M \\neq 0$，商的極限等於 $\\dfrac{L}{M}$。(2) 夾擠定理：若在 $x = a$ 附近（$x \\neq a$）恆有 $g(x) \\le f(x) \\le h(x)$，且 $\\lim_{x\\to a} g(x) = \\lim_{x\\to a} h(x) = L$，則 $\\lim_{x\\to a} f(x) = L$。",
+    "conditions": "四則運算要求兩函數在 $x = a$ 的極限「各自存在」，除法須額外要求分母極限 $M \\neq 0$；夾擠定理不要求不等式在 $x = a$ 本身成立，只需在 $a$ 周圍去心區間內成立即可。",
+    "explanation": "多項式函數可直接代入求極限，正是因為它是常數與 $x$ 經過有限次加減乘積構成，可直接套用極限四則運算！而面對難以直接求解的函數，則用兩條在 $x = a$ 交會的上下界曲線把它夾住即可定出極限。",
+    "example": "已知在 $x = 1$ 附近（$x \\neq 1$）恆有 $3x - 1 \\le f(x) \\le x^2 + 1$。因 $\\lim_{x\\to 1}(3x - 1) = 2$ 且 $\\lim_{x\\to 1}(x^2 + 1) = 2$，由函數夾擠定理可得 $\\lim_{x\\to 1} f(x) = 2$。",
+    "pitfall": "若 $\\lim_{x\\to a} f(x)$ 與 $\\lim_{x\\to a} g(x)$ 其中至少一個不存在，不可直接拆開加減乘除！例如 $\\lim_{x\\to 0}\\left(\\dfrac{1}{x} - \\dfrac{1}{x}\\right) = 0$，但兩項各自極限並不存在。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "已知 $\\lim_{x \\to 3} f(x) = 4$ 且 $\\lim_{x \\to 3} g(x) = -2$，則 $\\lim_{x \\to 3} \\dfrac{2f(x) - g(x)}{f(x) + g(x)}$ 之值為何？",
+      "mcqCorrect": "$5$",
+      "mcqDistractors": [
+        "$3$",
+        "$\\dfrac{5}{3}$",
+        "不存在"
+      ],
+      "clozeTemplate": "運用函數極限的除法性質 $\\lim_{x\\to a}\\dfrac{f(x)}{g(x)} = \\dfrac{\\lim_{x\\to a} f(x)}{\\lim_{x\\to a} g(x)}$ 時，除了兩者極限各自存在外，還須滿足分母極限 {{blank}}。",
+      "clozeAnswer": "$\\lim_{x\\to a} g(x) \\neq 0$",
+      "clozeOptions": [
+        "$\\lim_{x\\to a} g(x) \\neq 0$",
+        "$\\lim_{x\\to a} f(x) \\neq 0$",
+        "$\\lim_{x\\to a} g(x) > 0$",
+        "$g(a) = 0$"
+      ],
+      "tfStatement": "若在 $x = 0$ 附近（$x \\neq 0$）恆滿足 $5 - x^2 \\le f(x) \\le 5 + x^2$，即使 $f(0)$ 沒有定義，仍可由夾擠定理推得 $\\lim_{x \\to 0} f(x) = 5$。",
+      "tfAnswer": true,
+      "tfReason": "正確！夾擠定理只要求在 $x = 0$ 附近的去心區間成立，因 $\\lim_{x\\to 0}(5 - x^2) = \\lim_{x\\to 0}(5 + x^2) = 5$，故 $\\lim_{x\\to 0} f(x) = 5$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U02-08",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "函數與函數的極限",
+    "section": "丙、連續函數",
+    "curriculumCodes": [
+      "F-12乙-2"
+    ],
+    "category": "定義",
+    "name": "函數在點 $x=a$ 連續的三個必備條件",
+    "enName": "Continuity of a Function at a Point",
+    "symbol": "\\lim_{x \\to a} f(x) = f(a)",
+    "statement": "函數 $f(x)$ 在 $x = a$ 處連續，必須同時滿足以下三個條件：(1) $f(a)$ 有定義；(2) 極限 $\\lim_{x\\to a} f(x)$ 存在（左極限等於右極限）；(3) 極限值恰好等於該點函數值，即 $\\lim_{x\\to a} f(x) = f(a)$。若函數在某區間每一點皆連續，稱之為該區間上的連續函數。",
+    "conditions": "三個條件缺一不可！實務解題時，多項式函數在全體實數處處連續；有理分式函數在分母不為 $0$ 處皆連續；分段函數則必須重點檢驗「分界點」的左極限、右極限與函數值三者是否完全相等。",
+    "explanation": "幾何直觀就是「畫圖時筆尖不必離開紙面」：不能有空洞（缺條件一）、不能有斷崖跳躍（缺條件二）、也不能把該點的實心點移到曲線之外（缺條件三）。",
+    "example": "設分段函數 $f(x) = \\begin{cases} 2x + k, & x < 3 \\\\ x^2 - 1, & x \\ge 3 \\end{cases}$ 在 $x = 3$ 處連續，求 $k$。計算左極限 $\\lim_{x\\to 3^-} f(x) = 6 + k$，右極限與函數值為 $f(3) = 3^2 - 1 = 8$，令 $6 + k = 8$ 即得 $k = 2$。",
+    "pitfall": "高頻陷阱題：故意給出「極限存在、$f(a)$ 也有定義，但兩者不相等」的函數（例如在 $x = 1$ 處另行指定一個不同高度的孤立點），只檢查前兩項就會誤判為連續！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知分段函數 $f(x) = \\begin{cases} ax + 1, & x < 2 \\\\ x^2 + 3, & x \\ge 2 \\end{cases}$ 在 $x = 2$ 處連續，則實數 $a$ 之值為何？",
+      "mcqCorrect": "$3$",
+      "mcqDistractors": [
+        "$2$",
+        "$4$",
+        "$7$"
+      ],
+      "clozeTemplate": "函數 $f(x)$ 在 $x = a$ 處連續，除了 $f(a)$ 有定義且 $\\lim_{x\\to a} f(x)$ 存在外，還必須滿足等式 {{blank}}。",
+      "clozeAnswer": "$\\lim_{x\\to a} f(x) = f(a)$",
+      "clozeOptions": [
+        "$\\lim_{x\\to a} f(x) = f(a)$",
+        "$\\lim_{x\\to a} f(x) = 0$",
+        "$f(a) = 0$",
+        "$f'(a) = 0$"
+      ],
+      "tfStatement": "只要函數 $f(x)$ 在 $x = a$ 處有定義，而且極限 $\\lim_{x \\to a} f(x)$ 存在，就可以確定 $f(x)$ 在 $x = a$ 處連續。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！還必須檢驗第三個條件「極限值等於函數值」，若 $\\lim_{x\\to a} f(x) \\neq f(a)$，函數圖形在該點會出現破洞跳點，仍屬不連續。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U02-09",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "函數與函數的極限",
+    "section": "丙、連續函數",
+    "curriculumCodes": [
+      "F-12乙-2"
+    ],
+    "category": "定理",
+    "name": "介值定理與勘根定理",
+    "enName": "Intermediate Value Theorem & Bolzano's Theorem",
+    "symbol": "f \\text{ 在 } [a,b] \\text{ 連續},\\; f(a)f(b) < 0 \\implies \\exists\\, c \\in (a,b) \\text{ 使 } f(c) = 0",
+    "statement": "(1) 介值定理：若函數 $f(x)$ 在閉區間 $[a, b]$ 上連續，則對介於 $f(a)$ 與 $f(b)$ 之間的任意實數 $k$，必至少存在一個 $c \\in (a, b)$ 使得 $f(c) = k$。(2) 勘根定理（介值定理特例）：當 $f(a)$ 與 $f(b)$ 異號（即 $f(a)f(b) < 0$）時，取 $k = 0$，必至少存在一個實根 $c \\in (a, b)$ 滿足 $f(c) = 0$。",
+    "conditions": "絕對前提是 $f$ 必須在整個「閉區間 $[a, b]$」上連續！若區間內部有任何斷裂（例如 $f(x) = \\dfrac{1}{x}$ 在 $[-1, 1]$ 上雖 $f(-1)f(1) < 0$ 但在 $x=0$ 不連續），定理完全失效。",
+    "explanation": "想成一條不斷裂的連續利潤曲線：如果產量 $10$ 件時虧損 $2$ 萬元、產量 $50$ 件時獲利 $6$ 萬元，中間絕不可能憑空跳過 $0$，必然至少有一個「損益兩平點」$c \\in (10, 50)$ 讓利潤恰好為 $0$！",
+    "example": "設 $f(x) = x^3 - 3x - 1$（多項式在 $\\mathbb{R}$ 處處連續）。代入端點得 $f(1) = -3 < 0$、$f(2) = 1 > 0$，因 $f(1)f(2) < 0$，由勘根定理知方程式 $x^3 - 3x - 1 = 0$ 在開區間 $(1, 2)$ 內至少有一個實根。",
+    "pitfall": "三大經典邏輯考題陷阱：(1) $f(a)f(b) < 0$ 只保證「至少有一根」，不能保證「恰有一根」（可能有 $3$ 根、$5$ 根等奇數個穿過根）；(2) 若 $f(a)f(b) > 0$，不代表區間內沒實根（可能有偶數個實根）；(3) 忘記檢查區間內是否連續！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知多項式函數 $f(x) = x^3 - 3x - 1$，利用勘根定理可確定方程式 $f(x) = 0$ 在下列哪一個區間內「必定至少有一個實根」？",
+      "mcqCorrect": "$(1, 2)$",
+      "mcqDistractors": [
+        "$(0, 1)$",
+        "$(2, 3)$",
+        "$(-3, -2)$"
+      ],
+      "clozeTemplate": "套用介值定理與勘根定理時，函數 $f(x)$ 必須先滿足在閉區間 $[a, b]$ 上 {{blank}} 的核心前提。",
+      "clozeAnswer": "連續",
+      "clozeOptions": [
+        "連續",
+        "嚴格遞增",
+        "凹口向上",
+        "為偶函數"
+      ],
+      "tfStatement": "若多項式函數 $f(x)$ 滿足 $f(a)f(b) > 0$，則方程式 $f(x) = 0$ 在開區間 $(a, b)$ 內必定沒有任何實根。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$f(a)f(b) > 0$ 無法排除區間內有實根；例如 $f(x) = x^2 - 1$ 在 $[-2, 2]$ 上 $f(-2)f(2) = 9 > 0$，但區間內仍有 $-1$ 與 $1$ 兩個實根。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U03-01",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "微分",
+    "section": "甲、導數與切線",
+    "curriculumCodes": [
+      "F-12乙-3"
+    ],
+    "category": "定義",
+    "name": "平均變化率與瞬間變化率（導數極限定義）",
+    "enName": "Average Rate of Change & Derivative Limit Definition",
+    "symbol": "f'(a) = \\lim_{x \\to a} \\frac{f(x) - f(a)}{x - a} = \\lim_{h \\to 0} \\frac{f(a + h) - f(a)}{h}",
+    "statement": "函數 $f(x)$ 在區間 $[a, b]$ 上的平均變化率定義為 $\\dfrac{f(b) - f(a)}{b - a}$。當自變數變化量趨近於 $0$ 時，若極限 $\\lim_{x\\to a}\\dfrac{f(x) - f(a)}{x - a} = \\lim_{h\\to 0}\\dfrac{f(a+h) - f(a)}{h}$ 存在，則稱此極限值為 $f$ 在 $x = a$ 處的導數（瞬間變化率），記作 $f'(a)$，並稱 $f$ 在 $x = a$ 處可微分。",
+    "conditions": "導數本質上是一個 $\\dfrac{0}{0}$ 型的差商極限，必須左右極限存在且相等才算可微。使用變形公式 $\\lim_{h\\to 0}\\dfrac{f(a+ph)-f(a+qh)}{rh} = \\dfrac{p-q}{r}f'(a)$ 時，大前提是「$f'(a)$ 已知存在」。",
+    "explanation": "平均變化率就像一趟旅程的「平均時速」，而導數 $f'(a)$ 則是你在某個瞬間低頭看儀表板上的「瞬時時速」——把觀察的時間間隔 $h$ 縮到極短，割線就貼合成切線，平均速度就變成瞬間速度。",
+    "example": "設 $f(x) = x^2 + 3x$，依導數定義求 $f'(2)$：$f'(2) = \\lim_{h\\to 0}\\dfrac{[(2+h)^2 + 3(2+h)] - (4 + 6)}{h} = \\lim_{h\\to 0}\\dfrac{h^2 + 7h}{h} = \\lim_{h\\to 0}(h + 7) = 7$。",
+    "pitfall": "段考超高頻變形計算：遇到 $\\lim_{h\\to 0}\\dfrac{f(3+2h) - f(3)}{h}$ 時，分子自變數差是 $2h$ 而分母只有 $h$，必須配成 $2 \\cdot \\dfrac{f(3+2h)-f(3)}{2h} \\to 2f'(3)$，切勿漏乘係數 $2$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知函數 $f(x)$ 在 $x = 3$ 處可微且 $f'(3) = 4$，則極限 $\\lim_{h \\to 0} \\dfrac{f(3 + 2h) - f(3)}{h}$ 之值為何？",
+      "mcqCorrect": "$8$",
+      "mcqDistractors": [
+        "$4$",
+        "$2$",
+        "$12$"
+      ],
+      "clozeTemplate": "在導數的極限定義 $f'(a) = \\lim_{h\\to 0} \\dfrac{f(a+h) - f(a)}{h}$ 中，差商 $\\dfrac{f(a+h)-f(a)}{h}$ 在取極限前代表的是函數在區間上的 {{blank}}。",
+      "clozeAnswer": "平均變化率",
+      "clozeOptions": [
+        "平均變化率",
+        "二階導數",
+        "函數最大值",
+        "累積總和"
+      ],
+      "tfStatement": "導數 $f'(a)$ 的本質是函數在 $x = a$ 附近平均變化率的極限，亦即「瞬間變化率」。",
+      "tfAnswer": true,
+      "tfReason": "正確！將區間 $[a, a+h]$ 上的平均變化率 $\\dfrac{f(a+h)-f(a)}{h}$ 令 $h \\to 0$ 取極限，即得到在 $x = a$ 處的瞬間變化率 $f'(a)$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U03-02",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "微分",
+    "section": "甲、導數與切線",
+    "curriculumCodes": [
+      "F-12乙-3"
+    ],
+    "category": "公式",
+    "name": "導數的幾何意涵與切線方程式",
+    "enName": "Geometric Meaning of Derivative & Tangent Line Equation",
+    "symbol": "y - f(a) = f'(a)(x - a)",
+    "statement": "若函數 $f(x)$ 在 $x = a$ 處可微分，則導數 $f'(a)$ 在幾何上即為曲線 $y = f(x)$ 在「切點 $(a, f(a))$」處的切線斜率。因此，以 $(a, f(a))$ 為切點的切線方程式為點斜式 $y - f(a) = f'(a)(x - a)$。",
+    "conditions": "直接套用公式的前提是給定點 $(a, f(a))$ 必須「本身就是切點（位於曲線上）」。若題目僅給曲線外一點 $Q(x_0, y_0)$ 要求「過點 $Q$ 作切線」，絕不可直接算 $f'(x_0)$！",
+    "explanation": "求切線先問自己一句話：「這點在不在曲線上？是不是切點？」如果是切點，直接微分代 $x$ 坐標求斜率；如果點在曲線外，標準三步驟是：(1) 設未知切點為 $(t, f(t))$；(2) 寫出切線 $y - f(t) = f'(t)(x - t)$；(3) 將外點坐標代入解出 $t$！",
+    "example": "求曲線 $f(x) = x^3 - 2x$ 在切點 $(2, 4)$ 處的切線方程式。確認 $f(2) = 8 - 4 = 4$ 在曲線上，導函數 $f'(x) = 3x^2 - 2$，得切線斜率 $f'(2) = 10$，故切線為 $y - 4 = 10(x - 2)$，整理得 $y = 10x - 16$。",
+    "pitfall": "全單元最常失分的語意陷阱：題目說「過點 $P$ 的切線」時，$P$ 即使恰好在曲線上，也「未必是切點」（對三次以上曲線，切線可能在其他處切於曲線後又穿過 $P$）！唯有明確寫「以 $P$ 為切點」或在 $P$ 處之切線，才直接代 $f'(a)$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "拋物線 $y = x^2 - 4x + 5$ 在切點 $(3, 2)$ 處的切線方程式為何？",
+      "mcqCorrect": "$y = 2x - 4$",
+      "mcqDistractors": [
+        "$y = 2x - 2$",
+        "$y = 6x - 16$",
+        "$y = -2x + 8$"
+      ],
+      "clozeTemplate": "欲求「過曲線外一點 $Q(x_0, y_0)$」對曲線 $y = f(x)$ 所作之切線，第一步應先假設未知的 {{blank}} 為 $(t, f(t))$，列出切線式後再將 $Q$ 點坐標代入求解 $t$。",
+      "clozeAnswer": "切點",
+      "clozeOptions": [
+        "切點",
+        "截距",
+        "頂點",
+        "反曲點"
+      ],
+      "tfStatement": "若點 $(1, -3)$ 不在拋物線 $y = x^2$ 上，欲求過點 $(1, -3)$ 的切線時，可直接將 $x = 1$ 代入 $f'(x) = 2x$ 得到切線斜率為 $2$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$(1, -3)$ 並非切點，不可直接代入 $f'(1)$。必須設切點為 $(t, t^2)$，將 $(1, -3)$ 代入切線 $y - t^2 = 2t(x - t)$ 解出 $t$ 才對。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U03-03",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "微分",
+    "section": "甲、導數與切線",
+    "curriculumCodes": [
+      "F-12乙-3"
+    ],
+    "category": "性質",
+    "name": "可微與連續的邏輯關係",
+    "enName": "Relationship Between Differentiability and Continuity",
+    "symbol": "f \\text{ 在 } x = a \\text{ 可微} \\implies f \\text{ 在 } x = a \\text{ 連續}",
+    "statement": "若函數 $f(x)$ 在 $x = a$ 處可微分，則 $f(x)$ 必定在 $x = a$ 處連續；換言之，若 $f(x)$ 在 $x = a$ 處不連續，則必定不可微分。然而其逆命題**不成立**：在 $x = a$ 處連續的函數，未必在 $x = a$ 處可微分。",
+    "conditions": "「可微」是比「連續」更嚴格的平滑性質：圖形不但要連著不能斷（連續），還不能有尖角（左右斜率不合）或鉛直切線。",
+    "explanation": "想像一條公路：連續代表「路面沒有斷橋」；可微代表「路面平滑沒有急轉尖角」。沒有急轉尖角當然路面是連在一起的（可微 $\\implies$ 連續）；但路面連在一起，卻可能出現 $V$ 字形的尖角轉折（連續 $\\not\\implies$ 可微）！",
+    "example": "檢驗 $f(x) = |x - 2|$ 在 $x = 2$ 處：因 $\\lim_{x\\to 2}|x-2| = 0 = f(2)$，故在 $x = 2$ 連續；但右導數 $\\lim_{h\\to 0^+}\\dfrac{|h|}{h} = 1$、左導數 $\\lim_{h\\to 0^-}\\dfrac{|h|}{h} = -1$，左右極限不等，故在 $x = 2$ 尖點處不可微。",
+    "pitfall": "學測與段考觀念是非題常客：看到「$f(x) = |x|$ 在 $x = 0$ 處可微」或「連續必可微」務必秒判錯誤！同時要記得逆否命題「不連續 $\\implies$ 必不可微」是正確的。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於函數 $f(x) = |x|$ 在 $x = 0$ 處的性質，下列敘述何者正確？",
+      "mcqCorrect": "在 $x = 0$ 處連續，但不可微分",
+      "mcqDistractors": [
+        "在 $x = 0$ 處連續且可微分，導數為 $0$",
+        "在 $x = 0$ 處不連續，但可微分",
+        "在 $x = 0$ 處既不連續也不可微分"
+      ],
+      "clozeTemplate": "在邏輯關聯上，函數在 $x = a$ 處「可微」必可推得在 $x = a$ 處「{{blank}}」，但反過來未必成立。",
+      "clozeAnswer": "連續",
+      "clozeOptions": [
+        "連續",
+        "遞增",
+        "有極值",
+        "為偶函數"
+      ],
+      "tfStatement": "只要函數 $f(x)$ 在 $x = a$ 處連續，就一定在 $x = a$ 處可微分。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！連續只是可微的必要條件而非充分條件，最經典反例是 $f(x) = |x|$ 在 $x = 0$ 尖點處連續，但左導數 $-1 \\neq$ 右導數 $1$，不可微。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U03-04",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "微分",
+    "section": "乙、多項式函數的導函數",
+    "curriculumCodes": [
+      "F-12乙-3"
+    ],
+    "category": "公式",
+    "name": "多項式函數導函數基本公式與萊布尼茲符號",
+    "enName": "Derivative Rules for Polynomials & Leibniz Notation",
+    "symbol": "(x^n)' = n x^{n-1},\\quad \\frac{dy}{dx} = \\frac{d}{dx} f(x)",
+    "statement": "對於多項式函數的微分，具備以下基本法則：(1) 常數函數微分為零：$(c)' = 0$；(2) 正整數冪次法則：$(x^n)' = n x^{n-1}$；(3) 線性性質：$(c f(x))' = c f'(x)$ 且 $(f(x) \\pm g(x))' = f'(x) \\pm g'(x)$。除牛頓記法 $f'(x)$ 或 $y'$ 外，亦常用萊布尼茲符號 $\\dfrac{dy}{dx}$ 與 $\\dfrac{d}{dx}f(x)$ 表示 $y = f(x)$ 對自變數 $x$ 的導函數。",
+    "conditions": "線性法則僅適用於「常數倍」與「加減法」；若遇兩個多項式相乘（如 $(x+2)(x-3)$），在數乙多項式微分中應先展開成標準多項式，再逐項微分。",
+    "explanation": "口訣超好記：「次方拉下來當係數，原次方再減一；常數沒有變化率，微分直接變零」。萊布尼茲符號 $\\dfrac{dC}{dx}$ 特別適合商管應用，一眼就能看出是「成本 $C$ 對產量 $x$ 的瞬間變化率」！",
+    "example": "設 $f(x) = 2x^4 - 5x^2 + 7x - 9$，逐項套用公式得導函數 $\\dfrac{d}{dx}f(x) = 8x^3 - 10x + 7$；在 $x = 1$ 的導數值為 $f'(1) = 8(1)^3 - 10(1) + 7 = 5$。",
+    "pitfall": "兩大初學常犯錯：(1) 把多項式乘積 $(x^2+1)(x-3)$ 直接各自微分再相乘得到 $(2x)(1) = 2x$（大錯！應先展開為 $x^3 - 3x^2 + x - 3$ 再微分得 $3x^2 - 6x + 1$）；(2) 把 $\\dfrac{dy}{dx}$ 當成一般分數亂約分掉 $d$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設多項式函數 $y = 3x^3 - 4x^2 + 6x - 11$，則 $\\dfrac{dy}{dx}$ 在 $x = 2$ 時的數值為何？",
+      "mcqCorrect": "$26$",
+      "mcqDistractors": [
+        "$20$",
+        "$15$",
+        "$32$"
+      ],
+      "clozeTemplate": "依據多項式導函數基本公式，任意常數函數 $f(x) = c$ 的導函數 $f'(x)$ 恆等於 {{blank}}。",
+      "clozeAnswer": "$0$",
+      "clozeOptions": [
+        "$0$",
+        "$1$",
+        "$c$",
+        "$cx$"
+      ],
+      "tfStatement": "計算多項式 $f(x) = (x^2 + 1)(x - 3)$ 的導函數時，可以直接將兩個括號各自微分後相乘，得到 $f'(x) = (2x)(1) = 2x$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！微分對乘法不具分配律；多項式乘積須先展開為 $x^3 - 3x^2 + x - 3$，再逐項微分得 $f'(x) = 3x^2 - 6x + 1$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U03-05",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "微分",
+    "section": "乙、多項式函數的導函數",
+    "curriculumCodes": [
+      "F-12乙-4",
+      "F-12乙-3"
+    ],
+    "category": "定義",
+    "name": "二階導數 $f''(x)$ 與萊布尼茲符號 $\\frac{d^2y}{dx^2}$",
+    "enName": "Second Derivative & Leibniz Notation",
+    "symbol": "f''(x) = (f'(x))' = \\frac{d^2 y}{dx^2}",
+    "statement": "若函數 $f(x)$ 的一階導函數 $f'(x)$ 在某區間仍可微分，將 $f'(x)$ 再對 $x$ 微分一次所得的新函數稱為 $f(x)$ 的「二階導函數」，記作 $f''(x)$、$y''$，或以萊布尼茲符號寫為 $\\dfrac{d^2 y}{dx^2} = \\dfrac{d}{dx}\\!\\left(\\dfrac{dy}{dx}\\right)$。",
+    "conditions": "對 $n$ 次多項式函數，每微分一次次數降 $1$，故二階導函數為 $(n-2)$ 次多項式（當 $n < 2$ 時二階導函數恆為 $0$）。",
+    "explanation": "一階導數看「原數值變化的快慢（斜率／邊際量）」，二階導數則是看「斜率或邊際量本身變化的快慢（加速度）」。在幾何上決定曲線凹口向上還是向下，在經濟上告訴我們邊際成本或邊際利潤是在上升還是下降。",
+    "example": "設總成本函數為 $C(x) = 0.5x^3 - 6x^2 + 40x + 100$，則邊際成本（一階導函數）為 $C'(x) = 1.5x^2 - 12x + 40$，再微分一次得二階導函數 $C''(x) = 3x - 12$；當產量 $x > 4$ 時 $C''(x) > 0$，表示邊際成本隨產量遞增。",
+    "pitfall": "看萊布尼茲記法 $\\dfrac{d^2 y}{dx^2}$ 時別搞混分子與分母的平方位置（分子是 $d^2 y$、分母是 $dx^2$），也千萬別誤把它當成一階導數的平方 $\\left(\\dfrac{dy}{dx}\\right)^2$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設函數 $y = x^4 - 2x^3 + 5x - 8$，則二階導數 $\\dfrac{d^2 y}{dx^2}$ 在 $x = 2$ 時的值為何？",
+      "mcqCorrect": "$24$",
+      "mcqDistractors": [
+        "$13$",
+        "$12$",
+        "$36$"
+      ],
+      "clozeTemplate": "將一階導函數 $f'(x)$ 再對自變數 $x$ 微分一次所得的二階導數，其萊布尼茲記法寫作 {{blank}}。",
+      "clozeAnswer": "$\\dfrac{d^2 y}{dx^2}$",
+      "clozeOptions": [
+        "$\\dfrac{d^2 y}{dx^2}$",
+        "$\\dfrac{dy^2}{dx^2}$",
+        "$\\left(\\dfrac{dy}{dx}\\right)^2$",
+        "$\\dfrac{2dy}{dx}$"
+      ],
+      "tfStatement": "萊布尼茲記法 $\\dfrac{d^2 y}{dx^2}$ 代表將 $y$ 對 $x$ 連續微分兩次所得的二階導數，而非一階導數 $\\dfrac{dy}{dx}$ 的平方。",
+      "tfAnswer": true,
+      "tfReason": "正確！$\\dfrac{d^2 y}{dx^2} = \\dfrac{d}{dx}\\!\\left(\\dfrac{dy}{dx}\\right)$ 表示對 $y$ 連續求導兩次，與 $\\left(\\dfrac{dy}{dx}\\right)^2$ 意義完全不同。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U03-06",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "微分",
+    "section": "丙、導數的邊際意涵",
+    "curriculumCodes": [
+      "F-12乙-4",
+      "F-12乙-3"
+    ],
+    "category": "定義",
+    "name": "經濟學中的邊際成本、邊際收入與邊際利潤",
+    "enName": "Marginal Cost, Marginal Revenue & Marginal Profit",
+    "symbol": "MC(x) = C'(x),\\quad MR(x) = R'(x),\\quad MP(x) = P'(x) = MR(x) - MC(x)",
+    "statement": "設廠商生產並銷售 $x$ 單位商品時的總成本為 $C(x)$、總收入為 $R(x)$、總利潤為 $P(x) = R(x) - C(x)$。三者對產量 $x$ 的導函數分別定義為：邊際成本 $MC(x) = C'(x)$、邊際收入 $MR(x) = R'(x)$ 與邊際利潤 $MP(x) = P'(x) = MR(x) - MC(x)$。其核心經濟意涵為：$MC(x) \\approx C(x+1) - C(x)$，近似衡量「目前產量為 $x$ 時，再多生產 $1$ 單位所增加的成本」。",
+    "conditions": "在經濟實務中產量 $x$ 常為離散正整數，我們先將總成本或總收入視為平滑可微函數，當 $x$ 規模較大時，$C'(x)$ 即為精確增量 $C(x+1) - C(x)$ 的極佳近似值。",
+    "explanation": "老闆做增產決策時最在意「多做一件到底划不划算？」——多做一件能多賺進來的錢是 $MR(x)$，多花出去的成本是 $MC(x)$；只要 $MR(x) > MC(x)$（也就是 $MP(x) > 0$），增產就能讓總利潤往上衝！",
+    "example": "某手搖飲店日產量 $x$ 杯的總成本為 $C(x) = 0.02x^2 + 12x + 500$（元），則邊際成本 $MC(x) = C'(x) = 0.04x + 12$。當日產 $100$ 杯時，$MC(100) = 16$ 元，估計多做第 $101$ 杯約增加 $16$ 元成本（實際精確增量 $C(101) - C(100) = 16.02$ 元，幾乎一致）。",
+    "pitfall": "語意辨識陷阱：若題目求「第 $101$ 單位的近似邊際成本」，應代入 $x = 100$ 計算 $C'(100)$（因為 $C'(100) \\approx C(101) - C(100)$），而非代 $x = 101$！另外，總成本中的固定成本常數項（如店租 $500$ 元）經微分後為 $0$，不會影響邊際成本。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設某商品產銷 $x$ 單位之總收入 $R(x) = 80x - 0.1x^2$，總成本 $C(x) = 20x + 300$，則產量 $x = 100$ 單位時的邊際利潤 $MP(100)$ 為何？",
+      "mcqCorrect": "$40$",
+      "mcqDistractors": [
+        "$60$",
+        "$20$",
+        "$4700$"
+      ],
+      "clozeTemplate": "已知總利潤函數 $P(x) = R(x) - C(x)$，則邊際利潤 $MP(x) = P'(x)$ 等於邊際收入 $MR(x)$ 減去 {{blank}}。",
+      "clozeAnswer": "邊際成本 $MC(x)$",
+      "clozeOptions": [
+        "邊際成本 $MC(x)$",
+        "總成本 $C(x)$",
+        "平均成本 $AC(x)$",
+        "固定成本 $C(0)$"
+      ],
+      "tfStatement": "在經濟學分析中，邊際成本 $MC(x) = C'(x)$ 可用來近似估計當產量為 $x$ 單位時，再多生產 $1$ 單位所增加的額外成本 $C(x+1) - C(x)$。",
+      "tfAnswer": true,
+      "tfReason": "正確！由導數定義令 $h = 1$，當 $x$ 足夠大時 $C'(x) \\approx \\dfrac{C(x+1) - C(x)}{1} = C(x+1) - C(x)$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U03-07",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "微分",
+    "section": "丙、導數的邊際意涵",
+    "curriculumCodes": [
+      "F-12乙-4",
+      "F-12乙-3"
+    ],
+    "category": "性質",
+    "name": "平均成本與邊際成本的經濟關聯",
+    "enName": "Relationship Between Average Cost & Marginal Cost",
+    "symbol": "AC(x) = \\frac{C(x)}{x},\\quad AC(x) \\text{ 最低點滿足 } MC(x) = AC(x)",
+    "statement": "當產量 $x > 0$ 時，平均成本定義為 $AC(x) = \\dfrac{C(x)}{x}$，代表每單位產品分攤的成本。平均成本與邊際成本 $MC(x) = C'(x)$ 具關鍵連動關係：(1) 當 $MC(x) < AC(x)$ 時，增產會使平均成本下降；(2) 當 $MC(x) > AC(x)$ 時，增產會使平均成本上升；(3) 平均成本達到最低點的最佳規模產量處，必滿足 $MC(x) = AC(x)$。",
+    "conditions": "產量須滿足 $x > 0$；此處探討的是平滑總成本曲線之平均成本局部最低點，且須區分「平均成本最低（$MC = AC$）」與「總利潤最大（$MR = MC$）」是兩個完全不同的決策目標！",
+    "explanation": "用「段考平均分」秒懂！假設你前幾次平均 $80$ 分（$AC$），若下一次新考的成績（$MC$）是 $70$ 分（$MC < AC$），你的平均就會被拉低；如果新考 $90$ 分（$MC > AC$），平均就會被拉高！所以平均曲線由降轉升的谷底，邊際曲線一定正好由下往上穿過它（$MC = AC$）！",
+    "example": "設某廠總成本 $C(x) = x^2 + 20x + 400$（$x > 0$），則 $MC(x) = 2x + 20$、$AC(x) = \\dfrac{C(x)}{x} = x + 20 + \\dfrac{400}{x}$。令 $MC(x) = AC(x)$ 得 $2x + 20 = x + 20 + \\dfrac{400}{x} \\implies x^2 = 400 \\implies x = 20$，此時達最低平均成本 $AC(20) = 60$ 元。",
+    "pitfall": "商管考題兩大易錯點：(1) 誤把「平均成本最低」和「邊際成本最低」混為一談——兩者發生在不同的產量；(2) 計算 $AC(x)$ 時忘記把整個總成本（包含固定成本常數項）一起除以 $x$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "若某工廠在目前產量 $x_0$ 時測得平均成本 $AC(x_0) = 50$ 元，而邊際成本 $MC(x_0) = 38$ 元，則此時若小幅增加產量，平均成本將會如何變化？",
+      "mcqCorrect": "下降",
+      "mcqDistractors": [
+        "上升",
+        "維持 $50$ 元不變",
+        "瞬間降為 $38$ 元"
+      ],
+      "clozeTemplate": "當廠商的平均成本 $AC(x) = \\dfrac{C(x)}{x}$ 達到最低點時，該產量下的邊際成本 $MC(x)$ 與平均成本 $AC(x)$ 必滿足 {{blank}}。",
+      "clozeAnswer": "$MC(x) = AC(x)$",
+      "clozeOptions": [
+        "$MC(x) = AC(x)$",
+        "$MC(x) = 0$",
+        "$MC(x) > AC(x)$",
+        "$MC(x) < AC(x)$"
+      ],
+      "tfStatement": "若某工廠在目前產量下「邊際成本大於平均成本（$MC > AC$）」，代表此時繼續增產可以有效降低平均成本。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！當 $MC > AC$ 時，新多生產一單位的成本高於原先的平均成本，反而會把平均成本往上推高。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U03-08",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "微分",
+    "section": "丙、導數的邊際意涵",
+    "curriculumCodes": [
+      "F-12乙-4",
+      "F-12乙-3"
+    ],
+    "category": "方法",
+    "name": "導數於商管一次線性估計",
+    "enName": "Linear Approximation in Business & Economics",
+    "symbol": "f(a + \\Delta x) \\approx f(a) + f'(a)\\,\\Delta x",
+    "statement": "若函數 $f(x)$ 在 $x = a$ 處可微分，當自變數的變動量 $\\Delta x$ 的絕對值很小時，函數值的變動量可近似為 $\\Delta y = f(a + \\Delta x) - f(a) \\approx f'(a)\\,\\Delta x$，亦即一次線性估計公式為 $f(a + \\Delta x) \\approx f(a) + f'(a)\\,\\Delta x$。",
+    "conditions": "僅在 $|\\Delta x|$ 相對很小時具備高精確度！若變動量 $\\Delta x$ 過大，曲線彎曲效應顯著，切線近似的誤差就會迅速擴大。",
+    "explanation": "把曲線用放大鏡放大再放大，在點 $(a, f(a))$ 附近看起來幾乎就是一條直線（切線）！商管經理不需重新精算整個複雜模型，只要知道目前的現況 $f(a)$ 與邊際變化率 $f'(a)$，就能瞬間口算出產量或定價微調後的預估結果。",
+    "example": "某網拍店家銷售 $x$ 件的利潤函數為 $P(x) = -0.1x^2 + 30x - 400$（元）。當 $x = 100$ 時，$P(100) = 1600$ 元，邊際利潤 $P'(x) = -0.2x + 30 \\Rightarrow P'(100) = 10$ 元/件。若銷量微增至 $103$ 件（$\\Delta x = +3$），線性估計利潤為 $P(103) \\approx 1600 + 10 \\times 3 = 1630$ 元（實際值 $1629.1$ 元，極為精準）。",
+    "pitfall": "正負號別搞錯！當產量或價格是「減少」時（例如從 $50$ 單位降為 $48$ 單位），變動量 $\\Delta x = 48 - 50 = -2$ 是負數，代入 $f(a) + f'(a)\\Delta x$ 時務必保留負號！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "已知某公司產量為 $50$ 單位時，總成本 $C(50) = 8200$ 元且邊際成本 $C'(50) = 60$ 元。利用一次線性估計，當產量減少至 $48$ 單位時，總成本約為多少元？",
+      "mcqCorrect": "$8080$ 元",
+      "mcqDistractors": [
+        "$8320$ 元",
+        "$8140$ 元",
+        "$7960$ 元"
+      ],
+      "clozeTemplate": "當自變數變動量 $\\Delta x$ 很小時，可利用導數進行一次線性估計：$f(a + \\Delta x) \\approx f(a) + $ {{blank}}。",
+      "clozeAnswer": "$f'(a)\\,\\Delta x$",
+      "clozeOptions": [
+        "$f'(a)\\,\\Delta x$",
+        "$f''(a)\\,\\Delta x$",
+        "$f(a)\\,\\Delta x$",
+        "$\\dfrac{f'(a)}{\\Delta x}$"
+      ],
+      "tfStatement": "利用一次線性估計 $f(a + \\Delta x) \\approx f(a) + f'(a)\\,\\Delta x$ 時，其幾何本質就是以過點 $(a, f(a))$ 的切線高度來近似原曲線在 $a + \\Delta x$ 處的高度。",
+      "tfAnswer": true,
+      "tfReason": "正確！過點 $(a, f(a))$ 的切線方程式為 $y = f(a) + f'(a)(x - a)$，代入 $x = a + \\Delta x$ 所得的高度正是 $f(a) + f'(a)\\Delta x$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U04-01",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "函數性質的判定",
+    "section": "甲、遞增與遞減",
+    "curriculumCodes": [
+      "F-12乙-4"
+    ],
+    "category": "定理",
+    "name": "一階導數判定函數的單調性",
+    "enName": "First Derivative Test for Monotonicity",
+    "symbol": "f'(x) > 0 \\implies f \\text{ 嚴格遞增};\\quad f'(x) < 0 \\implies f \\text{ 嚴格遞減}",
+    "statement": "設多項式函數 $f(x)$ 在閉區間 $[a, b]$ 上連續且在開區間 $(a, b)$ 內可微：(1) 若對所有 $x \\in (a, b)$ 皆有 $f'(x) > 0$，則 $f(x)$ 在 $[a, b]$ 上嚴格遞增；(2) 若對所有 $x \\in (a, b)$ 皆有 $f'(x) < 0$，則 $f(x)$ 在 $[a, b]$ 上嚴格遞減。",
+    "conditions": "若 $f'(x) \\ge 0$ 且 $f'(x) = 0$ 僅發生在有限個孤立點（例如 $f(x) = x^3$ 在 $x = 0$ 處切線水平），函數在該區間上仍為嚴格遞增；同理 $f'(x) \\le 0$ 且僅孤立點為 $0$ 仍為嚴格遞減。",
+    "explanation": "一階導數 $f'(x)$ 就是切線斜率：斜率為正代表圖形往右走時持續往上爬（遞增），斜率為負代表持續往下溜（遞減）。像 $y = x^3$ 在原點短暫「平一下」又繼續往上衝，整體依然是一路嚴格遞增！",
+    "example": "求 $f(x) = x^3 - 6x^2 + 9x + 2$ 的遞增與遞減區間。解：$f'(x) = 3x^2 - 12x + 9 = 3(x-1)(x-3)$。當 $x < 1$ 或 $x > 3$ 時 $f'(x) > 0$，故在 $(-\\infty, 1]$ 與 $[3, \\infty)$ 上嚴格遞增；當 $1 < x < 3$ 時 $f'(x) < 0$，故在 $[1, 3]$ 上嚴格遞減。",
+    "pitfall": "高頻是非陷阱：誤以為「嚴格遞增必滿足 $f'(x) > 0$」！經典反例是 $f(x) = x^3$，它在所有實數上嚴格遞增，但在 $x = 0$ 處 $f'(0) = 0$，正確的必要條件應為 $f'(x) \\ge 0$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設 $f(x) = -x^3 + 3x^2 + 9x - 5$，則 $f(x)$ 在下列哪一個開區間內為嚴格遞增函數？",
+      "mcqCorrect": "$(-1, 3)$",
+      "mcqDistractors": [
+        "$(-\\infty, -1)$",
+        "$(3, \\infty)$",
+        "$(-3, 1)$"
+      ],
+      "clozeTemplate": "多項式函數 $f(x)$ 若在開區間 $(a, b)$ 內滿足 $f'(x) \\ge 0$，且 $f'(x) = 0$ 僅發生在有限個孤立點，則 $f(x)$ 在此區間上仍為 {{blank}} 函數。",
+      "clozeAnswer": "嚴格遞增",
+      "clozeOptions": [
+        "嚴格遞增",
+        "常數",
+        "嚴格遞減",
+        "非單調"
+      ],
+      "tfStatement": "若多項式函數 $f(x)$ 在實數上為嚴格遞增函數，則對所有實數 $x$ 必定滿足 $f'(x) > 0$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！例如 $f(x) = x^3$ 在實數上嚴格遞增，但在 $x = 0$ 處 $f'(0) = 0$；嚴格遞增僅保證 $f'(x) \\ge 0$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U04-02",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "函數性質的判定",
+    "section": "乙、極值",
+    "curriculumCodes": [
+      "F-12乙-4"
+    ],
+    "category": "定理",
+    "name": "多項式函數極值的必要條件與臨界點",
+    "enName": "Fermat's Theorem & Critical Points",
+    "symbol": "f \\text{ 在內點 } c \\text{ 有相對極值} \\implies f'(c) = 0",
+    "statement": "設 $f(x)$ 為多項式函數。若 $f(x)$ 在某開區間內的點 $x = c$ 處發生相對極大值或相對極小值，則必滿足 $f'(c) = 0$。凡滿足 $f'(c) = 0$ 的點 $x = c$ 稱為 $f(x)$ 的臨界點（或駐點）。",
+    "conditions": "$f'(c) = 0$ 僅是內點發生相對極值的「必要條件」，而非「充分條件」；換言之，解出 $f'(c) = 0$ 只是找到「候選名單」，並非每個臨界點都一定是極值點。",
+    "explanation": "山峰的最高點與山谷的最低點，切線一定是水平的（斜率 $f'(c)=0$）；但切線水平的地方也可能是半山腰的平坦涼亭（如 $y = x^3$ 在 $x = 0$），過了之後繼續往上走，就不是山峰也不是山谷！",
+    "example": "設 $f(x) = x^3 - 3x^2 + 3x + 4$，解 $f'(x) = 3x^2 - 6x + 3 = 3(x-1)^2 = 0$ 得唯一臨界點 $x = 1$。但 $f(x) = (x-1)^3 + 5$ 在 $x < 1$ 時小於 $5$、在 $x > 1$ 時大於 $5$，故 $x = 1$ 雖為臨界點卻沒有相對極值。",
+    "pitfall": "段考經典迷思：一算出 $f'(c) = 0$ 就直接宣稱 $f(c)$ 是極值！務必記住 $y = x^3$ 在 $x = 0$ 的反例，必須進一步檢驗左右單調性變化才能確認。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知多項式函數 $f(x)$ 滿足 $f'(2) = 0$，關於 $x = 2$ 處的敘述，下列何者必然正確？",
+      "mcqCorrect": "$x = 2$ 是 $f(x)$ 的臨界點，且圖形在 $(2, f(2))$ 處有水平切線",
+      "mcqDistractors": [
+        "$f(2)$ 必為 $f(x)$ 的相對極大值或相對極小值",
+        "$f(x)$ 在 $x = 2$ 左右兩側必由遞增轉為遞減",
+        "$f''(2)$ 的值必不等於 $0$"
+      ],
+      "clozeTemplate": "對於多項式函數 $f(x)$，$f'(c) = 0$ 是 $f(x)$ 在開區間內點 $x = c$ 處發生相對極值的 {{blank}} 條件。",
+      "clozeAnswer": "必要非充分",
+      "clozeOptions": [
+        "必要非充分",
+        "充分非必要",
+        "充分且必要",
+        "既非充分也非必要"
+      ],
+      "tfStatement": "若多項式函數 $f(x)$ 在開區間內的某點 $x = c$ 處有相對極小值，則必有 $f'(c) = 0$。",
+      "tfAnswer": true,
+      "tfReason": "正確！多項式函數處處可微，依極值的必要條件（費馬定理），內點發生相對極值時該處切線必為水平，即 $f'(c) = 0$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U04-03",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "函數性質的判定",
+    "section": "乙、極值",
+    "curriculumCodes": [
+      "F-12乙-4"
+    ],
+    "category": "方法",
+    "name": "一階導數正負變號檢驗法",
+    "enName": "First Derivative Test for Local Extrema",
+    "symbol": "f': (+\\to -) \\implies \\text{極大};\\quad f': (-\\to +) \\implies \\text{極小}",
+    "statement": "設 $c$ 為多項式函數 $f(x)$ 的臨界點（$f'(c) = 0$）。在 $x$ 由小到大通過 $c$ 的微小鄰域內：(1) 若 $f'(x)$ 由正變負，則 $f(c)$ 為相對極大值；(2) 若 $f'(x)$ 由負變正，則 $f(c)$ 為相對極小值；(3) 若 $f'(x)$ 在 $c$ 兩側同號（未變號），則 $f(c)$ 非相對極值。",
+    "conditions": "須先求出 $f'(x) = 0$ 的所有實根將數線分段，並依因式奇偶次方正確標出各區間 $f'(x)$ 的正負號，切忌漏檢查偶次重根。",
+    "explanation": "直接畫出斜率箭頭最不會搞混：「先上升（$+$）再下降（$-$）」像屋頂 $\\nearrow\\searrow$ 就是極大值；「先下降（$-$）再上升（$+$）」像山谷 $\\searrow\\nearrow$ 就是極小值；一直上升 $\\nearrow\\nearrow$ 或一直下降 $\\searrow\\searrow$ 就沒有極值！",
+    "example": "求 $f(x) = x^4 - 4x^3 + 7$ 的相對極值。解：$f'(x) = 4x^3 - 12x^2 = 4x^2(x-3) = 0$，臨界點為 $x = 0, 3$。檢驗符號：$x < 0$ 時 $f' < 0$，$0 < x < 3$ 時 $f' < 0$（過 $x=0$ 未變號，非極值），$x > 3$ 時 $f' > 0$（過 $x=3$ 由負變正）。故僅在 $x = 3$ 有相對極小值 $f(3) = 81 - 108 + 7 = -20$。",
+    "pitfall": "重根致命陷阱：遇到 $f'(x)$ 含有偶次因式如 $(x - a)^2$ 時，經過 $x = a$ 左右兩側不會變號！很多同學習慣在數線上「正負正負」機械式交替填寫，結果把非極值點誤判成極值點。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知多項式函數 $f(x)$ 的導函數為 $f'(x) = (x+2)^2(x-1)(x-4)$，則 $f(x)$ 在何處發生相對極大值？",
+      "mcqCorrect": "$x = 1$",
+      "mcqDistractors": [
+        "$x = -2$",
+        "$x = 4$",
+        "$x = -2$ 與 $x = 1$"
+      ],
+      "clozeTemplate": "利用一階導數檢驗法時，若 $f'(x)$ 在臨界點 $c$ 的左側為負、右側為正，則 $f(c)$ 為 {{blank}}。",
+      "clozeAnswer": "相對極小值",
+      "clozeOptions": [
+        "相對極小值",
+        "相對極大值",
+        "非極值點",
+        "反曲點"
+      ],
+      "tfStatement": "若多項式函數的導函數為 $f'(x) = x^2(x - 2)$，則 $f(x)$ 在 $x = 0$ 與 $x = 2$ 兩處皆有相對極值。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！因 $x^2 \\ge 0$，在 $x = 0$ 左右兩側 $f'(x)$ 皆為負值、並未變號，故 $x = 0$ 不是相對極值點，僅 $x = 2$ 處有相對極小值。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U04-04",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "函數性質的判定",
+    "section": "乙、極值",
+    "curriculumCodes": [
+      "F-12乙-4"
+    ],
+    "category": "方法",
+    "name": "閉區間 $[a, b]$ 上的絕對最大與最小值求法",
+    "enName": "Closed Interval Method for Absolute Extrema",
+    "symbol": "\\max_{[a,b]} f = \\max\\{f(a),\\, f(b),\\, f(c_i)\\}",
+    "statement": "多項式函數 $f(x)$ 在閉區間 $[a, b]$ 上必存在絕對最大值與絕對最小值。求法為：(1) 解 $f'(x) = 0$，找出所有落在開區間 $(a, b)$ 內的臨界點 $c_1, c_2, \\dots$；(2) 將這些臨界點與兩端點 $a, b$ 一併代入原函數 $f(x)$；(3) 比較所有候選函數值，最大者即為絕對最大值，最小者即為絕對最小值。",
+    "conditions": "必須嚴格過濾掉「落在 $[a, b]$ 外部」的臨界點，且**絕對不可遺漏兩端點 $f(a)$ 與 $f(b)$**；此法只需列點比大小，甚至不必另做二階檢驗。",
+    "explanation": "把閉區間想像成一段有圍牆的登山步道：全段最高處不是步道中間的某個山頂（相對極大），就是起點或終點的圍牆邊（端點），所以把「所有內部山頂、山谷」加上「兩端點」排排站比身高，就萬無一失！",
+    "example": "求 $f(x) = 2x^3 - 3x^2 - 12x + 10$ 在 $[-2, 4]$ 上的絕對最大與最小值。解：$f'(x) = 6(x-2)(x+1) = 0 \\implies x = -1, 2$（皆在 $(-2, 4)$ 內）。計算候選值：$f(-2) = 6$、$f(-1) = 17$、$f(2) = -10$、$f(4) = 42$。故絕對最大值為 $f(4) = 42$，絕對最小值為 $f(2) = -10$。",
+    "pitfall": "兩大常見扣分點：(1) 算完相對極值 $f(-1) = 17$ 就交卷，忘記檢查端點 $f(4) = 42$ 其實更大；(2) 沒有檢查臨界點是否在指定區間內，把區間外的根也拿進來比大小！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "求函數 $f(x) = x^3 - 3x + 1$ 在閉區間 $[0, 3]$ 上的絕對最大值為何？",
+      "mcqCorrect": "$19$",
+      "mcqDistractors": [
+        "$3$",
+        "$1$",
+        "$-1$"
+      ],
+      "clozeTemplate": "求多項式函數在閉區間 $[a, b]$ 上的絕對最大與最小值時，除了檢查區間內部所有 $f'(x) = 0$ 的臨界點，絕不可漏掉比較 {{blank}} 的函數值。",
+      "clozeAnswer": "兩端點 $a$ 與 $b$",
+      "clozeOptions": [
+        "兩端點 $a$ 與 $b$",
+        "區間中點 $\\dfrac{a+b}{2}$",
+        "反曲點",
+        "所有實數解"
+      ],
+      "tfStatement": "在閉區間 $[a, b]$ 上，多項式函數的絕對最大值一定會發生在滿足 $f'(c) = 0$ 的臨界點上。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！閉區間上的絕對最大值也可能發生在端點 $x = a$ 或 $x = b$，例如嚴格遞增函數在 $[a, b]$ 上的最大值必發生於右端點 $x = b$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U04-05",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "函數性質的判定",
+    "section": "丙、凹凸性與反曲點",
+    "curriculumCodes": [
+      "F-12乙-4"
+    ],
+    "category": "定理",
+    "name": "二階導數判定凹凸性與反曲點",
+    "enName": "Concavity & Inflection Points",
+    "symbol": "f''(x) > 0 \\implies \\text{凹向上};\\quad f''(x) < 0 \\implies \\text{凹向下}",
+    "statement": "對多項式函數 $f(x)$ 在開區間 $(a, b)$ 上：(1) 若 $f''(x) > 0$，則切線斜率 $f'(x)$ 遞增，圖形呈現「凹口向上」（如微笑曲線 $\\cup$）；(2) 若 $f''(x) < 0$，則 $f'(x)$ 遞減，圖形呈現「凹口向下」（如哭臉曲線 $\\cap$）。若圖形在點 $(c, f(c))$ 左右兩側的凹凸性發生改變，則稱 $(c, f(c))$ 為反曲點。",
+    "conditions": "反曲點處必有 $f''(c) = 0$，但反過來僅滿足 $f''(c) = 0$ 並不足以成為反曲點，**必須檢驗 $f''(x)$ 經過 $x = c$ 時確實正負變號**！",
+    "explanation": "把二階導數想像成「圖形的開口方向」：正的（$f''>0$）像碗公朝上能盛水，負的（$f''<0$）像傘蓋朝下會滑落。反曲點就是從碗公翻轉成傘蓋（或反之）的那個轉折點，此時切線會直接穿越曲線！",
+    "example": "求 $f(x) = x^4 - 6x^2 + 5x + 1$ 的凹凸區間與反曲點。解：$f'(x) = 4x^3 - 12x + 5$，$f''(x) = 12x^2 - 12 = 12(x-1)(x+1)$。當 $x < -1$ 或 $x > 1$ 時 $f''(x) > 0$（凹口向上）；當 $-1 < x < 1$ 時 $f''(x) < 0$（凹口向下）。在 $x = -1, 1$ 處皆變號，故反曲點為 $(-1, -9)$ 與 $(1, 1)$。",
+    "pitfall": "最易中招的反曲點陷阱：看到 $f(x) = x^4$ 算出 $f''(0) = 0$ 就以為 $(0, 0)$ 是反曲點！事實上 $f''(x) = 12x^2 \\ge 0$ 在 $x = 0$ 兩側全為凹口向上，根本沒翻轉，故不是反曲點。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於函數 $f(x) = x^4 + 2x - 3$ 的圖形在 $x = 0$ 處的性質，下列敘述何者正確？",
+      "mcqCorrect": "$f''(0) = 0$，但因二階導數在 $x = 0$ 兩側未變號，故 $(0, -3)$ 不是反曲點",
+      "mcqDistractors": [
+        "因為 $f''(0) = 0$，所以 $(0, -3)$ 必為圖形的反曲點",
+        "$(0, -3)$ 是此函數的相對極小值點",
+        "$x < 0$ 時圖形凹口向下，$x > 0$ 時圖形凹口向上"
+      ],
+      "clozeTemplate": "點 $(c, f(c))$ 成為多項式函數反曲點的關鍵條件，在於 $f''(x)$ 經過 $x = c$ 時必須 {{blank}}。",
+      "clozeAnswer": "正負變號",
+      "clozeOptions": [
+        "正負變號",
+        "恆為正值",
+        "等於 $f'(c)$",
+        "保持同號"
+      ],
+      "tfStatement": "若多項式函數滿足 $f''(a) = 0$，則點 $(a, f(a))$ 一定是圖形的反曲點。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$f''(a) = 0$ 只是必要條件；例如 $f(x) = x^4$ 在 $x = 0$ 處 $f''(0) = 0$，但兩側皆凹口向上，並非反曲點。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U04-06",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "函數性質的判定",
+    "section": "丙、凹凸性與反曲點",
+    "curriculumCodes": [
+      "F-12乙-4"
+    ],
+    "category": "定理",
+    "name": "二階導數檢驗法判定相對極值",
+    "enName": "Second Derivative Test for Local Extrema",
+    "symbol": "f'(c)=0 \\text{ 且 } f''(c)>0 \\implies \\text{極小};\\quad f''(c)<0 \\implies \\text{極大}",
+    "statement": "設 $c$ 為多項式函數 $f(x)$ 的臨界點（即 $f'(c) = 0$）：(1) 若 $f''(c) > 0$，則 $f(c)$ 為相對極小值；(2) 若 $f''(c) < 0$，則 $f(c)$ 為相對極大值；(3) 若 $f''(c) = 0$，則此檢驗法失效，無法直接判定極值。",
+    "conditions": "必須**先確認 $f'(c) = 0$** 才能套用二階導數檢驗法！且當 $f''(c) = 0$ 時，該點可能為極大、極小或非極值，必須退回一階導數正負變號表檢驗。",
+    "explanation": "記口訣「大哭小笑」就永不反掉：$f''(c) < 0$ 凹向下像哭臉 $\\cap$，水平切線在頂端 $\\implies$ 相對極大；$f''(c) > 0$ 凹向上像笑臉 $\\cup$，水平切線在谷底 $\\implies$ 相對極小！",
+    "example": "以二階導數檢驗法求 $f(x) = x^3 - 3x^2 - 9x + 5$ 的相對極值。解：$f'(x) = 3(x-3)(x+1) = 0 \\implies x = -1, 3$；又 $f''(x) = 6x - 6$。代入得 $f''(-1) = -12 < 0$，故 $f(-1) = 10$ 為相對極大值；$f''(3) = 12 > 0$，故 $f(3) = -22$ 為相對極小值。",
+    "pitfall": "兩大常見誤用：(1) 看到 $f''(c) > 0$ 就憑直覺以為是「極大值」，忘記正數代表凹口向上、底部才是極小值；(2) 看到 $f''(c) = 0$ 就斷定「無極值」，忽略像 $f(x) = x^4$ 在 $x=0$ 仍有相對極小值！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知多項式函數 $f(x)$ 在 $x = 3$ 處滿足 $f'(3) = 0$ 且 $f''(3) = 0$，此時應如何判斷 $x = 3$ 是否為相對極值點？",
+      "mcqCorrect": "二階導數檢驗法失效，須退回一階導數正負變號表判斷",
+      "mcqDistractors": [
+        "可立即斷定 $x = 3$ 一定不是極值點",
+        "可立即斷定 $(3, f(3))$ 必為反曲點",
+        "可斷定 $f(3)$ 必為相對極小值"
+      ],
+      "clozeTemplate": "當多項式函數滿足 $f'(c) = 0$ 且 $f''(c) < 0$ 時，圖形在 $x = c$ 附近凹口向下，故 $f(c)$ 為 {{blank}}。",
+      "clozeAnswer": "相對極大值",
+      "clozeOptions": [
+        "相對極大值",
+        "相對極小值",
+        "反曲點",
+        "絕對最小值"
+      ],
+      "tfStatement": "對於函數 $f(x) = (x - 2)^4$，雖然在 $x = 2$ 處同時滿足 $f'(2) = 0$ 與 $f''(2) = 0$，但 $f(2) = 0$ 依然是相對極小值。",
+      "tfAnswer": true,
+      "tfReason": "正確！$f''(2) = 0$ 僅代表二階檢驗法失效；由一階導數 $f'(x) = 4(x-2)^3$ 在 $x = 2$ 處由負變正可知，$f(2) = 0$ 確為相對極小值。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U04-07",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "函數性質的判定",
+    "section": "丙、凹凸性與反曲點",
+    "curriculumCodes": [
+      "F-12乙-4"
+    ],
+    "category": "性質",
+    "name": "三次多項式函數的極值條件與反曲對稱中心",
+    "enName": "Extrema Condition & Symmetry Center of Cubic Functions",
+    "symbol": "b^2 - 3ac > 0 \\iff \\text{恰兩相對極值};\\quad x_I = -\\frac{b}{3a}",
+    "statement": "對任意三次多項式函數 $f(x) = ax^3 + bx^2 + cx + d$（$a \\neq 0$），其導函數 $f'(x) = 3ax^2 + 2bx + c$ 為二次函數：(1) $f(x)$ 恰有兩個相對極值（一極大、一極小）$\\iff f'(x)=0$ 有兩相異實根 $\\iff b^2 - 3ac > 0$；(2) $f(x)$ 沒有相對極值（全體單調）$\\iff b^2 - 3ac \\le 0$；(3) 令 $f''(x) = 6ax + 2b = 0$ 得唯一反曲點 $x_I = -\\dfrac{b}{3a}$，此反曲點必為三次函數圖形的點對稱中心。",
+    "conditions": "須滿足三次項係數 $a \\neq 0$；注意 $f'(x) = 0$ 的判別式為 $(2b)^2 - 4(3a)(c) = 4(b^2 - 3ac)$，故判斷極值個數是看 $b^2 - 3ac$，不是 $b^2 - 4ac$！",
+    "explanation": "三次函數的極值只有「兩個（一峰一谷）」或「零個（一路遞增或一路遞減）」兩種可能，絕不可能只有一個極值！而且只要找到對稱中心（反曲點），它剛好就是極大點與極小點連線的正中點，在圖形題中超好用。",
+    "example": "已知 $f(x) = x^3 - 3x^2 + kx + 2$ 沒有相對極值，求實數 $k$ 的範圍。解：$f'(x) = 3x^2 - 6x + k$ 無兩相異實根，故 $b^2 - 3ac = (-3)^2 - 3(1)(k) = 9 - 3k \\le 0 \\implies k \\ge 3$。無論 $k$ 為何，唯一反曲點的橫坐標恆為 $x_I = -\\dfrac{-3}{3(1)} = 1$。",
+    "pitfall": "兩大易錯細節：(1) 把三次函數的極值判別式背成二次方程的 $b^2 - 4ac$，少算了微分後係數 $3$ 變成 $b^2 - 3ac$；(2) 求「沒有極值」的條件時漏掉等號，正確應為 $b^2 - 3ac \\le 0$（重根時 $f'$ 不變號同樣無極值）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "三次多項式函數 $f(x) = 2x^3 - 12x^2 + 18x + 5$ 之圖形的對稱中心（唯一反曲點）坐標為何？",
+      "mcqCorrect": "$(2, 9)$",
+      "mcqDistractors": [
+        "$(-2, 9)$",
+        "$(2, 5)$",
+        "$(3, 5)$"
+      ],
+      "clozeTemplate": "三次多項式 $f(x) = ax^3 + bx^2 + cx + d$（$a \\neq 0$）恰有兩個相對極值的充要條件為 {{blank}}。",
+      "clozeAnswer": "$b^2 - 3ac > 0$",
+      "clozeOptions": [
+        "$b^2 - 3ac > 0$",
+        "$b^2 - 4ac > 0$",
+        "$b^2 - 3ac \\ge 0$",
+        "$b^2 - 3ac < 0$"
+      ],
+      "tfStatement": "任何三次多項式函數 $f(x) = ax^3 + bx^2 + cx + d$（$a \\neq 0$）的圖形都恰有一個反曲點，且當其存在相對極大點與相對極小點時，此反曲點必為兩極值點連線的中點。",
+      "tfAnswer": true,
+      "tfReason": "正確！三次函數以唯一反曲點 $\\left(-\\dfrac{b}{3a}, f\\left(-\\dfrac{b}{3a}\\right)\\right)$ 為對稱中心，極大點與極小點彼此對稱於此中心，故中點恰為反曲點。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U04-08",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "函數性質的判定",
+    "section": "丁、最佳化問題",
+    "curriculumCodes": [
+      "F-12乙-4"
+    ],
+    "category": "方法",
+    "name": "商管利潤最大化準則：$MR = MC$",
+    "enName": "Profit Maximization Criterion: MR = MC",
+    "symbol": "P'(x) = R'(x) - C'(x) = 0 \\iff MR(x) = MC(x)",
+    "statement": "設廠商產銷量為 $x$ 時，總收入為 $R(x)$、總成本為 $C(x)$，則總利潤為 $P(x) = R(x) - C(x)$。當總利潤在產能區間內部達到極大值時，必滿足邊際利潤為 $0$，亦即邊際收入等於邊際成本：$MR(x) = R'(x) = C'(x) = MC(x)$。",
+    "conditions": "滿足 $MR(x) = MC(x)$ 只是利潤極大的必要條件；必須同時驗證二階條件 $P''(x) < 0$（即 $R''(x) < C''(x)$，或 $P'(x)$ 由正變負），並確認該產量 $x$ 落在產能範圍 $[0, M]$ 內（若超出則須比較邊界值）。",
+    "explanation": "用商業直覺秒懂：只要多賣一件多賺的錢（$MR$）大於多花的成本（$MC$），就應該繼續增產；一旦 $MR < MC$，多做反而倒貼，就該減產！因此最賺錢的黃金產量，正好卡在 $MR = MC$ 的平衡點。",
+    "example": "某文創品牌每月產銷 $x$ 盒禮盒（$0 \\le x \\le 120$），總收入 $R(x) = 400x - 2x^2$ 元，總成本 $C(x) = 1000 + 40x + x^2$ 元。令 $MR = MC$ 得 $400 - 4x = 40 + 2x \\implies 6x = 360 \\implies x = 60 \\in [0, 120]$。又 $P''(x) = -4 - 2 = -6 < 0$ 確認為極大值，最大月利潤 $P(60) = 16800 - 7000 = 9800$ 元。",
+    "pitfall": "商管應用兩大雷區：(1) 只解 $MR = MC$ 沒驗證 $P''(x) < 0$，三次成本函數下常出現兩個解，其中一個其實是「利潤極小（最虧錢）」的產量！(2) 忘記檢查產能上限，若解出的 $x$ 超出最大產能，必須改取邊界產量比較。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "某廠商的邊際收入為 $MR(x) = 200 - 3x$，邊際成本為 $MC(x) = 20 + x$（產能限制 $0 \\le x \\le 80$），則產量 $x$ 為多少時總利潤最大？",
+      "mcqCorrect": "$45$",
+      "mcqDistractors": [
+        "$50$",
+        "$60$",
+        "$90$"
+      ],
+      "clozeTemplate": "當邊際收入等於邊際成本（$MR = MC$）時，還須檢驗總利潤的二階導數滿足 {{blank}}，並核對產量是否在產能區間內，才能確保為利潤極大。",
+      "clozeAnswer": "$P''(x) < 0$",
+      "clozeOptions": [
+        "$P''(x) < 0$",
+        "$P''(x) > 0$",
+        "$P''(x) = 0$",
+        "$C'(x) = 0$"
+      ],
+      "tfStatement": "只要在產量 $x_0$ 處滿足邊際收入等於邊際成本（$MR(x_0) = MC(x_0)$），此產量就一定會使總利潤達到最大值。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$MR = MC$ 僅為極值必要條件，該點也可能是利潤極小點（當 $P''(x_0) > 0$ 時），或該產量超出廠商產能限制，仍須做二階與邊界檢驗。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U04-09",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "函數性質的判定",
+    "section": "丁、最佳化問題",
+    "curriculumCodes": [
+      "F-12乙-4"
+    ],
+    "category": "方法",
+    "name": "商管與幾何最佳化建模標準流程",
+    "enName": "Standard Procedure for Optimization Modeling",
+    "symbol": "\\text{設變數與範圍} \\to \\text{建目標函數 } f(x) \\to f'(x)=0 \\text{ 並比邊界}",
+    "statement": "解決商管定價、庫存成本或幾何尺寸等最佳化問題的標準四步驟：(1) 選定適當的單一決策變數 $x$，依題意列出其可行定義域（如非負、產能上限或幾何邊長限制）；(2) 將題目欲求最大或最小的目標量寫成 $x$ 的多項式函數 $f(x)$；(3) 求 $f'(x) = 0$ 在可行定義域內的臨界點；(4) 透過一階變號、二階導數及端點值比較，驗證並回答題目所問的實際數值。",
+    "conditions": "若決策變數在現實情境中必須為正整數（如商品件數、調價次數），且微分所得極值點為非整數，應代入相鄰的兩個整數比較目標函數值，切勿盲目四捨五入。",
+    "explanation": "很多應用題最難的不是微分，而是「把文字翻譯成單變數目標函數」與「最後看清題目到底問什麼」——例如設調價次數為 $x$，算完 $x = 5$ 後別忘了把原價加回去，才是題目要問的最佳售價！",
+    "example": "某飲品原價每杯 $60$ 元時日銷 $300$ 杯，售價每漲 $2$ 元日銷量減 $10$ 杯，每杯變動成本 $20$ 元。設漲價 $2x$ 元（$-20 \\le x \\le 30$），則單杯毛利 $40 + 2x$ 元、銷量 $300 - 10x$ 杯，總毛利 $P(x) = (40 + 2x)(300 - 10x) = -20x^2 + 200x + 12000$。由 $P'(x) = -40x + 200 = 0$ 得 $x = 5$（$P''(x) = -40 < 0$），故定價 $60 + 10 = 70$ 元時毛利最大為 $12500$ 元。",
+    "pitfall": "應用題兩大常見失誤：(1) 沒看清題目求「總收入最大」還是「總利潤最大」，忘記先扣除變動成本；(2) 解出決策變數 $x$ 後直接填答，忽略題目真正問的是「定價」或「最大利潤額」。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "某商品以每件 $100$ 元販售時月銷 $400$ 件；若單價每降價 $x$ 元（$0 \\le x \\le 100$），月銷量會增加 $5x$ 件。欲使月總收入 $R(x) = (100 - x)(400 + 5x)$ 最大，應降價多少元？",
+      "mcqCorrect": "$10$ 元",
+      "mcqDistractors": [
+        "$20$ 元",
+        "$15$ 元",
+        "$5$ 元"
+      ],
+      "clozeTemplate": "求解商管或幾何最佳化應用題時，解出 $f'(x) = 0$ 的臨界點後，第一步應先確認該解是否落在題意的 {{blank}} 內。",
+      "clozeAnswer": "可行定義域",
+      "clozeOptions": [
+        "可行定義域",
+        "正整數集",
+        "無窮區間",
+        "對稱中心"
+      ],
+      "tfStatement": "在實際產銷最佳化問題中，若產品件數必須為正整數且由微分算出的極大點為 $x = 12.4$，則應直接比較 $f(12)$ 與 $f(13)$ 的大小以決定最佳整數產量。",
+      "tfAnswer": true,
+      "tfReason": "正確！當函數非對稱（如三次多項式）時，$x = 12.4$ 附近 $f(13)$ 仍有可能大於 $f(12)$，故須將相鄰兩整數代入原函數比較。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U05-01",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "積分",
+    "section": "甲、反導函數與不定積分",
+    "curriculumCodes": [
+      "F-12乙-5"
+    ],
+    "category": "定義",
+    "name": "反導函數與不定積分的定義",
+    "enName": "Antiderivative & Indefinite Integral",
+    "symbol": "\\int f(x)\\,dx = F(x) + C \\iff F'(x) = f(x)",
+    "statement": "若函數 $F(x)$ 在區間上滿足 $F'(x) = f(x)$，則稱 $F(x)$ 為 $f(x)$ 的一個反導函數。同一函數的任意兩個反導函數之間至多相差一個常數，因此將 $f(x)$ 的所有反導函數統稱為 $f(x)$ 的不定積分，記作 $\\int f(x)\\,dx = F(x) + C$，其中 $C$ 為任意實數（稱為積分常數）。",
+    "conditions": "積分變數由後方的 $dx$ 指定；表示不定積分結果時，務必加上任意常數 $+ C$，以涵蓋整個反導函數家族。",
+    "explanation": "「找反導函數」就是把微分倒帶播放：問「哪個函數微分後會變成 $f(x)$？」因為任何常數微分後都會消失成 $0$，倒帶回去時無法確定原本加了哪個常數，所以一定要補上 $+ C$！",
+    "example": "因為 $(x^3 + 5)' = 3x^2$ 且 $(x^3 - 7)' = 3x^2$，故 $x^3 + 5$ 與 $x^3 - 7$ 皆為 $f(x) = 3x^2$ 的反導函數；其不定積分記作 $\\int 3x^2\\,dx = x^3 + C$（$C$ 為任意常數）。",
+    "pitfall": "兩大新手失誤：(1) 手寫計算題求不定積分時忘記寫「$+ C$」，直接被扣分；(2) 把「一個反導函數」與「不定積分（全體反導函數）」混為一談，誤以為 $f(x)$ 只有唯一的反導函數。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知 $F(x)$ 與 $G(x)$ 皆為多項式函數 $f(x)$ 的反導函數，則 $F(x) - G(x)$ 必定為何種函數？",
+      "mcqCorrect": "常數函數",
+      "mcqDistractors": [
+        "恆等於 $0$ 的零函數",
+        "一次多項式函數",
+        "與 $f(x)$ 相同的函數"
+      ],
+      "clozeTemplate": "若函數 $F(x)$ 滿足 $F'(x) = f(x)$，則 $f(x)$ 的不定積分應記作 $\\int f(x)\\,dx = F(x) +$ {{blank}}，以表示所有可能的反導函數。",
+      "clozeAnswer": "$C$（積分常數）",
+      "clozeOptions": [
+        "$C$（積分常數）",
+        "$f(0)$",
+        "$0$",
+        "$x$"
+      ],
+      "tfStatement": "若兩多項式函數 $F(x)$ 與 $G(x)$ 對所有實數 $x$ 皆滿足 $F'(x) = G'(x)$，則 $F(x)$ 與 $G(x)$ 至多相差一個常數。",
+      "tfAnswer": true,
+      "tfReason": "正確！令 $H(x) = F(x) - G(x)$，則 $H'(x) = 0$ 恆成立，故 $H(x)$ 必為常數函數，即 $F(x) = G(x) + C$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U05-02",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "積分",
+    "section": "甲、反導函數與不定積分",
+    "curriculumCodes": [
+      "F-12乙-5"
+    ],
+    "category": "公式",
+    "name": "多項式函數的反導函數公式與線性性質",
+    "enName": "Power Rule & Linearity of Indefinite Integrals",
+    "symbol": "\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C \\quad (n \\in \\mathbb{N} \\cup \\{0\\})",
+    "statement": "對非負整數 $n$，冪函數的不定積分為 $\\int x^n\\,dx = \\dfrac{x^{n+1}}{n+1} + C$（特別地，常數 $k$ 的積分為 $\\int k\\,dx = kx + C$）。不定積分亦滿足線性運算性質：$\\int [af(x) + bg(x)]\\,dx = a\\int f(x)\\,dx + b\\int g(x)\\,dx$（$a, b$ 為常數），故多項式可逐項積分。",
+    "conditions": "線性性質僅適用於「加減與常數倍」，**絕不可套用於兩函數的乘法或除法**！遇多項式相乘（如 $(x+1)(2x-3)$）必須先展開成和差形式再逐項積分。",
+    "explanation": "跟微分口訣對著記：微分是「次方搬下來乘、次方減 $1$」；積分剛好倒過來，是「次方加 $1$、再除以新次方」！算完怕出錯的話，把答案立刻微分一次，能變回原題目就保證 100% 正確！",
+    "example": "求 $\\int (6x^2 - 4x + 5)\\,dx$。解：逐項積分得 $6\\cdot\\dfrac{x^3}{3} - 4\\cdot\\dfrac{x^2}{2} + 5x + C = 2x^3 - 2x^2 + 5x + C$。驗算：$(2x^3 - 2x^2 + 5x + C)' = 6x^2 - 4x + 5$，完全吻合。",
+    "pitfall": "兩大計算地雷：(1) 微分與積分混亂，把 $\\int 6x^2\\,dx$ 錯算成 $12x + C$；(2) 把常數項 $5$ 積分時忘記補上 $x$（誤以為常數積分像微分一樣變 $0$），其實 $\\int 5\\,dx = 5x + C$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "計算不定積分 $\\int (4x^3 - 6x + 3)\\,dx$ 的結果為何？",
+      "mcqCorrect": "$x^4 - 3x^2 + 3x + C$",
+      "mcqDistractors": [
+        "$12x^2 - 6 + C$",
+        "$x^4 - 6x^2 + 3x + C$",
+        "$x^4 - 3x^2 + C$"
+      ],
+      "clozeTemplate": "計算不定積分 $\\int (3x^2 + 2x)\\,dx$ 時，由冪函數公式與線性性質逐項積分可得結果為 {{blank}}。",
+      "clozeAnswer": "$x^3 + x^2 + C$",
+      "clozeOptions": [
+        "$x^3 + x^2 + C$",
+        "$6x + 2 + C$",
+        "$3x^3 + 2x^2 + C$",
+        "$x^3 + 2x^2 + C$"
+      ],
+      "tfStatement": "不定積分對函數的乘法具有拆項性質，亦即 $\\int f(x)g(x)\\,dx = \\left(\\int f(x)\\,dx\\right)\\left(\\int g(x)\\,dx\\right)$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！例如 $\\int x\\cdot x\\,dx = \\dfrac{x^3}{3} + C$，但兩者各自積分再相乘會得到 $\\dfrac{x^4}{4}$；多項式相乘必須先展開後再逐項積分。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U05-03",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "積分",
+    "section": "甲、反導函數與不定積分",
+    "curriculumCodes": [
+      "F-12乙-5"
+    ],
+    "category": "方法",
+    "name": "由邊際函數與固定成本反推總成本／總利潤函數",
+    "enName": "Recovering Total Cost/Profit from Marginal Functions",
+    "symbol": "C(x) = \\int MC(x)\\,dx,\\quad C(0) = \\text{固定成本}",
+    "statement": "在商管經濟中，邊際成本 $MC(x) = C'(x)$、邊際收入 $MR(x) = R'(x)$、邊際利潤 $MP(x) = P'(x)$。因此已知邊際函數時，可透過不定積分反推對應的總量函數，再代入「產量為 $0$ 時的初始條件」（固定成本 $C(0)$、零銷貨收入 $R(0) = 0$ 或停工利潤 $P(0) = -C(0)$）唯一決定積分常數。",
+    "conditions": "積分常數 $C_0$ 並非永遠等於 $0$：對總成本函數 $C(x)$ 而言，$C(0)$ 為固定成本（如廠房租金、設備折舊）；對總收入 $R(x)$ 而言，通常 $R(0) = 0$；對總利潤 $P(x)$ 而言，$P(0) = -C(0)$ 為負的固定成本！",
+    "explanation": "想像一家還沒賣出任何一杯飲料的店：雖然「收入 $R(0) = 0$」，但每個月店租和水電基本費（固定成本 $C(0)$）還是得照付，所以利潤 $P(0)$ 會是負的！這個經濟常識剛好幫我們定出積分常數 $C_0$。",
+    "example": "某烘焙坊生產 $x$ 公斤咖啡豆的邊際成本為 $MC(x) = 0.6x^2 - 12x + 300$（元／公斤），每月固定成本為 $5000$ 元。積分得 $C(x) = 0.2x^3 - 6x^2 + 300x + C_0$，代入 $C(0) = 5000$ 得 $C_0 = 5000$。故生產 $10$ 公斤的總成本為 $C(10) = 200 - 600 + 3000 + 5000 = 7600$ 元。",
+    "pitfall": "數乙必考陷阱：反推總利潤 $P(x)$ 時，題目只給「邊際利潤 $P'(x)$」與「固定成本 $F$」，學生常直接把常數項寫成 $+F$ 而非 $-F$！請緊記：沒賣東西時，固定成本代表虧損，故 $P(0) = -F$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知某工廠的邊際成本函數為 $C'(x) = 3x^2 - 4x + 50$，且固定成本為 $1200$ 元，則其總成本函數 $C(x)$ 為何？",
+      "mcqCorrect": "$x^3 - 2x^2 + 50x + 1200$",
+      "mcqDistractors": [
+        "$x^3 - 2x^2 + 50x$",
+        "$3x^3 - 2x^2 + 50x + 1200$",
+        "$6x - 4 + 1200$"
+      ],
+      "clozeTemplate": "由邊際收入函數 $R'(x)$ 反推總收入函數 $R(x)$ 時，因為產量為 $0$ 時無任何銷貨收入，通常可代入初始條件 {{blank}} 來決定積分常數。",
+      "clozeAnswer": "$R(0) = 0$",
+      "clozeOptions": [
+        "$R(0) = 0$",
+        "$R'(0) = 0$",
+        "$R(1) = 0$",
+        "$R(0) = C(0)$"
+      ],
+      "tfStatement": "若某廠商的邊際利潤為 $P'(x)$、固定成本為 $F$（$F > 0$），且產量為 $0$ 時總收入為 $0$，則反推總利潤函數 $P(x)$ 時的初始條件應為 $P(0) = -F$。",
+      "tfAnswer": true,
+      "tfReason": "正確！因為 $P(0) = R(0) - C(0) = 0 - F = -F$，未開工時的利潤即為固定成本造成的虧損。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U05-04",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "積分",
+    "section": "乙、定積分",
+    "curriculumCodes": [
+      "F-12乙-5"
+    ],
+    "category": "定義",
+    "name": "定積分的幾何意義：有號面積",
+    "enName": "Geometric Meaning of Definite Integral: Signed Area",
+    "symbol": "\\int_a^b f(x)\\,dx = A_{\\text{上}} - A_{\\text{下}}",
+    "statement": "設連續函數 $f(x)$ 定義於閉區間 $[a, b]$（$a < b$），則定積分 $\\int_a^b f(x)\\,dx$ 在幾何上表示曲線 $y = f(x)$ 與 $x$ 軸、兩鉛直線 $x = a$ 與 $x = b$ 所圍區域的「有號面積」，亦即位於 $x$ 軸上方的區域面積 $A_{\\text{上}}$ 減去位於 $x$ 軸下方的區域面積 $A_{\\text{下}}$。",
+    "conditions": "唯有當 $f(x) \\ge 0$ 在 $[a, b]$ 上恆成立時，定積分值才等於實際幾何面積；若曲線穿越 $x$ 軸，求「實際總面積」必須先找零點分段，並對 $f(x) < 0$ 的區間加上負號（即計算 $\\int_a^b |f(x)|\\,dx$）。",
+    "explanation": "把 $x$ 軸想像成海平面：高於海平面的面積記為「正帳」、低於海平面的面積記為「負帳」，定積分算的是「正負相抵後的淨額」；但題目若問「實際總面積」，就像問總共刷了多少坪油漆，不分海平面上下全都要取正數加起來！",
+    "example": "設 $f(x) = x^2 - 4$，在 $[0, 3]$ 上：(1) 定積分 $\\int_0^3 (x^2 - 4)\\,dx = \\left[\\dfrac{x^3}{3} - 4x\\right]_0^3 = -3$；(2) 求實際總面積時先找零點 $x = 2$，分段得 $-\\int_0^2 (x^2-4)\\,dx + \\int_2^3 (x^2-4)\\,dx = \\dfrac{16}{3} + \\dfrac{7}{3} = \\dfrac{23}{3}$。",
+    "pitfall": "學測與分科最高頻陷阱：題目問曲線與 $x$ 軸圍成的「面積」，學生沒畫圖找零點就直接積分，把上下兩塊正負抵消掉（甚至只對最後結果加個絕對值），結果算成 $|A_{\\text{上}} - A_{\\text{下}}|$ 而非 $A_{\\text{上}} + A_{\\text{下}}$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "曲線 $y = 2x - 4$ 與 $x$ 軸在區間 $[0, 3]$ 間所圍成的「實際總面積」為何？",
+      "mcqCorrect": "$5$",
+      "mcqDistractors": [
+        "$-3$",
+        "$3$",
+        "$4$"
+      ],
+      "clozeTemplate": "當曲線 $y = f(x)$ 在區間 $[a, b]$ 內穿越 $x$ 軸時，若要求曲線與 $x$ 軸圍成的實際總面積，必須先找零點分段，相當於計算定積分 {{blank}}。",
+      "clozeAnswer": "$\\int_a^b |f(x)|\\,dx$",
+      "clozeOptions": [
+        "$\\int_a^b |f(x)|\\,dx$",
+        "$\\left|\\int_a^b f(x)\\,dx\\right|$",
+        "$\\int_a^b f(x)\\,dx$",
+        "$-\\int_a^b f(x)\\,dx$"
+      ],
+      "tfStatement": "若連續函數 $f(x)$ 在閉區間 $[a, b]$ 上滿足 $\\int_a^b f(x)\\,dx = 0$，則 $f(x)$ 在 $[a, b]$ 上必定恆等於 $0$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！定積分為 $0$ 僅代表 $x$ 軸上方面積與下方面積相等而互相抵消，例如 $\\int_{-1}^{1} x\\,dx = 0$，但 $f(x) = x$ 並不恆為 $0$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U05-05",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "積分",
+    "section": "乙、定積分",
+    "curriculumCodes": [
+      "F-12乙-5"
+    ],
+    "category": "定理",
+    "name": "微積分基本定理（牛頓–萊布尼茲公式）",
+    "enName": "Fundamental Theorem of Calculus (Evaluation Theorem)",
+    "symbol": "\\int_a^b f(x)\\,dx = F(b) - F(a) = \\Big[F(x)\\Big]_a^b",
+    "statement": "若函數 $f(x)$ 在閉區間 $[a, b]$ 上連續，且 $F(x)$ 是 $f(x)$ 的任意一個反導函數（即 $F'(x) = f(x)$），則定積分的值等於反導函數在上下限處的差值：$\\int_a^b f(x)\\,dx = F(b) - F(a)$，常簡記為 $\\Big[F(x)\\Big]_a^b$。",
+    "conditions": "必須確認順序為「代入上限 $b$ 減去代入下限 $a$」；無論挑選哪一個反導函數 $F(x) + C$，常數 $C$ 在相減時必自動抵消，故計算時通常直接取 $C = 0$。",
+    "explanation": "這條定理架起了微分與積分之間的黃金橋樑：求曲線下方的有號面積，不再需要痛苦切細長條累加，只要找到一個反導函數，把上限代進去減掉下限代進去，瞬間收工！",
+    "example": "計算定積分 $\\int_1^3 (3x^2 - 2x + 1)\\,dx$。解：取反導函數 $F(x) = x^3 - x^2 + x$，則原式 $= \\Big[x^3 - x^2 + x\\Big]_1^3 = (27 - 9 + 3) - (1 - 1 + 1) = 21 - 1 = 20$。",
+    "pitfall": "計算失分兩大元凶：(1) 代入負數下限時沒加括號，例如算 $F(2) - F(-1)$ 時把負號分配錯；(2) 把不定積分與定積分搞混，在定積分最後還多寫一個 $+ C$（定積分是一個確定的實數，不帶 $+C$）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "計算定積分 $\\int_{-1}^{2} (3x^2 + 2x)\\,dx$ 的值為何？",
+      "mcqCorrect": "$12$",
+      "mcqDistractors": [
+        "$10$",
+        "$14$",
+        "$6$"
+      ],
+      "clozeTemplate": "利用牛頓–萊布尼茲公式計算定積分 $\\int_a^b f(x)\\,dx = F(b) - F(a)$ 時，若將反導函數改為 $F(x) + C$，其定積分數值會 {{blank}}。",
+      "clozeAnswer": "完全不變",
+      "clozeOptions": [
+        "完全不變",
+        "增加 $C$",
+        "增加 $C(b - a)$",
+        "減少 $C$"
+      ],
+      "tfStatement": "計算多項式函數的定積分 $\\int_a^b f(x)\\,dx$ 時，無論在反導函數 $F(x) + C$ 中選取哪一個常數 $C$，最後算出的定積分值皆相同。",
+      "tfAnswer": true,
+      "tfReason": "正確！因為 $[F(b) + C] - [F(a) + C] = F(b) - F(a)$，任意積分常數 $C$ 在上下限相減時必完全消去。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U05-06",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "積分",
+    "section": "乙、定積分",
+    "curriculumCodes": [
+      "F-12乙-5"
+    ],
+    "category": "性質",
+    "name": "定積分的四大運算性質",
+    "enName": "Four Basic Properties of Definite Integrals",
+    "symbol": "\\int_a^a f = 0;\\quad \\int_b^a f = -\\int_a^b f;\\quad \\int_a^c f + \\int_c^b f = \\int_a^b f",
+    "statement": "設 $f(x), g(x)$ 為連續函數，$k, p, q$ 為常數，定積分滿足四大性質：(1) 線性性質：$\\int_a^b [pf(x) + qg(x)]\\,dx = p\\int_a^b f(x)\\,dx + q\\int_a^b g(x)\\,dx$；(2) 同限為零：$\\int_a^a f(x)\\,dx = 0$；(3) 上下限互換變號：$\\int_b^a f(x)\\,dx = -\\int_a^b f(x)\\,dx$；(4) 區間可加性：$\\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx = \\int_a^b f(x)\\,dx$。",
+    "conditions": "區間可加性對任意實數 $a, b, c$ 皆成立（不要求 $c$ 必須夾在 $a$ 與 $b$ 之間）；且常數 $k$ 在 $[a, b]$ 上的定積分為 $\\int_a^b k\\,dx = k(b - a)$，切記要乘上區間寬度 $(b - a)$。",
+    "explanation": "區間可加性就像接力賽跑：從起點 $a$ 跑到中繼站 $c$，再從 $c$ 跑到終點 $b$，首尾相接就直接合併成從 $a$ 到 $b$！如果方向跑反了（從 $b$ 跑回 $a$），記得前面補個負號就行。",
+    "example": "已知 $\\int_1^5 f(x)\\,dx = 14$ 且 $\\int_5^2 f(x)\\,dx = -6$，求 $\\int_1^2 [3f(x) - 2]\\,dx$。解：由區間可加性得 $\\int_1^2 f(x)\\,dx = \\int_1^5 f(x)\\,dx + \\int_5^2 f(x)\\,dx = 14 + (-6) = 8$；再由線性性質得 $3(8) - 2(2 - 1) = 24 - 2 = 22$。",
+    "pitfall": "常數拆項大失誤：展開 $\\int_1^4 [2f(x) + 3]\\,dx$ 時，忘記常數 $3$ 也要在 $[1, 4]$ 上積分，錯寫成 $2\\int_1^4 f(x)\\,dx + 3$！正確應加上 $3(4 - 1) = 9$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知連續函數 $f(x)$ 滿足 $\\int_0^4 f(x)\\,dx = 10$ 且 $\\int_2^4 f(x)\\,dx = 3$，則 $\\int_2^0 f(x)\\,dx$ 的值為何？",
+      "mcqCorrect": "$-7$",
+      "mcqDistractors": [
+        "$7$",
+        "$13$",
+        "$-13$"
+      ],
+      "clozeTemplate": "根據定積分的上下限互換性質，對任意連續函數 $f(x)$ 恆有 $\\int_b^a f(x)\\,dx =$ {{blank}}。",
+      "clozeAnswer": "$-\\int_a^b f(x)\\,dx$",
+      "clozeOptions": [
+        "$-\\int_a^b f(x)\\,dx$",
+        "$\\int_a^b f(x)\\,dx$",
+        "$\\dfrac{1}{\\int_a^b f(x)\\,dx}$",
+        "$0$"
+      ],
+      "tfStatement": "對連續函數 $f(x)$ 而言，即使實數 $c$ 不介於 $a$ 與 $b$ 之間，區間可加性 $\\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx = \\int_a^b f(x)\\,dx$ 依然成立。",
+      "tfAnswer": true,
+      "tfReason": "正確！由微積分基本定理，$[F(c) - F(a)] + [F(b) - F(c)] = F(b) - F(a)$，與 $a, b, c$ 的大小順序無關。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U05-07",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "積分",
+    "section": "乙、定積分",
+    "curriculumCodes": [
+      "F-12乙-5"
+    ],
+    "category": "性質",
+    "name": "對稱區間 $[-a, a]$ 上奇偶函數的定積分速算",
+    "enName": "Definite Integrals of Odd & Even Functions on Symmetric Intervals",
+    "symbol": "\\text{奇}: \\int_{-a}^a f(x)\\,dx = 0;\\quad \\text{偶}: \\int_{-a}^a f(x)\\,dx = 2\\int_0^a f(x)\\,dx",
+    "statement": "設連續函數 $f(x)$ 定義於對稱閉區間 $[-a, a]$（$a > 0$）：(1) 若 $f(x)$ 為奇函數（滿足 $f(-x) = -f(x)$，如多項式的所有奇次項），則 $\\int_{-a}^a f(x)\\,dx = 0$；(2) 若 $f(x)$ 為偶函數（滿足 $f(-x) = f(x)$，如多項式的所有偶次項與常數項），則 $\\int_{-a}^a f(x)\\,dx = 2\\int_0^a f(x)\\,dx$。",
+    "conditions": "**首要前提是積分區間必須對稱於原點（即 $[-a, a]$）**！若區間為 $[-1, 2]$ 等不對稱區間，絕不可直接把奇函數項刪為 $0$。",
+    "explanation": "從圖形對稱性一眼看穿：奇函數對稱於原點，左半邊跟右半邊剛好一正一負完全抵消成 $0$；偶函數左右對稱於 $y$ 軸，算右半邊 $[0, a]$ 再乘以 $2$，省去代入負數下限的滿滿負號陷阱！",
+    "example": "計算 $\\int_{-2}^{2} (5x^5 - 7x^3 + 3x^2 - 4x + 1)\\,dx$。解：因積分區間 $[-2, 2]$ 對稱於原點，奇次項 $5x^5, -7x^3, -4x$ 的積分全為 $0$，僅留偶次項與常數項得 $2\\int_0^2 (3x^2 + 1)\\,dx = 2\\Big[x^3 + x\\Big]_0^2 = 2(8 + 2) = 20$。",
+    "pitfall": "兩大秒殺失誤：(1) 算出 $\\int_0^a f_{\\text{偶}}(x)\\,dx$ 後忘了前面乘以 $2$；(2) 誤把常數項（$c = cx^0$）當成奇函數或直接省略，其實常數項是 $0$ 次項，屬於偶函數！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "計算定積分 $\\int_{-3}^{3} (2x^5 - 9x^3 + x^2 + 4x - 2)\\,dx$ 的值為何？",
+      "mcqCorrect": "$6$",
+      "mcqDistractors": [
+        "$3$",
+        "$18$",
+        "$0$"
+      ],
+      "clozeTemplate": "在對稱區間 $[-a, a]$ 上計算多項式的定積分時，所有奇次項的定積分恆為 $0$，只需對偶次項（含常數項）計算 {{blank}} 即可大幅減少計算量。",
+      "clozeAnswer": "$2\\int_0^a f_{\\text{偶}}(x)\\,dx$",
+      "clozeOptions": [
+        "$2\\int_0^a f_{\\text{偶}}(x)\\,dx$",
+        "$\\int_0^a f_{\\text{偶}}(x)\\,dx$",
+        "$0$",
+        "$2\\int_{-a}^0 f_{\\text{奇}}(x)\\,dx$"
+      ],
+      "tfStatement": "因為 $f(x) = x^3$ 是一個奇函數，所以定積分 $\\int_{-1}^{2} x^3\\,dx$ 的值必定等於 $0$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！奇函數定積分為 $0$ 僅在對稱區間 $[-a, a]$ 上成立；本題區間 $[-1, 2]$ 不對稱，實際值為 $\\left[\\dfrac{x^4}{4}\\right]_{-1}^2 = \\dfrac{15}{4}$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U05-08",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "積分",
+    "section": "乙、定積分",
+    "curriculumCodes": [
+      "F-12乙-5"
+    ],
+    "category": "性質",
+    "name": "變上限積分與微積分第一基本定理",
+    "enName": "First Fundamental Theorem of Calculus",
+    "symbol": "G(x) = \\int_a^x f(t)\\,dt \\implies G'(x) = f(x)",
+    "statement": "若函數 $f(t)$ 在包含 $a$ 的區間上連續，定義變上限積分函數 $G(x) = \\int_a^x f(t)\\,dt$，則 $G(x)$ 可微分且其導函數恆滿足 $G'(x) = f(x)$，顯示積分與微分互為逆運算。",
+    "conditions": "變數 $x$ 必須位於「上限」且下限 $a$ 為常數，才可直接得 $G'(x) = f(x)$；若變數 $x$ 位於「下限」（如 $\\int_x^a f(t)\\,dt$），須先上下限互換加上負號，微分結果為 $-f(x)$！",
+    "explanation": "把 $G(x)$ 想像成「從起點 $a$ 累積到目前位置 $x$ 的面積」：當右邊界 $x$ 往前多推進一點點時，面積增加的瞬間速率剛好就是當下的高度 $f(x)$！所以根本不用真的把積分算出來再微分，直接把 $t$ 換成 $x$ 就秒殺。",
+    "example": "設 $G(x) = \\int_2^x (t^3 - 4t + 5)\\,dt$，則直接由微積分第一基本定理得 $G'(x) = x^3 - 4x + 5$，故 $G'(3) = 27 - 12 + 5 = 20$；且由上下限相等性質知 $G(2) = 0$。",
+    "pitfall": "兩大必考陷阱：(1) 過度微分——看到求 $G'(x)$ 就把裡面的 $f(t)$ 再微分一次（誤把答案寫成 $f'(x)$）；(2) 變數在下限 $\\int_x^5 f(t)\\,dt$ 時忘記先交換上下限變號！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設函數 $G(x) = \\int_1^x (3t^2 - 5t + 4)\\,dt$，則 $G'(2)$ 的值為何？",
+      "mcqCorrect": "$6$",
+      "mcqDistractors": [
+        "$7$",
+        "$4$",
+        "$2$"
+      ],
+      "clozeTemplate": "若連續函數 $f$ 定義出變上限積分 $G(x) = \\int_a^x f(t)\\,dt$，則無論下限常數 $a$ 為何，其導函數 $G'(x)$ 恆等於 {{blank}}。",
+      "clozeAnswer": "$f(x)$",
+      "clozeOptions": [
+        "$f(x)$",
+        "$f'(x)$",
+        "$f(x) - f(a)$",
+        "$0$"
+      ],
+      "tfStatement": "若函數 $H(x) = \\int_x^5 (t^2 + 1)\\,dt$，則其導函數為 $H'(x) = x^2 + 1$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！變數 $x$ 位在下限，須先改寫為 $H(x) = -\\int_5^x (t^2 + 1)\\,dt$，故其導函數應為 $H'(x) = -(x^2 + 1)$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U06-01",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "積分的應用",
+    "section": "甲、連續函數值的平均",
+    "curriculumCodes": [
+      "F-12乙-6"
+    ],
+    "category": "公式",
+    "name": "連續函數值的平均公式",
+    "enName": "Average Value of a Continuous Function",
+    "symbol": "f_{\\text{avg}} = \\frac{1}{b-a} \\int_a^b f(x)\\,dx",
+    "statement": "設函數 $f(x)$ 在閉區間 $[a, b]$（$a < b$）上連續，則 $f(x)$ 在此區間上的平均值（函數平均值）定義為 $f_{\\text{avg}} = \\dfrac{1}{b-a}\\int_a^b f(x)\\,dx$。當 $f(x) \\ge 0$ 時，幾何上代表與曲邊梯形同底 $[a, b]$ 且面積相等之矩形的高度。",
+    "conditions": "必須確認區間寬度 $b - a > 0$，且務必將定積分除以區間長度 $(b - a)$；絕不可用兩端點算術平均 $\\dfrac{f(a)+f(b)}{2}$ 取代一般曲線的函數平均值。",
+    "explanation": "把曲線底下的區域想像成一座起伏不平的沙丘：把它整個推平，鋪滿在相同寬度 $(b - a)$ 的沙坑裡，最後抹平出來的水平高度就是「面積 $\\div$ 底邊寬度」，即連續函數的平均值！",
+    "example": "某電商平台在促銷時段 $t \\in [0, 4]$（小時）內的即時流量為 $f(t) = 3t^2 - 6t + 20$（百人／小時），求此 $4$ 小時內的平均即時流量。解：$f_{\\text{avg}} = \\dfrac{1}{4-0}\\int_0^4 (3t^2 - 6t + 20)\\,dt = \\dfrac{1}{4}\\Big[t^3 - 3t^2 + 20t\\Big]_0^4 = \\dfrac{64 - 48 + 80}{4} = 24$（百人／小時）。",
+    "pitfall": "段考高頻失分：(1) 算完定積分 $\\int_a^b f(x)\\,dx$ 就直接填答，忘記除以區間長度 $(b - a)$；(2) 對二次以上函數誤用端點算術平均 $\\dfrac{f(a)+f(b)}{2}$ 速算（此法僅對一次線性函數成立）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "函數 $f(x) = 3x^2 + 2$ 在閉區間 $[1, 3]$ 上的平均值為何？",
+      "mcqCorrect": "$15$",
+      "mcqDistractors": [
+        "$17$",
+        "$30$",
+        "$10$"
+      ],
+      "clozeTemplate": "幾何上，非負連續函數 $f(x)$ 在閉區間 $[a, b]$ 上的平均值 $f_{\\text{avg}}$，恰等於與該曲邊梯形同底 $[a, b]$ 且 {{blank}} 之矩形的高度。",
+      "clozeAnswer": "面積相等",
+      "clozeOptions": [
+        "面積相等",
+        "周長相等",
+        "最高點相同",
+        "斜率相等"
+      ],
+      "tfStatement": "任意連續函數 $f(x)$ 在閉區間 $[a, b]$ 上的函數平均值，皆等於兩端點函數值的算術平均 $\\dfrac{f(a)+f(b)}{2}$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！只有一次線性函數（含常數函數）才恆等於兩端點算術平均；一般曲線須透過 $\\dfrac{1}{b-a}\\int_a^b f(x)\\,dx$ 計算。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U06-02",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "積分的應用",
+    "section": "甲、連續函數值的平均",
+    "curriculumCodes": [
+      "F-12乙-6"
+    ],
+    "category": "定理",
+    "name": "積分均值定理及其生活詮釋",
+    "enName": "Mean Value Theorem for Integrals",
+    "symbol": "\\exists\\, c \\in [a, b] \\text{ 使 } f(c) = \\frac{1}{b-a}\\int_a^b f(x)\\,dx",
+    "statement": "若函數 $f(x)$ 在閉區間 $[a, b]$ 上連續，則在 $[a, b]$ 上至少存在一點 $c$，使得 $f(c) = \\dfrac{1}{b-a}\\int_a^b f(x)\\,dx$（等價寫法為 $\\int_a^b f(x)\\,dx = f(c)(b - a)$）。",
+    "conditions": "核心前提為 $f(x)$ 在 $[a, b]$ 上「連續」；定理僅保證滿足條件的 $c$「至少存在一個」（未必唯一），且解出 $c$ 後須檢驗 $c$ 確實落在 $[a, b]$ 內。",
+    "explanation": "這就像氣溫或股價的連續變化：只要氣溫隨時間連續變化沒有斷裂，無論當天最高溫跟最低溫差多大，一天當中必定至少有某一瞬間的氣溫「剛剛好等於全日平均氣溫」！",
+    "example": "求滿足 $f(x) = x^2$ 在 $[0, 3]$ 上積分均值定理的點 $c$。解：先算平均值 $f_{\\text{avg}} = \\dfrac{1}{3-0}\\int_0^3 x^2\\,dx = \\dfrac{1}{3}\\left[\\dfrac{x^3}{3}\\right]_0^3 = 3$；再令 $f(c) = c^2 = 3$，因 $c \\in [0, 3]$，取正根得 $c = \\sqrt{3}$。",
+    "pitfall": "兩大解題失誤：(1) 題目要求找「對應的 $c$ 值」，學生卻只算出平均值 $f_{\\text{avg}}$ 就停筆；(2) 解方程 $f(c) = f_{\\text{avg}}$ 時忘記過濾掉落在區間 $[a, b]$ 以外的根！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "已知連續函數 $f(x) = 3x^2$ 在閉區間 $[0, 2]$ 上滿足積分均值定理，即存在 $c \\in [0, 2]$ 使 $f(c) = \\dfrac{1}{2}\\int_0^2 3x^2\\,dx$，則 $c$ 的值為何？",
+      "mcqCorrect": "$\\dfrac{2\\sqrt{3}}{3}$",
+      "mcqDistractors": [
+        "$1$",
+        "$4$",
+        "$\\dfrac{4}{3}$"
+      ],
+      "clozeTemplate": "根據積分均值定理，若一天的氣溫函數 $T(t)$ 為時間 $t \\in [0, 24]$ 的 {{blank}} 函數，則當日必至少有一刻的氣溫恰好等於全日平均氣溫。",
+      "clozeAnswer": "連續",
+      "clozeOptions": [
+        "連續",
+        "遞增",
+        "偶",
+        "線性"
+      ],
+      "tfStatement": "若 $f(x)$ 在閉區間 $[a, b]$ 上連續，則滿足 $f(c) = \\dfrac{1}{b-a}\\int_a^b f(x)\\,dx$ 的點 $c \\in [a, b]$ 可能不只一個。",
+      "tfAnswer": true,
+      "tfReason": "正確！積分均值定理僅保證「至少存在一個」，例如偶函數 $f(x) = x^2$ 在 $[-3, 3]$ 上便有 $c = \\sqrt{3}$ 與 $c = -\\sqrt{3}$ 兩點皆等於平均值 $3$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U06-03",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "積分的應用",
+    "section": "乙、兩曲線所圍面積",
+    "curriculumCodes": [
+      "F-12乙-6"
+    ],
+    "category": "公式",
+    "name": "兩曲線間所圍區域面積",
+    "enName": "Area Between Two Curves",
+    "symbol": "A = \\int_a^b |f(x) - g(x)|\\,dx",
+    "statement": "若連續曲線 $y = f(x)$ 與 $y = g(x)$ 在閉區間 $[a, b]$ 上滿足 $f(x) \\ge g(x)$，則兩曲線在 $x = a$ 與 $x = b$ 之間所圍成的區域面積為 $A = \\int_a^b [f(x) - g(x)]\\,dx$。一般情形下，兩曲線在 $[a, b]$ 所圍之總面積為 $A = \\int_a^b |f(x) - g(x)|\\,dx$。",
+    "conditions": "標準步驟必先解聯立方程 $f(x) = g(x)$ 求出交點以決定上下限（或分割點）；若兩曲線在區間內有交叉導致上下位置互換，必須以交點分段並各自以「上方曲線減下方曲線」積分再相加！",
+    "explanation": "想像在兩曲線間切出無數根垂直小細條：每根細條的高度永遠是「上面函數值 $-$ 下面函數值」，完全不在乎這兩條曲線整體是飄在 $x$ 軸上面、還是沉在 $x$ 軸下面，只要「上減下」就保證算出正的面積！",
+    "example": "求拋物線 $y = x^2 - 2x$ 與直線 $y = x + 4$ 所圍成的封閉區域面積。解：令 $x^2 - 2x = x + 4 \\implies (x-4)(x+1) = 0$，交點橫坐標為 $-1, 4$。在 $[-1, 4]$ 上直線在上方，故面積 $A = \\int_{-1}^{4} [(x+4) - (x^2 - 2x)]\\,dx = \\left[-\\dfrac{x^3}{3} + \\dfrac{3x^2}{2} + 4x\\right]_{-1}^{4} = \\dfrac{125}{6}$。",
+    "pitfall": "兩大面積失分點：(1) 未先判斷誰在上誰在下，減反導致面積算出負值；(2) 兩曲線在 $[a, b]$ 內有交點（例如 $y = x^3$ 與 $y = x$ 在 $[-1, 1]$ 上），沒分段直接積分導致左右兩塊正負抵消成 $0$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "拋物線 $y = x^2$ 與直線 $y = 2x$ 所圍成的封閉區域面積為何？",
+      "mcqCorrect": "$\\dfrac{4}{3}$",
+      "mcqDistractors": [
+        "$\\dfrac{8}{3}$",
+        "$\\dfrac{2}{3}$",
+        "$\\dfrac{16}{3}$"
+      ],
+      "clozeTemplate": "若兩曲線 $y = f(x)$ 與 $y = g(x)$ 在區間 $[a, b]$ 內有交點且上下位置互換，計算兩曲線所圍總面積時必須以交點分段，每段皆以 {{blank}} 來積分再相加。",
+      "clozeAnswer": "上方曲線減下方曲線",
+      "clozeOptions": [
+        "上方曲線減下方曲線",
+        "兩曲線相加",
+        "固定 $f(x) - g(x)$",
+        "兩曲線相乘"
+      ],
+      "tfStatement": "求兩曲線 $y = f(x)$ 與 $y = g(x)$（其中 $f(x) \\ge g(x)$）在 $[a, b]$ 間所圍面積時，若兩曲線皆位於 $x$ 軸下方，則定積分 $\\int_a^b [f(x) - g(x)]\\,dx$ 會算出負值。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！只要 $f(x) \\ge g(x)$，被積函數 $f(x) - g(x)$ 便恆大於等於 $0$，無論圖形是否在 $x$ 軸下方，「上減下」的定積分皆為正的真實面積。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U06-04",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "積分的應用",
+    "section": "丙、總量與變化量",
+    "curriculumCodes": [
+      "F-12乙-6"
+    ],
+    "category": "公式",
+    "name": "由邊際變化率積分求總變化量與平均單位量",
+    "enName": "Net Change Theorem & Average Marginal Rate",
+    "symbol": "\\Delta C = C(b) - C(a) = \\int_a^b C'(x)\\,dx",
+    "statement": "由微積分基本定理（淨變化定理），對邊際變化率函數在 $[a, b]$ 上取定積分，即得總量在該區間內的淨變化量。在商管應用中，當產量從 $a$ 增至 $b$ 時，新增總成本為 $\\Delta C = C(b) - C(a) = \\int_a^b C'(x)\\,dx$，而此區間內新增產品的平均每件增量成本為 $\\dfrac{\\Delta C}{b - a} = \\dfrac{1}{b - a}\\int_a^b C'(x)\\,dx$。",
+    "conditions": "計算「增量」$\\Delta C = C(b) - C(a)$ 時，不需要知道固定成本 $C(0)$；但若題目要求「生產 $b$ 件的總成本 $C(b)$」，則必須寫成 $C(b) = C(0) + \\int_0^b C'(x)\\,dx$，不可漏加固定成本！",
+    "explanation": "邊際成本 $C'(x)$ 就是「多做第 $x$ 件的瞬間成本」，把產量從 $a$ 累加到 $b$ 的所有邊際成本積分起來，自然就是這段增產所多花出去的總變動成本；再除以增產件數 $(b - a)$，就是這批新單平均每件的增量成本。",
+    "example": "某工廠邊際成本為 $C'(x) = 0.3x^2 - 4x + 50$（元／件）。當產量由 $10$ 件增至 $20$ 件時，新增總成本 $\\Delta C = \\int_{10}^{20} (0.3x^2 - 4x + 50)\\,dx = \\Big[0.1x^3 - 2x^2 + 50x\\Big]_{10}^{20} = 1000 - 400 = 600$ 元；此 $10$ 件新增產品平均每件增量成本為 $\\dfrac{600}{20 - 10} = 60$ 元／件。",
+    "pitfall": "看清題目問法兩大陷阱：(1) 問「從 $a$ 增產至 $b$ 的新增成本」時不用加固定成本，但問「生產 $b$ 件的總成本」時卻忘了加 $C(0)$；(2) 把「新增總成本 $\\Delta C$」與「平均每件增量成本 $\\dfrac{\\Delta C}{b-a}$」搞混！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知某產品的邊際利潤函數為 $P'(x) = 80 - 2x$（元／件），當產量從 $10$ 件增加到 $30$ 件時，總利潤增加了多少元？",
+      "mcqCorrect": "$800$ 元",
+      "mcqDistractors": [
+        "$40$ 元",
+        "$1500$ 元",
+        "$600$ 元"
+      ],
+      "clozeTemplate": "計算產量從 $a$ 增至 $b$ 的「新增總成本」$\\Delta C = \\int_a^b C'(x)\\,dx$ 時，並不需要知道該廠商的 {{blank}}，因為在上下限相減時會自動抵消。",
+      "clozeAnswer": "固定成本",
+      "clozeOptions": [
+        "固定成本",
+        "邊際成本函數",
+        "起始產量 $a$",
+        "最終產量 $b$"
+      ],
+      "tfStatement": "若 $C'(x)$ 為某產品的邊際成本函數，則定積分 $\\int_a^b C'(x)\\,dx$ 必等於產量從 $a$ 增至 $b$ 時總成本的變化量 $C(b) - C(a)$。",
+      "tfAnswer": true,
+      "tfReason": "正確！此即淨變化定理，將邊際變化率在 $[a, b]$ 上定積分，即得到對應總量函數在該區間上的淨變化量。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U06-05",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "積分的應用",
+    "section": "丁、剩餘意涵",
+    "curriculumCodes": [
+      "F-12乙-6"
+    ],
+    "category": "定義",
+    "name": "需求函數、供給函數與市場均衡點",
+    "enName": "Demand Function, Supply Function & Market Equilibrium",
+    "symbol": "D(x_0) = S(x_0) = p_0",
+    "statement": "在市場經濟模型中，橫軸為商品數量 $x$、縱軸為單價 $p$：需求函數 $p = D(x)$ 表示消費者願意購買 $x$ 單位商品時的最高單價（通常為遞減函數）；供給函數 $p = S(x)$ 表示生產者願意提供 $x$ 單位商品時的最低單價（通常為遞增函數）。兩曲線的交點 $(x_0, p_0)$ 滿足 $D(x_0) = S(x_0) = p_0$，稱為市場均衡點，其中 $x_0$ 為均衡數量、$p_0$ 為均衡價格。",
+    "conditions": "在經濟實務中，商品數量與單價皆不可為負，因此解 $D(x) = S(x)$ 求均衡點時，務必捨去負根，確認 $x_0 \\ge 0$ 且 $p_0 \\ge 0$。",
+    "explanation": "逛市場的直覺：商品越便宜大家搶著買（需求曲線往右下斜），價格越高老闆越想多做來賣（供給曲線往右上斜）；兩條線相交的那一點，就是買賣雙方剛好拍板成交、沒有剩貨也沒有缺貨的「市場均衡點」！",
+    "example": "設某商品需求函數 $p = D(x) = 100 - x^2$、供給函數 $p = S(x) = x^2 + 6x + 20$（$x \\ge 0$）。令 $100 - x^2 = x^2 + 6x + 20 \\implies x^2 + 3x - 40 = 0 \\implies (x+8)(x-5) = 0$。捨去負根得均衡數量 $x_0 = 5$，代回得均衡價格 $p_0 = 100 - 25 = 75$。",
+    "pitfall": "數乙常見讀題失誤：(1) 沒注意經濟學慣例是「橫軸為數量 $x$、縱軸為價格 $p$」，把 $(x_0, p_0)$ 的坐標順序寫反；(2) 解二次方程後忘了捨去負的數量解！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "某商品的需求函數為 $p = D(x) = 60 - 2x$，供給函數為 $p = S(x) = x^2 + 12$（$x \\ge 0$），則其市場均衡點 $(x_0, p_0)$ 為何？",
+      "mcqCorrect": "$(6, 48)$",
+      "mcqDistractors": [
+        "$(8, 44)$",
+        "$(6, 36)$",
+        "$(4, 52)$"
+      ],
+      "clozeTemplate": "在一般正常商品市場中，需求函數 $p = D(x)$ 通常為遞減函數，而供給函數 $p = S(x)$ 通常為 {{blank}} 函數。",
+      "clozeAnswer": "遞增",
+      "clozeOptions": [
+        "遞增",
+        "遞減",
+        "常數",
+        "週期"
+      ],
+      "tfStatement": "解需求函數與供給函數的聯立方程 $D(x) = S(x)$ 以求市場均衡點時，所求得的均衡數量 $x_0$ 與均衡價格 $p_0$ 皆須滿足非負條件（$x_0 \\ge 0, p_0 \\ge 0$）。",
+      "tfAnswer": true,
+      "tfReason": "正確！市場交易數量與商品價格在實際經濟意義上不可為負，因此代數求解時產生的負根必須捨去。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U06-06",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "積分的應用",
+    "section": "丁、剩餘意涵",
+    "curriculumCodes": [
+      "F-12乙-6"
+    ],
+    "category": "公式",
+    "name": "消費者剩餘（Consumer Surplus）的積分公式與意涵",
+    "enName": "Consumer Surplus",
+    "symbol": "CS = \\int_0^{x_0} \\big[D(x) - p_0\\big]\\,dx = \\int_0^{x_0} D(x)\\,dx - p_0 x_0",
+    "statement": "設商品需求函數為 $p = D(x)$，市場均衡點為 $(x_0, p_0)$，則消費者剩餘定義為消費者願意支付的最高總金額 $\\int_0^{x_0} D(x)\\,dx$ 減去按均衡價格實際支付的總金額 $p_0 x_0$，即 $CS = \\int_0^{x_0} [D(x) - p_0]\\,dx$。幾何上為在 $[0, x_0]$ 內，位於需求曲線 $y = D(x)$ 下方且在水平線 $y = p_0$ 上方的區域面積。",
+    "conditions": "積分上限為市場均衡數量 $x_0$（下限為 $0$），且在 $[0, x_0]$ 上因需求函數遞減必有 $D(x) \\ge p_0$，故 $CS \\ge 0$。若題目只給 $x_0$ 或只給 $p_0$，須先代回 $p = D(x)$ 求出另一未知數。",
+    "explanation": "簡單來說，消費者剩餘就是「覺得撿到便宜、省下來的錢」！你心裡原本願意花 $120$ 元買一杯咖啡，結果市場只賣 $75$ 元，省下的 $45$ 元就是你的心理紅利；把全市場 $0$ 到 $x_0$ 單位省下的錢全部積分加總，就是 $CS$！",
+    "example": "某精品咖啡需求函數為 $p = D(x) = 150 - 3x^2$（元），市場均衡數量為 $x_0 = 5$（百杯）。先算均衡價格 $p_0 = D(5) = 150 - 75 = 75$ 元，故消費者剩餘 $CS = \\int_0^5 [(150 - 3x^2) - 75]\\,dx = \\int_0^5 (75 - 3x^2)\\,dx = \\Big[75x - x^3\\Big]_0^5 = 375 - 125 = 250$（百元，即 $25000$ 元）。",
+    "pitfall": "數乙超狂高頻雷區：直接算 $\\int_0^{x_0} D(x)\\,dx$ 就交卷，忘記扣掉實際花出去的矩形面積 $p_0 x_0$！那只是「願付總金額」，扣掉 $p_0 x_0$ 剩下的才是「消費者剩餘」！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知某商品的需求函數為 $p = D(x) = 60 - x^2$，若市場均衡數量為 $x_0 = 6$（均衡價格 $p_0 = 24$），則消費者剩餘 $CS$ 為何？",
+      "mcqCorrect": "$144$",
+      "mcqDistractors": [
+        "$288$",
+        "$216$",
+        "$72$"
+      ],
+      "clozeTemplate": "消費者剩餘 $CS$ 在經濟上的意義，是消費者購買 $x_0$ 單位商品時的「最高願付總金額」減去按市場均衡價的「 {{blank}} 」。",
+      "clozeAnswer": "實付總金額 $p_0 x_0$",
+      "clozeOptions": [
+        "實付總金額 $p_0 x_0$",
+        "最低願售總金額",
+        "固定成本 $C(0)$",
+        "均衡價格 $p_0$"
+      ],
+      "tfStatement": "消費者剩餘的積分公式為 $CS = \\int_0^{x_0} D(x)\\,dx$，亦即需求曲線在 $[0, x_0]$ 下方與 $x$ 軸所圍的全部面積。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$\\int_0^{x_0} D(x)\\,dx$ 是消費者的最高願付總金額，必須再減去實際支付金額 $p_0 x_0$，正確公式為 $CS = \\int_0^{x_0} [D(x) - p_0]\\,dx$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U06-07",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "積分的應用",
+    "section": "丁、剩餘意涵",
+    "curriculumCodes": [
+      "F-12乙-6"
+    ],
+    "category": "公式",
+    "name": "生產者剩餘（Producer Surplus）的積分公式與意涵",
+    "enName": "Producer Surplus",
+    "symbol": "PS = \\int_0^{x_0} \\big[p_0 - S(x)\\big]\\,dx = p_0 x_0 - \\int_0^{x_0} S(x)\\,dx",
+    "statement": "設商品供給函數為 $p = S(x)$，市場均衡點為 $(x_0, p_0)$，則生產者剩餘定義為生產者按市場均衡價實際收到的總金額 $p_0 x_0$ 減去其最低願售總金額 $\\int_0^{x_0} S(x)\\,dx$，即 $PS = \\int_0^{x_0} [p_0 - S(x)]\\,dx$。幾何上為在 $[0, x_0]$ 內，位於水平線 $y = p_0$ 下方且在供給曲線 $y = S(x)$ 上方的區域面積。",
+    "conditions": "在 $[0, x_0]$ 上因供給函數遞增，必有 $p_0 \\ge S(x)$，故務必是「均衡價格 $p_0$ 減供給曲線 $S(x)$」，確保 $PS \\ge 0$。",
+    "explanation": "生產者剩餘就是「老闆賣得比底價還貴、多賺到的額外好處」！原本底價 $30$ 元就願意出貨，結果市場均衡價高達 $68$ 元，多賺的 $38$ 元就是生產者的超額收穫；把 $0$ 到 $x_0$ 單位通通加起來，就是 $PS$！",
+    "example": "某農產品供給函數為 $p = S(x) = 20 + 3x^2$（元），市場均衡數量為 $x_0 = 4$（百箱）。先算均衡價格 $p_0 = S(4) = 20 + 48 = 68$ 元，故生產者剩餘 $PS = \\int_0^4 [68 - (20 + 3x^2)]\\,dx = \\int_0^4 (48 - 3x^2)\\,dx = \\Big[48x - x^3\\Big]_0^4 = 192 - 64 = 128$（百元，即 $12800$ 元）。",
+    "pitfall": "兩大必防錯誤：(1) 把 $CS$ 與 $PS$ 的減法順序搞反，寫成 $\\int_0^{x_0} [S(x) - p_0]\\,dx$ 算出負數；(2) 把供給曲線下方積分 $\\int_0^{x_0} S(x)\\,dx$ 誤當成 $PS$，忘記用實收矩形面積 $p_0 x_0$ 去減它！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知某商品的供給函數為 $p = S(x) = 10 + 2x$，當市場均衡數量為 $x_0 = 15$（均衡價格 $p_0 = 40$）時，生產者剩餘 $PS$ 為何？",
+      "mcqCorrect": "$225$",
+      "mcqDistractors": [
+        "$375$",
+        "$600$",
+        "$450$"
+      ],
+      "clozeTemplate": "幾何上，生產者剩餘 $PS$ 等於在區間 $[0, x_0]$ 內，位於均衡價格水平線 $y = p_0$ 下方且位於 {{blank}} 上方所圍成的區域面積。",
+      "clozeAnswer": "供給曲線 $y = S(x)$",
+      "clozeOptions": [
+        "供給曲線 $y = S(x)$",
+        "需求曲線 $y = D(x)$",
+        "$x$ 軸",
+        "邊際成本曲線"
+      ],
+      "tfStatement": "計算生產者剩餘時，應以供給函數減去均衡價格進行積分，即 $PS = \\int_0^{x_0} [S(x) - p_0]\\,dx$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！在 $[0, x_0]$ 上供給曲線低於均衡價格（$p_0 \\ge S(x)$），故應以實收減願售，即 $PS = \\int_0^{x_0} [p_0 - S(x)]\\,dx$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U06-08",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "積分的應用",
+    "section": "丁、剩餘意涵",
+    "curriculumCodes": [
+      "F-12乙-6"
+    ],
+    "category": "性質",
+    "name": "總剩餘（社會福利）與市場均衡面積意義",
+    "enName": "Total Surplus (Social Welfare) & Market Equilibrium",
+    "symbol": "TS = CS + PS = \\int_0^{x_0} \\big[D(x) - S(x)\\big]\\,dx",
+    "statement": "市場的總剩餘（又稱社會福利）定義為消費者剩餘與生產者剩餘之和：$TS = CS + PS = \\int_0^{x_0} [D(x) - p_0]\\,dx + \\int_0^{x_0} [p_0 - S(x)]\\,dx = \\int_0^{x_0} [D(x) - S(x)]\\,dx$。幾何上恰為需求曲線 $y = D(x)$ 與供給曲線 $y = S(x)$ 在 $[0, x_0]$ 之間所圍成的區域面積；在完全競爭市場中，當交易量達到市場均衡 $x_0$ 時，總剩餘達到最大值。",
+    "conditions": "必須先由 $D(x_0) = S(x_0)$ 正確求出均衡數量 $x_0$ 作為積分上限；若交易量被管制在低於 $x_0$（或高於 $x_0$），都會使總剩餘縮水而產生無謂損失。",
+    "explanation": "把 $CS$（買家賺到的好處）和 $PS$（賣家賺到的好處）拼在一起，中間那條水平價位線 $y = p_0$ 剛好一減一加互相抵消！剩下的就是「買家最高願付 $-$ 賣家最低願售」的純社會總價值，這就是為什麼經濟學說市場均衡最有效率！",
+    "example": "設某商品需求函數 $D(x) = 90 - 2x^2$、供給函數 $S(x) = 18 + 6x^2$（$x \\ge 0$）。令 $90 - 2x^2 = 18 + 6x^2 \\implies 8x^2 = 72 \\implies x_0 = 3$。總剩餘可直接合併積分：$TS = \\int_0^3 [(90 - 2x^2) - (18 + 6x^2)]\\,dx = \\int_0^3 (72 - 8x^2)\\,dx = \\left[72x - \\dfrac{8}{3}x^3\\right]_0^3 = 216 - 72 = 144$。",
+    "pitfall": "若題目只問「總剩餘 $CS + PS$」，其實不需費時先算 $p_0$ 再分開算 $CS$ 與 $PS$，直接算 $\\int_0^{x_0} [D(x) - S(x)]\\,dx$ 更快也更不易算錯；但若題目分別問 $CS$ 與 $PS$，就一定要算出 $p_0$ 分別積分！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知某市場的需求函數為 $D(x) = 50 - x^2$，供給函數為 $S(x) = 14 + 3x^2$（均衡點為 $x_0 = 3, p_0 = 41$），則此市場在均衡時的總剩餘 $CS + PS$ 為何？",
+      "mcqCorrect": "$72$",
+      "mcqDistractors": [
+        "$18$",
+        "$54$",
+        "$108$"
+      ],
+      "clozeTemplate": "在完全競爭市場中，當交易量恰好等於市場均衡數量 $x_0$ 時，總剩餘（社會福利）$CS + PS$ 會達到 {{blank}}。",
+      "clozeAnswer": "最大值",
+      "clozeOptions": [
+        "最大值",
+        "最小值",
+        "$0$",
+        "與固定成本相等"
+      ],
+      "tfStatement": "計算市場均衡下的總剩餘 $CS + PS$ 時，均衡價格 $p_0$ 在合併積分後會彼此抵消，故可直接計算 $\\int_0^{x_0} [D(x) - S(x)]\\,dx$ 求得。",
+      "tfAnswer": true,
+      "tfReason": "正確！$[D(x) - p_0] + [p_0 - S(x)] = D(x) - S(x)$，幾何上即需求曲線與供給曲線在 $[0, x_0]$ 之間所圍區域的面積。"
+    }
+  }
+]

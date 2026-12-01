@@ -1,0 +1,358 @@
+[
+  {
+    "id": "CON-12Q-1-U03-01",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "微分",
+    "section": "甲、導數與切線",
+    "curriculumCodes": [
+      "F-12乙-3"
+    ],
+    "category": "定義",
+    "name": "平均變化率與瞬間變化率（導數極限定義）",
+    "enName": "Average Rate of Change & Derivative Limit Definition",
+    "symbol": "f'(a) = \\lim_{x \\to a} \\frac{f(x) - f(a)}{x - a} = \\lim_{h \\to 0} \\frac{f(a + h) - f(a)}{h}",
+    "statement": "函數 $f(x)$ 在區間 $[a, b]$ 上的平均變化率定義為 $\\dfrac{f(b) - f(a)}{b - a}$。當自變數變化量趨近於 $0$ 時，若極限 $\\lim_{x\\to a}\\dfrac{f(x) - f(a)}{x - a} = \\lim_{h\\to 0}\\dfrac{f(a+h) - f(a)}{h}$ 存在，則稱此極限值為 $f$ 在 $x = a$ 處的導數（瞬間變化率），記作 $f'(a)$，並稱 $f$ 在 $x = a$ 處可微分。",
+    "conditions": "導數本質上是一個 $\\dfrac{0}{0}$ 型的差商極限，必須左右極限存在且相等才算可微。使用變形公式 $\\lim_{h\\to 0}\\dfrac{f(a+ph)-f(a+qh)}{rh} = \\dfrac{p-q}{r}f'(a)$ 時，大前提是「$f'(a)$ 已知存在」。",
+    "explanation": "平均變化率就像一趟旅程的「平均時速」，而導數 $f'(a)$ 則是你在某個瞬間低頭看儀表板上的「瞬時時速」——把觀察的時間間隔 $h$ 縮到極短，割線就貼合成切線，平均速度就變成瞬間速度。",
+    "example": "設 $f(x) = x^2 + 3x$，依導數定義求 $f'(2)$：$f'(2) = \\lim_{h\\to 0}\\dfrac{[(2+h)^2 + 3(2+h)] - (4 + 6)}{h} = \\lim_{h\\to 0}\\dfrac{h^2 + 7h}{h} = \\lim_{h\\to 0}(h + 7) = 7$。",
+    "pitfall": "段考超高頻變形計算：遇到 $\\lim_{h\\to 0}\\dfrac{f(3+2h) - f(3)}{h}$ 時，分子自變數差是 $2h$ 而分母只有 $h$，必須配成 $2 \\cdot \\dfrac{f(3+2h)-f(3)}{2h} \\to 2f'(3)$，切勿漏乘係數 $2$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知函數 $f(x)$ 在 $x = 3$ 處可微且 $f'(3) = 4$，則極限 $\\lim_{h \\to 0} \\dfrac{f(3 + 2h) - f(3)}{h}$ 之值為何？",
+      "mcqCorrect": "$8$",
+      "mcqDistractors": [
+        "$4$",
+        "$2$",
+        "$12$"
+      ],
+      "clozeTemplate": "在導數的極限定義 $f'(a) = \\lim_{h\\to 0} \\dfrac{f(a+h) - f(a)}{h}$ 中，差商 $\\dfrac{f(a+h)-f(a)}{h}$ 在取極限前代表的是函數在區間上的 {{blank}}。",
+      "clozeAnswer": "平均變化率",
+      "clozeOptions": [
+        "平均變化率",
+        "二階導數",
+        "函數最大值",
+        "累積總和"
+      ],
+      "tfStatement": "導數 $f'(a)$ 的本質是函數在 $x = a$ 附近平均變化率的極限，亦即「瞬間變化率」。",
+      "tfAnswer": true,
+      "tfReason": "正確！將區間 $[a, a+h]$ 上的平均變化率 $\\dfrac{f(a+h)-f(a)}{h}$ 令 $h \\to 0$ 取極限，即得到在 $x = a$ 處的瞬間變化率 $f'(a)$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U03-02",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "微分",
+    "section": "甲、導數與切線",
+    "curriculumCodes": [
+      "F-12乙-3"
+    ],
+    "category": "公式",
+    "name": "導數的幾何意涵與切線方程式",
+    "enName": "Geometric Meaning of Derivative & Tangent Line Equation",
+    "symbol": "y - f(a) = f'(a)(x - a)",
+    "statement": "若函數 $f(x)$ 在 $x = a$ 處可微分，則導數 $f'(a)$ 在幾何上即為曲線 $y = f(x)$ 在「切點 $(a, f(a))$」處的切線斜率。因此，以 $(a, f(a))$ 為切點的切線方程式為點斜式 $y - f(a) = f'(a)(x - a)$。",
+    "conditions": "直接套用公式的前提是給定點 $(a, f(a))$ 必須「本身就是切點（位於曲線上）」。若題目僅給曲線外一點 $Q(x_0, y_0)$ 要求「過點 $Q$ 作切線」，絕不可直接算 $f'(x_0)$！",
+    "explanation": "求切線先問自己一句話：「這點在不在曲線上？是不是切點？」如果是切點，直接微分代 $x$ 坐標求斜率；如果點在曲線外，標準三步驟是：(1) 設未知切點為 $(t, f(t))$；(2) 寫出切線 $y - f(t) = f'(t)(x - t)$；(3) 將外點坐標代入解出 $t$！",
+    "example": "求曲線 $f(x) = x^3 - 2x$ 在切點 $(2, 4)$ 處的切線方程式。確認 $f(2) = 8 - 4 = 4$ 在曲線上，導函數 $f'(x) = 3x^2 - 2$，得切線斜率 $f'(2) = 10$，故切線為 $y - 4 = 10(x - 2)$，整理得 $y = 10x - 16$。",
+    "pitfall": "全單元最常失分的語意陷阱：題目說「過點 $P$ 的切線」時，$P$ 即使恰好在曲線上，也「未必是切點」（對三次以上曲線，切線可能在其他處切於曲線後又穿過 $P$）！唯有明確寫「以 $P$ 為切點」或在 $P$ 處之切線，才直接代 $f'(a)$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "拋物線 $y = x^2 - 4x + 5$ 在切點 $(3, 2)$ 處的切線方程式為何？",
+      "mcqCorrect": "$y = 2x - 4$",
+      "mcqDistractors": [
+        "$y = 2x - 2$",
+        "$y = 6x - 16$",
+        "$y = -2x + 8$"
+      ],
+      "clozeTemplate": "欲求「過曲線外一點 $Q(x_0, y_0)$」對曲線 $y = f(x)$ 所作之切線，第一步應先假設未知的 {{blank}} 為 $(t, f(t))$，列出切線式後再將 $Q$ 點坐標代入求解 $t$。",
+      "clozeAnswer": "切點",
+      "clozeOptions": [
+        "切點",
+        "截距",
+        "頂點",
+        "反曲點"
+      ],
+      "tfStatement": "若點 $(1, -3)$ 不在拋物線 $y = x^2$ 上，欲求過點 $(1, -3)$ 的切線時，可直接將 $x = 1$ 代入 $f'(x) = 2x$ 得到切線斜率為 $2$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$(1, -3)$ 並非切點，不可直接代入 $f'(1)$。必須設切點為 $(t, t^2)$，將 $(1, -3)$ 代入切線 $y - t^2 = 2t(x - t)$ 解出 $t$ 才對。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U03-03",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "微分",
+    "section": "甲、導數與切線",
+    "curriculumCodes": [
+      "F-12乙-3"
+    ],
+    "category": "性質",
+    "name": "可微與連續的邏輯關係",
+    "enName": "Relationship Between Differentiability and Continuity",
+    "symbol": "f \\text{ 在 } x = a \\text{ 可微} \\implies f \\text{ 在 } x = a \\text{ 連續}",
+    "statement": "若函數 $f(x)$ 在 $x = a$ 處可微分，則 $f(x)$ 必定在 $x = a$ 處連續；換言之，若 $f(x)$ 在 $x = a$ 處不連續，則必定不可微分。然而其逆命題**不成立**：在 $x = a$ 處連續的函數，未必在 $x = a$ 處可微分。",
+    "conditions": "「可微」是比「連續」更嚴格的平滑性質：圖形不但要連著不能斷（連續），還不能有尖角（左右斜率不合）或鉛直切線。",
+    "explanation": "想像一條公路：連續代表「路面沒有斷橋」；可微代表「路面平滑沒有急轉尖角」。沒有急轉尖角當然路面是連在一起的（可微 $\\implies$ 連續）；但路面連在一起，卻可能出現 $V$ 字形的尖角轉折（連續 $\\not\\implies$ 可微）！",
+    "example": "檢驗 $f(x) = |x - 2|$ 在 $x = 2$ 處：因 $\\lim_{x\\to 2}|x-2| = 0 = f(2)$，故在 $x = 2$ 連續；但右導數 $\\lim_{h\\to 0^+}\\dfrac{|h|}{h} = 1$、左導數 $\\lim_{h\\to 0^-}\\dfrac{|h|}{h} = -1$，左右極限不等，故在 $x = 2$ 尖點處不可微。",
+    "pitfall": "學測與段考觀念是非題常客：看到「$f(x) = |x|$ 在 $x = 0$ 處可微」或「連續必可微」務必秒判錯誤！同時要記得逆否命題「不連續 $\\implies$ 必不可微」是正確的。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於函數 $f(x) = |x|$ 在 $x = 0$ 處的性質，下列敘述何者正確？",
+      "mcqCorrect": "在 $x = 0$ 處連續，但不可微分",
+      "mcqDistractors": [
+        "在 $x = 0$ 處連續且可微分，導數為 $0$",
+        "在 $x = 0$ 處不連續，但可微分",
+        "在 $x = 0$ 處既不連續也不可微分"
+      ],
+      "clozeTemplate": "在邏輯關聯上，函數在 $x = a$ 處「可微」必可推得在 $x = a$ 處「{{blank}}」，但反過來未必成立。",
+      "clozeAnswer": "連續",
+      "clozeOptions": [
+        "連續",
+        "遞增",
+        "有極值",
+        "為偶函數"
+      ],
+      "tfStatement": "只要函數 $f(x)$ 在 $x = a$ 處連續，就一定在 $x = a$ 處可微分。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！連續只是可微的必要條件而非充分條件，最經典反例是 $f(x) = |x|$ 在 $x = 0$ 尖點處連續，但左導數 $-1 \\neq$ 右導數 $1$，不可微。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U03-04",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "微分",
+    "section": "乙、多項式函數的導函數",
+    "curriculumCodes": [
+      "F-12乙-3"
+    ],
+    "category": "公式",
+    "name": "多項式函數導函數基本公式與萊布尼茲符號",
+    "enName": "Derivative Rules for Polynomials & Leibniz Notation",
+    "symbol": "(x^n)' = n x^{n-1},\\quad \\frac{dy}{dx} = \\frac{d}{dx} f(x)",
+    "statement": "對於多項式函數的微分，具備以下基本法則：(1) 常數函數微分為零：$(c)' = 0$；(2) 正整數冪次法則：$(x^n)' = n x^{n-1}$；(3) 線性性質：$(c f(x))' = c f'(x)$ 且 $(f(x) \\pm g(x))' = f'(x) \\pm g'(x)$。除牛頓記法 $f'(x)$ 或 $y'$ 外，亦常用萊布尼茲符號 $\\dfrac{dy}{dx}$ 與 $\\dfrac{d}{dx}f(x)$ 表示 $y = f(x)$ 對自變數 $x$ 的導函數。",
+    "conditions": "線性法則僅適用於「常數倍」與「加減法」；若遇兩個多項式相乘（如 $(x+2)(x-3)$），在數乙多項式微分中應先展開成標準多項式，再逐項微分。",
+    "explanation": "口訣超好記：「次方拉下來當係數，原次方再減一；常數沒有變化率，微分直接變零」。萊布尼茲符號 $\\dfrac{dC}{dx}$ 特別適合商管應用，一眼就能看出是「成本 $C$ 對產量 $x$ 的瞬間變化率」！",
+    "example": "設 $f(x) = 2x^4 - 5x^2 + 7x - 9$，逐項套用公式得導函數 $\\dfrac{d}{dx}f(x) = 8x^3 - 10x + 7$；在 $x = 1$ 的導數值為 $f'(1) = 8(1)^3 - 10(1) + 7 = 5$。",
+    "pitfall": "兩大初學常犯錯：(1) 把多項式乘積 $(x^2+1)(x-3)$ 直接各自微分再相乘得到 $(2x)(1) = 2x$（大錯！應先展開為 $x^3 - 3x^2 + x - 3$ 再微分得 $3x^2 - 6x + 1$）；(2) 把 $\\dfrac{dy}{dx}$ 當成一般分數亂約分掉 $d$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設多項式函數 $y = 3x^3 - 4x^2 + 6x - 11$，則 $\\dfrac{dy}{dx}$ 在 $x = 2$ 時的數值為何？",
+      "mcqCorrect": "$26$",
+      "mcqDistractors": [
+        "$20$",
+        "$15$",
+        "$32$"
+      ],
+      "clozeTemplate": "依據多項式導函數基本公式，任意常數函數 $f(x) = c$ 的導函數 $f'(x)$ 恆等於 {{blank}}。",
+      "clozeAnswer": "$0$",
+      "clozeOptions": [
+        "$0$",
+        "$1$",
+        "$c$",
+        "$cx$"
+      ],
+      "tfStatement": "計算多項式 $f(x) = (x^2 + 1)(x - 3)$ 的導函數時，可以直接將兩個括號各自微分後相乘，得到 $f'(x) = (2x)(1) = 2x$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！微分對乘法不具分配律；多項式乘積須先展開為 $x^3 - 3x^2 + x - 3$，再逐項微分得 $f'(x) = 3x^2 - 6x + 1$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U03-05",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "微分",
+    "section": "乙、多項式函數的導函數",
+    "curriculumCodes": [
+      "F-12乙-4",
+      "F-12乙-3"
+    ],
+    "category": "定義",
+    "name": "二階導數 $f''(x)$ 與萊布尼茲符號 $\\frac{d^2y}{dx^2}$",
+    "enName": "Second Derivative & Leibniz Notation",
+    "symbol": "f''(x) = (f'(x))' = \\frac{d^2 y}{dx^2}",
+    "statement": "若函數 $f(x)$ 的一階導函數 $f'(x)$ 在某區間仍可微分，將 $f'(x)$ 再對 $x$ 微分一次所得的新函數稱為 $f(x)$ 的「二階導函數」，記作 $f''(x)$、$y''$，或以萊布尼茲符號寫為 $\\dfrac{d^2 y}{dx^2} = \\dfrac{d}{dx}\\!\\left(\\dfrac{dy}{dx}\\right)$。",
+    "conditions": "對 $n$ 次多項式函數，每微分一次次數降 $1$，故二階導函數為 $(n-2)$ 次多項式（當 $n < 2$ 時二階導函數恆為 $0$）。",
+    "explanation": "一階導數看「原數值變化的快慢（斜率／邊際量）」，二階導數則是看「斜率或邊際量本身變化的快慢（加速度）」。在幾何上決定曲線凹口向上還是向下，在經濟上告訴我們邊際成本或邊際利潤是在上升還是下降。",
+    "example": "設總成本函數為 $C(x) = 0.5x^3 - 6x^2 + 40x + 100$，則邊際成本（一階導函數）為 $C'(x) = 1.5x^2 - 12x + 40$，再微分一次得二階導函數 $C''(x) = 3x - 12$；當產量 $x > 4$ 時 $C''(x) > 0$，表示邊際成本隨產量遞增。",
+    "pitfall": "看萊布尼茲記法 $\\dfrac{d^2 y}{dx^2}$ 時別搞混分子與分母的平方位置（分子是 $d^2 y$、分母是 $dx^2$），也千萬別誤把它當成一階導數的平方 $\\left(\\dfrac{dy}{dx}\\right)^2$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設函數 $y = x^4 - 2x^3 + 5x - 8$，則二階導數 $\\dfrac{d^2 y}{dx^2}$ 在 $x = 2$ 時的值為何？",
+      "mcqCorrect": "$24$",
+      "mcqDistractors": [
+        "$13$",
+        "$12$",
+        "$36$"
+      ],
+      "clozeTemplate": "將一階導函數 $f'(x)$ 再對自變數 $x$ 微分一次所得的二階導數，其萊布尼茲記法寫作 {{blank}}。",
+      "clozeAnswer": "$\\dfrac{d^2 y}{dx^2}$",
+      "clozeOptions": [
+        "$\\dfrac{d^2 y}{dx^2}$",
+        "$\\dfrac{dy^2}{dx^2}$",
+        "$\\left(\\dfrac{dy}{dx}\\right)^2$",
+        "$\\dfrac{2dy}{dx}$"
+      ],
+      "tfStatement": "萊布尼茲記法 $\\dfrac{d^2 y}{dx^2}$ 代表將 $y$ 對 $x$ 連續微分兩次所得的二階導數，而非一階導數 $\\dfrac{dy}{dx}$ 的平方。",
+      "tfAnswer": true,
+      "tfReason": "正確！$\\dfrac{d^2 y}{dx^2} = \\dfrac{d}{dx}\\!\\left(\\dfrac{dy}{dx}\\right)$ 表示對 $y$ 連續求導兩次，與 $\\left(\\dfrac{dy}{dx}\\right)^2$ 意義完全不同。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U03-06",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "微分",
+    "section": "丙、導數的邊際意涵",
+    "curriculumCodes": [
+      "F-12乙-4",
+      "F-12乙-3"
+    ],
+    "category": "定義",
+    "name": "經濟學中的邊際成本、邊際收入與邊際利潤",
+    "enName": "Marginal Cost, Marginal Revenue & Marginal Profit",
+    "symbol": "MC(x) = C'(x),\\quad MR(x) = R'(x),\\quad MP(x) = P'(x) = MR(x) - MC(x)",
+    "statement": "設廠商生產並銷售 $x$ 單位商品時的總成本為 $C(x)$、總收入為 $R(x)$、總利潤為 $P(x) = R(x) - C(x)$。三者對產量 $x$ 的導函數分別定義為：邊際成本 $MC(x) = C'(x)$、邊際收入 $MR(x) = R'(x)$ 與邊際利潤 $MP(x) = P'(x) = MR(x) - MC(x)$。其核心經濟意涵為：$MC(x) \\approx C(x+1) - C(x)$，近似衡量「目前產量為 $x$ 時，再多生產 $1$ 單位所增加的成本」。",
+    "conditions": "在經濟實務中產量 $x$ 常為離散正整數，我們先將總成本或總收入視為平滑可微函數，當 $x$ 規模較大時，$C'(x)$ 即為精確增量 $C(x+1) - C(x)$ 的極佳近似值。",
+    "explanation": "老闆做增產決策時最在意「多做一件到底划不划算？」——多做一件能多賺進來的錢是 $MR(x)$，多花出去的成本是 $MC(x)$；只要 $MR(x) > MC(x)$（也就是 $MP(x) > 0$），增產就能讓總利潤往上衝！",
+    "example": "某手搖飲店日產量 $x$ 杯的總成本為 $C(x) = 0.02x^2 + 12x + 500$（元），則邊際成本 $MC(x) = C'(x) = 0.04x + 12$。當日產 $100$ 杯時，$MC(100) = 16$ 元，估計多做第 $101$ 杯約增加 $16$ 元成本（實際精確增量 $C(101) - C(100) = 16.02$ 元，幾乎一致）。",
+    "pitfall": "語意辨識陷阱：若題目求「第 $101$ 單位的近似邊際成本」，應代入 $x = 100$ 計算 $C'(100)$（因為 $C'(100) \\approx C(101) - C(100)$），而非代 $x = 101$！另外，總成本中的固定成本常數項（如店租 $500$ 元）經微分後為 $0$，不會影響邊際成本。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設某商品產銷 $x$ 單位之總收入 $R(x) = 80x - 0.1x^2$，總成本 $C(x) = 20x + 300$，則產量 $x = 100$ 單位時的邊際利潤 $MP(100)$ 為何？",
+      "mcqCorrect": "$40$",
+      "mcqDistractors": [
+        "$60$",
+        "$20$",
+        "$4700$"
+      ],
+      "clozeTemplate": "已知總利潤函數 $P(x) = R(x) - C(x)$，則邊際利潤 $MP(x) = P'(x)$ 等於邊際收入 $MR(x)$ 減去 {{blank}}。",
+      "clozeAnswer": "邊際成本 $MC(x)$",
+      "clozeOptions": [
+        "邊際成本 $MC(x)$",
+        "總成本 $C(x)$",
+        "平均成本 $AC(x)$",
+        "固定成本 $C(0)$"
+      ],
+      "tfStatement": "在經濟學分析中，邊際成本 $MC(x) = C'(x)$ 可用來近似估計當產量為 $x$ 單位時，再多生產 $1$ 單位所增加的額外成本 $C(x+1) - C(x)$。",
+      "tfAnswer": true,
+      "tfReason": "正確！由導數定義令 $h = 1$，當 $x$ 足夠大時 $C'(x) \\approx \\dfrac{C(x+1) - C(x)}{1} = C(x+1) - C(x)$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U03-07",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "微分",
+    "section": "丙、導數的邊際意涵",
+    "curriculumCodes": [
+      "F-12乙-4",
+      "F-12乙-3"
+    ],
+    "category": "性質",
+    "name": "平均成本與邊際成本的經濟關聯",
+    "enName": "Relationship Between Average Cost & Marginal Cost",
+    "symbol": "AC(x) = \\frac{C(x)}{x},\\quad AC(x) \\text{ 最低點滿足 } MC(x) = AC(x)",
+    "statement": "當產量 $x > 0$ 時，平均成本定義為 $AC(x) = \\dfrac{C(x)}{x}$，代表每單位產品分攤的成本。平均成本與邊際成本 $MC(x) = C'(x)$ 具關鍵連動關係：(1) 當 $MC(x) < AC(x)$ 時，增產會使平均成本下降；(2) 當 $MC(x) > AC(x)$ 時，增產會使平均成本上升；(3) 平均成本達到最低點的最佳規模產量處，必滿足 $MC(x) = AC(x)$。",
+    "conditions": "產量須滿足 $x > 0$；此處探討的是平滑總成本曲線之平均成本局部最低點，且須區分「平均成本最低（$MC = AC$）」與「總利潤最大（$MR = MC$）」是兩個完全不同的決策目標！",
+    "explanation": "用「段考平均分」秒懂！假設你前幾次平均 $80$ 分（$AC$），若下一次新考的成績（$MC$）是 $70$ 分（$MC < AC$），你的平均就會被拉低；如果新考 $90$ 分（$MC > AC$），平均就會被拉高！所以平均曲線由降轉升的谷底，邊際曲線一定正好由下往上穿過它（$MC = AC$）！",
+    "example": "設某廠總成本 $C(x) = x^2 + 20x + 400$（$x > 0$），則 $MC(x) = 2x + 20$、$AC(x) = \\dfrac{C(x)}{x} = x + 20 + \\dfrac{400}{x}$。令 $MC(x) = AC(x)$ 得 $2x + 20 = x + 20 + \\dfrac{400}{x} \\implies x^2 = 400 \\implies x = 20$，此時達最低平均成本 $AC(20) = 60$ 元。",
+    "pitfall": "商管考題兩大易錯點：(1) 誤把「平均成本最低」和「邊際成本最低」混為一談——兩者發生在不同的產量；(2) 計算 $AC(x)$ 時忘記把整個總成本（包含固定成本常數項）一起除以 $x$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "若某工廠在目前產量 $x_0$ 時測得平均成本 $AC(x_0) = 50$ 元，而邊際成本 $MC(x_0) = 38$ 元，則此時若小幅增加產量，平均成本將會如何變化？",
+      "mcqCorrect": "下降",
+      "mcqDistractors": [
+        "上升",
+        "維持 $50$ 元不變",
+        "瞬間降為 $38$ 元"
+      ],
+      "clozeTemplate": "當廠商的平均成本 $AC(x) = \\dfrac{C(x)}{x}$ 達到最低點時，該產量下的邊際成本 $MC(x)$ 與平均成本 $AC(x)$ 必滿足 {{blank}}。",
+      "clozeAnswer": "$MC(x) = AC(x)$",
+      "clozeOptions": [
+        "$MC(x) = AC(x)$",
+        "$MC(x) = 0$",
+        "$MC(x) > AC(x)$",
+        "$MC(x) < AC(x)$"
+      ],
+      "tfStatement": "若某工廠在目前產量下「邊際成本大於平均成本（$MC > AC$）」，代表此時繼續增產可以有效降低平均成本。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！當 $MC > AC$ 時，新多生產一單位的成本高於原先的平均成本，反而會把平均成本往上推高。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U03-08",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "微分",
+    "section": "丙、導數的邊際意涵",
+    "curriculumCodes": [
+      "F-12乙-4",
+      "F-12乙-3"
+    ],
+    "category": "方法",
+    "name": "導數於商管一次線性估計",
+    "enName": "Linear Approximation in Business & Economics",
+    "symbol": "f(a + \\Delta x) \\approx f(a) + f'(a)\\,\\Delta x",
+    "statement": "若函數 $f(x)$ 在 $x = a$ 處可微分，當自變數的變動量 $\\Delta x$ 的絕對值很小時，函數值的變動量可近似為 $\\Delta y = f(a + \\Delta x) - f(a) \\approx f'(a)\\,\\Delta x$，亦即一次線性估計公式為 $f(a + \\Delta x) \\approx f(a) + f'(a)\\,\\Delta x$。",
+    "conditions": "僅在 $|\\Delta x|$ 相對很小時具備高精確度！若變動量 $\\Delta x$ 過大，曲線彎曲效應顯著，切線近似的誤差就會迅速擴大。",
+    "explanation": "把曲線用放大鏡放大再放大，在點 $(a, f(a))$ 附近看起來幾乎就是一條直線（切線）！商管經理不需重新精算整個複雜模型，只要知道目前的現況 $f(a)$ 與邊際變化率 $f'(a)$，就能瞬間口算出產量或定價微調後的預估結果。",
+    "example": "某網拍店家銷售 $x$ 件的利潤函數為 $P(x) = -0.1x^2 + 30x - 400$（元）。當 $x = 100$ 時，$P(100) = 1600$ 元，邊際利潤 $P'(x) = -0.2x + 30 \\Rightarrow P'(100) = 10$ 元/件。若銷量微增至 $103$ 件（$\\Delta x = +3$），線性估計利潤為 $P(103) \\approx 1600 + 10 \\times 3 = 1630$ 元（實際值 $1629.1$ 元，極為精準）。",
+    "pitfall": "正負號別搞錯！當產量或價格是「減少」時（例如從 $50$ 單位降為 $48$ 單位），變動量 $\\Delta x = 48 - 50 = -2$ 是負數，代入 $f(a) + f'(a)\\Delta x$ 時務必保留負號！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "已知某公司產量為 $50$ 單位時，總成本 $C(50) = 8200$ 元且邊際成本 $C'(50) = 60$ 元。利用一次線性估計，當產量減少至 $48$ 單位時，總成本約為多少元？",
+      "mcqCorrect": "$8080$ 元",
+      "mcqDistractors": [
+        "$8320$ 元",
+        "$8140$ 元",
+        "$7960$ 元"
+      ],
+      "clozeTemplate": "當自變數變動量 $\\Delta x$ 很小時，可利用導數進行一次線性估計：$f(a + \\Delta x) \\approx f(a) + $ {{blank}}。",
+      "clozeAnswer": "$f'(a)\\,\\Delta x$",
+      "clozeOptions": [
+        "$f'(a)\\,\\Delta x$",
+        "$f''(a)\\,\\Delta x$",
+        "$f(a)\\,\\Delta x$",
+        "$\\dfrac{f'(a)}{\\Delta x}$"
+      ],
+      "tfStatement": "利用一次線性估計 $f(a + \\Delta x) \\approx f(a) + f'(a)\\,\\Delta x$ 時，其幾何本質就是以過點 $(a, f(a))$ 的切線高度來近似原曲線在 $a + \\Delta x$ 處的高度。",
+      "tfAnswer": true,
+      "tfReason": "正確！過點 $(a, f(a))$ 的切線方程式為 $y = f(a) + f'(a)(x - a)$，代入 $x = a + \\Delta x$ 所得的高度正是 $f(a) + f'(a)\\Delta x$。"
+    }
+  }
+]

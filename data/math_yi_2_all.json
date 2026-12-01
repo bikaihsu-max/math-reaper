@@ -1,0 +1,1763 @@
+[
+  {
+    "id": "CON-12Q-2-U01-01",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "甲、離散型隨機變數",
+    "curriculumCodes": [
+      "D-12乙-1"
+    ],
+    "category": "定義",
+    "name": "離散型隨機變數與機率分布性質",
+    "enName": "Discrete Random Variable & Probability Distribution",
+    "symbol": "0 \\le P(X=x_i) \\le 1, \\quad \\sum_{i=1}^{n} P(X=x_i) = 1",
+    "statement": "設隨機試驗的樣本空間為 $S$，若有一函數 $X$ 將 $S$ 中每個試驗結果對應到一個實數，且其所有可能取值 $x_1, x_2, \\dots, x_n$ 為有限個或可數個，則稱 $X$ 為離散型隨機變數。各取值對應的機率 $p_i = P(X = x_i)$ 構成 $X$ 的機率分布，且必同時滿足兩項基本性質：(1) $0 \\le P(X = x_i) \\le 1$；(2) $\\sum_{i=1}^{n} P(X = x_i) = 1$。",
+    "conditions": "離散型隨機變數的取值點必須明確可數（例如銷量件數、客訴次數、投資淨損益層級），且所有可能取值的機率皆非負、總和恰好為 $1$。",
+    "explanation": "隨機變數的本質是把「文字化的試驗結果」翻譯成「可以做加減乘除的實數」，再透過機率分布表或機率質量函數列出每個數值出現的機會大小，方便後續量化風險與收益。",
+    "example": "某超商統計每日限量禮盒的銷量 $X \\in \\{0, 1, 2, 3\\}$，其機率分布為 $P(X = x) = k(x + 1)$。由總和為 $1$ 得 $k(1 + 2 + 3 + 4) = 10k = 1 \\implies k = \\dfrac{1}{10}$；因此單日賣出至少 $2$ 盒的機率為 $P(X \\ge 2) = P(X=2) + P(X=3) = \\dfrac{3}{10} + \\dfrac{4}{10} = \\dfrac{7}{10}$。",
+    "pitfall": "檢查合法機率分布時，切忌只算「總和等於 $1$」就草率過關！若其中任何一項機率為負數或大於 $1$，即使總和為 $1$ 仍不是合法的機率分布。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "若離散型隨機變數 $X$ 的可能取值為 $1, 2, 3$，且滿足 $P(X = k) = c \\cdot k^2$（$k = 1, 2, 3$），則常數 $c$ 之值為何？",
+      "mcqCorrect": "$\\dfrac{1}{14}$",
+      "mcqDistractors": [
+        "$\\dfrac{1}{6}$",
+        "$\\dfrac{1}{9}$",
+        "$\\dfrac{1}{3}$"
+      ],
+      "clozeTemplate": "離散型隨機變數 $X$ 的機率分布必同時滿足每個取值機率 $0 \\le P(X=x_i) \\le 1$，且所有可能取值的機率總和等於 {{blank}}。",
+      "clozeAnswer": "$1$",
+      "clozeOptions": [
+        "$1$",
+        "$0$",
+        "$n$",
+        "$E(X)$"
+      ],
+      "tfStatement": "只要某組數值 $f(x_1), f(x_2), \\dots, f(x_n)$ 的總和等於 $1$，就一定可以作為離散型隨機變數 $X$ 的機率分布。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！除了總和必須為 $1$ 之外，還必須滿足每一項機率皆介於 $0$ 與 $1$ 之間（$0 \\le f(x_i) \\le 1$），不可出現負值或大於 $1$ 的數。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U01-02",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "乙、隨機變數的期望值、變異數與標準差",
+    "curriculumCodes": [
+      "D-12乙-1"
+    ],
+    "category": "公式",
+    "name": "期望值的定義與商管風險決策",
+    "enName": "Expected Value & Business Decision Making",
+    "symbol": "E(X) = \\mu = \\sum_{i=1}^{n} x_i P(X=x_i)",
+    "statement": "設離散型隨機變數 $X$ 的所有可能取值為 $x_1, x_2, \\dots, x_n$，對應機率為 $p_i = P(X = x_i)$，則 $X$ 的期望值（亦稱數學期望或平均數）定義為 $E(X) = \\mu = \\sum_{i=1}^{n} x_i p_i$。在商管與投資決策中，$E(X)$ 代表長期重複經營或投資同一方案時的平均報酬。",
+    "conditions": "計算商管淨報酬期望值時，務必先釐清隨機變數 $X$ 代表的是「總回收金額」還是「已扣除成本的淨利（淨損益）」，正負號不可遺漏。",
+    "explanation": "期望值就是「以機率當作權重的加權平均數」。它反映的是長期大量重複下的平均水準，而不是單次操作必然拿到的金額；若期望淨利為正，長期執行該策略對決策者較有利。",
+    "example": "某新創專案投入成本 $10$ 萬元，有 $0.3$ 機率大賣並回收 $40$ 萬元（淨利 $+30$ 萬元）、$0.5$ 機率打平（淨利 $0$ 萬元）、$0.2$ 機率失敗全虧（淨利 $-10$ 萬元）。則淨利 $X$（萬元）的期望值為 $E(X) = 30(0.3) + 0(0.5) + (-10)(0.2) = 9 + 0 - 2 = 7$（萬元）。",
+    "pitfall": "兩大高頻失分點：(1) 算保單或抽獎「淨賺」期望值時忘記扣除保費或售價成本；(2) 誤以為期望值一定是隨機變數可能取到的某個數值（其實常不在取值集合內）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "某電商推出售價 $500$ 元的盲盒，內含商品市價為 $1000$ 元、$600$ 元、$200$ 元的機率分別為 $0.2, 0.5, 0.3$。以顧客購買一盒的「淨賺金額（商品市價減去售價）」$X$ 而言，期望值 $E(X)$ 為何？",
+      "mcqCorrect": "$60$ 元",
+      "mcqDistractors": [
+        "$560$ 元",
+        "$100$ 元",
+        "$-60$ 元"
+      ],
+      "clozeTemplate": "離散型隨機變數 $X$ 的期望值公式為 $E(X) = \\sum_{i=1}^{n} x_i \\cdot$ {{blank}}，可視為以各結果機率為權重的加權平均。",
+      "clozeAnswer": "$P(X=x_i)$",
+      "clozeOptions": [
+        "$P(X=x_i)$",
+        "$\\dfrac{1}{n}$",
+        "$x_i$",
+        "$[P(X=x_i)]^2$"
+      ],
+      "tfStatement": "離散型隨機變數 $X$ 的期望值 $E(X)$ 必定是 $X$ 的某一個可能取值。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！期望值是長期重複試驗的加權平均，不一定屬於取值集合；例如投擲公正硬幣得 $1$ 元或 $0$ 元，期望值為 $0.5$ 元，並不在 $\\{0, 1\\}$ 中。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U01-03",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "乙、隨機變數的期望值、變異數與標準差",
+    "curriculumCodes": [
+      "D-12乙-1"
+    ],
+    "category": "公式",
+    "name": "變異數與標準差及其速算公式",
+    "enName": "Variance, Standard Deviation & Shortcut Formula",
+    "symbol": "\\text{Var}(X) = E[(X-\\mu)^2] = E(X^2) - [E(X)]^2, \\quad \\sigma(X) = \\sqrt{\\text{Var}(X)}",
+    "statement": "設離散型隨機變數 $X$ 的期望值為 $\\mu = E(X)$，則 $X$ 的變異數定義為離差平方的期望值 $\\text{Var}(X) = E[(X - \\mu)^2] = \\sum_{i=1}^{n} (x_i - \\mu)^2 P(X = x_i)$，實務上常以速算公式 $\\text{Var}(X) = E(X^2) - [E(X)]^2$ 計算；變異數的正平方根 $\\sigma(X) = \\sqrt{\\text{Var}(X)}$ 稱為標準差，在財務決策中用以衡量報酬的波動風險。",
+    "conditions": "恆有 $\\text{Var}(X) \\ge 0$ 與 $\\sigma(X) \\ge 0$，因此必然滿足 $E(X^2) \\ge [E(X)]^2$；等號成立若且唯若 $X$ 為取值唯一的常數隨機變數。",
+    "explanation": "「平方的期望減期望的平方」是必背口訣！變異數的單位會被平方（如「元$^2$」），開根號後的標準差 $\\sigma(X)$ 才與原隨機變數 $X$ 同單位，更能直接比較不同投資案的風險高低。",
+    "example": "兩支理財商品的年報酬率（%）分別為 $X$ 與 $Y$，已知 $E(X) = 6, E(X^2) = 40$，而 $E(Y) = 6, \\text{Var}(Y) = 16$。由速算公式得 $\\text{Var}(X) = 40 - 6^2 = 4$，故 $\\sigma(X) = \\sqrt{4} = 2\\%$；因 $\\sigma(Y) = \\sqrt{16} = 4\\% > 2\\%$，兩者預期報酬相同，但商品 $X$ 的波動風險較低。",
+    "pitfall": "三大經典失誤：(1) 算 $E(X^2)$ 時誤把機率 $p_i$ 也平方，寫成 $\\sum x_i^2 p_i^2$（正確為 $\\sum x_i^2 p_i$）；(2) 題目問「標準差」卻算完變異數忘記開根號；(3) 速算公式減反，算成負數變異數。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知某投資組合的單月報酬（萬元）$X$ 滿足 $E(X) = 3$ 且 $E(X^2) = 18$，則 $X$ 的標準差 $\\sigma(X)$ 為何？",
+      "mcqCorrect": "$3$ 萬元",
+      "mcqDistractors": [
+        "$9$ 萬元",
+        "$15$ 萬元",
+        "$\\sqrt{15}$ 萬元"
+      ],
+      "clozeTemplate": "計算隨機變數 $X$ 的變異數時，除了定義式 $E[(X-\\mu)^2]$ 外，最常用的速算公式為 $\\text{Var}(X) = E(X^2) -$ {{blank}}。",
+      "clozeAnswer": "$[E(X)]^2$",
+      "clozeOptions": [
+        "$[E(X)]^2$",
+        "$E(X)$",
+        "$2E(X)$",
+        "$\\sqrt{E(X)}$"
+      ],
+      "tfStatement": "若甲、乙兩檔基金的預期年報酬率皆為 $8\\%$，且甲基金的標準差為 $3\\%$、乙基金的標準差為 $12\\%$，則乙基金的報酬波動風險大於甲基金。",
+      "tfAnswer": true,
+      "tfReason": "正確！標準差用來衡量隨機變數相對於期望值的離散與波動程度，標準差越大代表報酬起伏越劇烈、風險越高。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U01-04",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "乙、隨機變數的期望值、變異數與標準差",
+    "curriculumCodes": [
+      "D-12乙-1"
+    ],
+    "category": "性質",
+    "name": "隨機變數線性變換對期望值、變異數與標準差的影響",
+    "enName": "Linear Transformation of Random Variables",
+    "symbol": "E(aX+b) = aE(X)+b, \\quad \\text{Var}(aX+b) = a^2\\text{Var}(X), \\quad \\sigma(aX+b) = |a|\\sigma(X)",
+    "statement": "設 $X$ 為隨機變數，$a, b$ 為任意實數，令線性變換後的新隨機變數為 $Y = aX + b$，則其期望值、變異數與標準差必滿足：$E(aX + b) = aE(X) + b$、$\\text{Var}(aX + b) = a^2\\text{Var}(X)$、$\\sigma(aX + b) = |a|\\sigma(X)$。",
+    "conditions": "平移常數 $b$ 完全不影響變異數與標準差；當伸縮倍率 $a < 0$ 時，標準差必須取絕對值 $|a|$ 以確保非負。",
+    "explanation": "把整體數據「一起加減固定常數 $b$」（例如人人加發固定底薪）只會平移平均值，不會改變分散程度；把數據「乘上 $a$ 倍」（例如換匯率或調高件數倍數）則會讓變異數放大 $a^2$ 倍、標準差放大 $|a|$ 倍。",
+    "example": "某商品進貨成本為隨機變數 $X$ 元，滿足 $E(X) = 200$、$\\sigma(X) = 15$。若每件固定售價 $500$ 元，售出 $2$ 件之總利潤為 $Y = 2(500 - X) = -2X + 1000$，則 $E(Y) = -2(200) + 1000 = 600$ 元，$\\text{Var}(Y) = (-2)^2 \\cdot 15^2 = 900$，$\\sigma(Y) = |-2| \\cdot 15 = 30$ 元。",
+    "pitfall": "段考與分科測驗最愛考負係數 $a < 0$（如 $Y = -3X + 50$）：許多同學順手寫成 $\\sigma(Y) = -3\\sigma(X)$ 而掉進負標準差陷阱，另外也常有人誤將常數 $b$ 加進標準差或變異數中！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知隨機變數 $X$ 的期望值 $E(X) = 10$、標準差 $\\sigma(X) = 4$。令 $Y = -3X + 50$，則 $E(Y)$ 與 $\\sigma(Y)$ 分別為何？",
+      "mcqCorrect": "$E(Y) = 20,\\; \\sigma(Y) = 12$",
+      "mcqDistractors": [
+        "$E(Y) = 20,\\; \\sigma(Y) = -12$",
+        "$E(Y) = 20,\\; \\sigma(Y) = 36$",
+        "$E(Y) = 80,\\; \\sigma(Y) = 62$"
+      ],
+      "clozeTemplate": "對任意實數 $a, b$ 與隨機變數 $X$，線性變換後的標準差公式為 $\\sigma(aX + b) =$ {{blank}} $\\cdot \\sigma(X)$。",
+      "clozeAnswer": "$|a|$",
+      "clozeOptions": [
+        "$|a|$",
+        "$a$",
+        "$a^2$",
+        "$|a| + b$"
+      ],
+      "tfStatement": "若 $Y = -2X + 5$ 且 $\\sigma(X) = 3$，則 $Y$ 的標準差為 $\\sigma(Y) = -2 \\times 3 = -6$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！標準差恆為非負實數，線性變換時係數必須取絕對值，正確答案為 $\\sigma(Y) = |-2| \\times 3 = 6$。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U01-05",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "乙、隨機變數的期望值、變異數與標準差",
+    "curriculumCodes": [
+      "D-12乙-1"
+    ],
+    "category": "性質",
+    "name": "隨機變數獨立性與和差的期望值、變異數",
+    "enName": "Independence, Sum & Difference of Random Variables",
+    "symbol": "E(X \\pm Y) = E(X) \\pm E(Y), \\quad \\text{Var}(X \\pm Y) = \\text{Var}(X) + \\text{Var}(Y) \\; (X, Y \\text{ 獨立})",
+    "statement": "若對所有可能取值 $x, y$ 皆滿足 $P(X = x, Y = y) = P(X = x)P(Y = y)$，則稱離散型隨機變數 $X$ 與 $Y$ 相互獨立。不論 $X, Y$ 是否獨立，期望值恆滿足 $E(X \\pm Y) = E(X) \\pm E(Y)$；當 $X, Y$ **相互獨立**時，變異數滿足 $\\text{Var}(X + Y) = \\text{Var}(X) + \\text{Var}(Y)$ 且 $\\text{Var}(X - Y) = \\text{Var}(X) + \\text{Var}(Y)$。",
+    "conditions": "期望值可加性**不需要**獨立條件；變異數可加性**必須**在 $X, Y$ 相互獨立下才成立。此外，兩個獨立隨機變數相減時，變異數依然是「相加」而非相減！",
+    "explanation": "為何兩個獨立變數相減 $X - Y$ 時變異數反而變大？因為 $X - Y = X + (-1)Y$，利用係數平方性質得 $\\text{Var}(X - Y) = \\text{Var}(X) + (-1)^2\\text{Var}(Y) = \\text{Var}(X) + \\text{Var}(Y)$——兩邊各自的不確定性會疊加，不會相消！",
+    "example": "兩家彼此獨立運作的門市單日營收（萬元）分別為 $X, Y$，已知 $E(X) = 12, \\sigma(X) = 3$；$E(Y) = 10, \\sigma(Y) = 4$。則兩店單日營收差 $X - Y$ 的期望值為 $E(X - Y) = 12 - 10 = 2$（萬元），變異數為 $\\text{Var}(X - Y) = 3^2 + 4^2 = 25$，標準差為 $\\sigma(X - Y) = \\sqrt{25} = 5$（萬元）。",
+    "pitfall": "三大必防地雷：(1) 把 $\\text{Var}(X - Y)$ 誤算成 $\\text{Var}(X) - \\text{Var}(Y)$；(2) 把標準差直接相加 $\\sigma(X + Y) = \\sigma(X) + \\sigma(Y)$（錯誤！應先算變異數相加再開根號）；(3) 混淆「$2X$（同一變數乘 $2$）」與「$X_1 + X_2$（兩個獨立同分布變數相加）」，前者變異數是 $4\\text{Var}(X)$，後者是 $2\\text{Var}(X)$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設 $X$ 與 $Y$ 為兩個相互獨立的隨機變數，且 $\\text{Var}(X) = 9$、$\\text{Var}(Y) = 16$，則 $\\text{Var}(X - Y)$ 與 $\\sigma(X - Y)$ 分別為何？",
+      "mcqCorrect": "$\\text{Var}(X - Y) = 25,\\; \\sigma(X - Y) = 5$",
+      "mcqDistractors": [
+        "$\\text{Var}(X - Y) = 7,\\; \\sigma(X - Y) = \\sqrt{7}$",
+        "$\\text{Var}(X - Y) = 25,\\; \\sigma(X - Y) = 7$",
+        "$\\text{Var}(X - Y) = -7,\\; \\sigma(X - Y) = 1$"
+      ],
+      "clozeTemplate": "當 $X$ 與 $Y$ 相互獨立時，不論求 $X + Y$ 或 $X - Y$ 的變異數，皆滿足 $\\text{Var}(X \\pm Y) =$ {{blank}}。",
+      "clozeAnswer": "$\\text{Var}(X) + \\text{Var}(Y)$",
+      "clozeOptions": [
+        "$\\text{Var}(X) + \\text{Var}(Y)$",
+        "$\\text{Var}(X) \\pm \\text{Var}(Y)$",
+        "$\\sigma(X) + \\sigma(Y)$",
+        "$\\text{Var}(X) \\cdot \\text{Var}(Y)$"
+      ],
+      "tfStatement": "即使隨機變數 $X$ 與 $Y$ 不相互獨立，期望值加法性質 $E(X + Y) = E(X) + E(Y)$ 依然恆成立。",
+      "tfAnswer": true,
+      "tfReason": "正確！期望值具有線性可加性，不須假設獨立即可拆分相加；需要獨立條件的是變異數的可加性 $\\text{Var}(X \\pm Y) = \\text{Var}(X) + \\text{Var}(Y)$。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U01-06",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "乙、隨機變數的期望值、變異數與標準差",
+    "curriculumCodes": [
+      "D-12乙-1"
+    ],
+    "category": "定義",
+    "name": "伯努力試驗與單次伯努力隨機變數",
+    "enName": "Bernoulli Trial & Bernoulli Random Variable",
+    "symbol": "E(X) = p, \\quad \\text{Var}(X) = p(1-p) \\le \\frac{1}{4}",
+    "statement": "若一項隨機試驗只有「成功」與「失敗」兩種互斥結果，且成功機率為 $p$（$0 \\le p \\le 1$）、失敗機率為 $1 - p$，則稱為伯努力試驗。定義單次伯努力隨機變數 $X$：成功時 $X = 1$、失敗時 $X = 0$，則其期望值 $E(X) = p$，變異數 $\\text{Var}(X) = p(1 - p)$，標準差 $\\sigma(X) = \\sqrt{p(1 - p)}$。",
+    "conditions": "由配方法 $p(1 - p) = -\\left(p - \\dfrac{1}{2}\\right)^2 + \\dfrac{1}{4}$ 可知，單次伯努力隨機變數的變異數在 $p = \\dfrac{1}{2}$ 時達到最大值 $\\dfrac{1}{4}$（最大標準差為 $\\dfrac{1}{2}$）。",
+    "explanation": "商管中處處是伯努力試驗：客戶是否下單、晶片是否合格、貸款是否違約。當成功機率 $p = 0.5$（一半一半最難預測）時，不確定性與變異數達最大 $0.25$；越接近 $0$ 或 $1$ 時結果越穩定，變異數越小。",
+    "example": "某電商廣告單次曝光的點擊機率為 $p = 0.2$，令點擊記為 $X = 1$、未點擊記為 $X = 0$。則 $E(X) = 0.2$，$\\text{Var}(X) = 0.2 \\times (1 - 0.2) = 0.16$，$\\sigma(X) = \\sqrt{0.16} = 0.4$。",
+    "pitfall": "若題目改成「成功得 $a$ 元、失敗得 $b$ 元」（而非 $1$ 與 $0$），不可直接套用 $p(1-p)$！正確做法是先寫成線性變換 $Y = (a - b)X + b$，可得 $\\text{Var}(Y) = (a - b)^2 p(1 - p)$、$\\sigma(Y) = |a - b|\\sqrt{p(1 - p)}$。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "若 $X$ 為成功機率 $p$ 的單次伯努力隨機變數（成功取值 $1$、失敗取值 $0$），則當 $p$ 為何值時 $\\text{Var}(X)$ 達到最大值？此最大值為何？",
+      "mcqCorrect": "$p = \\dfrac{1}{2}$ 時達最大值 $\\dfrac{1}{4}$",
+      "mcqDistractors": [
+        "$p = 1$ 時達最大值 $1$",
+        "$p = \\dfrac{1}{2}$ 時達最大值 $\\dfrac{1}{2}$",
+        "$p = 0$ 時達最大值 $0$"
+      ],
+      "clozeTemplate": "單次伯努力隨機變數 $X$ 的成功機率為 $p$，其期望值為 $p$，變異數為 {{blank}}。",
+      "clozeAnswer": "$p(1-p)$",
+      "clozeOptions": [
+        "$p(1-p)$",
+        "$\\sqrt{p(1-p)}$",
+        "$p^2$",
+        "$1-p$"
+      ],
+      "tfStatement": "對單次伯努力隨機變數 $X$（僅取值 $0$ 或 $1$）而言，必滿足 $X^2 = X$，因此 $E(X^2) = E(X) = p$。",
+      "tfAnswer": true,
+      "tfReason": "正確！因為 $0^2 = 0$ 且 $1^2 = 1$，所以 $X^2$ 與 $X$ 的取值完全相同，由此可立即導出 $\\text{Var}(X) = E(X^2) - [E(X)]^2 = p - p^2 = p(1 - p)$。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U01-07",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "乙、隨機變數的期望值、變異數與標準差",
+    "curriculumCodes": [
+      "D-12乙-1"
+    ],
+    "category": "性質",
+    "name": "重複獨立試驗與隨機變數標準化",
+    "enName": "Repeated Independent Trials & Standardization",
+    "symbol": "Z = \\frac{X - \\mu}{\\sigma} \\implies E(Z) = 0, \\; \\sigma(Z) = 1",
+    "statement": "若 $X_1, X_2, \\dots, X_n$ 為重複獨立且同分布（期望值皆為 $\\mu$、標準差皆為 $\\sigma$）的隨機變數，其總和 $S_n = X_1 + \\cdots + X_n$ 滿足 $E(S_n) = n\\mu$ 與 $\\text{Var}(S_n) = n\\sigma^2$。對任一標準差 $\\sigma > 0$ 的隨機變數 $X$，定義其標準化隨機變數為 $Z = \\dfrac{X - \\mu}{\\sigma}$，則必恆滿足 $E(Z) = 0$、$\\text{Var}(Z) = 1$ 且 $\\sigma(Z) = 1$。",
+    "conditions": "標準化要求原隨機變數的標準差 $\\sigma > 0$（即 $X$ 不可為固定常數）；$Z$ 值為無單位純數，表示該數值高出或低於期望值幾個標準差。",
+    "explanation": "標準化其實就是特殊的線性變換 $Z = \\dfrac{1}{\\sigma}X - \\dfrac{\\mu}{\\sigma}$：減去 $\\mu$ 把中心移到 $0$，再除以 $\\sigma$ 把離散尺度縮放成 $1$。當比較不同幣別、不同量級或不同部門的績效時，轉成 $Z$ 分數最公平！",
+    "example": "甲部門月獎金 $X$ 滿足 $\\mu_X = 50, \\sigma_X = 10$（千元），小陳領 $65$ 千元；乙部門月獎金 $Y$ 滿足 $\\mu_Y = 80, \\sigma_Y = 20$（千元），小美領 $105$ 千元。標準化後小陳 $z_X = \\dfrac{65 - 50}{10} = 1.5$，小美 $z_Y = \\dfrac{105 - 80}{20} = 1.25$，故小陳在自己部門內的相對表現較為突出。",
+    "pitfall": "計算 $n$ 次獨立同分布隨機變數之「算術平均」$\\bar{X} = \\dfrac{X_1 + \\cdots + X_n}{n}$ 時，期望值仍為 $\\mu$，但標準差會縮小為 $\\dfrac{\\sigma}{\\sqrt{n}}$（不是 $\\dfrac{\\sigma}{n}$），因為總和的變異數是 $n\\sigma^2$ 而非 $n^2\\sigma^2$！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "設隨機變數 $X$ 的期望值為 $\\mu$、標準差為 $\\sigma > 0$。若將 $X$ 標準化為 $Z = \\dfrac{X - \\mu}{\\sigma}$，則關於 $Z$ 的期望值與標準差何者正確？",
+      "mcqCorrect": "$E(Z) = 0$ 且 $\\sigma(Z) = 1$",
+      "mcqDistractors": [
+        "$E(Z) = 1$ 且 $\\sigma(Z) = 0$",
+        "$E(Z) = \\mu$ 且 $\\sigma(Z) = 1$",
+        "$E(Z) = 0$ 且 $\\sigma(Z) = \\sigma$"
+      ],
+      "clozeTemplate": "將期望值為 $\\mu$、標準差為 $\\sigma > 0$ 的隨機變數 $X$ 標準化為 $Z =$ {{blank}} 後，必滿足 $E(Z) = 0$ 且 $\\sigma(Z) = 1$。",
+      "clozeAnswer": "$\\dfrac{X - \\mu}{\\sigma}$",
+      "clozeOptions": [
+        "$\\dfrac{X - \\mu}{\\sigma}$",
+        "$\\dfrac{X - \\sigma}{\\mu}$",
+        "$\\dfrac{X + \\mu}{\\sigma}$",
+        "$\\dfrac{X - \\mu}{\\sigma^2}$"
+      ],
+      "tfStatement": "任何離散型隨機變數 $X$ 都可以利用公式 $Z = \\dfrac{X - \\mu}{\\sigma}$ 進行標準化，包含取值永遠相同的常數隨機變數 $X = c$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！常數隨機變數的標準差 $\\sigma = 0$，不能放在分母作除法，因此唯有 $\\sigma > 0$ 的隨機變數才能進行標準化。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U02-01",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "二項分布",
+    "section": "甲、二項分布",
+    "curriculumCodes": [
+      "D-12乙-2",
+      "D-12乙-1"
+    ],
+    "category": "公式",
+    "name": "二項分布 $B(n,p)$ 的四大條件與機率公式",
+    "enName": "Binomial Distribution Conditions & Probability Formula",
+    "symbol": "P(X = k) = C_k^n p^k (1-p)^{n-k}, \\quad k = 0, 1, \\dots, n",
+    "statement": "若一隨機試驗同時符合四大條件：(1) 試驗總次數固定為 $n$ 次；(2) 每次試驗只有「成功」與「失敗」兩種互斥結果；(3) 每次試驗的成功機率皆固定為 $p$（$0 < p < 1$）；(4) 各次試驗彼此相互獨立，則 $n$ 次試驗中成功總次數 $X$ 服從二項分布，記為 $X \\sim B(n, p)$，其恰好成功 $k$ 次的機率為 $P(X = k) = C_k^n p^k (1 - p)^{n-k}$（$k = 0, 1, \\dots, n$）。",
+    "conditions": "四大條件缺一不可；由二項式定理 $\\sum_{k=0}^{n} C_k^n p^k (1-p)^{n-k} = [p + (1-p)]^n = 1^n = 1$，保證所有可能次數的機率總和恰好為 $1$。",
+    "explanation": "為何公式前面一定要乘上 $C_k^n$？因為 $p^k(1-p)^{n-k}$ 只算出「某一種特定順序」下成功 $k$ 次、失敗 $n-k$ 次的機率，而從 $n$ 次試驗中挑出哪 $k$ 次成功共有 $C_k^n$ 種等機率排列方式！",
+    "example": "某工廠晶片良率穩定維持 $p = 0.8$，獨立隨機抽檢 $n = 4$ 顆，令良品數為 $X \\sim B(4, 0.8)$。則恰好抽到 $3$ 顆良品的機率為 $P(X = 3) = C_3^4 (0.8)^3 (0.2)^1 = 4 \\times 0.512 \\times 0.2 = 0.4096$（即 $\\dfrac{256}{625}$）。",
+    "pitfall": "商管品管題最常漏乘組合數 $C_k^n$，或把「至少成功 $1$ 次」傻傻逐項相加而算錯——其實利用餘事件 $P(X \\ge 1) = 1 - P(X = 0) = 1 - (1 - p)^n$ 既快又零失誤！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "某電商推播通知的獨立點擊率固定為 $\\dfrac{1}{3}$，若同時對 $5$ 位獨立用戶發送推播，則恰好有 $2$ 位用戶點擊的機率為何？",
+      "mcqCorrect": "$\\dfrac{80}{243}$",
+      "mcqDistractors": [
+        "$\\dfrac{8}{243}$",
+        "$\\dfrac{40}{243}$",
+        "$\\dfrac{160}{243}$"
+      ],
+      "clozeTemplate": "若隨機變數 $X \\sim B(n, p)$，則在 $n$ 次獨立試驗中恰好成功 $k$ 次的機率公式為 $P(X = k) =$ {{blank}} $p^k (1-p)^{n-k}$。",
+      "clozeAnswer": "$C_k^n$",
+      "clozeOptions": [
+        "$C_k^n$",
+        "$P_k^n$",
+        "$k!$",
+        "$n$"
+      ],
+      "tfStatement": "已知某廠牌產品良率固定為 $0.9$，獨立檢驗 $5$ 件恰好出現 $4$ 件良品的機率為 $(0.9)^4(0.1)^1$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！遺漏了組合數 $C_4^5 = 5$，因為那 $1$ 件不良品可能發生在第 $1$ 至第 $5$ 次檢驗中的任何一次，正確機率為 $C_4^5(0.9)^4(0.1)^1$。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U02-02",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "二項分布",
+    "section": "乙、二項分布的性質",
+    "curriculumCodes": [
+      "D-12乙-2"
+    ],
+    "category": "公式",
+    "name": "二項分布的期望值、變異數與標準差",
+    "enName": "Mean, Variance & Standard Deviation of Binomial Distribution",
+    "symbol": "E(X) = np, \\quad \\text{Var}(X) = np(1-p), \\quad \\sigma(X) = \\sqrt{np(1-p)}",
+    "statement": "若離散型隨機變數 $X$ 服從二項分布 $B(n, p)$，則其期望值為 $E(X) = np$，變異數為 $\\text{Var}(X) = np(1 - p)$，標準差為 $\\sigma(X) = \\sqrt{np(1 - p)}$。",
+    "conditions": "此公式可將 $X$ 拆解為 $n$ 個彼此獨立、成功機率皆為 $p$ 的單次伯努力隨機變數之和 $X = X_1 + X_2 + \\cdots + X_n$ 直接推得，無須展開繁複的級數和！",
+    "explanation": "因每單次試驗有 $E(X_i) = p$ 與 $\\text{Var}(X_i) = p(1 - p)$，且各次獨立，故 $n$ 次加總立刻得 $E(X) = np$ 與 $\\text{Var}(X) = np(1 - p)$。題目若給出 $E(X)$ 與 $\\text{Var}(X)$，只要兩式相除 $\\dfrac{\\text{Var}(X)}{E(X)} = 1 - p$ 就能秒解參數 $p$ 與 $n$！",
+    "example": "某行銷公司發送 $n = 400$ 封獨立促銷信，每封成交機率為 $p = 0.2$，令總成交筆數為 $X \\sim B(400, 0.2)$。則預期成交數 $E(X) = 400 \\times 0.2 = 80$ 筆，變異數 $\\text{Var}(X) = 400 \\times 0.2 \\times 0.8 = 64$，標準差 $\\sigma(X) = \\sqrt{64} = 8$ 筆。",
+    "pitfall": "若題目詢問「成功比率（樣本比例）」$\\hat{p} = \\dfrac{X}{n}$ 的標準差，切記套用線性變換得 $\\sigma\\left(\\dfrac{X}{n}\\right) = \\dfrac{\\sqrt{np(1-p)}}{n} = \\sqrt{\\dfrac{p(1-p)}{n}}$，而非 $\\sqrt{np(1-p)}$；另外也常考給定 $E(X)$ 與 $\\text{Var}(X)$ 後誤把 $\\dfrac{\\text{Var}(X)}{E(X)}$ 當作 $p$（其實是 $1 - p$）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知隨機變數 $X \\sim B(n, p)$ 滿足期望值 $E(X) = 18$ 且變異數 $\\text{Var}(X) = 14.4$，則試驗次數 $n$ 與成功機率 $p$ 分別為何？",
+      "mcqCorrect": "$n = 90,\\; p = 0.2$",
+      "mcqDistractors": [
+        "$n = 90,\\; p = 0.8$",
+        "$n = 22.5,\\; p = 0.8$",
+        "$n = 100,\\; p = 0.18$"
+      ],
+      "clozeTemplate": "若 $X \\sim B(n, p)$，則其變異數與期望值的比值 $\\dfrac{\\text{Var}(X)}{E(X)}$ 必等於 {{blank}}。",
+      "clozeAnswer": "$1 - p$",
+      "clozeOptions": [
+        "$1 - p$",
+        "$p$",
+        "$n(1 - p)$",
+        "$\\sqrt{1 - p}$"
+      ],
+      "tfStatement": "若隨機變數 $X \\sim B(n, p)$ 且 $0 < p < 1$，則其變異數 $\\text{Var}(X)$ 必定嚴格小於期望值 $E(X)$。",
+      "tfAnswer": true,
+      "tfReason": "正確！因為 $\\text{Var}(X) = np(1 - p) = E(X)(1 - p)$，且 $0 < 1 - p < 1$、$E(X) > 0$，故必有 $\\text{Var}(X) < E(X)$。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U02-03",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "二項分布",
+    "section": "乙、二項分布的性質",
+    "curriculumCodes": [
+      "D-12乙-2"
+    ],
+    "category": "性質",
+    "name": "二項分布的機率眾數（最可能成功次數）與對稱性",
+    "enName": "Mode (Most Probable Value) & Symmetry of Binomial Distribution",
+    "symbol": "(n+1)p - 1 \\le k \\le (n+1)p",
+    "statement": "對二項分布 $X \\sim B(n, p)$，透過相鄰項機率比值 $\\dfrac{P(X = k)}{P(X = k - 1)} = \\dfrac{(n - k + 1)p}{k(1 - p)} \\ge 1$ 可得：當 $k \\le (n+1)p$ 時機率遞增，超過後遞減，因此機率最大的成功次數（機率眾數）$k$ 必落於區間 $(n+1)p - 1 \\le k \\le (n+1)p$。此外，當 $p = 0.5$ 時，分布圖形對所有 $k$ 滿足 $P(X = k) = P(X = n - k)$ 而左右完全對稱。",
+    "conditions": "分兩種情況判讀：(1) 若 $(n+1)p$ **非整數**，則其高斯整數部分 $\\lfloor (n+1)p \\rfloor$ 為唯一的最可能成功次數；(2) 若 $(n+1)p$ **恰為整數** $m$，則 $k = m - 1$ 與 $k = m$ 兩個相鄰次數並列最大機率（雙峰）。",
+    "explanation": "直覺上常以為「期望值 $np$ 四捨五入」就是最可能次數，但真正嚴謹的判別基準是 $(n+1)p$！另外，當 $p < 0.5$ 時圖形向右偏斜（右尾較長），當 $p > 0.5$ 時向左偏斜，唯有 $p = 0.5$ 時完美對稱。",
+    "example": "設 $X \\sim B(11, 0.4)$，計算 $(n+1)p = 12 \\times 0.4 = 4.8$（非整數），區間 $3.8 \\le k \\le 4.8$ 中唯一整數為 $k = 4$，故成功 $4$ 次的機率最大。若改為 $Y \\sim B(11, 0.25)$，因 $(n+1)p = 12 \\times 0.25 = 3$ 為整數，區間 $2 \\le k \\le 3$ 包含 $k = 2$ 與 $k = 3$，兩者機率完全相等且同為最大。",
+    "pitfall": "兩大必考陷阱：(1) 把公式記成 $np$ 而漏掉 $+1$（算錯邊界）；(2) 當 $(n+1)p$ 剛好是整數時，忘記會出現「兩個並列最大機率」的整數 $m - 1$ 與 $m$，只答了一個而失分！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知某業務員每次獨立拜訪客戶的成交機率皆為 $0.25$，若本週預計拜訪 $15$ 位客戶，令成交人數為 $X \\sim B(15, 0.25)$，則最可能出現的成交人數（機率最大之 $k$ 值）為何？",
+      "mcqCorrect": "$3$ 人與 $4$ 人並列最大機率",
+      "mcqDistractors": [
+        "僅 $4$ 人",
+        "僅 $3$ 人",
+        "$4$ 人與 $5$ 人並列最大機率"
+      ],
+      "clozeTemplate": "對於二項分布 $B(n, p)$，利用相鄰項比值可得機率最大的成功次數 $k$ 必滿足 $(n+1)p - 1 \\le k \\le$ {{blank}}。",
+      "clozeAnswer": "$(n+1)p$",
+      "clozeOptions": [
+        "$(n+1)p$",
+        "$np$",
+        "$np(1-p)$",
+        "$(n-1)p$"
+      ],
+      "tfStatement": "對於二項分布 $B(n, 0.5)$，其機率分布圖形必左右完全對稱，亦即對所有 $k = 0, 1, \\dots, n$ 皆有 $P(X = k) = P(X = n - k)$。",
+      "tfAnswer": true,
+      "tfReason": "正確！當 $p = 1 - p = 0.5$ 時，$P(X = k) = C_k^n (0.5)^n = C_{n-k}^n (0.5)^n = P(X = n - k)$，分布左右對稱。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U02-04",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "二項分布",
+    "section": "乙、二項分布的性質",
+    "curriculumCodes": [
+      "D-12乙-2"
+    ],
+    "category": "性質",
+    "name": "二項分布與「取後不放回」抽樣的適用界線",
+    "enName": "Binomial Model vs. Sampling Without Replacement",
+    "symbol": "N \\gg n \\implies \\text{取後不放回抽樣} \\approx B(n, p)",
+    "statement": "從總數為 $N$ 的有限母體（含成功比例 $p$）中抽取 $n$ 個樣本：(1) 若採「取後放回」抽樣，各次抽樣彼此獨立且成功機率固定為 $p$，完全服從二項分布 $B(n, p)$；(2) 若採「取後不放回」抽樣，各次成功機率會隨先前結果改變而不獨立，精確機率須以古典組合計算，但當母體總數遠大於樣本數（$N \\gg n$，實務常以 $N \\ge 20n$ 或抽樣比小於 $5\\%$ 參考）時，可近似以二項分布 $B(n, p)$ 估算。",
+    "conditions": "當母體總數 $N$ 很小（例如一盒僅 $10$ 至 $20$ 件貨品）且採「取後不放回」時，絕對不可套用二項分布！",
+    "explanation": "想像從全台 $1000$ 萬名消費者中不放回抽訪 $50$ 人，抽掉第 $1$ 人對剩下 $9999999$ 人的比例影響微乎其微，因此近似獨立；但若從只有 $10$ 顆球的袋子裡不放回抽 $3$ 顆，每抽一顆都會劇烈改變袋中紅球比例，當然不能用二項分布！",
+    "example": "(1) 倉庫僅有 $10$ 箱貨品含 $3$ 箱瑕疵品，不放回抽檢 $2$ 箱皆為瑕疵的精確機率為 $\\dfrac{C_2^3}{C_2^{10}} = \\dfrac{3}{45} = \\dfrac{1}{15} \\approx 0.0667$，與二項分布 $(0.3)^2 = 0.09$ 落差甚大，不可套用。(2) 若從 $10000$ 顆量產晶片（不良率 $3\\%$）不放回抽檢 $5$ 顆，因 $N \\gg n$，各次不良率極接近 $0.03$，可用 $B(5, 0.03)$ 近似計算。",
+    "pitfall": "品管抽驗題常故意省略「放回」二字而寫「從 $12$ 件樣品中任取 $4$ 件」，學生一看有「不良率」就直接亂套 $C_k^4 p^k (1-p)^{4-k}$，這是高三模擬考極高頻失分陷阱！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "下列哪一種品管或市場調查情境，最**不適合**直接以二項分布 $B(n, p)$ 計算或近似計算機率？",
+      "mcqCorrect": "從僅有 $12$ 件產品的紙箱中（已知含 $4$ 件瑕疵品），一次取出 $5$ 件不放回，求瑕疵品件數的機率分布",
+      "mcqDistractors": [
+        "從 $100000$ 顆量產電池（已知良率 $98\\%$）中不放回隨機抽檢 $20$ 顆，求良品數的近似分布",
+        "從 $12$ 件產品的紙箱中，每次隨機抽檢 $1$ 件後立即放回，重複 $5$ 次，求抽到瑕疵品次數的分布",
+        "從全國 $500$ 萬名網購用戶（某服務使用率 $25\\%$）中隨機不放回訪談 $30$ 人，求使用人數的近似分布"
+      ],
+      "clozeTemplate": "進行「取後不放回」抽樣時，各次試驗並不獨立；僅當母體總數 $N$ {{blank}} 樣本數 $n$ 時，才可近似套用二項分布 $B(n, p)$。",
+      "clozeAnswer": "遠大於",
+      "clozeOptions": [
+        "遠大於",
+        "等於",
+        "略大於",
+        "小於"
+      ],
+      "tfStatement": "從裝有 $4$ 顆紅球與 $6$ 顆白球的箱子中，不放回連續取出 $3$ 球，紅球個數 $X$ 服從二項分布 $B(3, 0.4)$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！母體總數僅 $10$ 顆且採「取後不放回」，各次抽中紅球的機率會因前次結果改變而不獨立，故不服從二項分布。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U02-05",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "二項分布",
+    "section": "丙、合理性的檢定",
+    "curriculumCodes": [
+      "D-12乙-2"
+    ],
+    "category": "定義",
+    "name": "事件發生機率的合理性檢定與顯著水準 $\\alpha$",
+    "enName": "Hypothesis Testing of Probability & Significance Level",
+    "symbol": "p\\text{-value} < \\alpha \\implies \\text{判定原宣稱不合理（拒絕）}",
+    "statement": "針對某項宣稱的成功機率 $p_0$，進行 $n$ 次獨立抽樣試驗並觀測到結果後，先**暫時假設原宣稱 $p = p_0$ 為真**，計算在此假設下「出現本次觀測結果及更極端結果」的總機率（稱為 $p$ 值）。若此總機率小於事先訂定的極小門檻——顯著水準 $\\alpha$（常見為 $0.05$ 或 $0.01$），代表若原宣稱為真則觀測現象太罕見，因而判定原宣稱不合理並予以拒絕。",
+    "conditions": "顯著水準 $\\alpha$ 必須在檢定前依風險承受度事先訂定；所有機率計算皆是在「假設原宣稱 $p = p_0$ 成立」的條件下進行。",
+    "explanation": "合理性檢定的邏輯就像「反證法的機率版」：先相信廠商講的話是真的，結果算出來我們看到的抽樣慘況竟然只有不到 $5\\%$（甚至不到 $1\\%$）的機率會發生，與其相信自己運氣這麼背，不如合理懷疑廠商宣稱有問題！",
+    "example": "某設備商宣稱其自動咖啡機故障率不超過 $p_0 = 0.1$，今獨立隨機抽檢 $3$ 台竟然全數故障。在 $p_0 = 0.1$ 假設下，$3$ 台全故障的機率為 $(0.1)^3 = 0.001$。若顯著水準訂為 $\\alpha = 0.05$，因 $0.001 < 0.05$，屬於極罕見事件，故判定廠商的宣稱不合理。",
+    "pitfall": "最常見的觀念誤解：以為顯著水準 $\\alpha = 0.05$ 代表「原宣稱有 $5\\%$ 的機率是真的」！其實 $\\alpha$ 是「當原宣稱明明為真時，因抽樣巧合而不慎誤判它不合理」的最大容許誤判風險。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在機率合理性檢定中，若事先設定顯著水準 $\\alpha = 0.05$，並在假設原宣稱機率 $p_0$ 為真下算得「觀測結果及更極端結果」的總機率為 $0.018$，則應做出何種統計判斷？",
+      "mcqCorrect": "因為 $0.018 < 0.05$，結果在原宣稱下過於罕見，故判定原宣稱不合理（拒絕原假設）",
+      "mcqDistractors": [
+        "因為 $0.018 < 0.05$，誤差極小，故接受原宣稱",
+        "因為 $0.018 > 0.01$，故無論顯著水準為何都不可拒絕原宣稱",
+        "表示原宣稱有 $1.8\\%$ 的機率為真，故無法做出統計判斷"
+      ],
+      "clozeTemplate": "在假設原宣稱機率 $p_0$ 為真的前提下，若觀測結果及更極端結果的總機率 {{blank}} 顯著水準 $\\alpha$，則判定原宣稱不合理而拒絕。",
+      "clozeAnswer": "小於",
+      "clozeOptions": [
+        "小於",
+        "大於",
+        "等於",
+        "大於或等於"
+      ],
+      "tfStatement": "顯著水準 $\\alpha = 0.05$ 代表：若檢定結果拒絕原宣稱，表示原宣稱還有 $5\\%$ 的機率是對的。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$\\alpha = 0.05$ 是「原宣稱為真卻因隨機波動而被錯誤拒絕」的最大容許誤判機率，並非「原宣稱為真的機率」。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U02-06",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "二項分布",
+    "section": "丙、合理性的檢定",
+    "curriculumCodes": [
+      "D-12乙-2"
+    ],
+    "category": "方法",
+    "name": "二項分布的單尾檢定",
+    "enName": "One-Tailed Test for Binomial Distribution",
+    "symbol": "P(X \\le k) < \\alpha \\quad \\text{或} \\quad P(X \\ge k) < \\alpha",
+    "statement": "當檢驗目標具有明確的單一質疑方向（例如質疑廠商「宣稱良率偏高、實際過低」或「實際不良率超過宣稱上限」）時，稱為單尾檢定。在 $X \\sim B(n, p_0)$ 下，若觀測到成功次數為 $k$，必須計算「$k$ 與更偏離原宣稱方向」的**累積尾端機率**：左尾質疑計算 $P(X \\le k)$，右尾質疑計算 $P(X \\ge k)$，再與顯著水準 $\\alpha$ 比較。",
+    "conditions": "單尾檢定絕不可只算單點機率 $P(X = k)$！必須把「比 $k$ 更極端」的所有事件機率一併加總，才代表「至少這麼不利於原宣稱」的發生機率。",
+    "explanation": "為什麼要連更極端的次數一起加？舉例來說，當樣本數 $n = 100$ 時，連最正常的單點機率 $P(X = 50)$ 都只有約 $0.08$，若只看單點機率幾乎每個結果都很小而誤拒！只有計算整個尾端累積機率 $P(X \\le k)$ 或 $P(X \\ge k)$，才能真正衡量觀測結果有多極端。",
+    "example": "某飲料商宣稱瓶蓋中獎率達 $p_0 = 0.5$，消保團體質疑「實際中獎率低於 $0.5$」，獨立抽買 $6$ 瓶僅中 $1$ 瓶，以 $\\alpha = 0.05$ 進行左尾檢定。假設 $X \\sim B(6, 0.5)$，算得累積左尾機率 $P(X \\le 1) = P(X=0) + P(X=1) = \\dfrac{1}{64} + \\dfrac{6}{64} = \\dfrac{7}{64} \\approx 0.1094$。因 $0.1094 \\ge 0.05$，證據尚不足以推翻廠商宣稱。",
+    "pitfall": "兩大高頻扣分點：(1) 只算單點 $P(X = k)$ 忘記累加尾端（如只算 $P(X = 1)$ 漏掉 $P(X = 0)$）；(2) 方向看反，例如質疑良率過低卻算成 $P(X \\ge k)$，或忘記包含等號而算成 $P(X < k)$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "某工廠宣稱其產品良率為 $p_0 = 0.8$，買家質疑其實際良率低於 $0.8$，隨機獨立抽檢 $5$ 件發現有 $2$ 件良品。在 $X \\sim B(5, 0.8)$ 下進行單尾檢定時，應計算哪一個機率與顯著水準 $\\alpha$ 比較？",
+      "mcqCorrect": "$P(X \\le 2) = P(X=0) + P(X=1) + P(X=2)$",
+      "mcqDistractors": [
+        "$P(X = 2)$",
+        "$P(X \\ge 2) = P(X=2) + P(X=3) + P(X=4) + P(X=5)$",
+        "$P(X < 2) = P(X=0) + P(X=1)$"
+      ],
+      "clozeTemplate": "若質疑廠商宣稱的良率 $p_0$ 過高（實際良率偏低），抽檢後觀測到 $k$ 件良品，則單尾檢定須計算累積尾端機率 {{blank}} 再與顯著水準 $\\alpha$ 比較。",
+      "clozeAnswer": "$P(X \\le k)$",
+      "clozeOptions": [
+        "$P(X \\le k)$",
+        "$P(X = k)$",
+        "$P(X \\ge k)$",
+        "$1 - P(X = k)$"
+      ],
+      "tfStatement": "質疑某廠商宣稱良率偏高而獨立抽檢 $10$ 件得 $5$ 件良品時，只需計算單點機率 $P(X = 5)$ 是否小於顯著水準 $\\alpha$ 即可完成檢定。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！單尾檢定必須計算觀測值及更極端方向的累積尾端機率 $P(X \\le 5)$，絕不能只算單點 $P(X = 5)$。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U02-07",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "二項分布",
+    "section": "丙、合理性的檢定",
+    "curriculumCodes": [
+      "D-12乙-2"
+    ],
+    "category": "方法",
+    "name": "二項分布的雙尾檢定與統計結論判讀",
+    "enName": "Two-Tailed Test & Interpretation of Statistical Conclusion",
+    "symbol": "P(|X - np_0| \\ge |k - np_0|) < \\alpha",
+    "statement": "當檢驗目標未預設偏差方向，僅關心實際機率是否「不等於 $p_0$」（例如檢驗硬幣是否公正 $p_0 = 0.5$、產線良率是否偏離標準值）時，須採用雙尾檢定：在 $X \\sim B(n, p_0)$ 下，加總「偏離期望值 $np_0$ 的距離大於或等於觀測偏差 $|k - np_0|$」之**左右兩側極端尾端機率**，再與顯著水準 $\\alpha$ 比較。若結果大於或等於 $\\alpha$，結論應為「證據不足，不拒絕原假設」。",
+    "conditions": "雙尾檢定之尾端包含左右兩側（例如當 $p_0 = 0.5$ 對稱時，雙尾機率為單尾的 $2$ 倍）。務必嚴格區分「不拒絕原假設」與「證明原假設為真」。",
+    "explanation": "統計檢定就像法庭上的「無罪推定」：檢察官（抽樣證據）若提不出足以壓低 $p$ 值小於 $\\alpha$ 的鐵證，法官只能判決「證據不足，不予推翻原宣稱」，這絕不代表法官「證明了原宣稱 $100\\%$ 為真」！",
+    "example": "欲檢驗一枚硬幣是否公正（$p_0 = 0.5$，未預設偏正或偏反），獨立投擲 $8$ 次出現 $7$ 次正面，於 $\\alpha = 0.05$ 下執行雙尾檢定。因期望值 $np_0 = 4$，觀測偏差 $|7 - 4| = 3$，雙尾極端區域為 $X \\ge 7$ 與 $X \\le 1$，總機率為 $\\dfrac{C_0^8 + C_1^8 + C_7^8 + C_8^8}{2^8} = \\dfrac{1 + 8 + 8 + 1}{256} = \\dfrac{18}{256} \\approx 0.0703$。因 $0.0703 \\ge 0.05$，證據不足，不拒絕硬幣公正的假設。",
+    "pitfall": "雙重陷阱：(1) 題目問「硬幣是否公正」屬雙尾檢定，若誤只算右尾 $P(X \\ge 7) = \\dfrac{9}{256} \\approx 0.0352 < 0.05$，會直接做出完全相反的錯誤結論！(2) 選項中常出現「檢定不拒絕故證明該硬幣完全公正」的誘答，絕對不能選！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "欲檢驗某枚硬幣是否公正（$p_0 = 0.5$，無預設偏差方向），獨立投擲 $8$ 次出現 $7$ 次正面，於顯著水準 $\\alpha = 0.05$ 下執行雙尾檢定，下列機率與結論何者正確？",
+      "mcqCorrect": "雙尾極端機率為 $\\dfrac{18}{256} \\approx 0.0703 \\ge 0.05$，證據不足，不拒絕硬幣公正的假設",
+      "mcqDistractors": [
+        "只算右尾機率 $\\dfrac{9}{256} \\approx 0.0352 < 0.05$，故判定硬幣不公正",
+        "雙尾極端機率為 $\\dfrac{18}{256} \\ge 0.05$，故已證明此硬幣百分之百公正",
+        "只算單點機率 $P(X=7) = \\dfrac{8}{256} = 0.03125 < 0.05$，故拒絕硬幣公正的假設"
+      ],
+      "clozeTemplate": "檢驗硬幣是否公正（$p_0 = 0.5$，不預設偏向哪一面）屬於雙尾檢定，觀測到 $k$ 次正面時須將「偏離 $np_0$ 至少 $|k - np_0|$」之 {{blank}} 極端尾端機率加總。",
+      "clozeAnswer": "左右兩側",
+      "clozeOptions": [
+        "左右兩側",
+        "僅右側",
+        "僅左側",
+        "中間區域"
+      ],
+      "tfStatement": "若機率合理性檢定的結果為「不拒絕原宣稱」，其正確意涵是「現有抽樣證據不足以推翻原宣稱」，而非「已證明原宣稱完全正確」。",
+      "tfAnswer": true,
+      "tfReason": "正確！統計檢定僅能依證據強弱決定是否推翻原宣稱，不拒絕原假設只代表證據尚不足夠，並不能證明原宣稱百分之百為真。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U03-01",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與複數平面",
+    "section": "甲、複數",
+    "curriculumCodes": [
+      "N-12乙-1"
+    ],
+    "category": "定義",
+    "name": "虛數單位 $i$、複數標準式、實部虛部與不可比大小",
+    "enName": "Imaginary Unit, Standard Form & Comparison of Complex Numbers",
+    "symbol": "z = a + bi \\; (a, b \\in \\mathbb{R}), \\quad i^2 = -1",
+    "statement": "定義虛數單位 $i$ 滿足 $i^2 = -1$（亦即 $i = \\sqrt{-1}$）。形如 $z = a + bi$（其中 $a, b$ 皆為實數）的數稱為複數，其中 $a$ 稱為實部、$b$ 稱為虛部（**虛部為實數 $b$，不含 $i$**）。當 $b = 0$ 時 $z$ 為實數；當 $b \\neq 0$ 時 $z$ 為虛數；當 $a = 0$ 且 $b \\neq 0$ 時稱為純虛數。兩複數相等若且唯若實部與虛部分別相等；只要涉及非實數（虛部不為 $0$），複數之間**不可比較大小**。",
+    "conditions": "套用「$a + bi = c + di \\iff a = c$ 且 $b = d$」前，**務必確認 $a, b, c, d$ 皆為實數**！若 $a, b$ 本身也可能是複數，該結論就不成立。",
+    "explanation": "為何虛數不能比大小？假設 $i > 0$，兩邊同乘正數 $i$ 得 $-1 > 0$（矛盾）；假設 $i < 0$，兩邊同乘負數 $i$ 不等號變向得 $-1 > 0$（一樣矛盾）！因此複數系只保留等號關係，沒有大於或小於的序關係。",
+    "example": "設實數 $x, y$ 滿足 $(2x - 1) + (x + y)i = 5 - 2i$。因 $x, y \\in \\mathbb{R}$，由實部與虛部分別相等得 $2x - 1 = 5 \\implies x = 3$，以及 $3 + y = -2 \\implies y = -5$。又複數 $5 - 2i$ 的實部為 $5$、虛部為 $-2$（不是 $-2i$）。",
+    "pitfall": "三大經典誘答：(1) 把 $3 - 5i$ 的虛部錯答成 $-5i$（多寫了 $i$）；(2) 誤以為 $5 + 2i > 4 + 2i$（錯！只要含虛數就不可比大小）；(3) 看到 $a + bi = 0$ 未檢查 $a, b \\in \\mathbb{R}$ 就直接推 $a = b = 0$（若允許 $a = i, b = -1$，也有 $a + bi = 0$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於複數 $z = 4 - 7i$ 與複數基本概念的敘述，下列何者正確？",
+      "mcqCorrect": "$z$ 的實部為 $4$，虛部為 $-7$",
+      "mcqDistractors": [
+        "$z$ 的實部為 $4$，虛部為 $-7i$",
+        "因為 $5 > 4$，所以 $5 + 2i > 4 - 7i$",
+        "若實數 $a, b$ 滿足 $a + bi = 0$，只需滿足 $a + b = 0$ 即可"
+      ],
+      "clozeTemplate": "複數標準式 $z = a + bi$（$a, b \\in \\mathbb{R}$）的實部為 $a$，虛部為 {{blank}}；當 $b \\neq 0$ 時，$z$ 與其他複數之間無法比較大小。",
+      "clozeAnswer": "$b$",
+      "clozeOptions": [
+        "$b$",
+        "$bi$",
+        "$i$",
+        "$|b|$"
+      ],
+      "tfStatement": "複數 $z = 3 - 5i$ 的虛部是 $-5i$，且因為實部 $3 > 2$，所以 $3 + i > 2 + i$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！第一，$3 - 5i$ 的虛部是實數 $-5$（不含 $i$）；第二，只要虛部不為 $0$ 的複數就無法比較大小。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U03-02",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與複數平面",
+    "section": "甲、複數",
+    "curriculumCodes": [
+      "N-12乙-1"
+    ],
+    "category": "公式",
+    "name": "$i$ 的正整數次方四週期循環與負數開方陷阱",
+    "enName": "Powers of i & Square Roots of Negative Numbers",
+    "symbol": "i^{4k+r} = i^r, \\quad \\sqrt{-a}\\sqrt{-b} = -\\sqrt{ab} \\; (a, b > 0)",
+    "statement": "虛數單位 $i$ 的整數次方以 $4$ 為週期循環：$i^1 = i, i^2 = -1, i^3 = -i, i^4 = 1$，故對任意整數 $n$ 有 $i^{n} + i^{n+1} + i^{n+2} + i^{n+3} = 0$（任意連續四次方之和皆為 $0$）。對於負數的平方根，當 $a > 0$ 時定義 $\\sqrt{-a} = \\sqrt{a}\\,i$；計算負數根式乘除前**必須先提出 $i$**，特別地，當 $a > 0, b > 0$ 時必有 $\\sqrt{-a}\\sqrt{-b} = (\\sqrt{a}\\,i)(\\sqrt{b}\\,i) = -\\sqrt{ab}$。",
+    "conditions": "實數根式法則 $\\sqrt{x}\\sqrt{y} = \\sqrt{xy}$ 僅在 $x, y$ **不同時為負**時成立；若 $x < 0$ 且 $y < 0$，相乘結果必多出一個負號！",
+    "explanation": "處理負數開方只有一條鐵律：「看到根號裡有負號，第一秒就先把負號拉出來變成 $i$！」先變形再做乘除，就絕對不會踩到 $\\sqrt{-4}\\sqrt{-9} = \\sqrt{36} = 6$ 的死亡陷阱。",
+    "example": "(1) 計算 $i + i^2 + i^3 + \\cdots + i^{2026}$：每連續 $4$ 項和為 $0$，而 $2026 = 4 \\times 506 + 2$，故僅留 $i^1 + i^2 = -1 + i$。(2) 計算 $\\sqrt{-4}\\sqrt{-9} + \\dfrac{\\sqrt{-16}}{\\sqrt{-4}}$：先提 $i$ 得 $(2i)(3i) + \\dfrac{4i}{2i} = 6i^2 + 2 = -6 + 2 = -4$。",
+    "pitfall": "除法也有負號陷阱！當 $a > 0, b > 0$ 時：$\\dfrac{\\sqrt{-a}}{\\sqrt{-b}} = \\dfrac{\\sqrt{a}\\,i}{\\sqrt{b}\\,i} = \\sqrt{\\dfrac{a}{b}}$（正號），但 $\\dfrac{\\sqrt{a}}{\\sqrt{-b}} = \\dfrac{\\sqrt{a}}{\\sqrt{b}\\,i} = -\\sqrt{\\dfrac{a}{b}}\\,i$（分母實數化時 $\\dfrac{1}{i} = -i$ 會變負號！）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "計算 $\\sqrt{-3} \\cdot \\sqrt{-12} + i^{2027}$ 之值為何？",
+      "mcqCorrect": "$-6 - i$",
+      "mcqDistractors": [
+        "$6 - i$",
+        "$-6 + i$",
+        "$6 + i$"
+      ],
+      "clozeTemplate": "當實數 $a > 0, b > 0$ 時，計算負數平方根相乘必先提出 $i$，可得 $\\sqrt{-a} \\cdot \\sqrt{-b} =$ {{blank}}。",
+      "clozeAnswer": "$-\\sqrt{ab}$",
+      "clozeOptions": [
+        "$-\\sqrt{ab}$",
+        "$\\sqrt{ab}$",
+        "$\\sqrt{ab}\\,i$",
+        "$-\\sqrt{ab}\\,i$"
+      ],
+      "tfStatement": "由根式乘法性質可得 $\\sqrt{-2} \\times \\sqrt{-8} = \\sqrt{(-2)(-8)} = \\sqrt{16} = 4$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！兩根號內部同時為負時不可直接合併相乘，必先提出 $i$：$\\sqrt{-2} \\times \\sqrt{-8} = (\\sqrt{2}\\,i)(\\sqrt{8}\\,i) = 4i^2 = -4$。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U03-03",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與複數平面",
+    "section": "甲、複數",
+    "curriculumCodes": [
+      "N-12乙-1"
+    ],
+    "category": "公式",
+    "name": "複數的四則運算與分母實數化",
+    "enName": "Arithmetic Operations of Complex Numbers & Realizing the Denominator",
+    "symbol": "\\frac{a+bi}{c+di} = \\frac{(a+bi)(c-di)}{c^2+d^2} \\quad (c+di \\neq 0)",
+    "statement": "設 $a, b, c, d \\in \\mathbb{R}$，複數四則運算規則如下：(1) 加減法：$(a + bi) \\pm (c + di) = (a \\pm c) + (b \\pm d)i$；(2) 乘法：依多項式分配律展開並以 $i^2 = -1$ 化簡，得 $(a + bi)(c + di) = (ac - bd) + (ad + bc)i$；(3) 除法（$c + di \\neq 0$）：分子分母同乘分母的共軛複數 $c - di$，使分母實數化為正實數 $c^2 + d^2$。",
+    "conditions": "複數除法前提為分母 $c + di \\neq 0$（即 $c, d$ 不同時為 $0$，保證 $c^2 + d^2 > 0$）；四則運算皆滿足交換律、結合律與分配律，且最後答案須整理為標準式 $x + yi$。",
+    "explanation": "複數除法和國中學過的「分母有理化」如出一轍！國中用 $(a+\\sqrt{b})(a-\\sqrt{b}) = a^2 - b$ 消根號，高中用 $(c+di)(c-di) = c^2 + d^2$ 消虛數單位 $i$，只差在中間是**加號** $c^2 + d^2$！",
+    "example": "將 $\\dfrac{3 + 4i}{1 - 2i}$ 化為標準式：分子分母同乘 $1 + 2i$，分母為 $1^2 + 2^2 = 5$，分子為 $(3 + 4i)(1 + 2i) = 3 + 6i + 4i + 8i^2 = -5 + 10i$，故原式 $= \\dfrac{-5 + 10i}{5} = -1 + 2i$。",
+    "pitfall": "計算 $(c + di)(c - di)$ 時，許多同學套平方差公式太順手而寫成 $c^2 - d^2$（忘記 $-d^2 i^2 = +d^2$）！另外展開 $(1 + i)^2 = 2i$ 與 $(1 - i)^2 = -2i$ 是超實用速算組，務必熟記。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "將複數 $\\dfrac{8 - i}{2 + i}$ 化為標準式 $a + bi$（$a, b \\in \\mathbb{R}$），其結果為何？",
+      "mcqCorrect": "$3 - 2i$",
+      "mcqDistractors": [
+        "$3 + 2i$",
+        "$5 - 2i$",
+        "$\\dfrac{17}{3} - \\dfrac{10}{3}i$"
+      ],
+      "clozeTemplate": "計算非零複數除法 $\\dfrac{a + bi}{c + di}$ 時，分子與分母同乘 $c - di$ 後，分母會化為正實數 {{blank}}。",
+      "clozeAnswer": "$c^2 + d^2$",
+      "clozeOptions": [
+        "$c^2 + d^2$",
+        "$c^2 - d^2$",
+        "$c^2 + d^2 i$",
+        "$(c - d)^2$"
+      ],
+      "tfStatement": "對任意非零複數 $c + di$（$c, d \\in \\mathbb{R}$），將其乘上 $c - di$ 後必得到正實數 $c^2 + d^2$。",
+      "tfAnswer": true,
+      "tfReason": "正確！$(c + di)(c - di) = c^2 - d^2 i^2 = c^2 + d^2$，且因 $c, d$ 不同時為 $0$，故必為正實數。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U03-04",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與複數平面",
+    "section": "甲、複數",
+    "curriculumCodes": [
+      "N-12乙-1"
+    ],
+    "category": "性質",
+    "name": "共軛複數的定義與運算性質",
+    "enName": "Complex Conjugate & Its Properties",
+    "symbol": "\\overline{z_1 \\pm z_2} = \\overline{z_1} \\pm \\overline{z_2}, \\quad \\overline{z_1 z_2} = \\overline{z_1}\\,\\overline{z_2}, \\quad \\overline{\\left(\\frac{z_1}{z_2}\\right)} = \\frac{\\overline{z_1}}{\\overline{z_2}}",
+    "statement": "設複數 $z = a + bi$（$a, b \\in \\mathbb{R}$），定義其共軛複數為 $\\bar{z} = a - bi$。共軛複數具備關鍵恆等式：(1) $z + \\bar{z} = 2a$、$z - \\bar{z} = 2bi$、$z\\bar{z} = a^2 + b^2$；(2) $\\overline{\\bar{z}} = z$；(3) $\\bar{z} = z \\iff z \\in \\mathbb{R}$；(4) 共軛運算對加減乘除與正整數次方皆具分配性：$\\overline{z_1 \\pm z_2} = \\overline{z_1} \\pm \\overline{z_2}$、$\\overline{z_1 z_2} = \\overline{z_1}\\,\\overline{z_2}$、$\\overline{(z_1 / z_2)} = \\overline{z_1} / \\overline{z_2}$（$z_2 \\neq 0$）以及 $\\overline{z^n} = (\\bar{z})^n$。",
+    "conditions": "寫共軛複數 $\\overline{a + bi} = a - bi$ 時，必須先確定 $a, b$ 皆為實數，且只將虛部變號（不可動實部）。",
+    "explanation": "「共軛帽子可以自由拆開或合併」是化簡複雜複數算式的超級工具！只要是實係數多項式 $f(x)$，兩邊同時戴共軛帽子立刻得 $\\overline{f(z)} = f(\\bar{z})$，這正是實係數方程式「虛根必成共軛對」的根本原因。",
+    "example": "若複數 $z$ 滿足 $z + 2\\bar{z} = 9 - 2i$，求 $z$ 與 $z\\bar{z}$。設 $z = a + bi$（$a, b \\in \\mathbb{R}$），代入得 $(a + bi) + 2(a - bi) = 3a - bi = 9 - 2i$，比較實部與虛部得 $a = 3, b = 2$，故 $z = 3 + 2i$，且 $z\\bar{z} = 3^2 + 2^2 = 13$。",
+    "pitfall": "考場超經典陷阱：判斷「$\\bar{z} = -z \\iff z$ 為純虛數」是**錯的**！因為當 $z = 0$ 時，$\\bar{0} = -0 = 0$ 依然成立，但 $0$ 是實數而非純虛數！正確等價條件為「$z$ 為純虛數或 $z = 0$」。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設複數 $z = a + bi$（$a, b \\in \\mathbb{R}$）且 $\\bar{z}$ 為其共軛複數，下列哪一個敘述恆正確？",
+      "mcqCorrect": "$\\bar{z} = z$ 的充要條件是 $z$ 為實數",
+      "mcqDistractors": [
+        "$\\bar{z} = -z$ 的充要條件是 $z$ 為純虛數",
+        "$z\\bar{z} = a^2 - b^2$",
+        "$z - \\bar{z} = 2b$"
+      ],
+      "clozeTemplate": "設 $z = a + bi$（$a, b \\in \\mathbb{R}$），則 $z + \\bar{z} = 2a$，$z - \\bar{z} =$ {{blank}}，$z\\bar{z} = a^2 + b^2$。",
+      "clozeAnswer": "$2bi$",
+      "clozeOptions": [
+        "$2bi$",
+        "$2b$",
+        "$-2bi$",
+        "$2a$"
+      ],
+      "tfStatement": "若複數 $z$ 滿足 $\\bar{z} = -z$，則 $z$ 必定是一個純虛數（實部為 $0$ 且虛部不為 $0$）。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！當 $z = 0$ 時同樣滿足 $\\bar{0} = -0 = 0$，但 $0$ 是實數而不是純虛數；正確結論是「$z$ 為純虛數或 $0$」。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U03-05",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與複數平面",
+    "section": "乙、複數平面",
+    "curriculumCodes": [
+      "N-12乙-1"
+    ],
+    "category": "定義",
+    "name": "複數平面（高斯平面）、加減法向量意涵與共軛對稱",
+    "enName": "Complex Plane (Argand Plane), Vector Addition & Symmetry",
+    "symbol": "z = a + bi \\longleftrightarrow (a, b), \\quad \\bar{z} \\longleftrightarrow (a, -b)",
+    "statement": "在平面直角坐標系中，令水平軸為「實軸」、鉛直軸為「虛軸」，將每一個複數 $z = a + bi$（$a, b \\in \\mathbb{R}$）唯一對應到平面上的點 $P(a, b)$ 或位置向量 $\\overrightarrow{OP} = (a, b)$，此平面稱為複數平面（或稱高斯平面）。複數加減法 $z_1 \\pm z_2$ 對應平面向量的加減（平行四邊形與三角形法則）；共軛複數 $\\bar{z} = a - bi$ 對應點與 $z$ 對稱於**實軸**，$-z = -a - bi$ 對稱於**原點**，$-\\bar{z} = -a + bi$ 對稱於**虛軸**。",
+    "conditions": "原點 $(0, 0)$ 同時位於實軸與虛軸上；所有實數皆落在實軸上，所有純虛數皆落在虛軸上（不含原點）。",
+    "explanation": "有了複數平面後，抽象的虛數從此「看得見」！每個複數就是二維平面上的一個點或向量，加法就是把兩個向量頭尾相接或圍成平行四邊形，減法 $z_1 - z_2$ 就是從點 $z_2$ 指向點 $z_1$ 的向量！",
+    "example": "在複數平面上，點 $A$ 代表 $z_1 = 3 + 2i$、點 $B$ 代表 $z_2 = -1 + 4i$。則 $z_1 + z_2 = 2 + 6i$ 對應點 $(2, 6)$，恰與原點 $O, A, B$ 構成平行四邊形；$\\overline{z_1} = 3 - 2i$ 對應點 $(3, -2)$ 與 $A$ 對稱於實軸；$-z_1 = -3 - 2i$ 對應點 $(-3, -2)$ 與 $A$ 對稱於原點。",
+    "pitfall": "對稱軸極容易搞混：共軛複數 $\\bar{z}$ 是把「虛部變號」（$y$ 坐標變號），所以是對稱於**實軸（水平軸）**，不是虛軸！若要對稱於虛軸，則是把實部變號，對應的是 $-\\bar{z}$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在複數平面上，點 $P$ 代表複數 $z = -4 + 3i$。若點 $Q$ 與點 $P$ 對稱於「虛軸」，則點 $Q$ 代表的複數為何？",
+      "mcqCorrect": "$4 + 3i$",
+      "mcqDistractors": [
+        "$-4 - 3i$",
+        "$4 - 3i$",
+        "$3 - 4i$"
+      ],
+      "clozeTemplate": "在複數平面上，複數 $z = a + bi$ 與其共軛複數 $\\bar{z} = a - bi$ 所對應的兩點必對稱於 {{blank}}。",
+      "clozeAnswer": "實軸",
+      "clozeOptions": [
+        "實軸",
+        "虛軸",
+        "原點",
+        "直線 $y = x$"
+      ],
+      "tfStatement": "在複數平面上，若原點 $O$ 與代表 $z_1, z_2$ 的兩點 $A, B$ 不共線，且點 $C$ 代表 $z_1 + z_2$，則四邊形 $OACB$ 必為平行四邊形。",
+      "tfAnswer": true,
+      "tfReason": "正確！複數加法對應平面向量的平行四邊形法則，滿足 $\\overrightarrow{OC} = \\overrightarrow{OA} + \\overrightarrow{OB}$，故 $OACB$ 為平行四邊形。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U03-06",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與複數平面",
+    "section": "乙、複數平面",
+    "curriculumCodes": [
+      "N-12乙-1"
+    ],
+    "category": "公式",
+    "name": "複數的絕對值（模長）與兩點距離",
+    "enName": "Modulus of a Complex Number & Distance Formula",
+    "symbol": "|a + bi| = \\sqrt{a^2 + b^2}, \\quad |z|^2 = z\\bar{z}, \\quad |z - z_0| = r",
+    "statement": "對複數 $z = a + bi$（$a, b \\in \\mathbb{R}$），定義其絕對值（亦稱模長）為 $|z| = \\sqrt{a^2 + b^2}$，幾何意義是點 $(a, b)$ 到原點的距離，且恆滿足核心恆等式 $|z|^2 = z\\bar{z}$ 與 $|\\bar{z}| = |z|$。在複數平面上，兩點 $z_1, z_2$ 之間的距離即為 $|z_1 - z_2|$；方程式 $|z - z_0| = r$（$r > 0$）代表以 $z_0$ 為圓心、半徑為 $r$ 的圓。",
+    "conditions": "絕對值 $|z|$ 恆為非負實數，且 $|z| = 0 \\iff z = 0$。雖然虛數本身不能比大小，但它們的絕對值 $|z_1|, |z_2|$ 皆為實數，因此可以比較大小！",
+    "explanation": "看到 $|z - z_0| = r$ 要立刻在腦中畫出「以 $z_0$ 為圓心、半徑 $r$ 的圓」；看到 $|z - z_1| = |z - z_2|$ 則代表「到兩定點 $z_1, z_2$ 等距離」，也就是連接 $z_1, z_2$ 線段的中垂線！",
+    "example": "(1) 複數 $z_1 = 2 - i$ 與 $z_2 = -1 + 3i$ 在複數平面上的距離為 $|z_1 - z_2| = |3 - 4i| = \\sqrt{3^2 + (-4)^2} = 5$。(2) 滿足 $|z - (2 - i)| = 3$ 的所有複數 $z$，在複數平面上形成以 $(2, -1)$ 為圓心、半徑為 $3$ 的圓。",
+    "pitfall": "全單元第一名公式陷阱：把 $|z|^2$ 誤寫成 $z^2$！對實數才成立 $|x|^2 = x^2$，對複數而言例如 $z = i$ 時 $|i|^2 = 1$ 但 $i^2 = -1$；務必牢記正確公式是 $|z|^2 = z\\bar{z}$！另外判讀 $|z + 3 - 4i| = 5$ 的圓心時，須改寫為 $|z - (-3 + 4i)| = 5$，圓心為 $(-3, 4)$ 而非 $(3, -4)$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在複數平面上，滿足方程式 $|z + 3 - 4i| = 5$ 的所有複數 $z$ 所形成的幾何圖形為何？",
+      "mcqCorrect": "以 $(-3, 4)$ 為圓心、半徑為 $5$ 的圓",
+      "mcqDistractors": [
+        "以 $(3, -4)$ 為圓心、半徑為 $5$ 的圓",
+        "以 $(-3, 4)$ 為圓心、半徑為 $\\sqrt{5}$ 的圓",
+        "通過原點與 $(-3, 4)$ 的直線"
+      ],
+      "clozeTemplate": "對任意複數 $z$，其絕對值的平方必滿足恆等式 $|z|^2 =$ {{blank}}。",
+      "clozeAnswer": "$z\\bar{z}$",
+      "clozeOptions": [
+        "$z\\bar{z}$",
+        "$z^2$",
+        "$(\\bar{z})^2$",
+        "$z + \\bar{z}$"
+      ],
+      "tfStatement": "對任意複數 $z$ 而言，恆有 $|z|^2 = z^2$ 成立。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！僅實數才滿足 $|x|^2 = x^2$；取反例 $z = i$，則 $|i|^2 = 1$ 但 $i^2 = -1$，正確恆等式應為 $|z|^2 = z\\bar{z}$。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U03-07",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與複數平面",
+    "section": "乙、複數平面",
+    "curriculumCodes": [
+      "N-12乙-1"
+    ],
+    "category": "性質",
+    "name": "複數絕對值的乘除性質與三角不等式",
+    "enName": "Properties of Modulus & Triangle Inequality",
+    "symbol": "|z_1 z_2| = |z_1||z_2|, \\quad |z^n| = |z|^n, \\quad \\bigl||z_1| - |z_2|\\bigr| \\le |z_1 + z_2| \\le |z_1| + |z_2|",
+    "statement": "設 $z_1, z_2, z$ 為複數，$n$ 為正整數，則複數的絕對值滿足：(1) 乘法性 $|z_1 z_2| = |z_1||z_2|$；(2) 除法性 $\\left|\\dfrac{z_1}{z_2}\\right| = \\dfrac{|z_1|}{|z_2|}$（$z_2 \\neq 0$）；(3) 次方性 $|z^n| = |z|^n$；(4) 三角不等式 $\\bigl||z_1| - |z_2|\\bigr| \\le |z_1 \\pm z_2| \\le |z_1| + |z_2|$。",
+    "conditions": "求分式或高次方複數的絕對值時，**無須先展開或做分母實數化**，直接對分子、分母的每個因子各自取絕對值再乘除即可大幅簡化計算！",
+    "explanation": "複數加法對應向量加法，兩邊之和大於第三邊、兩邊之差小於第三邊，就是複數三角不等式的幾何由來！若題目給定圓 $|z| = r$ 並問 $|z - z_0|$ 的最大與最小值，除了用三角不等式，也能直接從「圓心到定點距離加減半徑」秒殺！",
+    "example": "(1) 計算 $\\left|\\dfrac{(1 + i)^4(3 - 4i)}{12 + 5i}\\right|$：直接分開取絕對值得 $\\dfrac{|1+i|^4 \\cdot |3-4i|}{|12+5i|} = \\dfrac{(\\sqrt{2})^4 \\times 5}{13} = \\dfrac{20}{13}$。(2) 若 $|z| = 3$，因 $|4 - 3i| = 5$，由三角不等式得 $|3 - 5| \\le |z - (4 - 3i)| \\le 3 + 5$，故最大值為 $8$、最小值為 $2$。",
+    "pitfall": "兩大禁忌：(1) 以為絕對值也能對「加法」拆開寫成 $|z_1 + z_2| = |z_1| + |z_2|$（錯！僅當兩向量同向共線時才取等號，一般只有 $\\le$）；(2) 算 $|z^n|$ 時傻傻把高次方硬乘展開，既浪費時間又容易算錯。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "計算 $\\left|\\dfrac{(3 + 4i)(1 - i)^2}{2 + i}\\right|$ 之值為何？",
+      "mcqCorrect": "$2\\sqrt{5}$",
+      "mcqDistractors": [
+        "$2$",
+        "$10\\sqrt{5}$",
+        "$5\\sqrt{2}$"
+      ],
+      "clozeTemplate": "對任意兩複數 $z_1, z_2$，三角不等式給出和的模長範圍為 $\\bigl||z_1| - |z_2|\\bigr| \\le |z_1 + z_2| \\le$ {{blank}}。",
+      "clozeAnswer": "$|z_1| + |z_2|$",
+      "clozeOptions": [
+        "$|z_1| + |z_2|$",
+        "$|z_1||z_2|$",
+        "$\\sqrt{|z_1|^2 + |z_2|^2}$",
+        "$|z_1| - |z_2|$"
+      ],
+      "tfStatement": "若複數 $z$ 滿足 $|z| = 2$，則 $|z + 3 + 4i|$ 的最大值為 $7$、最小值為 $3$。",
+      "tfAnswer": true,
+      "tfReason": "正確！因 $|3 + 4i| = 5$，由三角不等式可得 $\\bigl||z| - |3 + 4i|\\bigr| \\le |z + 3 + 4i| \\le |z| + |3 + 4i|$，即 $|2 - 5| = 3$ 到 $2 + 5 = 7$。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U04-01",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "多項式方程式的根",
+    "section": "甲、二次方程式的根",
+    "curriculumCodes": [
+      "A-12乙-2"
+    ],
+    "category": "公式",
+    "name": "實係數一元二次方程式的公式解與判別式",
+    "enName": "Quadratic Formula & Discriminant (Real Coefficients)",
+    "symbol": "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}, \\quad \\Delta = b^2 - 4ac",
+    "statement": "對於**實係數**一元二次方程式 $ax^2 + bx + c = 0$（$a, b, c \\in \\mathbb{R}$ 且 $a \\neq 0$），其兩根由公式解 $x = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$ 給出，並以判別式 $\\Delta = b^2 - 4ac$ 判別根的性質：(1) $\\Delta > 0 \\iff$ 兩相異實根；(2) $\\Delta = 0 \\iff$ 兩相等實根（重根）；(3) $\\Delta < 0 \\iff$ 兩共軛虛根。",
+    "conditions": "判別式 $\\Delta$ 與 $0$ 比大小以判定實虛根，**絕對前提為 $a, b, c$ 皆為實數（實係數）**且 $a \\neq 0$；若方程式含虛數係數，則不可套用判別式判定實根與虛根！",
+    "explanation": "配方得 $\\left(x + \\dfrac{b}{2a}\\right)^2 = \\dfrac{b^2 - 4ac}{4a^2}$：右邊分子 $\\Delta$ 的正負決定開根號後是實數還是純虛數；當 $\\Delta < 0$ 時，$\\sqrt{\\Delta} = \\sqrt{-\\Delta}\\,i$，故兩根實部相同、虛部互為相反數，必然成共軛虛根。",
+    "example": "解實係數方程式 $x^2 - 4x + 13 = 0$：判別式 $\\Delta = (-4)^2 - 4(1)(13) = 16 - 52 = -36 < 0$，故兩根為 $x = \\dfrac{4 \\pm \\sqrt{-36}}{2} = \\dfrac{4 \\pm 6i}{2} = 2 \\pm 3i$（兩共軛虛根）。",
+    "pitfall": "複係數大陷阱！例如 $x^2 + 2ix - 1 = 0$ 的 $\\Delta = (2i)^2 - 4(1)(-1) = 0$，但分解為 $(x + i)^2 = 0$，重根是**虛數 $-i$** 而非實根；又如 $x^2 + ix + 2 = 0$ 的 $\\Delta = -9 < 0$，兩根為 $i$ 與 $-2i$，並不共軛！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知實係數一元二次方程式 $x^2 - 6x + k = 0$ 有兩個共軛虛根，則實數 $k$ 的範圍為何？",
+      "mcqCorrect": "$k > 9$",
+      "mcqDistractors": [
+        "$k < 9$",
+        "$k \\ge 9$",
+        "$k > 36$"
+      ],
+      "clozeTemplate": "實係數一元二次方程式 $ax^2 + bx + c = 0$（$a \\neq 0$）在判別式 $\\Delta = b^2 - 4ac < 0$ 時，其兩根互為 {{blank}}。",
+      "clozeAnswer": "共軛虛根",
+      "clozeOptions": [
+        "共軛虛根",
+        "相等實根",
+        "相異實根",
+        "互為相反數"
+      ],
+      "tfStatement": "若一元二次方程式 $ax^2 + bx + c = 0$（$a \\neq 0$）的判別式 $\\Delta = b^2 - 4ac = 0$，則此方程式必定有兩個相等的實根。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！題目未限定為「實係數」方程式。例如複係數方程式 $x^2 + 2ix - 1 = 0$ 滿足 $\\Delta = (2i)^2 - 4(1)(-1) = 0$，但重根為虛數 $-i$，並非實根。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U04-02",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "多項式方程式的根",
+    "section": "甲、二次方程式的根",
+    "curriculumCodes": [
+      "A-12乙-2"
+    ],
+    "category": "公式",
+    "name": "一元二次方程式的根與係數關係（韋達定理）",
+    "enName": "Vieta's Formulas for Quadratic Equations",
+    "symbol": "\\alpha + \\beta = -\\frac{b}{a}, \\quad \\alpha\\beta = \\frac{c}{a}",
+    "statement": "設 $\\alpha, \\beta$ 為一元二次方程式 $ax^2 + bx + c = 0$（$a \\neq 0$）在複數系中的兩根，則兩根之和與兩根之積必滿足 $\\alpha + \\beta = -\\dfrac{b}{a}$ 與 $\\alpha\\beta = \\dfrac{c}{a}$。反之，以 $\\alpha, \\beta$ 為兩根且首項係數為 $1$ 的二次方程式必為 $x^2 - (\\alpha + \\beta)x + \\alpha\\beta = 0$。",
+    "conditions": "不論兩根為實根、重根或虛根，甚至方程式為複係數時，韋達定理皆完全成立；常用對稱式化簡包含 $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta$ 與 $\\dfrac{1}{\\alpha} + \\dfrac{1}{\\beta} = \\dfrac{\\alpha + \\beta}{\\alpha\\beta}$（$\\alpha\\beta \\neq 0$）。",
+    "explanation": "直接展開恆等式 $a(x - \\alpha)(x - \\beta) = ax^2 - a(\\alpha + \\beta)x + a\\alpha\\beta$ 並與 $ax^2 + bx + c$ 逐項比較係數即得，完全不必真的把根求出來就能秒殺各種對稱式求值與反造方程式！",
+    "example": "設 $\\alpha, \\beta$ 為 $2x^2 - 6x + 5 = 0$ 的兩根，則 $\\alpha + \\beta = 3$、$\\alpha\\beta = \\dfrac{5}{2}$，故 $\\alpha^2 + \\beta^2 = 3^2 - 2\\left(\\dfrac{5}{2}\\right) = 4$；又若兩根為 $1 \\pm 2i$，因和為 $2$、積為 $1^2 + 2^2 = 5$，反造首一二次方程式為 $x^2 - 2x + 5 = 0$。",
+    "pitfall": "兩大高頻失分點：(1) 兩根和忘記加負號，誤記成 $+\\dfrac{b}{a}$；(2) 若題目求 $\\sqrt{\\alpha} + \\sqrt{\\beta}$ 且兩根均為**負實數**時，切勿誤用 $\\sqrt{\\alpha}\\sqrt{\\beta} = \\sqrt{\\alpha\\beta}$，正確應為 $\\sqrt{\\alpha}\\sqrt{\\beta} = -\\sqrt{\\alpha\\beta}$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設 $\\alpha, \\beta$ 為方程式 $x^2 - 4x + 7 = 0$ 的兩根，則 $\\alpha^2 + \\beta^2$ 的值為何？",
+      "mcqCorrect": "$2$",
+      "mcqDistractors": [
+        "$30$",
+        "$-2$",
+        "$9$"
+      ],
+      "clozeTemplate": "以兩複數 $\\alpha, \\beta$ 為根且首項係數為 $1$ 的一元二次方程式可寫為 $x^2 - (\\alpha + \\beta)x +$ {{blank}} $= 0$。",
+      "clozeAnswer": "$\\alpha\\beta$",
+      "clozeOptions": [
+        "$\\alpha\\beta$",
+        "$-\\alpha\\beta$",
+        "$\\alpha^2 + \\beta^2$",
+        "$\\dfrac{\\alpha}{\\beta}$"
+      ],
+      "tfStatement": "一元二次方程式的根與係數關係 $\\alpha + \\beta = -\\dfrac{b}{a}$ 與 $\\alpha\\beta = \\dfrac{c}{a}$，即使兩根為虛根時依然完全成立。",
+      "tfAnswer": true,
+      "tfReason": "正確！韋達定理源自多項式恆等式 $a(x-\\alpha)(x-\\beta) = ax^2 + bx + c$，在複數系中恆成立，不限實根。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U04-03",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "多項式方程式的根",
+    "section": "乙、n 次方程式的根",
+    "curriculumCodes": [
+      "A-12乙-2"
+    ],
+    "category": "定理",
+    "name": "代數基本定理與 $n$ 次方程式複數根個數",
+    "enName": "Fundamental Theorem of Algebra",
+    "symbol": "f(x) = a_n(x - r_1)(x - r_2)\\cdots(x - r_n)",
+    "statement": "**代數基本定理**：任一個 $n$ 次（$n \\ge 1$）複係數（包含實係數）多項式方程式 $f(x) = 0$，在複數系 $\\mathbb{C}$ 中**至少有一個複數根**。由此結合因式定理反覆降次可推論：$n$ 次多項式必可分解為 $f(x) = a_n(x - r_1)(x - r_2)\\cdots(x - r_n)$，亦即計入重數（$k$ 重根算 $k$ 個）後，在複數系中**恰有 $n$ 個複數根**。",
+    "conditions": "必須滿足次數 $n \\ge 1$（非零常數多項式 $f(x) = 5$ 無任何根），且「恰有 $n$ 個根」是對**複數系**且**計入重數**而言。",
+    "explanation": "在實數系中，$x^2 + 1 = 0$ 找不到任何根；擴充到複數系 $\\mathbb{C}$ 後，所有 $n$ 次方程式的根都「收齊」了，不再缺席，而且若一個 $n$ 次多項式有超過 $n$ 個相異根，它就只能是零多項式 $f(x) \\equiv 0$！",
+    "example": "五次方程式 $(x - 2)^3(x^2 + 1) = (x - 2)^3(x - i)(x + i) = 0$ 的相異複數根有 $3$ 個（$2, i, -i$），但計入重數（$2$ 為三重根）後恰有 $3 + 1 + 1 = 5$ 個複數根。",
+    "pitfall": "兩大文字地雷：(1) 混淆「相異複數根個數」與「計重數後的複數根個數」；(2) 把「至少有一複數根」誤記成「至少有一實根」——偶數次實係數方程式（如 $x^4 + 1 = 0$）可以完全沒有實根！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "方程式 $(x - 3)^2(x^2 + 4) = 0$ 在複數系中的「相異複數根個數」與「計重數後的複數根總數」分別為何？",
+      "mcqCorrect": "相異 $3$ 個、計重數共 $4$ 個",
+      "mcqDistractors": [
+        "相異 $4$ 個、計重數共 $4$ 個",
+        "相異 $1$ 個、計重數共 $2$ 個",
+        "相異 $2$ 個、計重數共 $4$ 個"
+      ],
+      "clozeTemplate": "依代數基本定理推論，任一 $n$ 次（$n \\ge 1$）多項式方程式在複數系中計入重數後，恰有 {{blank}} 個複數根。",
+      "clozeAnswer": "$n$",
+      "clozeOptions": [
+        "$n$",
+        "$n - 1$",
+        "$2n$",
+        "至少 $n + 1$"
+      ],
+      "tfStatement": "根據代數基本定理推論，任何 $n$ 次（$n \\ge 1$）實係數多項式方程式在複數系中計入重數後，都恰有 $n$ 個複數根。",
+      "tfAnswer": true,
+      "tfReason": "正確！實係數多項式為複係數多項式的特例，依代數基本定理與因式定理，計入重數後在複數系中必恰有 $n$ 個複數根。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U04-04",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "多項式方程式的根",
+    "section": "乙、n 次方程式的根",
+    "curriculumCodes": [
+      "A-12乙-2"
+    ],
+    "category": "定理",
+    "name": "實係數方程式的虛根成對定理",
+    "enName": "Complex Conjugate Root Theorem",
+    "symbol": "f(a+bi) = 0 \\implies f(a-bi) = 0 \\quad (f \\in \\mathbb{R}[x])",
+    "statement": "設 $f(x)$ 為**實係數**多項式。若非實數複數 $z = a + bi$（$a, b \\in \\mathbb{R},\\; b \\neq 0$）為 $f(x) = 0$ 的根，則其共軛複數 $\\bar{z} = a - bi$ 也必為 $f(x) = 0$ 的根（且重數相同）；此時實係數二次式 $(x - a)^2 + b^2 = x^2 - 2ax + (a^2 + b^2)$ 必整除 $f(x)$。",
+    "conditions": "**必須是實係數多項式**才成立！證明核心在於實數的共軛等於自己（$\\overline{a_k} = a_k$），故 $0 = \\overline{f(z)} = f(\\bar{z})$；若任何係數含虛數 $i$，則 $\\overline{a_k} \\neq a_k$，虛根成對即失效。",
+    "explanation": "看到「實係數方程式有虛根 $a + bi$」，立刻自動免費送你兩個大禮包：(1) 另一根 $a - bi$；(2) 實係數二次因式 $(x - a)^2 + b^2$，直接拿它去做長除法降二次就能瞬間解完三次或四次方程式！",
+    "example": "已知實係數三次方程式 $x^3 + px^2 + qx - 10 = 0$ 有一根為 $1 + 2i$。由虛根成對得另一根為 $1 - 2i$，實二次因式為 $(x - 1)^2 + 2^2 = x^2 - 2x + 5$。設實根為 $r$，比較 $(x^2 - 2x + 5)(x - r)$ 常數項得 $-5r = -10 \\implies r = 2$，展開得 $x^3 - 4x^2 + 9x - 10 = 0$，故 $p = -4,\\; q = 9$。",
+    "pitfall": "考卷第一眼沒看清題目有沒有寫「實係數」就反射套用虛根成對！例如複係數方程式 $(x - 1)(x - i) = x^2 - (1 + i)x + i = 0$ 有一虛根 $i$，但 $-i$ 根本不是它的根！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知實係數三次方程式 $x^3 + ax^2 + bx - 15 = 0$ 有一根為 $1 - 2i$，則此方程式的唯一實根為何？",
+      "mcqCorrect": "$3$",
+      "mcqDistractors": [
+        "$-3$",
+        "$5$",
+        "$1$"
+      ],
+      "clozeTemplate": "若實係數多項式方程式 $f(x) = 0$ 有一虛根 $2 - 3i$，則 $f(x)$ 必有實係數二次因式 {{blank}}。",
+      "clozeAnswer": "$x^2 - 4x + 13$",
+      "clozeOptions": [
+        "$x^2 - 4x + 13$",
+        "$x^2 + 4x + 13$",
+        "$x^2 - 4x - 5$",
+        "$x^2 - 6x + 13$"
+      ],
+      "tfStatement": "只要任何多項式方程式 $f(x) = 0$ 有一根為 $3 + i$，則 $3 - i$ 就一定是它的另一個根。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！虛根成對定理必須以「$f(x)$ 為實係數多項式」為前提；若係數含虛數（如 $f(x) = x - (3 + i)$），則 $3 - i$ 並非其根。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U04-05",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "多項式方程式的根",
+    "section": "乙、n 次方程式的根",
+    "curriculumCodes": [
+      "A-12乙-2"
+    ],
+    "category": "性質",
+    "name": "奇數次實係數方程式必有實根與實虛根配數",
+    "enName": "Real & Complex Root Parity of Real Polynomials",
+    "symbol": "\\deg f = 2k + 1 \\implies \\text{至少 } 1 \\text{ 個實根}",
+    "statement": "對於**實係數**多項式方程式 $f(x) = 0$，因非實數虛根必兩兩共軛成對出現，故虛根總數（計入重數）必為偶數。由此推得：(1) **奇數次**實係數方程式計重數後必有**奇數個實根**，因此至少有 $1$ 個實根；(2) **偶數次**實係數方程式計重數後必有**偶數個實根**（包含 $0$ 個，即可能完全沒有實根）。",
+    "conditions": "必須為「實係數」多項式，且實根個數的奇偶性是針對**計入重數**而言，而非「相異實根」的個數。",
+    "explanation": "把 $n$ 個複數根想像成配對遊戲：虛根一定要一男一女（$a+bi$ 與 $a-bi$）兩兩成雙，所以如果總人數 $n$ 是奇數，配完所有虛根情侶後，最後一定至少剩下 $1$ 個單身貴族（實根）！",
+    "example": "實係數三次方程式（計重數）的實虛根配數僅可能為「$3$ 實 $0$ 虛」或「$1$ 實 $2$ 虛」；實係數五次方程式則僅可能為「$5$ 實 $0$ 虛」、「$3$ 實 $2$ 虛」或「$1$ 實 $4$ 虛」，皆至少有 $1$ 個實根。",
+    "pitfall": "學測分科超高頻文字陷阱：切勿將「計重數的實根個數」混為「相異實根個數」！例如三次實係數方程式 $(x - 1)^2(x - 2) = 0$ 計重數有 $3$ 個實根（奇數），但**相異實根**卻只有 $2$ 個（$1$ 與 $2$，是偶數個）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於實係數五次方程式 $f(x) = 0$ 的根，下列哪一種「計重數後的實根與虛根配數」**不可能**出現？",
+      "mcqCorrect": "$2$ 個實根、$3$ 個虛根",
+      "mcqDistractors": [
+        "$5$ 個實根、$0$ 個虛根",
+        "$3$ 個實根、$2$ 個虛根",
+        "$1$ 個實根、$4$ 個虛根"
+      ],
+      "clozeTemplate": "因為實係數多項式方程式的虛根必成對出現，所以任何奇數次實係數方程式在實數系中至少有 {{blank}} 個實根。",
+      "clozeAnswer": "$1$",
+      "clozeOptions": [
+        "$1$",
+        "$2$",
+        "$3$",
+        "$0$"
+      ],
+      "tfStatement": "任何奇數次實係數多項式方程式在實數系中必定至少有一個實根。",
+      "tfAnswer": true,
+      "tfReason": "正確！實係數方程式的虛根必兩兩成對（偶數個），當總次數為奇數時，扣掉偶數個虛根後必至少剩餘 $1$ 個實根。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U04-06",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "多項式方程式的根",
+    "section": "乙、n 次方程式的根",
+    "curriculumCodes": [
+      "A-12乙-2"
+    ],
+    "category": "定理",
+    "name": "整係數多項式的一次因式檢驗法（牛頓有理根定理）",
+    "enName": "Rational Root Theorem",
+    "symbol": "\\frac{q}{p} \\text{ 為既約有理根} \\implies p \\mid a_n \\text{ 且 } q \\mid a_0",
+    "statement": "設 $f(x) = a_n x^n + a_{n-1}x^{n-1} + \\cdots + a_1 x + a_0$ 為**整係數**多項式（$a_n \\neq 0,\\; a_0 \\neq 0$）。若一次式 $px - q$（$p, q \\in \\mathbb{Z},\\; p > 0,\\; \\gcd(p, q) = 1$）為 $f(x)$ 的因式，亦即既約有理數 $\\dfrac{q}{p}$ 為 $f(x) = 0$ 的有理根，則必滿足 $p \\mid a_n$（分母整除領導係數）且 $q \\mid a_0$（分子整除常數項）。",
+    "conditions": "必須先確認多項式為**整係數**（若含分數係數須先同乘最小公倍數化為整係數）且 $a_0 \\neq 0$（若 $a_0 = 0$ 則先提出 $x$ 的公因式，即 $x = 0$ 為根）。",
+    "explanation": "牛頓定理只是把無限多個有理數縮小到有限張「嫌疑犯名單」——口訣「**頭除底、尾除頂**」（分母整除頭 $a_n$、分子整除尾 $a_0$），再用綜合除法逐一抓出有理根並降次，最後解二次式找出無理根或虛根。",
+    "example": "解 $2x^3 - 3x^2 + 2x - 3 = 0$：候選既約有理根滿足 $p \\mid 2$（$p \\in \\{1, 2\\}$）且 $q \\mid (-3)$（$q \\in \\{\\pm 1, \\pm 3\\}$），即 $\\pm 1, \\pm 3, \\pm\\dfrac{1}{2}, \\pm\\dfrac{3}{2}$。檢驗得 $x = \\dfrac{3}{2}$ 為根，綜合除法降次為 $(2x - 3)(x^2 + 1) = 0$，故三根為 $\\dfrac{3}{2},\\; i,\\; -i$。",
+    "pitfall": "兩大重災區：(1) 把分子與分母規則背反，錯把 $a_n$ 當分子因數；(2) 若所有候選有理數代入都不為 $0$，僅表示方程式**沒有有理根**，絕不代表沒有實根（例如 $x^3 - 2 = 0$ 無有理根，但有無理實根 $\\sqrt[3]{2}$）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "依牛頓一次因式檢驗法，下列哪一個數**不可能是**整係數方程式 $3x^3 - 5x^2 + 4x - 2 = 0$ 的有理根？",
+      "mcqCorrect": "$\\dfrac{3}{2}$",
+      "mcqDistractors": [
+        "$-\\dfrac{2}{3}$",
+        "$\\dfrac{1}{3}$",
+        "$-2$"
+      ],
+      "clozeTemplate": "若既約分數 $\\dfrac{q}{p}$（$p > 0$）為整係數方程式 $a_nx^n + \\cdots + a_0 = 0$（$a_na_0 \\neq 0$）的有理根，則分子 $q$ 必整除常數項 $a_0$，分母 $p$ 必整除 {{blank}}。",
+      "clozeAnswer": "領導係數 $a_n$",
+      "clozeOptions": [
+        "領導係數 $a_n$",
+        "常數項 $a_0$",
+        "一次項係數 $a_1$",
+        "所有係數之和"
+      ],
+      "tfStatement": "對整係數方程式 $2x^3 - 3x^2 + 4x - 5 = 0$，若既約有理數 $\\dfrac{q}{p}$（$p > 0$）為其根，則必有 $p \\mid 2$ 且 $q \\mid 5$。",
+      "tfAnswer": true,
+      "tfReason": "正確！由牛頓有理根定理，分母 $p$ 必整除領導係數 $2$，分子 $q$ 必整除常數項 $-5$（等價於 $q \\mid 5$）。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U04-07",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "多項式方程式的根",
+    "section": "乙、n 次方程式的根",
+    "curriculumCodes": [
+      "A-12乙-2"
+    ],
+    "category": "性質",
+    "name": "有理係數無理根成對 vs 實係數虛根成對之條件辨析",
+    "enName": "Conjugate Irrational Roots vs. Conjugate Complex Roots",
+    "symbol": "\\mathbb{Q}[x]:\\; p \\pm q\\sqrt{d} \\quad \\text{vs.} \\quad \\mathbb{R}[x]:\\; a \\pm bi",
+    "statement": "兩大成對性質的係數前提層級不同，絕不可混用：(1) **虛根成對**：若 $f(x)$ 為**實係數**多項式且 $a + bi$（$a, b \\in \\mathbb{R},\\; b \\neq 0$）為根，則 $a - bi$ 必亦為根；(2) **二次無理根成對**：若 $f(x)$ 為**有理係數**（含整係數）多項式且 $p + q\\sqrt{d}$（$p, q \\in \\mathbb{Q},\\; q \\neq 0,\\; \\sqrt{d} \\notin \\mathbb{Q}$）為根，則 $p - q\\sqrt{d}$ 必亦為根。",
+    "conditions": "因為有理數 $\\mathbb{Q} \\subsetneq \\mathbb{R}$，故有理係數多項式同時適用兩種成對定理；但若題目**僅給實係數**（允許係數出現 $\\sqrt{2}$ 等無理數），則只有虛根成對成立，無理根不必成對！",
+    "explanation": "記住「係數缺什麼，根就得成對把缺口補平」：實係數缺 $i$，所以 $\\pm bi$ 必須成對把 $i$ 消掉；有理係數缺 $\\sqrt{d}$，所以 $\\pm q\\sqrt{d}$ 必須成對把 $\\sqrt{d}$ 消掉；實係數本身就能容納 $\\sqrt{d}$，所以不需要配對消除！",
+    "example": "實係數二次方程式 $(x - \\sqrt{2})(x - 1) = x^2 - (1 + \\sqrt{2})x + \\sqrt{2} = 0$ 有一無理根 $\\sqrt{2}$，但 $-\\sqrt{2}$ 不是根；反之，若有理係數方程式有一根 $1 + \\sqrt{3}$，則 $1 - \\sqrt{3}$ 必為根，且 $(x - 1)^2 - 3 = x^2 - 2x - 2$ 整除該多項式。",
+    "pitfall": "兩大進階陷阱：(1) 題目只給「實係數」卻誤將 $2 + \\sqrt{5}$ 配對成 $2 - \\sqrt{5}$；(2) 以為三次方根如 $\\sqrt[3]{2}$ 也適用正負成對——錯！整係數方程式 $x^3 - 2 = 0$ 有根 $\\sqrt[3]{2}$，但 $-\\sqrt[3]{2}$ 並非其根，無理根成對僅限「二次根式 $p \\pm q\\sqrt{d}$」！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知實係數多項式方程式 $f(x) = 0$ 有兩個根為 $2 + 3i$ 與 $1 + \\sqrt{5}$，在**未告知係數是否為有理數**的情況下，下列何者**必定**也是 $f(x) = 0$ 的根？",
+      "mcqCorrect": "$2 - 3i$",
+      "mcqDistractors": [
+        "$1 - \\sqrt{5}$",
+        "$-2 + 3i$",
+        "$2 - 3i$ 與 $1 - \\sqrt{5}$ 兩者必皆為根"
+      ],
+      "clozeTemplate": "若多項式方程式 $f(x) = 0$ 有一根為 $3 + \\sqrt{2}$，要保證 $3 - \\sqrt{2}$ 也必為其根，$f(x)$ 的係數條件必須至少為 {{blank}}。",
+      "clozeAnswer": "有理係數",
+      "clozeOptions": [
+        "有理係數",
+        "實係數",
+        "複係數",
+        "正數係數"
+      ],
+      "tfStatement": "若實係數三次方程式 $f(x) = 0$ 有一根為 $2 + \\sqrt{3}$，則 $2 - \\sqrt{3}$ 必定也是 $f(x) = 0$ 的根。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！二次無理根成對需要「有理係數」的前提，僅「實係數」並不保證成立（反例如 $(x - 2 - \\sqrt{3})(x - 1)^2 = 0$）。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U04-08",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "多項式方程式的根",
+    "section": "丙、勘根定理",
+    "curriculumCodes": [
+      "A-12乙-2"
+    ],
+    "category": "定理",
+    "name": "勘根定理與實根區間判別",
+    "enName": "Root Location Theorem (Bolzano's Theorem)",
+    "symbol": "f(a)f(b) < 0 \\implies \\exists c \\in (a, b),\\; f(c) = 0",
+    "statement": "設 $f(x)$ 為**實係數**多項式，且實數 $a < b$。若 $f(a)f(b) < 0$（即 $f(a)$ 與 $f(b)$ 異號），則方程式 $f(x) = 0$ 在開區間 $(a, b)$ 內**至少有一個實根**；更精確言之，計入重數後在 $(a, b)$ 內必有**奇數個實根**。若 $f(a)f(b) > 0$，則計入重數後在 $(a, b)$ 內有**偶數個實根（含 $0$ 個）**。",
+    "conditions": "必須是連續的實係數多項式函數；勘根定理是判定存在實根的**充分條件，但非必要條件**——區間端點同號時，內部仍可能藏有偶數個實根（包含重根相切於 $x$ 軸）。",
+    "explanation": "多項式圖形是一條不斷裂的光滑曲線：若 $x = a$ 在 $x$ 軸下方、$x = b$ 在 $x$ 軸上方，圖形從下跑到上一定要穿過 $x$ 軸奇數次（$1, 3, 5, \\dots$ 次）；若兩端都在上方，曲線可能沒碰 $x$ 軸，也可能下來碰一下（切點，偶重根）或穿過再穿回來（$2$ 實根）！",
+    "example": "設 $f(x) = x^3 - 3x - 1$，算得 $f(-2) = -3 < 0$、$f(-1) = 1 > 0$、$f(0) = -1 < 0$、$f(1) = -3 < 0$、$f(2) = 1 > 0$。因 $f(-2)f(-1) < 0$、$f(-1)f(0) < 0$、$f(1)f(2) < 0$ 且三次方程式最多 $3$ 個實根，故三實根恰好分別落在 $(-2, -1)$、$(-1, 0)$ 與 $(1, 2)$ 內。",
+    "pitfall": "兩大必考觀念地雷：(1) 看到 $f(a)f(b) > 0$ 就誤判 $(a, b)$ 內「一定沒有實根」（反例：$f(x) = (x - 1)^2$ 在 $(0, 2)$ 內兩端皆正卻有重根 $x = 1$）；(2) 看到 $f(a)f(b) < 0$ 就誤判 $(a, b)$ 內「恰只有 $1$ 個實根」，忽略可能穿過 $3$ 次以上！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設 $f(x)$ 為實係數多項式，已知 $f(1) = 2$、$f(2) = -3$、$f(3) = -1$、$f(4) = 5$。關於 $f(x) = 0$ 的實根分布，下列敘述何者**必定正確**？",
+      "mcqCorrect": "在區間 $(1, 2)$ 與 $(3, 4)$ 內皆各至少有一個實根",
+      "mcqDistractors": [
+        "在區間 $(2, 3)$ 內必定沒有任何實根",
+        "在區間 $(1, 2)$ 內恰只有一個實根",
+        "在區間 $(1, 4)$ 內至少有三個實根"
+      ],
+      "clozeTemplate": "設 $f(x)$ 為實係數多項式且 $f(a)f(b) < 0$，則計入重數後 $f(x) = 0$ 在開區間 $(a, b)$ 內必有 {{blank}} 個實根。",
+      "clozeAnswer": "奇數",
+      "clozeOptions": [
+        "奇數",
+        "偶數",
+        "恰為 $1$",
+        "恰為 $2$"
+      ],
+      "tfStatement": "若實係數多項式 $f(x)$ 滿足 $f(0) > 0$ 且 $f(2) > 0$，則方程式 $f(x) = 0$ 在開區間 $(0, 2)$ 內必定沒有實根。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！當 $f(0)f(2) > 0$ 時，$(0, 2)$ 內可能有偶數個實根（含 $0$ 個），例如 $f(x) = (x - 1)^2$ 滿足 $f(0) = f(2) = 1 > 0$，但在 $x = 1$ 有二重實根。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U05-01",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "線性規劃",
+    "section": "甲、二元一次不等式",
+    "curriculumCodes": [
+      "A-12乙-1"
+    ],
+    "category": "定義",
+    "name": "二元一次不等式與半平面圖解",
+    "enName": "Linear Inequalities in Two Variables & Half-Planes",
+    "symbol": "ax + by \\ge c \\quad (a, b \\text{ 不全為 } 0)",
+    "statement": "在坐標平面上，直線 $L: ax + by = c$（$a, b$ 不全為 $0$）將平面劃分為兩個開半平面。不等式 $ax + by > c$ 與 $ax + by < c$ 分別對應 $L$ 兩側的半平面（不含邊界，畫**虛線**）；$ax + by \\ge c$ 與 $ax + by \\le c$ 則包含邊界直線 $L$（畫**實線**）。判別半平面可用「測試點法」代入不在 $L$ 上的一點檢驗，或先將不等式整理為 $a > 0$ 後記口訣「$ax + by > c$ 在直線右側、$ax + by < c$ 在直線左側」。",
+    "conditions": "使用「右大左小」口訣前，**務必先將 $x$ 的係數調成 $a > 0$**（同乘 $-1$ 須記得變號）；使用測試點法時，若直線剛好通過原點（$c = 0$），則不可代入 $(0, 0)$，須改代 $(1, 0)$ 或 $(0, 1)$。",
+    "explanation": "直線兩側任一點代入 $ax + by - c$ 的正負號都一致，只要派一個「探子點」（如原點）進去試探：成立就塗探子那一側，不成立就塗對面那一側，既快又穩！",
+    "example": "圖解 $-2x + 3y \\le 6$：先畫實線 $-2x + 3y = 6$（過 $(-3, 0)$ 與 $(0, 2)$）。代入原點 $(0, 0)$ 得 $0 \\le 6$ 成立，故為包含原點與邊界之半平面；若改用係數法則，同乘 $-1$ 得 $2x - 3y \\ge -6$（$a = 2 > 0$），亦指向直線右側含邊界之半平面。",
+    "pitfall": "兩大常見錯誤：(1) 看到「$>$」就直覺往右塗，卻沒發現 $x$ 係數是負的（例如 $-2x + y > 4$ 整理為 $2x - y < -4$，其實在**左側**！）；(2) 嚴格不等式（不含等號）忘記畫虛線，導致誤把邊界點算入解集合！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "下列哪一個點位於二元一次不等式 $-3x + 2y > 6$ 的圖解區域內？",
+      "mcqCorrect": "$(-3, 0)$",
+      "mcqDistractors": [
+        "$(0, 3)$",
+        "$(0, 0)$",
+        "$(2, 3)$"
+      ],
+      "clozeTemplate": "將二元一次不等式整理為 $a > 0$ 後，不等式 $ax + by > c$ 所代表的區域為直線 $ax + by = c$ 的 {{blank}} 半平面（不含邊界）。",
+      "clozeAnswer": "右側",
+      "clozeOptions": [
+        "右側",
+        "左側",
+        "上方",
+        "下方"
+      ],
+      "tfStatement": "在坐標平面上，不等式 $-2x + y > 4$ 的圖解區域位於直線 $-2x + y = 4$ 的右側半平面。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！將 $x$ 係數調正得 $2x - y < -4$，故其區域位於直線的「左側」半平面（亦可代入右側點 $(0, 0)$ 驗得 $0 > 4$ 不成立）。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U05-02",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "線性規劃",
+    "section": "甲、二元一次不等式",
+    "curriculumCodes": [
+      "A-12乙-1"
+    ],
+    "category": "性質",
+    "name": "兩點對直線的同側與異側判定",
+    "enName": "Same-Side & Opposite-Side Test for a Line",
+    "symbol": "f(P)f(Q) > 0 \\iff \\text{同側}, \\quad f(P)f(Q) < 0 \\iff \\text{異側}",
+    "statement": "設直線 $L: f(x, y) = ax + by - c = 0$，且兩點 $P(x_1, y_1)$、$Q(x_2, y_2)$ 皆不在直線 $L$ 上。則：(1) $f(P)f(Q) > 0 \\iff P, Q$ 位於 $L$ 的**同側**；(2) $f(P)f(Q) < 0 \\iff P, Q$ 位於 $L$ 的**異側**（線段 $\\overline{PQ}$ 與 $L$ 相交於內部一點）。若題目問「線段 $\\overline{PQ}$ 與直線 $L$ 有交點（含端點落於 $L$ 上）」，其充要條件為 $f(P)f(Q) \\le 0$。",
+    "conditions": "代入計算 $f(P)$ 與 $f(Q)$ 前，必須先將直線方程式所有項移至等號同一側形成 $f(x, y) = ax + by - c = 0$；並看清題意是否包含「端點剛好在直線上」（決定是否帶等號 $\\le 0$）。",
+    "explanation": "直線一側全部是正號區、另一側全部是負號區：同側兩點代入「同正或同負」，乘積必大於 $0$；異側兩點代入「一正一負」，乘積必小於 $0$，而從正區走到負區的線段一定要跨過 $0$（直線本身）！",
+    "example": "已知直線 $L: 2x - y + k = 0$ 與線段 $\\overline{AB}$ 有交點，其中 $A(1, 5)$、$B(4, 2)$。令 $f(x, y) = 2x - y + k$，得 $f(A) = k - 3$、$f(B) = k + 6$。相交（含端點）$\\iff f(A)f(B) \\le 0 \\iff (k - 3)(k + 6) \\le 0 \\iff -6 \\le k \\le 3$。",
+    "pitfall": "兩大細節失分點：(1) 題目問「線段與直線相交」卻漏寫等號，寫成 $< 0$ 而丟掉端點值；(2) 題目明寫「兩點位於直線異側」（暗示兩點不在直線上）卻多寫了等號 $\\le 0$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知 $A(1, 4)$、$B(3, -2)$ 兩點位於直線 $L: x + 2y - k = 0$ 的**異側**（兩點皆不在 $L$ 上），則實數 $k$ 的範圍為何？",
+      "mcqCorrect": "$-1 < k < 9$",
+      "mcqDistractors": [
+        "$-1 \\le k \\le 9$",
+        "$k < -1$ 或 $k > 9$",
+        "$-9 < k < 1$"
+      ],
+      "clozeTemplate": "設 $f(x, y) = ax + by - c$，若線段 $\\overline{PQ}$ 與直線 $f(x, y) = 0$ 有交點（含端點在直線上），其充要條件為 $f(P)f(Q)$ {{blank}} $0$。",
+      "clozeAnswer": "$\\le$",
+      "clozeOptions": [
+        "$\\le$",
+        "$<$",
+        "$\\ge$",
+        "$>$"
+      ],
+      "tfStatement": "若直線 $L: f(x, y) = 0$ 與線段 $\\overline{AB}$ 滿足 $f(A)f(B) \\le 0$，則線段 $\\overline{AB}$ 與直線 $L$ 必定有交點。",
+      "tfAnswer": true,
+      "tfReason": "正確！若 $f(A)f(B) < 0$ 表示兩點異側，線段必穿過 $L$；若 $f(A)f(B) = 0$ 表示至少一端點落在 $L$ 上，兩者皆代表線段與直線有交點。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U05-03",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "線性規劃",
+    "section": "甲、二元一次不等式",
+    "curriculumCodes": [
+      "A-12乙-1"
+    ],
+    "category": "定義",
+    "name": "二元一次聯立不等式組與凸多邊形可行解區域",
+    "enName": "System of Linear Inequalities & Convex Feasible Region",
+    "symbol": "S = \\bigcap_{i=1}^{m} \\{(x, y) \\mid a_i x + b_i y \\le c_i\\}",
+    "statement": "若干個二元一次不等式聯立後，同時滿足全部不等式的所有點 $(x, y)$ 所構成的交集區域稱為**可行解區域**（Feasible Region），區域內每一點稱為**可行解**，相鄰兩邊界直線的交點稱為**頂點**。因每個半平面都是凸集合，有限個半平面的交集（若非空且有界）必為**凸多邊形**（區域內任兩點的連線段完全落在區域內）。",
+    "conditions": "聯立不等式組的交集不一定總是封閉凸多邊形，也可能構成無界區域、線段、單點，甚至條件互相矛盾而成空集合（無解）；唯有同時滿足「全部」不等式的交點才是真正頂點。",
+    "explanation": "線性規劃就像在平面上用好幾把直尺輪流切出保留區，最後留下的形狀永遠「不會凹進去」（凸集合），所以絕不會出現星形或彎月形的可行解區域。",
+    "example": "聯立不等式組 $x \\ge 0,\\; y \\ge 0,\\; x + y \\le 5,\\; 2x + y \\le 8$ 圍成封閉凸四邊形，真正頂點為 $(0, 0)$、$(4, 0)$、$(3, 2)$、$(0, 5)$；直線 $y = 0$ 與 $x + y = 5$ 的交點 $(5, 0)$ 代入 $2x + y \\le 8$ 得 $10 \\not\\le 8$，故為偽頂點，須剔除。",
+    "pitfall": "大考經典失誤：沒畫圖就直接把所有邊界直線兩兩解聯立，把「偽頂點」（違反其他不等式的交點，如上例的 $(5, 0)$ 與 $(0, 8)$）也代入目標函數比較，瞬間算錯答案！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "下列哪一個點是聯立不等式組 $x \\ge 0,\\; y \\ge 0,\\; x + y \\le 5,\\; 2x + y \\le 8$ 所圍成可行解區域的**真正頂點**？",
+      "mcqCorrect": "$(3, 2)$",
+      "mcqDistractors": [
+        "$(5, 0)$",
+        "$(0, 8)$",
+        "$(2, 2)$"
+      ],
+      "clozeTemplate": "因為每一個半平面皆為凸集合，所以二元一次聯立不等式組所圍成的非空有界可行解區域必定是 {{blank}} 多邊形。",
+      "clozeAnswer": "凸",
+      "clozeOptions": [
+        "凸",
+        "凹",
+        "正",
+        "任意"
+      ],
+      "tfStatement": "在坐標平面上，有限個二元一次不等式所構成的聯立不等式組，其非空有界可行解區域必定為凸多邊形。",
+      "tfAnswer": true,
+      "tfReason": "正確！每個半平面都是凸集合，有限個凸集合的交集仍必為凸集合，故非空有界時必為凸多邊形（退化時可為線段或單點）。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U05-04",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "線性規劃",
+    "section": "甲、二元一次不等式",
+    "curriculumCodes": [
+      "A-12乙-1"
+    ],
+    "category": "方法",
+    "name": "商管生產與預算問題之線性規劃建模步驟",
+    "enName": "Formulating Linear Programming Models",
+    "symbol": "\\max / \\min\\; f(x, y) = px + qy + r",
+    "statement": "將商管應用問題（如生產排程、投資預算、營養調配）轉為線性規劃模型的標準三步驟：(1) **設決策變數**：設兩種方案或產品的數量為 $x, y$；(2) **列限制條件**：將每種資源的上限（$\\le$）或最低需求（$\\ge$）逐條寫成一次不等式，並補上隱含的**非負限制 $x \\ge 0,\\; y \\ge 0$**（不可分割物品須加註 $x, y \\in \\mathbb{Z}$）；(3) **列目標函數**：將欲最大化之利潤或最小化之成本寫成一次式 $f(x, y) = px + qy + r$。",
+    "conditions": "每一條資源限制不等式的左右兩邊「單位必須完全一致」（例如左邊總公斤數 $\\le$ 右邊總公斤數）；切勿將不同資源混寫在同一條不等式內。",
+    "explanation": "拿到冗長的應用題文字別慌，第一步先畫「資源（列）$\\times$ 產品（欄）」的 $2 \\times 2$ 小表格：表格每一橫列直接對應一條資源不等式，最下面一列則是單位利潤或成本（對應目標函數），保證絕不列錯！",
+    "example": "烘焙坊製作甲、乙禮盒各 $x, y$ 盒：甲每盒需麵粉 $2$ 公斤、奶油 $1$ 公斤，利潤 $300$ 元；乙每盒需麵粉 $1$ 公斤、奶油 $2$ 公斤，利潤 $400$ 元。現有麵粉 $10$ 公斤、奶油 $8$ 公斤。建模得限制式：$2x + y \\le 10$、$x + 2y \\le 8$、$x \\ge 0,\\; y \\ge 0$；目標函數：最大化 $P(x, y) = 300x + 400y$（在頂點 $(4, 2)$ 得最大利潤 $2000$ 元）。",
+    "pitfall": "兩大建模車禍現場：(1) 忘記補寫 $x \\ge 0,\\; y \\ge 0$，導致圖形變成無界區域；(2) 行列對錯——把「甲消耗的麵粉與奶油」硬湊成 $2x + y \\le 10$ 卻沒對應到同一種資源！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "工廠生產甲、乙兩種商品各 $x, y$ 件。甲每件耗電 $3$ 度、耗時 $2$ 小時；乙每件耗電 $4$ 度、耗時 $1$ 小時。每日電力上限 $24$ 度、工時上限 $10$ 小時，則正確的資源限制不等式組（不含非負條件）為何？",
+      "mcqCorrect": "$3x + 4y \\le 24$ 且 $2x + y \\le 10$",
+      "mcqDistractors": [
+        "$3x + 2y \\le 24$ 且 $4x + y \\le 10$",
+        "$3x + 4y \\ge 24$ 且 $2x + y \\ge 10$",
+        "$4x + 3y \\le 24$ 且 $x + 2y \\le 10$"
+      ],
+      "clozeTemplate": "在建立商管生產問題的線性規劃模型時，除了題目明講的資源上限外，通常還必須補上隱含的 {{blank}} 限制條件。",
+      "clozeAnswer": "非負（$x \\ge 0,\\; y \\ge 0$）",
+      "clozeOptions": [
+        "非負（$x \\ge 0,\\; y \\ge 0$）",
+        "正數（$x > 0,\\; y > 0$）",
+        "對稱（$x = y$）",
+        "單位化（$x + y = 1$）"
+      ],
+      "tfStatement": "在標準線性規劃問題中，所有限制條件與目標函數都必須是決策變數 $x, y$ 的一次式（線性式）。",
+      "tfAnswer": true,
+      "tfReason": "正確！線性規劃（Linear Programming）的「線性」即指所有限制不等式與目標函數皆為決策變數的一次式。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U05-05",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "線性規劃",
+    "section": "乙、平行線法與頂點法",
+    "curriculumCodes": [
+      "A-12乙-1"
+    ],
+    "category": "方法",
+    "name": "平行直線系法（平行線法）求目標函數極值",
+    "enName": "Parallel Line Method (Iso-Profit / Iso-Cost Lines)",
+    "symbol": "px + qy = k \\;\\text{（法向量 } \\vec{n} = (p, q)\\text{，斜率 } m = -\\frac{p}{q}\\text{）}",
+    "statement": "欲在可行解區域 $S$ 上求一次目標函數 $f(x, y) = px + qy + r$ 的極值，可將等值線 $L_k: px + qy = k$ 視為斜率為 $-\\dfrac{p}{q}$（$q \\neq 0$）的一族平行直線。當 $L_k$ 沿著**法向量 $\\vec{n} = (p, q)$ 的方向**平行移動時，$k$ 值嚴格遞增！將此平行直線族掃過區域 $S$，**最後離開 $S$ 的接觸點即為最大值點**，**最先進入 $S$ 的接觸點即為最小值點**。",
+    "conditions": "平行線法適用於**所有線性規劃問題**（包含無界區域、整數格子點問題與無限多組最佳解的判別），不限於封閉有界多邊形。",
+    "explanation": "把 $px + qy = k$ 看成目標函數的「等高線」，法向量 $(p, q)$ 就是「上坡方向」：順著 $(p, q)$ 方向推尺，最後一個離開區域的點就是最高點（最大值），逆著推最後離開的點就是最低點（最小值）！",
+    "example": "在區域 $x \\ge 0,\\; y \\ge 0,\\; x + y \\le 6,\\; x \\le 4$（頂點 $(0,0),(4,0),(4,2),(0,6)$）上求 $f(x, y) = 2x - 3y$ 的極值。法向量 $\\vec{n} = (2, -3)$ 朝**右下方**遞增，等值線斜率為 $\\dfrac{2}{3}$。沿右下方掃過區域，最先接觸左上頂點 $(0, 6)$ 得最小值 $-18$，最後離開右下頂點 $(4, 0)$ 得最大值 $8$。",
+    "pitfall": "全高三最致命的平移誤區：以為「等值線越往上移（$y$ 截距越大）$k$ 就一定越大」！當 $y$ 係數 $q < 0$（如 $2x - 3y = k \\iff y = \\dfrac{2}{3}x - \\dfrac{k}{3}$）時，直線越往**下**移 $k$ 才越大！牢記「沿法向量 $(p, q)$ 方向遞增」才萬無一失！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "使用平行線法求目標函數 $f(x, y) = 3x - 2y$ 的最大值時，應將等值線 $3x - 2y = k$ 沿著哪一個方向平行移動，才能使 $k$ 值越來越大？",
+      "mcqCorrect": "沿法向量 $(3, -2)$ 的方向（往右下方平移）",
+      "mcqDistractors": [
+        "沿法向量 $(3, 2)$ 的方向（往右上方平移）",
+        "沿法向量 $(-3, 2)$ 的方向（往左上方平移）",
+        "永遠往 $y$ 軸正方向（正上方）平移"
+      ],
+      "clozeTemplate": "利用平行線法掃描目標函數 $f(x, y) = px + qy$ 時，將直線 $px + qy = k$ 沿著法向量 {{blank}} 的方向平移，可使函數值 $k$ 嚴格遞增。",
+      "clozeAnswer": "$(p, q)$",
+      "clozeOptions": [
+        "$(p, q)$",
+        "$(-q, p)$",
+        "$(q, p)$",
+        "$(-p, -q)$"
+      ],
+      "tfStatement": "以平行線法求目標函數 $f(x, y) = x - 4y$ 的最大值時，等值線 $x - 4y = k$ 在平面上平移得越高（$y$ 截距越大），目標函數值 $k$ 就越大。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！將直線改寫為 $y = \\dfrac{1}{4}x - \\dfrac{k}{4}$，因 $y$ 係數為負，平移得越「低」（沿法向量 $(1, -4)$ 往右下方移動）$k$ 值才越大。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U05-06",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "線性規劃",
+    "section": "乙、平行線法與頂點法",
+    "curriculumCodes": [
+      "A-12乙-1"
+    ],
+    "category": "定理",
+    "name": "頂點法（端點定理）求封閉凸多邊形極值",
+    "enName": "Corner-Point Theorem (Vertex Method)",
+    "symbol": "\\max_{(x,y) \\in S} f(x, y) = \\max_{V \\in \\text{Vert}(S)} f(V)",
+    "statement": "若線性規劃的可行解區域 $S$ 為一個**封閉且有界的凸多邊形**（包含所有邊界實線），則任一一次目標函數 $f(x, y) = px + qy + r$ 在 $S$ 上必同時存在最大值與最小值，且最大與最小值**必至少在 $S$ 的某個頂點處取得**。因此只需找出所有真正頂點，逐一代入 $f(x, y)$ 比較大小，即可迅速求得全域極值。",
+    "conditions": "頂點法必須同時滿足三大前提：(1) 可行解區域為**封閉有界**凸多邊形（無界區域或虛線邊界均不可盲套）；(2) 決策變數為連續實數（非整數限制）；(3) 目標函數為**一次函數**。",
+    "explanation": "由平行線法直觀可知：當一條直線掃過封閉多邊形時，最後脫離圖形的地方不是停在某個尖角（頂點），就是整條貼在某條邊上（那條邊的兩端也還是頂點！），所以只看頂點絕對不會漏掉極值大小。",
+    "example": "封閉區域 $x \\ge 0,\\; y \\ge 0,\\; x + 2y \\le 10,\\; 3x + y \\le 15$ 的四個頂點為 $A(0, 0)$、$B(5, 0)$、$C(4, 3)$、$D(0, 5)$。求 $f(x, y) = 5x + 4y$ 的極值：代入得 $f(A) = 0$、$f(B) = 25$、$f(C) = 32$、$f(D) = 20$，故最大值 $32$ 發生於 $(4, 3)$，最小值 $0$ 發生於 $(0, 0)$。",
+    "pitfall": "三大禁區切勿誤闖：(1) 無界區域不可直接把最大頂點當最大值；(2) 非線性目標函數（如距離平方 $x^2 + y^2$ 或斜率 $\\dfrac{y}{x}$）的極值可能出現在邊界垂足或區域內部，絕不能只代頂點！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知封閉凸多邊形可行解區域的四個頂點為 $(0, 0)$、$(5, 0)$、$(4, 3)$、$(0, 5)$，則目標函數 $f(x, y) = 2x + 5y$ 在此區域上的最大值為何？",
+      "mcqCorrect": "$25$",
+      "mcqDistractors": [
+        "$23$",
+        "$10$",
+        "$20$"
+      ],
+      "clozeTemplate": "套用「頂點法」保證一次目標函數的最大值與最小值皆存在且必發生於頂點的前提，是可行解區域必須為 {{blank}} 的凸多邊形。",
+      "clozeAnswer": "封閉且有界",
+      "clozeOptions": [
+        "封閉且有界",
+        "開放且無界",
+        "含虛線邊界",
+        "任意非空"
+      ],
+      "tfStatement": "若可行解區域為封閉且有界的凸多邊形，則任何函數（例如 $g(x, y) = (x - 1)^2 + (y - 1)^2$）的最小值都必定發生在區域的頂點上。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！頂點法僅保證「一次」目標函數的極值發生於頂點；對二次函數 $g(x, y) = (x - 1)^2 + (y - 1)^2$，若 $(1, 1)$ 位於區域內部，其最小值 $0$ 即發生在內部點 $(1, 1)$ 而非頂點。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U05-07",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "線性規劃",
+    "section": "乙、平行線法與頂點法",
+    "curriculumCodes": [
+      "A-12乙-1"
+    ],
+    "category": "性質",
+    "name": "目標直線與邊界平行時的無限多組最佳解",
+    "enName": "Multiple (Infinitely Many) Optimal Solutions",
+    "symbol": "f(A) = f(B) = M \\implies \\forall P \\in \\overline{AB},\\; f(P) = M",
+    "statement": "在連續實數的封閉凸多邊形可行解區域上，若一次目標函數的等值線 $px + qy = k$ 的斜率恰與「達到極值的邊界線段 $\\overline{AB}$」斜率相同（等價於相鄰兩頂點 $A, B$ 同時取得相同的最大或最小值 $M$），則連接 $A, B$ 的**整條邊界線段 $\\overline{AB}$ 上的所有點（無限多組解）**皆同為最佳解。",
+    "conditions": "必須同時滿足兩件事：(1) 等值線與邊界 $\\overline{AB}$ 平行；(2) 該邊界 $\\overline{AB}$ 確實是等值線最後離開（取最大）或最先進入（取最小）的極值邊界。若題目另有整數限制，則最佳解為線段 $\\overline{AB}$ 上的有限個整數格子點。",
+    "explanation": "用數學式一眼看穿：線段 $\\overline{AB}$ 上任一點可表為 $P = tA + (1 - t)B$（$0 \\le t \\le 1$），因 $f$ 是線性函數，故 $f(P) = tf(A) + (1 - t)f(B) = tM + (1 - t)M = M$，整條邊上的每一點通通平手奪冠！",
+    "example": "封閉區域 $x \\ge 0,\\; y \\ge 0,\\; x + 2y \\le 8,\\; x \\le 4$ 的頂點為 $(0, 0),(4, 0),(4, 2),(0, 4)$。求 $f(x, y) = 3x + 6y$ 的最大值：代入得 $f(0, 0) = 0$、$f(4, 0) = 12$、$f(4, 2) = 24$、$f(0, 4) = 24$。因等值線 $3x + 6y = k$ 與邊界 $x + 2y = 8$ 平行且在最大值側，故連接 $(0, 4)$ 與 $(4, 2)$ 的整條線段上無限多點皆得最大值 $24$（如 $(2, 3)$ 亦得 $24$）。",
+    "pitfall": "兩大死神陷阱：(1) 看到兩個頂點算出相同最大值，就誤答「只有兩組最佳解」，漏了整條邊界線段上的無限多點！(2) 看到等值線與某條邊平行就直接喊「最大值有無限多組解」，忘記檢驗這條平行邊究竟在最大值側還是最小值側！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在頂點為 $(0, 0)$、$(4, 0)$、$(4, 2)$、$(0, 4)$ 的封閉凸四邊形可行解區域上求目標函數 $f(x, y) = 3x + 6y$ 的最大值，則達到最大值的實數解 $(x, y)$ 共有多少組？",
+      "mcqCorrect": "無限多組（連接 $(0, 4)$ 與 $(4, 2)$ 的整條線段上所有點）",
+      "mcqDistractors": [
+        "恰有 $2$ 組，即 $(0, 4)$ 與 $(4, 2)$",
+        "恰有 $1$ 組，即 $(4, 2)$",
+        "恰有 $3$ 組，即 $(0, 4)$、$(2, 3)$ 與 $(4, 2)$"
+      ],
+      "clozeTemplate": "若一次目標函數 $f(x, y)$ 在封閉凸多邊形的兩個相鄰頂點 $A, B$ 同時取得最大值 $M$，則在實數可行解區域上達到最大值 $M$ 的點構成整個 {{blank}}。",
+      "clozeAnswer": "線段 $\\overline{AB}$",
+      "clozeOptions": [
+        "線段 $\\overline{AB}$",
+        "兩端點 $A, B$",
+        "直線 $\\overleftrightarrow{AB}$",
+        "多邊形內部"
+      ],
+      "tfStatement": "若目標函數的等值線 $px + qy = k$ 與封閉凸多邊形可行解區域的某一條邊界線段平行，則該目標函數的最大值必定有無限多組最佳解。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！該平行邊界可能是位於「最小值」那一側而非最大值側（例如在三角形頂點 $(0,0),(0,4),(3,2)$ 上求 $f(x,y) = x$ 的最大值，等值線雖平行於左邊界 $x = 0$，但最大值 $3$ 仍只在右側唯一頂點 $(3,2)$ 取得）。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U05-08",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "線性規劃",
+    "section": "乙、平行線法與頂點法",
+    "curriculumCodes": [
+      "A-12乙-1"
+    ],
+    "category": "性質",
+    "name": "無界（開放）可行解區域的極值存在性陷阱",
+    "enName": "Unbounded Feasible Regions & Existence of Extrema",
+    "symbol": "S \\text{ 無界} \\implies \\max f \\text{ 或 } \\min f \\text{ 可能不存在}",
+    "statement": "當聯立不等式組圍成的可行解區域 $S$ 向無窮遠處無限延伸（稱為**無界區域**或開放區域，常見於最低營養需求或最低成本配置之「$\\ge$」型不等式）時，一次目標函數 $f(x, y) = px + qy$ 的最大值或最小值**不一定存在**。必須先作圖並以**平行線法**判斷：若等值線沿法向量 $(p, q)$（或反方向）可無限平移而永不脫離 $S$，則對應的最大值（或最小值）**不存在**。",
+    "conditions": "在無界區域上，只有當平行等值線沿目標方向移動會被邊界徹底擋住時，極值才存在（且一旦存在，同樣必在某頂點或邊界射線／線段上取得）。",
+    "explanation": "無界區域就像一個只有底板與側牆、但沒有天花板的房間：往地板壓一定會被擋住（最小值存在），但往天花板吹氣球會一路飛到宇宙深處永無止境（最大值不存在）！",
+    "example": "無界區域 $S: x \\ge 0,\\; y \\ge 0,\\; x + 2y \\ge 6,\\; 2x + y \\ge 6$ 的頂點為 $A(0, 6)$、$B(2, 2)$、$C(6, 0)$。求 $f(x, y) = x + y$ 的極值：代入頂點得 $f(A) = 6,\\; f(B) = 4,\\; f(C) = 6$。用平行線法檢驗：$x + y = k$ 往左下方會被 $B(2, 2)$ 擋住，故**最小值為 $4$**；但往右上方可無限移動（如 $(100, 100) \\in S$ 使 $f = 200$），故**最大值不存在**！",
+    "pitfall": "選修數乙頭號秒殺陷阱：看到三個頂點就習慣性套頂點法，算出 $f(A) = f(C) = 6$ 竟直接把 $6$ 填作最大值！記得「有圖有真相，無界必查平行線」！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在聯立不等式 $x \\ge 0,\\; y \\ge 0,\\; x + 2y \\ge 6,\\; 2x + y \\ge 6$ 所圍成的可行解區域上，關於目標函數 $f(x, y) = x + y$ 的極值，下列何者正確？",
+      "mcqCorrect": "最小值為 $4$，但最大值不存在",
+      "mcqDistractors": [
+        "最小值為 $4$，最大值為 $6$",
+        "最小值為 $6$，最大值不存在",
+        "最小值與最大值皆不存在"
+      ],
+      "clozeTemplate": "面對無界（開放）可行解區域的線性規劃問題時，絕不可直接套用頂點法比較大小，必須畫圖並以 {{blank}} 檢驗最大與最小值是否真正存在。",
+      "clozeAnswer": "平行線法",
+      "clozeOptions": [
+        "平行線法",
+        "配方法",
+        "勘根定理",
+        "韋達定理"
+      ],
+      "tfStatement": "當可行解區域為無界區域時，一次目標函數在此區域上可能存在最小值，但同時不存在最大值。",
+      "tfAnswer": true,
+      "tfReason": "正確！例如在第一象限右上方無界區域 $x \\ge 0,\\; y \\ge 0,\\; x + y \\ge 4$ 中，目標函數 $f(x, y) = x + y$ 有最小值 $4$，但最大值不存在。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U05-09",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "線性規劃",
+    "section": "乙、平行線法與頂點法",
+    "curriculumCodes": [
+      "A-12乙-1"
+    ],
+    "category": "方法",
+    "name": "整數線性規劃（格子點最佳解）求法",
+    "enName": "Integer Linear Programming (Lattice Point Optimization)",
+    "symbol": "(x, y) \\in S \\cap \\mathbb{Z}^2",
+    "statement": "當實務問題要求決策變數必須為非負整數（即求可行解區域內的**格子點** $(x, y) \\in S \\cap \\mathbb{Z}^2$），且連續可行解區域的最佳頂點坐標不是整數時，**絕不可直接對該頂點坐標四捨五入或無條件捨去**！正確作法為：先算出連續最佳值 $k^*$ 作為理論上界，再將目標等值線 $px + qy = k$ 自最佳頂點沿反方向**微退平移**，依序尋找區域內最先掃到的整數格子點（若係數皆整數，可將 $k$ 自 $\\lfloor k^* \\rfloor$ 向下逐一測試整數值，或沿整數直線 $x = 0, 1, 2, \\dots$ 檢查各區間內最佳格子點）。",
+    "conditions": "唯有先確認每一個候選整數點都滿足**全部**不等式限制（合法性），再比較其目標函數值，才能確保找到真正的整數最佳解。",
+    "explanation": "「歐氏距離離最佳頂點最近」的格子點，未必是「目標函數值最高」的格子點！因為不同等值線斜率會讓微退時先碰到稍微側邊一點、但剛好貼著高利潤邊界的格子點。",
+    "example": "設 $x \\ge 0,\\; y \\ge 0,\\; 2x + 3y \\le 11,\\; 2x + y \\le 7$（$x, y \\in \\mathbb{Z}$），最大化 $f(x, y) = 4x + 5y$。連續最佳頂點為 $(2.5, 2)$（$f = 20$）。若四捨五入取 $(3, 2)$ 則 $2(3) + 2 = 8 > 7$ 違法；若無條件捨去取 $(2, 2)$ 僅得 $f = 18$；正確微退檢驗各整數 $x$：$x = 0 \\Rightarrow (0, 3)$ 得 $15$；$x = 1 \\Rightarrow (1, 3)$ 合法且 $f(1, 3) = 4(1) + 5(3) = 19$；$x = 2 \\Rightarrow (2, 2)$ 得 $18$；$x = 3 \\Rightarrow (3, 1)$ 得 $17$。故真正整數最佳解為 $(1, 3)$，最大值 $19$！",
+    "pitfall": "三大整數規劃翻車點：(1) 對非整數頂點直接四捨五入，結果該點根本跑出可行解區域；(2) 直接無條件捨去，漏掉像上例 $(1, 3)$ 這樣比 $(2, 2)$ 更高的真正最優點；(3) 忘記把找到的格子點代回每條限制式驗算！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在整數線性規劃 $x \\ge 0,\\; y \\ge 0,\\; 2x + 3y \\le 11,\\; 2x + y \\le 7$（$x, y \\in \\mathbb{Z}$）中，目標函數 $f(x, y) = 4x + 5y$ 的連續最佳頂點為 $(2.5, 2)$，則其**整數最佳解**與最大值為何？",
+      "mcqCorrect": "$(1, 3)$，最大值為 $19$",
+      "mcqDistractors": [
+        "$(2, 2)$，最大值為 $18$",
+        "$(3, 2)$，最大值為 $22$",
+        "$(3, 1)$，最大值為 $17$"
+      ],
+      "clozeTemplate": "求整數線性規劃的最佳格子點時，若連續最佳頂點非整數，應將目標等值線自該頂點沿反方向微退平移，絕不可直接對頂點坐標 {{blank}}。",
+      "clozeAnswer": "四捨五入",
+      "clozeOptions": [
+        "四捨五入",
+        "代入檢驗",
+        "標記位置",
+        "求上界值"
+      ],
+      "tfStatement": "在整數線性規劃中，若連續可行解區域的最佳頂點為非整數點，只要將該頂點坐標直接四捨五入或無條件捨去為整數，就一定能得到合法的整數最佳解。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！直接四捨五入極可能跑出可行解區域（不合法），而無條件捨去雖可能合法，卻常錯過目標函數值更大的其他整數格子點。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U05-10",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "線性規劃",
+    "section": "乙、平行線法與頂點法",
+    "curriculumCodes": [
+      "A-12乙-1"
+    ],
+    "category": "方法",
+    "name": "反推型線性規劃：由已知最佳頂點反求目標函數係數範圍",
+    "enName": "Inverse Linear Programming (Coefficient Sensitivity)",
+    "symbol": "f(V) > f(A) \\;\\text{且}\\; f(V) > f(B) \\iff m_{\\text{邊1}} < m_{\\text{目標}} < m_{\\text{邊2}}",
+    "statement": "已知一次目標函數 $f(x, y) = ax + by$ 在封閉凸多邊形可行解區域的指定頂點 $V$ 處取得最大（或最小）值，反求未知係數 $a, b$ 的範圍有兩大核心策略：(1) **頂點不等式法（最安全推薦）**：若在 $V$ 取得**唯一最大值**，則對 $V$ 的相鄰兩頂點 $A, B$ 必同時滿足 $f(V) > f(A)$ 且 $f(V) > f(B)$（若未限定唯一，則改為 $\\ge$）；(2) **斜率與法向量夾擠法**：目標等值線斜率 $-\\dfrac{a}{b}$ 須夾在相鄰兩邊界線段斜率之間，且法向量 $(a, b)$ 必須指向區域**外側**（若求最小值則指向內側）。",
+    "conditions": "由於凸多邊形上線性函數具「局部最優即全域最優」性質，故只要比 $V$ 的「兩個相鄰頂點」都大（或都小），即自動保證大於（或小於）其餘所有頂點；切記分清「唯一最佳」用嚴格不等號、一般最佳用含等號！",
+    "explanation": "雖然幾何上可以用「斜率夾在兩邊斜率之間」快速直觀思考，但考試遇到兩邊斜率一正一負或鉛直線、抑或 $b < 0$ 時極易搞錯方向；直接列「$f(V) > f(A)$ 且 $f(V) > f(B)$」代數不等式，零方向失誤、百分之百準確！",
+    "example": "封閉凸四邊形頂點依序為 $O(0, 0)$、$A(6, 0)$、$B(4, 3)$、$C(0, 5)$，已知 $f(x, y) = ax + 2y$ 在 $B(4, 3)$ 取得**唯一最大值**。列相鄰頂點不等式：$f(B) > f(A) \\implies 4a + 6 > 6a \\implies a < 3$；$f(B) > f(C) \\implies 4a + 6 > 10 \\implies a > 1$。合併得 $1 < a < 3$（亦驗證斜率 $-\\dfrac{3}{2} < -\\dfrac{a}{2} < -\\dfrac{1}{2}$ 完全吻合）。",
+    "pitfall": "兩大進階陷阱：(1) 沒看清題目有沒有「唯一」二字，漏判端點等號（等號成立代表與邊界平行，將出現無限多組最佳解）；(2) 只列斜率夾擠卻忘了檢查法向量 $(a, b)$ 朝外還是朝內，把「最小值範圍」誤當「最大值範圍」！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知可行解區域為頂點 $O(0, 0)$、$A(6, 0)$、$B(4, 3)$、$C(0, 5)$ 圍成的封閉凸四邊形。若目標函數 $f(x, y) = ax + 2y$ 在頂點 $B(4, 3)$ 取得**唯一最大值**，則實數 $a$ 的範圍為何？",
+      "mcqCorrect": "$1 < a < 3$",
+      "mcqDistractors": [
+        "$1 \\le a \\le 3$",
+        "$-3 < a < -1$",
+        "$\\dfrac{1}{2} < a < \\dfrac{3}{2}$"
+      ],
+      "clozeTemplate": "若一次目標函數 $f(x, y) = ax + by$ 在封閉凸多邊形的頂點 $V$ 處取得**唯一**最大值，則對 $V$ 的兩個相鄰頂點 $A, B$ 必須同時滿足 $f(V) > f(A)$ 且 {{blank}}。",
+      "clozeAnswer": "$f(V) > f(B)$",
+      "clozeOptions": [
+        "$f(V) > f(B)$",
+        "$f(V) \\ge f(B)$",
+        "$f(V) < f(B)$",
+        "$f(A) = f(B)$"
+      ],
+      "tfStatement": "在封閉凸多邊形中，只要目標等值線 $ax + by = k$ 的斜率恰夾在頂點 $V$ 相鄰兩邊的斜率之間，該目標函數就一定在頂點 $V$ 處取得最大值。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！等值線斜率相同但法向量 $(a, b)$ 反向（例如同乘 $-1$）時，在頂點 $V$ 取得的是「最小值」而非最大值；必須同時檢驗法向量朝向外側或直接比較頂點函數值。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U05-11",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "線性規劃",
+    "section": "乙、平行線法與頂點法",
+    "curriculumCodes": [
+      "A-12乙-1"
+    ],
+    "category": "方法",
+    "name": "雙倉庫對雙市場之運輸問題線性規劃化簡",
+    "enName": "Two-Warehouse Two-Market Transportation Problem",
+    "symbol": "x_{11} = x,\\; x_{12} = y,\\; x_{21} = D_1 - x,\\; x_{22} = D_2 - y",
+    "statement": "甲、乙兩倉庫存貨分別為 $S_1, S_2$，須供應 $A, B$ 兩市場需求量 $D_1, D_2$（總存貨 $S_1 + S_2 \\ge D_1 + D_2$）。看似有四條運輸路線（$4$ 個未知數），但只要設甲運往 $A, B$ 市場之運量分別為 $x, y$，依市場需求量即可將乙運往 $A, B$ 之運量直接代換為 $D_1 - x$ 與 $D_2 - y$，成功**降維成標準二元線性規劃**：限制式為四條運量皆非負（$0 \\le x \\le D_1,\\; 0 \\le y \\le D_2$）與兩倉庫總運出量不超過存貨（$x + y \\le S_1$ 且 $(D_1 - x) + (D_2 - y) \\le S_2$），並化簡總運費目標函數以頂點法求最低運費。",
+    "conditions": "總供給必須大於等於總需求（$S_1 + S_2 \\ge D_1 + D_2$）問題才有解；特別注意當總供給恰等於總需求時，兩條庫存不等式會合併為等式 $x + y = S_1$，可行解區域退化為單一線段（單變數問題）。",
+    "explanation": "把四條路線填進「倉庫（列）$\\times$ 市場（欄）」的 $2 \\times 2$ 運輸表：第一列填 $x, y$，第二列用每欄需求量一減填 $D_1 - x, D_2 - y$，接著要求「表內四格全 $\\ge 0$」且「兩橫列各自和 $\\le$ 庫存」，所有不等式一次到位不漏半條！",
+    "example": "甲、乙倉庫各存貨 $40, 60$ 噸，供應 $A, B$ 市場各需 $40$ 噸；每噸運費（千元）甲$\\to A: 3$、甲$\\to B: 5$、乙$\\to A: 4$、乙$\\to B: 2$。設甲運往 $A, B$ 為 $x, y$ 噸，乙運往 $A, B$ 為 $40 - x, 40 - y$ 噸。限制式：$0 \\le x \\le 40,\\; 0 \\le y \\le 40,\\; x + y \\le 40$ 及 $(40 - x) + (40 - y) \\le 60 \\iff x + y \\ge 20$，圍成四邊形頂點 $(20, 0),(40, 0),(0, 40),(0, 20)$。總運費 $C(x, y) = 3x + 5y + 4(40 - x) + 2(40 - y) = 240 - x + 3y$，代入各頂點得 $C(40, 0) = 200$ 最小，故最低總運費為 $200$ 千元。",
+    "pitfall": "兩大經典疏漏：(1) 寫完 $x \\ge 0, y \\ge 0$ 後，忘記補上「被代換掉的乙倉庫運量非負」$D_1 - x \\ge 0$ 與 $D_2 - y \\ge 0$；(2) 化簡乙倉庫庫存不等式 $(D_1 - x) + (D_2 - y) \\le S_2$ 時移項忘記將不等號方向翻轉為 $x + y \\ge D_1 + D_2 - S_2$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "甲、乙兩倉庫各有存貨 $40$ 噸與 $60$ 噸，須滿足 $A, B$ 兩市場各 $40$ 噸的需求。若設甲運往 $A, B$ 市場的貨量分別為 $x, y$ 噸，則由「乙倉庫總運出量不超過存貨」化簡得到的不等式為何？",
+      "mcqCorrect": "$x + y \\ge 20$",
+      "mcqDistractors": [
+        "$x + y \\le 20$",
+        "$x + y \\le 60$",
+        "$x + y \\ge 40$"
+      ],
+      "clozeTemplate": "在雙倉庫對雙市場運輸問題中，設甲運往 $A, B$ 市場分別為 $x, y$ 噸，並將乙運往 $A, B$ 市場表為 $D_1 - x$ 與 $D_2 - y$ 後，絕不可漏寫被代換掉的兩條路線也必須滿足 {{blank}} 的限制。",
+      "clozeAnswer": "非負（$D_1 - x \\ge 0,\\; D_2 - y \\ge 0$）",
+      "clozeOptions": [
+        "非負（$D_1 - x \\ge 0,\\; D_2 - y \\ge 0$）",
+        "相等（$D_1 - x = D_2 - y$）",
+        "正整數且大於 $10$",
+        "嚴格小於庫存一半"
+      ],
+      "tfStatement": "在雙倉庫對雙市場的運輸線性規劃中，雖然有四條運輸路線，但利用各市場的需求量代換後，可將決策變數降為 $2$ 個，從而在平面坐標上以可行解區域求解。",
+      "tfAnswer": true,
+      "tfReason": "正確！設甲倉庫運往兩市場的貨量為 $x, y$ 後，乙倉庫運往兩市場的貨量即由市場需求量唯一決定為 $D_1 - x$ 與 $D_2 - y$，成功化約為標準二元線性規劃。"
+    }
+  }
+]

@@ -1,0 +1,354 @@
+[
+  {
+    "id": "CON-12Q-1-U05-01",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "積分",
+    "section": "甲、反導函數與不定積分",
+    "curriculumCodes": [
+      "F-12乙-5"
+    ],
+    "category": "定義",
+    "name": "反導函數與不定積分的定義",
+    "enName": "Antiderivative & Indefinite Integral",
+    "symbol": "\\int f(x)\\,dx = F(x) + C \\iff F'(x) = f(x)",
+    "statement": "若函數 $F(x)$ 在區間上滿足 $F'(x) = f(x)$，則稱 $F(x)$ 為 $f(x)$ 的一個反導函數。同一函數的任意兩個反導函數之間至多相差一個常數，因此將 $f(x)$ 的所有反導函數統稱為 $f(x)$ 的不定積分，記作 $\\int f(x)\\,dx = F(x) + C$，其中 $C$ 為任意實數（稱為積分常數）。",
+    "conditions": "積分變數由後方的 $dx$ 指定；表示不定積分結果時，務必加上任意常數 $+ C$，以涵蓋整個反導函數家族。",
+    "explanation": "「找反導函數」就是把微分倒帶播放：問「哪個函數微分後會變成 $f(x)$？」因為任何常數微分後都會消失成 $0$，倒帶回去時無法確定原本加了哪個常數，所以一定要補上 $+ C$！",
+    "example": "因為 $(x^3 + 5)' = 3x^2$ 且 $(x^3 - 7)' = 3x^2$，故 $x^3 + 5$ 與 $x^3 - 7$ 皆為 $f(x) = 3x^2$ 的反導函數；其不定積分記作 $\\int 3x^2\\,dx = x^3 + C$（$C$ 為任意常數）。",
+    "pitfall": "兩大新手失誤：(1) 手寫計算題求不定積分時忘記寫「$+ C$」，直接被扣分；(2) 把「一個反導函數」與「不定積分（全體反導函數）」混為一談，誤以為 $f(x)$ 只有唯一的反導函數。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知 $F(x)$ 與 $G(x)$ 皆為多項式函數 $f(x)$ 的反導函數，則 $F(x) - G(x)$ 必定為何種函數？",
+      "mcqCorrect": "常數函數",
+      "mcqDistractors": [
+        "恆等於 $0$ 的零函數",
+        "一次多項式函數",
+        "與 $f(x)$ 相同的函數"
+      ],
+      "clozeTemplate": "若函數 $F(x)$ 滿足 $F'(x) = f(x)$，則 $f(x)$ 的不定積分應記作 $\\int f(x)\\,dx = F(x) +$ {{blank}}，以表示所有可能的反導函數。",
+      "clozeAnswer": "$C$（積分常數）",
+      "clozeOptions": [
+        "$C$（積分常數）",
+        "$f(0)$",
+        "$0$",
+        "$x$"
+      ],
+      "tfStatement": "若兩多項式函數 $F(x)$ 與 $G(x)$ 對所有實數 $x$ 皆滿足 $F'(x) = G'(x)$，則 $F(x)$ 與 $G(x)$ 至多相差一個常數。",
+      "tfAnswer": true,
+      "tfReason": "正確！令 $H(x) = F(x) - G(x)$，則 $H'(x) = 0$ 恆成立，故 $H(x)$ 必為常數函數，即 $F(x) = G(x) + C$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U05-02",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "積分",
+    "section": "甲、反導函數與不定積分",
+    "curriculumCodes": [
+      "F-12乙-5"
+    ],
+    "category": "公式",
+    "name": "多項式函數的反導函數公式與線性性質",
+    "enName": "Power Rule & Linearity of Indefinite Integrals",
+    "symbol": "\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C \\quad (n \\in \\mathbb{N} \\cup \\{0\\})",
+    "statement": "對非負整數 $n$，冪函數的不定積分為 $\\int x^n\\,dx = \\dfrac{x^{n+1}}{n+1} + C$（特別地，常數 $k$ 的積分為 $\\int k\\,dx = kx + C$）。不定積分亦滿足線性運算性質：$\\int [af(x) + bg(x)]\\,dx = a\\int f(x)\\,dx + b\\int g(x)\\,dx$（$a, b$ 為常數），故多項式可逐項積分。",
+    "conditions": "線性性質僅適用於「加減與常數倍」，**絕不可套用於兩函數的乘法或除法**！遇多項式相乘（如 $(x+1)(2x-3)$）必須先展開成和差形式再逐項積分。",
+    "explanation": "跟微分口訣對著記：微分是「次方搬下來乘、次方減 $1$」；積分剛好倒過來，是「次方加 $1$、再除以新次方」！算完怕出錯的話，把答案立刻微分一次，能變回原題目就保證 100% 正確！",
+    "example": "求 $\\int (6x^2 - 4x + 5)\\,dx$。解：逐項積分得 $6\\cdot\\dfrac{x^3}{3} - 4\\cdot\\dfrac{x^2}{2} + 5x + C = 2x^3 - 2x^2 + 5x + C$。驗算：$(2x^3 - 2x^2 + 5x + C)' = 6x^2 - 4x + 5$，完全吻合。",
+    "pitfall": "兩大計算地雷：(1) 微分與積分混亂，把 $\\int 6x^2\\,dx$ 錯算成 $12x + C$；(2) 把常數項 $5$ 積分時忘記補上 $x$（誤以為常數積分像微分一樣變 $0$），其實 $\\int 5\\,dx = 5x + C$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "計算不定積分 $\\int (4x^3 - 6x + 3)\\,dx$ 的結果為何？",
+      "mcqCorrect": "$x^4 - 3x^2 + 3x + C$",
+      "mcqDistractors": [
+        "$12x^2 - 6 + C$",
+        "$x^4 - 6x^2 + 3x + C$",
+        "$x^4 - 3x^2 + C$"
+      ],
+      "clozeTemplate": "計算不定積分 $\\int (3x^2 + 2x)\\,dx$ 時，由冪函數公式與線性性質逐項積分可得結果為 {{blank}}。",
+      "clozeAnswer": "$x^3 + x^2 + C$",
+      "clozeOptions": [
+        "$x^3 + x^2 + C$",
+        "$6x + 2 + C$",
+        "$3x^3 + 2x^2 + C$",
+        "$x^3 + 2x^2 + C$"
+      ],
+      "tfStatement": "不定積分對函數的乘法具有拆項性質，亦即 $\\int f(x)g(x)\\,dx = \\left(\\int f(x)\\,dx\\right)\\left(\\int g(x)\\,dx\\right)$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！例如 $\\int x\\cdot x\\,dx = \\dfrac{x^3}{3} + C$，但兩者各自積分再相乘會得到 $\\dfrac{x^4}{4}$；多項式相乘必須先展開後再逐項積分。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U05-03",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "積分",
+    "section": "甲、反導函數與不定積分",
+    "curriculumCodes": [
+      "F-12乙-5"
+    ],
+    "category": "方法",
+    "name": "由邊際函數與固定成本反推總成本／總利潤函數",
+    "enName": "Recovering Total Cost/Profit from Marginal Functions",
+    "symbol": "C(x) = \\int MC(x)\\,dx,\\quad C(0) = \\text{固定成本}",
+    "statement": "在商管經濟中，邊際成本 $MC(x) = C'(x)$、邊際收入 $MR(x) = R'(x)$、邊際利潤 $MP(x) = P'(x)$。因此已知邊際函數時，可透過不定積分反推對應的總量函數，再代入「產量為 $0$ 時的初始條件」（固定成本 $C(0)$、零銷貨收入 $R(0) = 0$ 或停工利潤 $P(0) = -C(0)$）唯一決定積分常數。",
+    "conditions": "積分常數 $C_0$ 並非永遠等於 $0$：對總成本函數 $C(x)$ 而言，$C(0)$ 為固定成本（如廠房租金、設備折舊）；對總收入 $R(x)$ 而言，通常 $R(0) = 0$；對總利潤 $P(x)$ 而言，$P(0) = -C(0)$ 為負的固定成本！",
+    "explanation": "想像一家還沒賣出任何一杯飲料的店：雖然「收入 $R(0) = 0$」，但每個月店租和水電基本費（固定成本 $C(0)$）還是得照付，所以利潤 $P(0)$ 會是負的！這個經濟常識剛好幫我們定出積分常數 $C_0$。",
+    "example": "某烘焙坊生產 $x$ 公斤咖啡豆的邊際成本為 $MC(x) = 0.6x^2 - 12x + 300$（元／公斤），每月固定成本為 $5000$ 元。積分得 $C(x) = 0.2x^3 - 6x^2 + 300x + C_0$，代入 $C(0) = 5000$ 得 $C_0 = 5000$。故生產 $10$ 公斤的總成本為 $C(10) = 200 - 600 + 3000 + 5000 = 7600$ 元。",
+    "pitfall": "數乙必考陷阱：反推總利潤 $P(x)$ 時，題目只給「邊際利潤 $P'(x)$」與「固定成本 $F$」，學生常直接把常數項寫成 $+F$ 而非 $-F$！請緊記：沒賣東西時，固定成本代表虧損，故 $P(0) = -F$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知某工廠的邊際成本函數為 $C'(x) = 3x^2 - 4x + 50$，且固定成本為 $1200$ 元，則其總成本函數 $C(x)$ 為何？",
+      "mcqCorrect": "$x^3 - 2x^2 + 50x + 1200$",
+      "mcqDistractors": [
+        "$x^3 - 2x^2 + 50x$",
+        "$3x^3 - 2x^2 + 50x + 1200$",
+        "$6x - 4 + 1200$"
+      ],
+      "clozeTemplate": "由邊際收入函數 $R'(x)$ 反推總收入函數 $R(x)$ 時，因為產量為 $0$ 時無任何銷貨收入，通常可代入初始條件 {{blank}} 來決定積分常數。",
+      "clozeAnswer": "$R(0) = 0$",
+      "clozeOptions": [
+        "$R(0) = 0$",
+        "$R'(0) = 0$",
+        "$R(1) = 0$",
+        "$R(0) = C(0)$"
+      ],
+      "tfStatement": "若某廠商的邊際利潤為 $P'(x)$、固定成本為 $F$（$F > 0$），且產量為 $0$ 時總收入為 $0$，則反推總利潤函數 $P(x)$ 時的初始條件應為 $P(0) = -F$。",
+      "tfAnswer": true,
+      "tfReason": "正確！因為 $P(0) = R(0) - C(0) = 0 - F = -F$，未開工時的利潤即為固定成本造成的虧損。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U05-04",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "積分",
+    "section": "乙、定積分",
+    "curriculumCodes": [
+      "F-12乙-5"
+    ],
+    "category": "定義",
+    "name": "定積分的幾何意義：有號面積",
+    "enName": "Geometric Meaning of Definite Integral: Signed Area",
+    "symbol": "\\int_a^b f(x)\\,dx = A_{\\text{上}} - A_{\\text{下}}",
+    "statement": "設連續函數 $f(x)$ 定義於閉區間 $[a, b]$（$a < b$），則定積分 $\\int_a^b f(x)\\,dx$ 在幾何上表示曲線 $y = f(x)$ 與 $x$ 軸、兩鉛直線 $x = a$ 與 $x = b$ 所圍區域的「有號面積」，亦即位於 $x$ 軸上方的區域面積 $A_{\\text{上}}$ 減去位於 $x$ 軸下方的區域面積 $A_{\\text{下}}$。",
+    "conditions": "唯有當 $f(x) \\ge 0$ 在 $[a, b]$ 上恆成立時，定積分值才等於實際幾何面積；若曲線穿越 $x$ 軸，求「實際總面積」必須先找零點分段，並對 $f(x) < 0$ 的區間加上負號（即計算 $\\int_a^b |f(x)|\\,dx$）。",
+    "explanation": "把 $x$ 軸想像成海平面：高於海平面的面積記為「正帳」、低於海平面的面積記為「負帳」，定積分算的是「正負相抵後的淨額」；但題目若問「實際總面積」，就像問總共刷了多少坪油漆，不分海平面上下全都要取正數加起來！",
+    "example": "設 $f(x) = x^2 - 4$，在 $[0, 3]$ 上：(1) 定積分 $\\int_0^3 (x^2 - 4)\\,dx = \\left[\\dfrac{x^3}{3} - 4x\\right]_0^3 = -3$；(2) 求實際總面積時先找零點 $x = 2$，分段得 $-\\int_0^2 (x^2-4)\\,dx + \\int_2^3 (x^2-4)\\,dx = \\dfrac{16}{3} + \\dfrac{7}{3} = \\dfrac{23}{3}$。",
+    "pitfall": "學測與分科最高頻陷阱：題目問曲線與 $x$ 軸圍成的「面積」，學生沒畫圖找零點就直接積分，把上下兩塊正負抵消掉（甚至只對最後結果加個絕對值），結果算成 $|A_{\\text{上}} - A_{\\text{下}}|$ 而非 $A_{\\text{上}} + A_{\\text{下}}$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "曲線 $y = 2x - 4$ 與 $x$ 軸在區間 $[0, 3]$ 間所圍成的「實際總面積」為何？",
+      "mcqCorrect": "$5$",
+      "mcqDistractors": [
+        "$-3$",
+        "$3$",
+        "$4$"
+      ],
+      "clozeTemplate": "當曲線 $y = f(x)$ 在區間 $[a, b]$ 內穿越 $x$ 軸時，若要求曲線與 $x$ 軸圍成的實際總面積，必須先找零點分段，相當於計算定積分 {{blank}}。",
+      "clozeAnswer": "$\\int_a^b |f(x)|\\,dx$",
+      "clozeOptions": [
+        "$\\int_a^b |f(x)|\\,dx$",
+        "$\\left|\\int_a^b f(x)\\,dx\\right|$",
+        "$\\int_a^b f(x)\\,dx$",
+        "$-\\int_a^b f(x)\\,dx$"
+      ],
+      "tfStatement": "若連續函數 $f(x)$ 在閉區間 $[a, b]$ 上滿足 $\\int_a^b f(x)\\,dx = 0$，則 $f(x)$ 在 $[a, b]$ 上必定恆等於 $0$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！定積分為 $0$ 僅代表 $x$ 軸上方面積與下方面積相等而互相抵消，例如 $\\int_{-1}^{1} x\\,dx = 0$，但 $f(x) = x$ 並不恆為 $0$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U05-05",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "積分",
+    "section": "乙、定積分",
+    "curriculumCodes": [
+      "F-12乙-5"
+    ],
+    "category": "定理",
+    "name": "微積分基本定理（牛頓–萊布尼茲公式）",
+    "enName": "Fundamental Theorem of Calculus (Evaluation Theorem)",
+    "symbol": "\\int_a^b f(x)\\,dx = F(b) - F(a) = \\Big[F(x)\\Big]_a^b",
+    "statement": "若函數 $f(x)$ 在閉區間 $[a, b]$ 上連續，且 $F(x)$ 是 $f(x)$ 的任意一個反導函數（即 $F'(x) = f(x)$），則定積分的值等於反導函數在上下限處的差值：$\\int_a^b f(x)\\,dx = F(b) - F(a)$，常簡記為 $\\Big[F(x)\\Big]_a^b$。",
+    "conditions": "必須確認順序為「代入上限 $b$ 減去代入下限 $a$」；無論挑選哪一個反導函數 $F(x) + C$，常數 $C$ 在相減時必自動抵消，故計算時通常直接取 $C = 0$。",
+    "explanation": "這條定理架起了微分與積分之間的黃金橋樑：求曲線下方的有號面積，不再需要痛苦切細長條累加，只要找到一個反導函數，把上限代進去減掉下限代進去，瞬間收工！",
+    "example": "計算定積分 $\\int_1^3 (3x^2 - 2x + 1)\\,dx$。解：取反導函數 $F(x) = x^3 - x^2 + x$，則原式 $= \\Big[x^3 - x^2 + x\\Big]_1^3 = (27 - 9 + 3) - (1 - 1 + 1) = 21 - 1 = 20$。",
+    "pitfall": "計算失分兩大元凶：(1) 代入負數下限時沒加括號，例如算 $F(2) - F(-1)$ 時把負號分配錯；(2) 把不定積分與定積分搞混，在定積分最後還多寫一個 $+ C$（定積分是一個確定的實數，不帶 $+C$）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "計算定積分 $\\int_{-1}^{2} (3x^2 + 2x)\\,dx$ 的值為何？",
+      "mcqCorrect": "$12$",
+      "mcqDistractors": [
+        "$10$",
+        "$14$",
+        "$6$"
+      ],
+      "clozeTemplate": "利用牛頓–萊布尼茲公式計算定積分 $\\int_a^b f(x)\\,dx = F(b) - F(a)$ 時，若將反導函數改為 $F(x) + C$，其定積分數值會 {{blank}}。",
+      "clozeAnswer": "完全不變",
+      "clozeOptions": [
+        "完全不變",
+        "增加 $C$",
+        "增加 $C(b - a)$",
+        "減少 $C$"
+      ],
+      "tfStatement": "計算多項式函數的定積分 $\\int_a^b f(x)\\,dx$ 時，無論在反導函數 $F(x) + C$ 中選取哪一個常數 $C$，最後算出的定積分值皆相同。",
+      "tfAnswer": true,
+      "tfReason": "正確！因為 $[F(b) + C] - [F(a) + C] = F(b) - F(a)$，任意積分常數 $C$ 在上下限相減時必完全消去。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U05-06",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "積分",
+    "section": "乙、定積分",
+    "curriculumCodes": [
+      "F-12乙-5"
+    ],
+    "category": "性質",
+    "name": "定積分的四大運算性質",
+    "enName": "Four Basic Properties of Definite Integrals",
+    "symbol": "\\int_a^a f = 0;\\quad \\int_b^a f = -\\int_a^b f;\\quad \\int_a^c f + \\int_c^b f = \\int_a^b f",
+    "statement": "設 $f(x), g(x)$ 為連續函數，$k, p, q$ 為常數，定積分滿足四大性質：(1) 線性性質：$\\int_a^b [pf(x) + qg(x)]\\,dx = p\\int_a^b f(x)\\,dx + q\\int_a^b g(x)\\,dx$；(2) 同限為零：$\\int_a^a f(x)\\,dx = 0$；(3) 上下限互換變號：$\\int_b^a f(x)\\,dx = -\\int_a^b f(x)\\,dx$；(4) 區間可加性：$\\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx = \\int_a^b f(x)\\,dx$。",
+    "conditions": "區間可加性對任意實數 $a, b, c$ 皆成立（不要求 $c$ 必須夾在 $a$ 與 $b$ 之間）；且常數 $k$ 在 $[a, b]$ 上的定積分為 $\\int_a^b k\\,dx = k(b - a)$，切記要乘上區間寬度 $(b - a)$。",
+    "explanation": "區間可加性就像接力賽跑：從起點 $a$ 跑到中繼站 $c$，再從 $c$ 跑到終點 $b$，首尾相接就直接合併成從 $a$ 到 $b$！如果方向跑反了（從 $b$ 跑回 $a$），記得前面補個負號就行。",
+    "example": "已知 $\\int_1^5 f(x)\\,dx = 14$ 且 $\\int_5^2 f(x)\\,dx = -6$，求 $\\int_1^2 [3f(x) - 2]\\,dx$。解：由區間可加性得 $\\int_1^2 f(x)\\,dx = \\int_1^5 f(x)\\,dx + \\int_5^2 f(x)\\,dx = 14 + (-6) = 8$；再由線性性質得 $3(8) - 2(2 - 1) = 24 - 2 = 22$。",
+    "pitfall": "常數拆項大失誤：展開 $\\int_1^4 [2f(x) + 3]\\,dx$ 時，忘記常數 $3$ 也要在 $[1, 4]$ 上積分，錯寫成 $2\\int_1^4 f(x)\\,dx + 3$！正確應加上 $3(4 - 1) = 9$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知連續函數 $f(x)$ 滿足 $\\int_0^4 f(x)\\,dx = 10$ 且 $\\int_2^4 f(x)\\,dx = 3$，則 $\\int_2^0 f(x)\\,dx$ 的值為何？",
+      "mcqCorrect": "$-7$",
+      "mcqDistractors": [
+        "$7$",
+        "$13$",
+        "$-13$"
+      ],
+      "clozeTemplate": "根據定積分的上下限互換性質，對任意連續函數 $f(x)$ 恆有 $\\int_b^a f(x)\\,dx =$ {{blank}}。",
+      "clozeAnswer": "$-\\int_a^b f(x)\\,dx$",
+      "clozeOptions": [
+        "$-\\int_a^b f(x)\\,dx$",
+        "$\\int_a^b f(x)\\,dx$",
+        "$\\dfrac{1}{\\int_a^b f(x)\\,dx}$",
+        "$0$"
+      ],
+      "tfStatement": "對連續函數 $f(x)$ 而言，即使實數 $c$ 不介於 $a$ 與 $b$ 之間，區間可加性 $\\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx = \\int_a^b f(x)\\,dx$ 依然成立。",
+      "tfAnswer": true,
+      "tfReason": "正確！由微積分基本定理，$[F(c) - F(a)] + [F(b) - F(c)] = F(b) - F(a)$，與 $a, b, c$ 的大小順序無關。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U05-07",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "積分",
+    "section": "乙、定積分",
+    "curriculumCodes": [
+      "F-12乙-5"
+    ],
+    "category": "性質",
+    "name": "對稱區間 $[-a, a]$ 上奇偶函數的定積分速算",
+    "enName": "Definite Integrals of Odd & Even Functions on Symmetric Intervals",
+    "symbol": "\\text{奇}: \\int_{-a}^a f(x)\\,dx = 0;\\quad \\text{偶}: \\int_{-a}^a f(x)\\,dx = 2\\int_0^a f(x)\\,dx",
+    "statement": "設連續函數 $f(x)$ 定義於對稱閉區間 $[-a, a]$（$a > 0$）：(1) 若 $f(x)$ 為奇函數（滿足 $f(-x) = -f(x)$，如多項式的所有奇次項），則 $\\int_{-a}^a f(x)\\,dx = 0$；(2) 若 $f(x)$ 為偶函數（滿足 $f(-x) = f(x)$，如多項式的所有偶次項與常數項），則 $\\int_{-a}^a f(x)\\,dx = 2\\int_0^a f(x)\\,dx$。",
+    "conditions": "**首要前提是積分區間必須對稱於原點（即 $[-a, a]$）**！若區間為 $[-1, 2]$ 等不對稱區間，絕不可直接把奇函數項刪為 $0$。",
+    "explanation": "從圖形對稱性一眼看穿：奇函數對稱於原點，左半邊跟右半邊剛好一正一負完全抵消成 $0$；偶函數左右對稱於 $y$ 軸，算右半邊 $[0, a]$ 再乘以 $2$，省去代入負數下限的滿滿負號陷阱！",
+    "example": "計算 $\\int_{-2}^{2} (5x^5 - 7x^3 + 3x^2 - 4x + 1)\\,dx$。解：因積分區間 $[-2, 2]$ 對稱於原點，奇次項 $5x^5, -7x^3, -4x$ 的積分全為 $0$，僅留偶次項與常數項得 $2\\int_0^2 (3x^2 + 1)\\,dx = 2\\Big[x^3 + x\\Big]_0^2 = 2(8 + 2) = 20$。",
+    "pitfall": "兩大秒殺失誤：(1) 算出 $\\int_0^a f_{\\text{偶}}(x)\\,dx$ 後忘了前面乘以 $2$；(2) 誤把常數項（$c = cx^0$）當成奇函數或直接省略，其實常數項是 $0$ 次項，屬於偶函數！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "計算定積分 $\\int_{-3}^{3} (2x^5 - 9x^3 + x^2 + 4x - 2)\\,dx$ 的值為何？",
+      "mcqCorrect": "$6$",
+      "mcqDistractors": [
+        "$3$",
+        "$18$",
+        "$0$"
+      ],
+      "clozeTemplate": "在對稱區間 $[-a, a]$ 上計算多項式的定積分時，所有奇次項的定積分恆為 $0$，只需對偶次項（含常數項）計算 {{blank}} 即可大幅減少計算量。",
+      "clozeAnswer": "$2\\int_0^a f_{\\text{偶}}(x)\\,dx$",
+      "clozeOptions": [
+        "$2\\int_0^a f_{\\text{偶}}(x)\\,dx$",
+        "$\\int_0^a f_{\\text{偶}}(x)\\,dx$",
+        "$0$",
+        "$2\\int_{-a}^0 f_{\\text{奇}}(x)\\,dx$"
+      ],
+      "tfStatement": "因為 $f(x) = x^3$ 是一個奇函數，所以定積分 $\\int_{-1}^{2} x^3\\,dx$ 的值必定等於 $0$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！奇函數定積分為 $0$ 僅在對稱區間 $[-a, a]$ 上成立；本題區間 $[-1, 2]$ 不對稱，實際值為 $\\left[\\dfrac{x^4}{4}\\right]_{-1}^2 = \\dfrac{15}{4}$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U05-08",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "積分",
+    "section": "乙、定積分",
+    "curriculumCodes": [
+      "F-12乙-5"
+    ],
+    "category": "性質",
+    "name": "變上限積分與微積分第一基本定理",
+    "enName": "First Fundamental Theorem of Calculus",
+    "symbol": "G(x) = \\int_a^x f(t)\\,dt \\implies G'(x) = f(x)",
+    "statement": "若函數 $f(t)$ 在包含 $a$ 的區間上連續，定義變上限積分函數 $G(x) = \\int_a^x f(t)\\,dt$，則 $G(x)$ 可微分且其導函數恆滿足 $G'(x) = f(x)$，顯示積分與微分互為逆運算。",
+    "conditions": "變數 $x$ 必須位於「上限」且下限 $a$ 為常數，才可直接得 $G'(x) = f(x)$；若變數 $x$ 位於「下限」（如 $\\int_x^a f(t)\\,dt$），須先上下限互換加上負號，微分結果為 $-f(x)$！",
+    "explanation": "把 $G(x)$ 想像成「從起點 $a$ 累積到目前位置 $x$ 的面積」：當右邊界 $x$ 往前多推進一點點時，面積增加的瞬間速率剛好就是當下的高度 $f(x)$！所以根本不用真的把積分算出來再微分，直接把 $t$ 換成 $x$ 就秒殺。",
+    "example": "設 $G(x) = \\int_2^x (t^3 - 4t + 5)\\,dt$，則直接由微積分第一基本定理得 $G'(x) = x^3 - 4x + 5$，故 $G'(3) = 27 - 12 + 5 = 20$；且由上下限相等性質知 $G(2) = 0$。",
+    "pitfall": "兩大必考陷阱：(1) 過度微分——看到求 $G'(x)$ 就把裡面的 $f(t)$ 再微分一次（誤把答案寫成 $f'(x)$）；(2) 變數在下限 $\\int_x^5 f(t)\\,dt$ 時忘記先交換上下限變號！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設函數 $G(x) = \\int_1^x (3t^2 - 5t + 4)\\,dt$，則 $G'(2)$ 的值為何？",
+      "mcqCorrect": "$6$",
+      "mcqDistractors": [
+        "$7$",
+        "$4$",
+        "$2$"
+      ],
+      "clozeTemplate": "若連續函數 $f$ 定義出變上限積分 $G(x) = \\int_a^x f(t)\\,dt$，則無論下限常數 $a$ 為何，其導函數 $G'(x)$ 恆等於 {{blank}}。",
+      "clozeAnswer": "$f(x)$",
+      "clozeOptions": [
+        "$f(x)$",
+        "$f'(x)$",
+        "$f(x) - f(a)$",
+        "$0$"
+      ],
+      "tfStatement": "若函數 $H(x) = \\int_x^5 (t^2 + 1)\\,dt$，則其導函數為 $H'(x) = x^2 + 1$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！變數 $x$ 位在下限，須先改寫為 $H(x) = -\\int_5^x (t^2 + 1)\\,dt$，故其導函數應為 $H'(x) = -(x^2 + 1)$。"
+    }
+  }
+]

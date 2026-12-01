@@ -12,7 +12,9 @@
 - `math4b/u01.json` ～ `math4b/u08.json`：**數學 4B**（高二下數 B）全 8 單元分單元 JSON 題庫（共 62 筆觀念）。
 - `math_jia_1/u01.json` ～ `math_jia_1/u06.json`：**選修數學甲（上）**（高三選修數甲）全 6 單元分單元 JSON 題庫（共 61 筆觀念）。
 - `math_jia_2/u01.json` ～ `math_jia_2/u07.json`：**選修數學甲（下）**（高三選修數甲）全 7 單元分單元 JSON 題庫（共 68 筆觀念）。
-- `math1_all.json`、`math2_all.json`、`math3a_all.json`、`math3b_all.json`、`math4a_all.json`、`math4b_all.json`、`math_jia_1_all.json`、`math_jia_2_all.json`：由驗證腳本 `scripts/validate_db.mjs` 自動驗證 KaTeX 語法後彙整之整冊單檔資料庫。
+- `math_yi_1/u01.json` ～ `math_yi_1/u06.json`：**選修數學乙（上）**（高三選修數乙）全 6 單元分單元 JSON 題庫（共 50 筆觀念）。
+- `math_yi_2/u01.json` ～ `math_yi_2/u05.json`：**選修數學乙（下）**（高三選修數乙）全 5 單元分單元 JSON 題庫（共 40 筆觀念）。
+- `*_all.json`（全 10 冊）：由驗證腳本 `scripts/validate_db.mjs` 自動驗證 KaTeX 語法後彙整之整冊單檔資料庫。
 
 ## 單筆觀念卡欄位說明
 | 欄位 | 型別 | 說明 |

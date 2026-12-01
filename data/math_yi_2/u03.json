@@ -1,0 +1,310 @@
+[
+  {
+    "id": "CON-12Q-2-U03-01",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與複數平面",
+    "section": "甲、複數",
+    "curriculumCodes": [
+      "N-12乙-1"
+    ],
+    "category": "定義",
+    "name": "虛數單位 $i$、複數標準式、實部虛部與不可比大小",
+    "enName": "Imaginary Unit, Standard Form & Comparison of Complex Numbers",
+    "symbol": "z = a + bi \\; (a, b \\in \\mathbb{R}), \\quad i^2 = -1",
+    "statement": "定義虛數單位 $i$ 滿足 $i^2 = -1$（亦即 $i = \\sqrt{-1}$）。形如 $z = a + bi$（其中 $a, b$ 皆為實數）的數稱為複數，其中 $a$ 稱為實部、$b$ 稱為虛部（**虛部為實數 $b$，不含 $i$**）。當 $b = 0$ 時 $z$ 為實數；當 $b \\neq 0$ 時 $z$ 為虛數；當 $a = 0$ 且 $b \\neq 0$ 時稱為純虛數。兩複數相等若且唯若實部與虛部分別相等；只要涉及非實數（虛部不為 $0$），複數之間**不可比較大小**。",
+    "conditions": "套用「$a + bi = c + di \\iff a = c$ 且 $b = d$」前，**務必確認 $a, b, c, d$ 皆為實數**！若 $a, b$ 本身也可能是複數，該結論就不成立。",
+    "explanation": "為何虛數不能比大小？假設 $i > 0$，兩邊同乘正數 $i$ 得 $-1 > 0$（矛盾）；假設 $i < 0$，兩邊同乘負數 $i$ 不等號變向得 $-1 > 0$（一樣矛盾）！因此複數系只保留等號關係，沒有大於或小於的序關係。",
+    "example": "設實數 $x, y$ 滿足 $(2x - 1) + (x + y)i = 5 - 2i$。因 $x, y \\in \\mathbb{R}$，由實部與虛部分別相等得 $2x - 1 = 5 \\implies x = 3$，以及 $3 + y = -2 \\implies y = -5$。又複數 $5 - 2i$ 的實部為 $5$、虛部為 $-2$（不是 $-2i$）。",
+    "pitfall": "三大經典誘答：(1) 把 $3 - 5i$ 的虛部錯答成 $-5i$（多寫了 $i$）；(2) 誤以為 $5 + 2i > 4 + 2i$（錯！只要含虛數就不可比大小）；(3) 看到 $a + bi = 0$ 未檢查 $a, b \\in \\mathbb{R}$ 就直接推 $a = b = 0$（若允許 $a = i, b = -1$，也有 $a + bi = 0$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於複數 $z = 4 - 7i$ 與複數基本概念的敘述，下列何者正確？",
+      "mcqCorrect": "$z$ 的實部為 $4$，虛部為 $-7$",
+      "mcqDistractors": [
+        "$z$ 的實部為 $4$，虛部為 $-7i$",
+        "因為 $5 > 4$，所以 $5 + 2i > 4 - 7i$",
+        "若實數 $a, b$ 滿足 $a + bi = 0$，只需滿足 $a + b = 0$ 即可"
+      ],
+      "clozeTemplate": "複數標準式 $z = a + bi$（$a, b \\in \\mathbb{R}$）的實部為 $a$，虛部為 {{blank}}；當 $b \\neq 0$ 時，$z$ 與其他複數之間無法比較大小。",
+      "clozeAnswer": "$b$",
+      "clozeOptions": [
+        "$b$",
+        "$bi$",
+        "$i$",
+        "$|b|$"
+      ],
+      "tfStatement": "複數 $z = 3 - 5i$ 的虛部是 $-5i$，且因為實部 $3 > 2$，所以 $3 + i > 2 + i$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！第一，$3 - 5i$ 的虛部是實數 $-5$（不含 $i$）；第二，只要虛部不為 $0$ 的複數就無法比較大小。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U03-02",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與複數平面",
+    "section": "甲、複數",
+    "curriculumCodes": [
+      "N-12乙-1"
+    ],
+    "category": "公式",
+    "name": "$i$ 的正整數次方四週期循環與負數開方陷阱",
+    "enName": "Powers of i & Square Roots of Negative Numbers",
+    "symbol": "i^{4k+r} = i^r, \\quad \\sqrt{-a}\\sqrt{-b} = -\\sqrt{ab} \\; (a, b > 0)",
+    "statement": "虛數單位 $i$ 的整數次方以 $4$ 為週期循環：$i^1 = i, i^2 = -1, i^3 = -i, i^4 = 1$，故對任意整數 $n$ 有 $i^{n} + i^{n+1} + i^{n+2} + i^{n+3} = 0$（任意連續四次方之和皆為 $0$）。對於負數的平方根，當 $a > 0$ 時定義 $\\sqrt{-a} = \\sqrt{a}\\,i$；計算負數根式乘除前**必須先提出 $i$**，特別地，當 $a > 0, b > 0$ 時必有 $\\sqrt{-a}\\sqrt{-b} = (\\sqrt{a}\\,i)(\\sqrt{b}\\,i) = -\\sqrt{ab}$。",
+    "conditions": "實數根式法則 $\\sqrt{x}\\sqrt{y} = \\sqrt{xy}$ 僅在 $x, y$ **不同時為負**時成立；若 $x < 0$ 且 $y < 0$，相乘結果必多出一個負號！",
+    "explanation": "處理負數開方只有一條鐵律：「看到根號裡有負號，第一秒就先把負號拉出來變成 $i$！」先變形再做乘除，就絕對不會踩到 $\\sqrt{-4}\\sqrt{-9} = \\sqrt{36} = 6$ 的死亡陷阱。",
+    "example": "(1) 計算 $i + i^2 + i^3 + \\cdots + i^{2026}$：每連續 $4$ 項和為 $0$，而 $2026 = 4 \\times 506 + 2$，故僅留 $i^1 + i^2 = -1 + i$。(2) 計算 $\\sqrt{-4}\\sqrt{-9} + \\dfrac{\\sqrt{-16}}{\\sqrt{-4}}$：先提 $i$ 得 $(2i)(3i) + \\dfrac{4i}{2i} = 6i^2 + 2 = -6 + 2 = -4$。",
+    "pitfall": "除法也有負號陷阱！當 $a > 0, b > 0$ 時：$\\dfrac{\\sqrt{-a}}{\\sqrt{-b}} = \\dfrac{\\sqrt{a}\\,i}{\\sqrt{b}\\,i} = \\sqrt{\\dfrac{a}{b}}$（正號），但 $\\dfrac{\\sqrt{a}}{\\sqrt{-b}} = \\dfrac{\\sqrt{a}}{\\sqrt{b}\\,i} = -\\sqrt{\\dfrac{a}{b}}\\,i$（分母實數化時 $\\dfrac{1}{i} = -i$ 會變負號！）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "計算 $\\sqrt{-3} \\cdot \\sqrt{-12} + i^{2027}$ 之值為何？",
+      "mcqCorrect": "$-6 - i$",
+      "mcqDistractors": [
+        "$6 - i$",
+        "$-6 + i$",
+        "$6 + i$"
+      ],
+      "clozeTemplate": "當實數 $a > 0, b > 0$ 時，計算負數平方根相乘必先提出 $i$，可得 $\\sqrt{-a} \\cdot \\sqrt{-b} =$ {{blank}}。",
+      "clozeAnswer": "$-\\sqrt{ab}$",
+      "clozeOptions": [
+        "$-\\sqrt{ab}$",
+        "$\\sqrt{ab}$",
+        "$\\sqrt{ab}\\,i$",
+        "$-\\sqrt{ab}\\,i$"
+      ],
+      "tfStatement": "由根式乘法性質可得 $\\sqrt{-2} \\times \\sqrt{-8} = \\sqrt{(-2)(-8)} = \\sqrt{16} = 4$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！兩根號內部同時為負時不可直接合併相乘，必先提出 $i$：$\\sqrt{-2} \\times \\sqrt{-8} = (\\sqrt{2}\\,i)(\\sqrt{8}\\,i) = 4i^2 = -4$。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U03-03",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與複數平面",
+    "section": "甲、複數",
+    "curriculumCodes": [
+      "N-12乙-1"
+    ],
+    "category": "公式",
+    "name": "複數的四則運算與分母實數化",
+    "enName": "Arithmetic Operations of Complex Numbers & Realizing the Denominator",
+    "symbol": "\\frac{a+bi}{c+di} = \\frac{(a+bi)(c-di)}{c^2+d^2} \\quad (c+di \\neq 0)",
+    "statement": "設 $a, b, c, d \\in \\mathbb{R}$，複數四則運算規則如下：(1) 加減法：$(a + bi) \\pm (c + di) = (a \\pm c) + (b \\pm d)i$；(2) 乘法：依多項式分配律展開並以 $i^2 = -1$ 化簡，得 $(a + bi)(c + di) = (ac - bd) + (ad + bc)i$；(3) 除法（$c + di \\neq 0$）：分子分母同乘分母的共軛複數 $c - di$，使分母實數化為正實數 $c^2 + d^2$。",
+    "conditions": "複數除法前提為分母 $c + di \\neq 0$（即 $c, d$ 不同時為 $0$，保證 $c^2 + d^2 > 0$）；四則運算皆滿足交換律、結合律與分配律，且最後答案須整理為標準式 $x + yi$。",
+    "explanation": "複數除法和國中學過的「分母有理化」如出一轍！國中用 $(a+\\sqrt{b})(a-\\sqrt{b}) = a^2 - b$ 消根號，高中用 $(c+di)(c-di) = c^2 + d^2$ 消虛數單位 $i$，只差在中間是**加號** $c^2 + d^2$！",
+    "example": "將 $\\dfrac{3 + 4i}{1 - 2i}$ 化為標準式：分子分母同乘 $1 + 2i$，分母為 $1^2 + 2^2 = 5$，分子為 $(3 + 4i)(1 + 2i) = 3 + 6i + 4i + 8i^2 = -5 + 10i$，故原式 $= \\dfrac{-5 + 10i}{5} = -1 + 2i$。",
+    "pitfall": "計算 $(c + di)(c - di)$ 時，許多同學套平方差公式太順手而寫成 $c^2 - d^2$（忘記 $-d^2 i^2 = +d^2$）！另外展開 $(1 + i)^2 = 2i$ 與 $(1 - i)^2 = -2i$ 是超實用速算組，務必熟記。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "將複數 $\\dfrac{8 - i}{2 + i}$ 化為標準式 $a + bi$（$a, b \\in \\mathbb{R}$），其結果為何？",
+      "mcqCorrect": "$3 - 2i$",
+      "mcqDistractors": [
+        "$3 + 2i$",
+        "$5 - 2i$",
+        "$\\dfrac{17}{3} - \\dfrac{10}{3}i$"
+      ],
+      "clozeTemplate": "計算非零複數除法 $\\dfrac{a + bi}{c + di}$ 時，分子與分母同乘 $c - di$ 後，分母會化為正實數 {{blank}}。",
+      "clozeAnswer": "$c^2 + d^2$",
+      "clozeOptions": [
+        "$c^2 + d^2$",
+        "$c^2 - d^2$",
+        "$c^2 + d^2 i$",
+        "$(c - d)^2$"
+      ],
+      "tfStatement": "對任意非零複數 $c + di$（$c, d \\in \\mathbb{R}$），將其乘上 $c - di$ 後必得到正實數 $c^2 + d^2$。",
+      "tfAnswer": true,
+      "tfReason": "正確！$(c + di)(c - di) = c^2 - d^2 i^2 = c^2 + d^2$，且因 $c, d$ 不同時為 $0$，故必為正實數。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U03-04",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與複數平面",
+    "section": "甲、複數",
+    "curriculumCodes": [
+      "N-12乙-1"
+    ],
+    "category": "性質",
+    "name": "共軛複數的定義與運算性質",
+    "enName": "Complex Conjugate & Its Properties",
+    "symbol": "\\overline{z_1 \\pm z_2} = \\overline{z_1} \\pm \\overline{z_2}, \\quad \\overline{z_1 z_2} = \\overline{z_1}\\,\\overline{z_2}, \\quad \\overline{\\left(\\frac{z_1}{z_2}\\right)} = \\frac{\\overline{z_1}}{\\overline{z_2}}",
+    "statement": "設複數 $z = a + bi$（$a, b \\in \\mathbb{R}$），定義其共軛複數為 $\\bar{z} = a - bi$。共軛複數具備關鍵恆等式：(1) $z + \\bar{z} = 2a$、$z - \\bar{z} = 2bi$、$z\\bar{z} = a^2 + b^2$；(2) $\\overline{\\bar{z}} = z$；(3) $\\bar{z} = z \\iff z \\in \\mathbb{R}$；(4) 共軛運算對加減乘除與正整數次方皆具分配性：$\\overline{z_1 \\pm z_2} = \\overline{z_1} \\pm \\overline{z_2}$、$\\overline{z_1 z_2} = \\overline{z_1}\\,\\overline{z_2}$、$\\overline{(z_1 / z_2)} = \\overline{z_1} / \\overline{z_2}$（$z_2 \\neq 0$）以及 $\\overline{z^n} = (\\bar{z})^n$。",
+    "conditions": "寫共軛複數 $\\overline{a + bi} = a - bi$ 時，必須先確定 $a, b$ 皆為實數，且只將虛部變號（不可動實部）。",
+    "explanation": "「共軛帽子可以自由拆開或合併」是化簡複雜複數算式的超級工具！只要是實係數多項式 $f(x)$，兩邊同時戴共軛帽子立刻得 $\\overline{f(z)} = f(\\bar{z})$，這正是實係數方程式「虛根必成共軛對」的根本原因。",
+    "example": "若複數 $z$ 滿足 $z + 2\\bar{z} = 9 - 2i$，求 $z$ 與 $z\\bar{z}$。設 $z = a + bi$（$a, b \\in \\mathbb{R}$），代入得 $(a + bi) + 2(a - bi) = 3a - bi = 9 - 2i$，比較實部與虛部得 $a = 3, b = 2$，故 $z = 3 + 2i$，且 $z\\bar{z} = 3^2 + 2^2 = 13$。",
+    "pitfall": "考場超經典陷阱：判斷「$\\bar{z} = -z \\iff z$ 為純虛數」是**錯的**！因為當 $z = 0$ 時，$\\bar{0} = -0 = 0$ 依然成立，但 $0$ 是實數而非純虛數！正確等價條件為「$z$ 為純虛數或 $z = 0$」。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設複數 $z = a + bi$（$a, b \\in \\mathbb{R}$）且 $\\bar{z}$ 為其共軛複數，下列哪一個敘述恆正確？",
+      "mcqCorrect": "$\\bar{z} = z$ 的充要條件是 $z$ 為實數",
+      "mcqDistractors": [
+        "$\\bar{z} = -z$ 的充要條件是 $z$ 為純虛數",
+        "$z\\bar{z} = a^2 - b^2$",
+        "$z - \\bar{z} = 2b$"
+      ],
+      "clozeTemplate": "設 $z = a + bi$（$a, b \\in \\mathbb{R}$），則 $z + \\bar{z} = 2a$，$z - \\bar{z} =$ {{blank}}，$z\\bar{z} = a^2 + b^2$。",
+      "clozeAnswer": "$2bi$",
+      "clozeOptions": [
+        "$2bi$",
+        "$2b$",
+        "$-2bi$",
+        "$2a$"
+      ],
+      "tfStatement": "若複數 $z$ 滿足 $\\bar{z} = -z$，則 $z$ 必定是一個純虛數（實部為 $0$ 且虛部不為 $0$）。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！當 $z = 0$ 時同樣滿足 $\\bar{0} = -0 = 0$，但 $0$ 是實數而不是純虛數；正確結論是「$z$ 為純虛數或 $0$」。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U03-05",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與複數平面",
+    "section": "乙、複數平面",
+    "curriculumCodes": [
+      "N-12乙-1"
+    ],
+    "category": "定義",
+    "name": "複數平面（高斯平面）、加減法向量意涵與共軛對稱",
+    "enName": "Complex Plane (Argand Plane), Vector Addition & Symmetry",
+    "symbol": "z = a + bi \\longleftrightarrow (a, b), \\quad \\bar{z} \\longleftrightarrow (a, -b)",
+    "statement": "在平面直角坐標系中，令水平軸為「實軸」、鉛直軸為「虛軸」，將每一個複數 $z = a + bi$（$a, b \\in \\mathbb{R}$）唯一對應到平面上的點 $P(a, b)$ 或位置向量 $\\overrightarrow{OP} = (a, b)$，此平面稱為複數平面（或稱高斯平面）。複數加減法 $z_1 \\pm z_2$ 對應平面向量的加減（平行四邊形與三角形法則）；共軛複數 $\\bar{z} = a - bi$ 對應點與 $z$ 對稱於**實軸**，$-z = -a - bi$ 對稱於**原點**，$-\\bar{z} = -a + bi$ 對稱於**虛軸**。",
+    "conditions": "原點 $(0, 0)$ 同時位於實軸與虛軸上；所有實數皆落在實軸上，所有純虛數皆落在虛軸上（不含原點）。",
+    "explanation": "有了複數平面後，抽象的虛數從此「看得見」！每個複數就是二維平面上的一個點或向量，加法就是把兩個向量頭尾相接或圍成平行四邊形，減法 $z_1 - z_2$ 就是從點 $z_2$ 指向點 $z_1$ 的向量！",
+    "example": "在複數平面上，點 $A$ 代表 $z_1 = 3 + 2i$、點 $B$ 代表 $z_2 = -1 + 4i$。則 $z_1 + z_2 = 2 + 6i$ 對應點 $(2, 6)$，恰與原點 $O, A, B$ 構成平行四邊形；$\\overline{z_1} = 3 - 2i$ 對應點 $(3, -2)$ 與 $A$ 對稱於實軸；$-z_1 = -3 - 2i$ 對應點 $(-3, -2)$ 與 $A$ 對稱於原點。",
+    "pitfall": "對稱軸極容易搞混：共軛複數 $\\bar{z}$ 是把「虛部變號」（$y$ 坐標變號），所以是對稱於**實軸（水平軸）**，不是虛軸！若要對稱於虛軸，則是把實部變號，對應的是 $-\\bar{z}$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在複數平面上，點 $P$ 代表複數 $z = -4 + 3i$。若點 $Q$ 與點 $P$ 對稱於「虛軸」，則點 $Q$ 代表的複數為何？",
+      "mcqCorrect": "$4 + 3i$",
+      "mcqDistractors": [
+        "$-4 - 3i$",
+        "$4 - 3i$",
+        "$3 - 4i$"
+      ],
+      "clozeTemplate": "在複數平面上，複數 $z = a + bi$ 與其共軛複數 $\\bar{z} = a - bi$ 所對應的兩點必對稱於 {{blank}}。",
+      "clozeAnswer": "實軸",
+      "clozeOptions": [
+        "實軸",
+        "虛軸",
+        "原點",
+        "直線 $y = x$"
+      ],
+      "tfStatement": "在複數平面上，若原點 $O$ 與代表 $z_1, z_2$ 的兩點 $A, B$ 不共線，且點 $C$ 代表 $z_1 + z_2$，則四邊形 $OACB$ 必為平行四邊形。",
+      "tfAnswer": true,
+      "tfReason": "正確！複數加法對應平面向量的平行四邊形法則，滿足 $\\overrightarrow{OC} = \\overrightarrow{OA} + \\overrightarrow{OB}$，故 $OACB$ 為平行四邊形。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U03-06",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與複數平面",
+    "section": "乙、複數平面",
+    "curriculumCodes": [
+      "N-12乙-1"
+    ],
+    "category": "公式",
+    "name": "複數的絕對值（模長）與兩點距離",
+    "enName": "Modulus of a Complex Number & Distance Formula",
+    "symbol": "|a + bi| = \\sqrt{a^2 + b^2}, \\quad |z|^2 = z\\bar{z}, \\quad |z - z_0| = r",
+    "statement": "對複數 $z = a + bi$（$a, b \\in \\mathbb{R}$），定義其絕對值（亦稱模長）為 $|z| = \\sqrt{a^2 + b^2}$，幾何意義是點 $(a, b)$ 到原點的距離，且恆滿足核心恆等式 $|z|^2 = z\\bar{z}$ 與 $|\\bar{z}| = |z|$。在複數平面上，兩點 $z_1, z_2$ 之間的距離即為 $|z_1 - z_2|$；方程式 $|z - z_0| = r$（$r > 0$）代表以 $z_0$ 為圓心、半徑為 $r$ 的圓。",
+    "conditions": "絕對值 $|z|$ 恆為非負實數，且 $|z| = 0 \\iff z = 0$。雖然虛數本身不能比大小，但它們的絕對值 $|z_1|, |z_2|$ 皆為實數，因此可以比較大小！",
+    "explanation": "看到 $|z - z_0| = r$ 要立刻在腦中畫出「以 $z_0$ 為圓心、半徑 $r$ 的圓」；看到 $|z - z_1| = |z - z_2|$ 則代表「到兩定點 $z_1, z_2$ 等距離」，也就是連接 $z_1, z_2$ 線段的中垂線！",
+    "example": "(1) 複數 $z_1 = 2 - i$ 與 $z_2 = -1 + 3i$ 在複數平面上的距離為 $|z_1 - z_2| = |3 - 4i| = \\sqrt{3^2 + (-4)^2} = 5$。(2) 滿足 $|z - (2 - i)| = 3$ 的所有複數 $z$，在複數平面上形成以 $(2, -1)$ 為圓心、半徑為 $3$ 的圓。",
+    "pitfall": "全單元第一名公式陷阱：把 $|z|^2$ 誤寫成 $z^2$！對實數才成立 $|x|^2 = x^2$，對複數而言例如 $z = i$ 時 $|i|^2 = 1$ 但 $i^2 = -1$；務必牢記正確公式是 $|z|^2 = z\\bar{z}$！另外判讀 $|z + 3 - 4i| = 5$ 的圓心時，須改寫為 $|z - (-3 + 4i)| = 5$，圓心為 $(-3, 4)$ 而非 $(3, -4)$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在複數平面上，滿足方程式 $|z + 3 - 4i| = 5$ 的所有複數 $z$ 所形成的幾何圖形為何？",
+      "mcqCorrect": "以 $(-3, 4)$ 為圓心、半徑為 $5$ 的圓",
+      "mcqDistractors": [
+        "以 $(3, -4)$ 為圓心、半徑為 $5$ 的圓",
+        "以 $(-3, 4)$ 為圓心、半徑為 $\\sqrt{5}$ 的圓",
+        "通過原點與 $(-3, 4)$ 的直線"
+      ],
+      "clozeTemplate": "對任意複數 $z$，其絕對值的平方必滿足恆等式 $|z|^2 =$ {{blank}}。",
+      "clozeAnswer": "$z\\bar{z}$",
+      "clozeOptions": [
+        "$z\\bar{z}$",
+        "$z^2$",
+        "$(\\bar{z})^2$",
+        "$z + \\bar{z}$"
+      ],
+      "tfStatement": "對任意複數 $z$ 而言，恆有 $|z|^2 = z^2$ 成立。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！僅實數才滿足 $|x|^2 = x^2$；取反例 $z = i$，則 $|i|^2 = 1$ 但 $i^2 = -1$，正確恆等式應為 $|z|^2 = z\\bar{z}$。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U03-07",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與複數平面",
+    "section": "乙、複數平面",
+    "curriculumCodes": [
+      "N-12乙-1"
+    ],
+    "category": "性質",
+    "name": "複數絕對值的乘除性質與三角不等式",
+    "enName": "Properties of Modulus & Triangle Inequality",
+    "symbol": "|z_1 z_2| = |z_1||z_2|, \\quad |z^n| = |z|^n, \\quad \\bigl||z_1| - |z_2|\\bigr| \\le |z_1 + z_2| \\le |z_1| + |z_2|",
+    "statement": "設 $z_1, z_2, z$ 為複數，$n$ 為正整數，則複數的絕對值滿足：(1) 乘法性 $|z_1 z_2| = |z_1||z_2|$；(2) 除法性 $\\left|\\dfrac{z_1}{z_2}\\right| = \\dfrac{|z_1|}{|z_2|}$（$z_2 \\neq 0$）；(3) 次方性 $|z^n| = |z|^n$；(4) 三角不等式 $\\bigl||z_1| - |z_2|\\bigr| \\le |z_1 \\pm z_2| \\le |z_1| + |z_2|$。",
+    "conditions": "求分式或高次方複數的絕對值時，**無須先展開或做分母實數化**，直接對分子、分母的每個因子各自取絕對值再乘除即可大幅簡化計算！",
+    "explanation": "複數加法對應向量加法，兩邊之和大於第三邊、兩邊之差小於第三邊，就是複數三角不等式的幾何由來！若題目給定圓 $|z| = r$ 並問 $|z - z_0|$ 的最大與最小值，除了用三角不等式，也能直接從「圓心到定點距離加減半徑」秒殺！",
+    "example": "(1) 計算 $\\left|\\dfrac{(1 + i)^4(3 - 4i)}{12 + 5i}\\right|$：直接分開取絕對值得 $\\dfrac{|1+i|^4 \\cdot |3-4i|}{|12+5i|} = \\dfrac{(\\sqrt{2})^4 \\times 5}{13} = \\dfrac{20}{13}$。(2) 若 $|z| = 3$，因 $|4 - 3i| = 5$，由三角不等式得 $|3 - 5| \\le |z - (4 - 3i)| \\le 3 + 5$，故最大值為 $8$、最小值為 $2$。",
+    "pitfall": "兩大禁忌：(1) 以為絕對值也能對「加法」拆開寫成 $|z_1 + z_2| = |z_1| + |z_2|$（錯！僅當兩向量同向共線時才取等號，一般只有 $\\le$）；(2) 算 $|z^n|$ 時傻傻把高次方硬乘展開，既浪費時間又容易算錯。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "計算 $\\left|\\dfrac{(3 + 4i)(1 - i)^2}{2 + i}\\right|$ 之值為何？",
+      "mcqCorrect": "$2\\sqrt{5}$",
+      "mcqDistractors": [
+        "$2$",
+        "$10\\sqrt{5}$",
+        "$5\\sqrt{2}$"
+      ],
+      "clozeTemplate": "對任意兩複數 $z_1, z_2$，三角不等式給出和的模長範圍為 $\\bigl||z_1| - |z_2|\\bigr| \\le |z_1 + z_2| \\le$ {{blank}}。",
+      "clozeAnswer": "$|z_1| + |z_2|$",
+      "clozeOptions": [
+        "$|z_1| + |z_2|$",
+        "$|z_1||z_2|$",
+        "$\\sqrt{|z_1|^2 + |z_2|^2}$",
+        "$|z_1| - |z_2|$"
+      ],
+      "tfStatement": "若複數 $z$ 滿足 $|z| = 2$，則 $|z + 3 + 4i|$ 的最大值為 $7$、最小值為 $3$。",
+      "tfAnswer": true,
+      "tfReason": "正確！因 $|3 + 4i| = 5$，由三角不等式可得 $\\bigl||z| - |3 + 4i|\\bigr| \\le |z + 3 + 4i| \\le |z| + |3 + 4i|$，即 $|2 - 5| = 3$ 到 $2 + 5 = 7$。"
+    }
+  }
+]

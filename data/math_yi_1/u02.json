@@ -1,0 +1,398 @@
+[
+  {
+    "id": "CON-12Q-1-U02-01",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "函數與函數的極限",
+    "section": "甲、函數的基本概念",
+    "curriculumCodes": [
+      "F-12乙-1"
+    ],
+    "category": "定義",
+    "name": "函數的定義域、對應域、值域與鉛直線檢驗法",
+    "enName": "Domain, Codomain, Range & Vertical Line Test",
+    "symbol": "f : A \\to B,\\quad \\text{值域} = \\{ f(x) \\mid x \\in A \\} \\subseteq B",
+    "statement": "設 $A, B$ 為兩非空集合，若對應關係 $f$ 使集合 $A$ 中每一個元素 $x$ 都恰對應到集合 $B$ 中「唯一」一個元素 $y = f(x)$，則稱 $f$ 為從 $A$ 到 $B$ 的函數。其中 $A$ 稱為定義域，$B$ 稱為對應域，所有實際輸出值組成的集合稱為值域。在坐標平面上，一個圖形能表示函數 $y = f(x)$ 的充要條件為「任一條鉛直線 $x = k$ 與該圖形至多交於一點」（鉛直線檢驗法）。",
+    "conditions": "函數允許「多對一」（不同輸入有相同輸出），也允許對應域有未被對應到的元素（值域可真包含於對應域）；但嚴格禁止「一對多」與定義域元素「無對應」。",
+    "explanation": "把函數想成自動販賣機：按每一個商品鈕（輸入 $x$）一定會掉出唯一指定的飲料（輸出 $y$）；不同按鈕可以賣同一款飲料（多對一），但絕不能按一個鈕卻同時掉出兩款不同飲料（一對多）！",
+    "example": "函數 $f(x) = \\sqrt{x - 3} + 2$ 要求根號內 $x - 3 \\ge 0$，故自然定義域為 $[3, \\infty)$；因 $\\sqrt{x-3} \\ge 0$，故值域為 $[2, \\infty)$。相對地，圓 $x^2 + y^2 = 9$ 被鉛直線 $x = 0$ 交於 $(0,3)$ 與 $(0,-3)$ 兩點，故 $y$ 不是 $x$ 的函數。",
+    "pitfall": "最常見混淆：(1) 把「對應域」當成「值域」——例如 $f: \\mathbb{R} \\to \\mathbb{R}, f(x) = x^2$ 的對應域是 $\\mathbb{R}$，但值域只有 $[0, \\infty)$；(2) 求自然定義域時漏掉檢查「分母不可為 $0$」或「偶次根號內須大於等於 $0$」。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "下列哪一個方程式在坐標平面上的圖形，不能表示「$y$ 是 $x$ 的函數」？",
+      "mcqCorrect": "$x^2 + y^2 = 9$",
+      "mcqDistractors": [
+        "$y = x^2 - 4x + 1$",
+        "$y = |x - 2|$",
+        "$y = \\sqrt{x + 5}$"
+      ],
+      "clozeTemplate": "在坐標平面上，若任一條 {{blank}} 與某曲線圖形至多交於一點，則該圖形必可表示 $y$ 為 $x$ 的函數。",
+      "clozeAnswer": "鉛直線",
+      "clozeOptions": [
+        "鉛直線",
+        "水平線",
+        "過原點的直線",
+        "切線"
+      ],
+      "tfStatement": "若對應關係 $f$ 將兩個不同的輸入值 $x_1 \\neq x_2$ 對應到相同的輸出值 $f(x_1) = f(x_2)$，則 $f$ 不符合函數的定義。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！函數允許「多對一」（例如 $f(x) = x^2$ 中 $f(2) = f(-2) = 4$），函數只禁止「一對多」。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U02-02",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "函數與函數的極限",
+    "section": "甲、函數的基本概念",
+    "curriculumCodes": [
+      "F-12乙-1"
+    ],
+    "category": "性質",
+    "name": "函數的奇偶性與圖形對稱性",
+    "enName": "Even & Odd Functions and Graph Symmetry",
+    "symbol": "f(-x) = f(x) \\text{（偶）},\\quad f(-x) = -f(x) \\text{（奇）}",
+    "statement": "設函數 $f(x)$ 的定義域 $D_f$ 對稱於原點（亦即 $x \\in D_f \\iff -x \\in D_f$）。若對所有 $x \\in D_f$ 皆滿足 $f(-x) = f(x)$，稱 $f$ 為「偶函數」，其圖形對稱於 $y$ 軸；若對所有 $x \\in D_f$ 皆滿足 $f(-x) = -f(x)$，稱 $f$ 為「奇函數」，其圖形對稱於原點。",
+    "conditions": "判斷奇偶性的第一道關卡是「定義域必須對稱於原點」！例如 $f(x) = x^2$ 若把定義域限制在 $[-1, 3]$，因定義域不對稱於原點，就不再是偶函數。此外，大多數函數皆為「非奇非偶」。",
+    "explanation": "對多項式函數有超快辨識法：只含偶數次項（含常數項 $x^0$）就是偶函數；只含奇數次項（不含非零常數項）就是奇函數；奇偶次項混雜則非奇非偶。特別地，零函數 $f(x) = 0$ 是唯一同時為奇函數又是偶函數的函數。",
+    "example": "$f(x) = x^4 - 3x^2 + 5$ 滿足 $f(-x) = f(x)$，為偶函數；$g(x) = 2x^3 - 5x$ 滿足 $g(-x) = -g(x)$，為奇函數；$h(x) = x^2 + x$ 代入 $1$ 得 $2$、代入 $-1$ 得 $0$，既非奇函數也非偶函數。",
+    "pitfall": "兩大常見陷阱：(1) 看到常數項（如 $g(x) = x^3 + 1$）仍誤判為奇函數——其實 $g(0) = 1 \\neq 0$，違反奇函數過原點性質，它是非奇非偶函數！ (2) 忘記先檢查定義域是否對稱於原點。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "下列哪一個定義於全體實數的函數是「奇函數」？",
+      "mcqCorrect": "$f(x) = 2x^3 - 5x$",
+      "mcqDistractors": [
+        "$f(x) = x^3 + 1$",
+        "$f(x) = x^4 - 3x^2$",
+        "$f(x) = x^2 + x$"
+      ],
+      "clozeTemplate": "若實數函數 $f(x)$ 為偶函數，則其圖形必對稱於 {{blank}}；若為奇函數，則其圖形必對稱於原點。",
+      "clozeAnswer": "$y$ 軸",
+      "clozeOptions": [
+        "$y$ 軸",
+        "$x$ 軸",
+        "直線 $y = x$",
+        "直線 $y = -x$"
+      ],
+      "tfStatement": "若奇函數 $f(x)$ 在 $x = 0$ 處有定義，則其圖形必定通過原點，亦即必有 $f(0) = 0$。",
+      "tfAnswer": true,
+      "tfReason": "正確！將 $x = 0$ 代入奇函數定義 $f(-x) = -f(x)$，可得 $f(0) = -f(0)$，移項即得 $2f(0) = 0 \\implies f(0) = 0$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U02-03",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "函數與函數的極限",
+    "section": "甲、函數的基本概念",
+    "curriculumCodes": [
+      "F-12乙-1"
+    ],
+    "category": "性質",
+    "name": "函數的四則運算與合成函數",
+    "enName": "Algebraic Operations & Composition of Functions",
+    "symbol": "(f \\circ g)(x) = f(g(x))",
+    "statement": "設函數 $f, g$ 的定義域分別為 $D_f, D_g$，則四則運算 $(f\\pm g)(x) = f(x)\\pm g(x)$、$(fg)(x)=f(x)g(x)$ 的定義域皆為 $D_f \\cap D_g$，除法 $\\left(\\dfrac{f}{g}\\right)(x) = \\dfrac{f(x)}{g(x)}$ 須再排除 $g(x) = 0$ 之點。合成函數定義為 $(f \\circ g)(x) = f(g(x))$，其定義域須同時滿足 $x \\in D_g$ 且 $g(x) \\in D_f$。",
+    "conditions": "函數合成一般**不滿足交換律**，即通常 $f \\circ g \\neq g \\circ f$。求合成函數定義域時，不可只看最終化簡完的式子，還必須把內層函數 $g(x)$ 原有的定義域限制一併納入交集！",
+    "explanation": "把合成函數想成網購結帳的兩道優惠順序：先「折抵 $100$ 元」再「打八折」對應 $f(g(x))$，而先「打八折」再「折抵 $100$ 元」對應 $g(f(x))$，順序一換，最後結帳金額就不同！",
+    "example": "設 $f(x) = 0.8x$（打八折）、$g(x) = x - 100$（折抵 $100$ 元）。對原價 $1000$ 元商品，$(f \\circ g)(1000) = 0.8(1000 - 100) = 720$ 元，而 $(g \\circ f)(1000) = 0.8(1000) - 100 = 700$ 元，可見 $f \\circ g \\neq g \\circ f$。",
+    "pitfall": "兩大經典失誤：(1) 把 $(f \\circ g)(x)$ 搞錯順序算成 $g(f(x))$——記口訣「由右而左，內層先算」；(2) 求 $f(x)=x^2$ 與 $g(x)=\\sqrt{x}$ 合成之 $(f\\circ g)(x)=(\\sqrt{x})^2=x$ 時，誤以為定義域是全體實數，其實因內層 $g$ 要求 $x \\ge 0$，定義域僅為 $[0,\\infty)$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設 $f(x) = \\sqrt{x - 1}$，$g(x) = 2x + 3$，則合成函數 $(f \\circ g)(x)$ 的自然定義域為何？",
+      "mcqCorrect": "$x \\ge -1$",
+      "mcqDistractors": [
+        "$x \\ge 1$",
+        "$x \\ge -\\dfrac{3}{2}$",
+        "全體實數 $\\mathbb{R}$"
+      ],
+      "clozeTemplate": "計算合成函數 $(f \\circ g)(x) = f(g(x))$ 的定義域時，$x$ 除了須屬於 $g$ 的定義域外，其輸出值 $g(x)$ 還必須屬於 {{blank}}。",
+      "clozeAnswer": "$f$ 的定義域",
+      "clozeOptions": [
+        "$f$ 的定義域",
+        "$f$ 的值域",
+        "$g$ 的定義域",
+        "正實數集合"
+      ],
+      "tfStatement": "對任意兩個多項式函數 $f(x)$ 與 $g(x)$，合成函數皆滿足交換律 $(f \\circ g)(x) = (g \\circ f)(x)$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！例如 $f(x) = x^2$ 與 $g(x) = x + 1$，則 $(f \\circ g)(x) = (x+1)^2 = x^2 + 2x + 1$，而 $(g \\circ f)(x) = x^2 + 1$，兩者不相等。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U02-04",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "函數與函數的極限",
+    "section": "甲、函數的基本概念",
+    "curriculumCodes": [
+      "F-12乙-1"
+    ],
+    "category": "定義",
+    "name": "函數圖形的凹凸性幾何意義",
+    "enName": "Geometric Meaning of Concavity",
+    "symbol": "f\\!\\left(\\frac{x_1+x_2}{2}\\right) \\le \\frac{f(x_1)+f(x_2)}{2} \\text{（凹口向上）}",
+    "statement": "設函數 $f(x)$ 定義於區間 $I$ 上。若在圖形上任取相異兩點，連接此兩點的線段（割線）恆位於函數圖形的「上方」（中點函數值小於等於兩端函數值平均），稱 $f$ 在 $I$ 上**凹口向上**；若割線恆位於函數圖形的「下方」（中點函數值大於等於兩端函數值平均），稱 $f$ 在 $I$ 上**凹口向下**。",
+    "conditions": "凹凸性與「遞增／遞減」是彼此獨立的幾何特徵！例如函數可以同時「遞增且凹口向下」（成長速度愈來愈慢），也可以「遞減且凹口向上」（下降速度愈來愈緩）。",
+    "explanation": "直觀想像盛水的碗：碗口朝上（如 $y = x^2$）是凹口向上，切線斜率愈來愈大，對應經濟學的「邊際遞增」；碗口朝下（如 $y = \\sqrt{x}$）是凹口向下，切線斜率愈來愈小，完美刻畫經濟學「邊際報酬遞減」或「邊際效用遞減」現象！",
+    "example": "考量產出函數 $f(x) = \\sqrt{x}$（$x > 0$）：取投入量 $x_1 = 1, x_2 = 9$，則中點產出 $f(5) = \\sqrt{5} \\approx 2.24$ 大於兩端平均 $\\dfrac{f(1)+f(9)}{2} = \\dfrac{1+3}{2} = 2$，曲線高於割線，呈現凹口向下（投入愈多，每增一單位帶來的額外產出愈少）。",
+    "pitfall": "最容易看圖誤判的觀念：把「凹口向下」誤以為「函數一定遞減」！其實 $f(x) = \\sqrt{x}$ 或對數函數 $f(x) = \\log x$ 都是「嚴格遞增」，但因為增幅愈來愈慢，它們的圖形都是「凹口向下」！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "經濟學中常見「邊際報酬遞減」現象——投入 $x$ 增加時總產出 $f(x)$ 持續上升，但每增加一單位投入所帶來的產出增幅愈來愈小。此產出函數的圖形應具備何種特徵？",
+      "mcqCorrect": "遞增且凹口向下",
+      "mcqDistractors": [
+        "遞增且凹口向上",
+        "遞減且凹口向下",
+        "遞減且凹口向上"
+      ],
+      "clozeTemplate": "若函數 $f(x)$ 在區間 $I$ 上的圖形呈現「凹口向上」，則在該區間圖形上任取相異兩點所連成的割線段，必位於曲線的 {{blank}}。",
+      "clozeAnswer": "上方",
+      "clozeOptions": [
+        "上方",
+        "下方",
+        "左側",
+        "內部重疊"
+      ],
+      "tfStatement": "若某工廠的總成本函數 $C(x)$ 圖形呈「凹口向上」，代表隨著產量 $x$ 增加，多生產一單位的邊際成本呈現遞增趨勢。",
+      "tfAnswer": true,
+      "tfReason": "正確！凹口向上代表圖形愈往右愈陡峭（切線斜率遞增），對應到總成本函數即表示每多生產一單位所需的額外成本愈來愈高。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U02-05",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "函數與函數的極限",
+    "section": "乙、函數的極限",
+    "curriculumCodes": [
+      "F-12乙-2"
+    ],
+    "category": "定義",
+    "name": "函數在 $x=a$ 的極限與左右極限存在條件",
+    "enName": "Limit of a Function & One-Sided Limits",
+    "symbol": "\\lim_{x \\to a} f(x) = L \\iff \\lim_{x \\to a^-} f(x) = \\lim_{x \\to a^+} f(x) = L",
+    "statement": "當 $x$ 從小於 $a$ 的方向逼近 $a$ 時，若 $f(x)$ 趨近定值 $L_1$，稱為左極限 $\\lim_{x\\to a^-} f(x) = L_1$；從大於 $a$ 的方向逼近 $a$ 時趨近 $L_2$，稱為右極限 $\\lim_{x\\to a^+} f(x) = L_2$。函數在 $x = a$ 的極限存在且等於 $L$，其充要條件為「左極限與右極限皆存在且同時等於 $L$」。",
+    "conditions": "求極限 $\\lim_{x\\to a} f(x)$ 時只檢視 $x$ 靠近 $a$ 但「**$x \\neq a$**」的附近行為，完全與 $f(a)$ 本身有沒有定義或數值為何無關！",
+    "explanation": "把 $x = a$ 想成地圖上的一座橋：從左岸走近橋頭看到的海拔高度是左極限，從右岸走近橋頭看到的高度是右極限；只要左右兩岸對齊同一高度，極限就存在——就算橋面正中央破了一個空洞（$f(a)$ 沒定義或跳開），也不影響極限存在！",
+    "example": "設電商運費函數為 $f(x) = \\begin{cases} 60, & 0 < x < 5 \\\\ 100, & x \\ge 5 \\end{cases}$（$x$ 為包裹公斤數）。在 $x = 5$ 處，左極限 $\\lim_{x\\to 5^-} f(x) = 60$，右極限 $\\lim_{x\\to 5^+} f(x) = 100$，因左右極限不等，故 $\\lim_{x\\to 5} f(x)$ 不存在。",
+    "pitfall": "遇含有絕對值（如 $\\dfrac{|x-2|}{x-2}$）或高斯符號、分段函數時，絕不可直接代值，務必拆成「左極限 $x \\to a^-$」與「右極限 $x \\to a^+$」分別檢驗是否相等！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "考慮函數 $f(x) = \\dfrac{|x - 2|}{x - 2}$，下列關於其在 $x = 2$ 處極限的敘述何者正確？",
+      "mcqCorrect": "左極限為 $-1$、右極限為 $1$，故 $\\lim_{x\\to 2} f(x)$ 不存在",
+      "mcqDistractors": [
+        "左極限與右極限皆為 $1$，故 $\\lim_{x\\to 2} f(x) = 1$",
+        "左極限為 $1$、右極限為 $-1$，故 $\\lim_{x\\to 2} f(x) = 0$",
+        "因 $f(2)$ 無定義，故左極限與右極限皆不存在"
+      ],
+      "clozeTemplate": "函數 $f(x)$ 在 $x = a$ 處的極限 $\\lim_{x \\to a} f(x) = L$ 存在之充要條件為：左極限與右極限皆存在且 {{blank}}。",
+      "clozeAnswer": "皆等於 $L$",
+      "clozeOptions": [
+        "皆等於 $L$",
+        "皆等於 $f(a)$",
+        "互為相反數",
+        "至少有一個等於 $L$"
+      ],
+      "tfStatement": "若函數 $f(x)$ 在 $x = a$ 處沒有定義，則極限 $\\lim_{x \\to a} f(x)$ 必定不存在。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！極限只關心 $x$ 趨近 $a$ 但 $x \\neq a$ 的趨勢，例如 $f(x) = \\dfrac{x^2-1}{x-1}$ 在 $x=1$ 處無定義，但 $\\lim_{x\\to 1} f(x) = 2$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U02-06",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "函數與函數的極限",
+    "section": "乙、函數的極限",
+    "curriculumCodes": [
+      "F-12乙-2"
+    ],
+    "category": "方法",
+    "name": "不定型 $\\frac{0}{0}$ 函數極限的化簡求解",
+    "enName": "Evaluating 0/0 Indeterminate Form Limits",
+    "symbol": "\\lim_{x \\to a} \\frac{(x - a)p(x)}{(x - a)q(x)} = \\lim_{x \\to a} \\frac{p(x)}{q(x)}",
+    "statement": "當 $x \\to a$ 使分式 $\\dfrac{f(x)}{g(x)}$ 的分子與分母同時趨近於 $0$ 時，稱為「$\\dfrac{0}{0}$ 不定型」。因取極限過程中 $x \\neq a$，可透過「因式分解約去公因式 $(x-a)$」或「根式有理化」消除造成零的因子後再求極限。反之，若 $\\lim_{x\\to a} \\dfrac{f(x)}{g(x)} = L$ 存在且 $\\lim_{x\\to a} g(x) = 0$，則必可推得 $\\lim_{x\\to a} f(x) = 0$。",
+    "conditions": "約去 $(x - a)$ 的合法依據是極限過程永遠保持 $x \\neq a$（即 $x - a \\neq 0$）；若分子趨近非零常數而分母趨近 $0$，則非 $\\frac{0}{0}$ 型，該極限必不存在。",
+    "explanation": "看到分母代進去變 $0$ 別慌！先檢驗分子是不是也同時變 $0$：如果分子也是 $0$，代表 $(x - a)$ 是藏在分子與分母裡的公敵，想辦法因式分解或乘共軛根式把它約掉，答案就會浮現。",
+    "example": "(1) $\\lim_{x\\to 3}\\dfrac{x^2 - x - 6}{x - 3} = \\lim_{x\\to 3}\\dfrac{(x-3)(x+2)}{x-3} = 3 + 2 = 5$；(2) $\\lim_{x\\to 4}\\dfrac{\\sqrt{x} - 2}{x - 4} = \\lim_{x\\to 4}\\dfrac{\\sqrt{x}-2}{(\\sqrt{x}-2)(\\sqrt{x}+2)} = \\dfrac{1}{2+2} = \\dfrac{1}{4}$。",
+    "pitfall": "段考必考反推題：已知 $\\lim_{x\\to 2} \\dfrac{x^2 + ax - 6}{x - 2} = b$ 存在，先利用「分母趨近 $0$ 且極限存在 $\\implies$ 分子必趨近 $0$」列式 $4 + 2a - 6 = 0$ 解出 $a = 1$，再分解約分得 $b = 5$；若只顧著硬除而忘記這個定理就會卡關！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知 $\\lim_{x \\to 2} \\dfrac{x^2 + ax - 6}{x - 2} = b$ 為一有限實數，則數對 $(a, b)$ 為何？",
+      "mcqCorrect": "$(1, 5)$",
+      "mcqDistractors": [
+        "$(1, 3)$",
+        "$(-1, 5)$",
+        "$(2, 6)$"
+      ],
+      "clozeTemplate": "計算 $\\lim_{x \\to 4} \\dfrac{\\sqrt{x} - 2}{x - 4}$ 時，因直接代入為 $\\dfrac{0}{0}$ 不定型，將分子分母化簡約去因子後可得極限值為 {{blank}}。",
+      "clozeAnswer": "$\\dfrac{1}{4}$",
+      "clozeOptions": [
+        "$\\dfrac{1}{4}$",
+        "$\\dfrac{1}{2}$",
+        "$0$",
+        "不存在"
+      ],
+      "tfStatement": "若多項式函數 $f(x)$ 滿足 $\\lim_{x \\to 2} \\dfrac{f(x)}{x - 2} = 7$，則必定有 $f(2) = 0$。",
+      "tfAnswer": true,
+      "tfReason": "正確！因 $f(x) = \\dfrac{f(x)}{x-2} \\cdot (x - 2)$，兩因子在 $x \\to 2$ 時極限皆存在，故 $f(2) = \\lim_{x\\to 2} f(x) = 7 \\times 0 = 0$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U02-07",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "函數與函數的極限",
+    "section": "乙、函數的極限",
+    "curriculumCodes": [
+      "F-12乙-2"
+    ],
+    "category": "定理",
+    "name": "函數極限的運算性質與夾擠定理",
+    "enName": "Limit Laws & Squeeze Theorem for Functions",
+    "symbol": "g(x) \\le f(x) \\le h(x) \\text{ 且 } \\lim_{x\\to a} g(x) = \\lim_{x\\to a} h(x) = L \\implies \\lim_{x\\to a} f(x) = L",
+    "statement": "(1) 四則運算性質：若 $\\lim_{x\\to a} f(x) = L$ 與 $\\lim_{x\\to a} g(x) = M$ 皆存在，則加減、常數倍與乘積之極限等於各極限的對應運算；若 $M \\neq 0$，商的極限等於 $\\dfrac{L}{M}$。(2) 夾擠定理：若在 $x = a$ 附近（$x \\neq a$）恆有 $g(x) \\le f(x) \\le h(x)$，且 $\\lim_{x\\to a} g(x) = \\lim_{x\\to a} h(x) = L$，則 $\\lim_{x\\to a} f(x) = L$。",
+    "conditions": "四則運算要求兩函數在 $x = a$ 的極限「各自存在」，除法須額外要求分母極限 $M \\neq 0$；夾擠定理不要求不等式在 $x = a$ 本身成立，只需在 $a$ 周圍去心區間內成立即可。",
+    "explanation": "多項式函數可直接代入求極限，正是因為它是常數與 $x$ 經過有限次加減乘積構成，可直接套用極限四則運算！而面對難以直接求解的函數，則用兩條在 $x = a$ 交會的上下界曲線把它夾住即可定出極限。",
+    "example": "已知在 $x = 1$ 附近（$x \\neq 1$）恆有 $3x - 1 \\le f(x) \\le x^2 + 1$。因 $\\lim_{x\\to 1}(3x - 1) = 2$ 且 $\\lim_{x\\to 1}(x^2 + 1) = 2$，由函數夾擠定理可得 $\\lim_{x\\to 1} f(x) = 2$。",
+    "pitfall": "若 $\\lim_{x\\to a} f(x)$ 與 $\\lim_{x\\to a} g(x)$ 其中至少一個不存在，不可直接拆開加減乘除！例如 $\\lim_{x\\to 0}\\left(\\dfrac{1}{x} - \\dfrac{1}{x}\\right) = 0$，但兩項各自極限並不存在。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "已知 $\\lim_{x \\to 3} f(x) = 4$ 且 $\\lim_{x \\to 3} g(x) = -2$，則 $\\lim_{x \\to 3} \\dfrac{2f(x) - g(x)}{f(x) + g(x)}$ 之值為何？",
+      "mcqCorrect": "$5$",
+      "mcqDistractors": [
+        "$3$",
+        "$\\dfrac{5}{3}$",
+        "不存在"
+      ],
+      "clozeTemplate": "運用函數極限的除法性質 $\\lim_{x\\to a}\\dfrac{f(x)}{g(x)} = \\dfrac{\\lim_{x\\to a} f(x)}{\\lim_{x\\to a} g(x)}$ 時，除了兩者極限各自存在外，還須滿足分母極限 {{blank}}。",
+      "clozeAnswer": "$\\lim_{x\\to a} g(x) \\neq 0$",
+      "clozeOptions": [
+        "$\\lim_{x\\to a} g(x) \\neq 0$",
+        "$\\lim_{x\\to a} f(x) \\neq 0$",
+        "$\\lim_{x\\to a} g(x) > 0$",
+        "$g(a) = 0$"
+      ],
+      "tfStatement": "若在 $x = 0$ 附近（$x \\neq 0$）恆滿足 $5 - x^2 \\le f(x) \\le 5 + x^2$，即使 $f(0)$ 沒有定義，仍可由夾擠定理推得 $\\lim_{x \\to 0} f(x) = 5$。",
+      "tfAnswer": true,
+      "tfReason": "正確！夾擠定理只要求在 $x = 0$ 附近的去心區間成立，因 $\\lim_{x\\to 0}(5 - x^2) = \\lim_{x\\to 0}(5 + x^2) = 5$，故 $\\lim_{x\\to 0} f(x) = 5$。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U02-08",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "函數與函數的極限",
+    "section": "丙、連續函數",
+    "curriculumCodes": [
+      "F-12乙-2"
+    ],
+    "category": "定義",
+    "name": "函數在點 $x=a$ 連續的三個必備條件",
+    "enName": "Continuity of a Function at a Point",
+    "symbol": "\\lim_{x \\to a} f(x) = f(a)",
+    "statement": "函數 $f(x)$ 在 $x = a$ 處連續，必須同時滿足以下三個條件：(1) $f(a)$ 有定義；(2) 極限 $\\lim_{x\\to a} f(x)$ 存在（左極限等於右極限）；(3) 極限值恰好等於該點函數值，即 $\\lim_{x\\to a} f(x) = f(a)$。若函數在某區間每一點皆連續，稱之為該區間上的連續函數。",
+    "conditions": "三個條件缺一不可！實務解題時，多項式函數在全體實數處處連續；有理分式函數在分母不為 $0$ 處皆連續；分段函數則必須重點檢驗「分界點」的左極限、右極限與函數值三者是否完全相等。",
+    "explanation": "幾何直觀就是「畫圖時筆尖不必離開紙面」：不能有空洞（缺條件一）、不能有斷崖跳躍（缺條件二）、也不能把該點的實心點移到曲線之外（缺條件三）。",
+    "example": "設分段函數 $f(x) = \\begin{cases} 2x + k, & x < 3 \\\\ x^2 - 1, & x \\ge 3 \\end{cases}$ 在 $x = 3$ 處連續，求 $k$。計算左極限 $\\lim_{x\\to 3^-} f(x) = 6 + k$，右極限與函數值為 $f(3) = 3^2 - 1 = 8$，令 $6 + k = 8$ 即得 $k = 2$。",
+    "pitfall": "高頻陷阱題：故意給出「極限存在、$f(a)$ 也有定義，但兩者不相等」的函數（例如在 $x = 1$ 處另行指定一個不同高度的孤立點），只檢查前兩項就會誤判為連續！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知分段函數 $f(x) = \\begin{cases} ax + 1, & x < 2 \\\\ x^2 + 3, & x \\ge 2 \\end{cases}$ 在 $x = 2$ 處連續，則實數 $a$ 之值為何？",
+      "mcqCorrect": "$3$",
+      "mcqDistractors": [
+        "$2$",
+        "$4$",
+        "$7$"
+      ],
+      "clozeTemplate": "函數 $f(x)$ 在 $x = a$ 處連續，除了 $f(a)$ 有定義且 $\\lim_{x\\to a} f(x)$ 存在外，還必須滿足等式 {{blank}}。",
+      "clozeAnswer": "$\\lim_{x\\to a} f(x) = f(a)$",
+      "clozeOptions": [
+        "$\\lim_{x\\to a} f(x) = f(a)$",
+        "$\\lim_{x\\to a} f(x) = 0$",
+        "$f(a) = 0$",
+        "$f'(a) = 0$"
+      ],
+      "tfStatement": "只要函數 $f(x)$ 在 $x = a$ 處有定義，而且極限 $\\lim_{x \\to a} f(x)$ 存在，就可以確定 $f(x)$ 在 $x = a$ 處連續。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！還必須檢驗第三個條件「極限值等於函數值」，若 $\\lim_{x\\to a} f(x) \\neq f(a)$，函數圖形在該點會出現破洞跳點，仍屬不連續。"
+    }
+  },
+  {
+    "id": "CON-12Q-1-U02-09",
+    "bookId": "math_yi_1",
+    "book": "選修數學乙（上）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "函數與函數的極限",
+    "section": "丙、連續函數",
+    "curriculumCodes": [
+      "F-12乙-2"
+    ],
+    "category": "定理",
+    "name": "介值定理與勘根定理",
+    "enName": "Intermediate Value Theorem & Bolzano's Theorem",
+    "symbol": "f \\text{ 在 } [a,b] \\text{ 連續},\\; f(a)f(b) < 0 \\implies \\exists\\, c \\in (a,b) \\text{ 使 } f(c) = 0",
+    "statement": "(1) 介值定理：若函數 $f(x)$ 在閉區間 $[a, b]$ 上連續，則對介於 $f(a)$ 與 $f(b)$ 之間的任意實數 $k$，必至少存在一個 $c \\in (a, b)$ 使得 $f(c) = k$。(2) 勘根定理（介值定理特例）：當 $f(a)$ 與 $f(b)$ 異號（即 $f(a)f(b) < 0$）時，取 $k = 0$，必至少存在一個實根 $c \\in (a, b)$ 滿足 $f(c) = 0$。",
+    "conditions": "絕對前提是 $f$ 必須在整個「閉區間 $[a, b]$」上連續！若區間內部有任何斷裂（例如 $f(x) = \\dfrac{1}{x}$ 在 $[-1, 1]$ 上雖 $f(-1)f(1) < 0$ 但在 $x=0$ 不連續），定理完全失效。",
+    "explanation": "想成一條不斷裂的連續利潤曲線：如果產量 $10$ 件時虧損 $2$ 萬元、產量 $50$ 件時獲利 $6$ 萬元，中間絕不可能憑空跳過 $0$，必然至少有一個「損益兩平點」$c \\in (10, 50)$ 讓利潤恰好為 $0$！",
+    "example": "設 $f(x) = x^3 - 3x - 1$（多項式在 $\\mathbb{R}$ 處處連續）。代入端點得 $f(1) = -3 < 0$、$f(2) = 1 > 0$，因 $f(1)f(2) < 0$，由勘根定理知方程式 $x^3 - 3x - 1 = 0$ 在開區間 $(1, 2)$ 內至少有一個實根。",
+    "pitfall": "三大經典邏輯考題陷阱：(1) $f(a)f(b) < 0$ 只保證「至少有一根」，不能保證「恰有一根」（可能有 $3$ 根、$5$ 根等奇數個穿過根）；(2) 若 $f(a)f(b) > 0$，不代表區間內沒實根（可能有偶數個實根）；(3) 忘記檢查區間內是否連續！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知多項式函數 $f(x) = x^3 - 3x - 1$，利用勘根定理可確定方程式 $f(x) = 0$ 在下列哪一個區間內「必定至少有一個實根」？",
+      "mcqCorrect": "$(1, 2)$",
+      "mcqDistractors": [
+        "$(0, 1)$",
+        "$(2, 3)$",
+        "$(-3, -2)$"
+      ],
+      "clozeTemplate": "套用介值定理與勘根定理時，函數 $f(x)$ 必須先滿足在閉區間 $[a, b]$ 上 {{blank}} 的核心前提。",
+      "clozeAnswer": "連續",
+      "clozeOptions": [
+        "連續",
+        "嚴格遞增",
+        "凹口向上",
+        "為偶函數"
+      ],
+      "tfStatement": "若多項式函數 $f(x)$ 滿足 $f(a)f(b) > 0$，則方程式 $f(x) = 0$ 在開區間 $(a, b)$ 內必定沒有任何實根。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$f(a)f(b) > 0$ 無法排除區間內有實根；例如 $f(x) = x^2 - 1$ 在 $[-2, 2]$ 上 $f(-2)f(2) = 9 > 0$，但區間內仍有 $-1$ 與 $1$ 兩個實根。"
+    }
+  }
+]

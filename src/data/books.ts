@@ -77,6 +77,19 @@ import mj2u05 from '../../data/math_jia_2/u05.json';
 import mj2u06 from '../../data/math_jia_2/u06.json';
 import mj2u07 from '../../data/math_jia_2/u07.json';
 
+import my1u01 from '../../data/math_yi_1/u01.json';
+import my1u02 from '../../data/math_yi_1/u02.json';
+import my1u03 from '../../data/math_yi_1/u03.json';
+import my1u04 from '../../data/math_yi_1/u04.json';
+import my1u05 from '../../data/math_yi_1/u05.json';
+import my1u06 from '../../data/math_yi_1/u06.json';
+
+import my2u01 from '../../data/math_yi_2/u01.json';
+import my2u02 from '../../data/math_yi_2/u02.json';
+import my2u03 from '../../data/math_yi_2/u03.json';
+import my2u04 from '../../data/math_yi_2/u04.json';
+import my2u05 from '../../data/math_yi_2/u05.json';
+
 import rawCurriculum from '../../data/curriculum_108_hs.json';
 import {
   BookExamPreset,
@@ -184,6 +197,23 @@ export const mathJia2Concepts: ConceptItem[] = [
   ...(mj2u07 as ConceptItem[])
 ];
 
+export const mathYi1Concepts: ConceptItem[] = [
+  ...(my1u01 as ConceptItem[]),
+  ...(my1u02 as ConceptItem[]),
+  ...(my1u03 as ConceptItem[]),
+  ...(my1u04 as ConceptItem[]),
+  ...(my1u05 as ConceptItem[]),
+  ...(my1u06 as ConceptItem[])
+];
+
+export const mathYi2Concepts: ConceptItem[] = [
+  ...(my2u01 as ConceptItem[]),
+  ...(my2u02 as ConceptItem[]),
+  ...(my2u03 as ConceptItem[]),
+  ...(my2u04 as ConceptItem[]),
+  ...(my2u05 as ConceptItem[])
+];
+
 export interface ReadyBookBundle {
   id: ReadyBookId;
   title: string;
@@ -211,6 +241,8 @@ const math4aMeta = getBookMetaOrThrow('math4a');
 const math4bMeta = getBookMetaOrThrow('math4b');
 const mathJia1Meta = getBookMetaOrThrow('math_jia_1');
 const mathJia2Meta = getBookMetaOrThrow('math_jia_2');
+const mathYi1Meta = getBookMetaOrThrow('math_yi_1');
+const mathYi2Meta = getBookMetaOrThrow('math_yi_2');
 
 export const READY_BOOKS: ReadyBookBundle[] = [
   {
@@ -324,6 +356,34 @@ export const READY_BOOKS: ReadyBookBundle[] = [
       { label: '二段 複數 U03–04', units: [3, 4] },
       { label: '三段 二次曲線 U05–07', units: [5, 6, 7] }
     ]
+  },
+  {
+    id: 'math_yi_1',
+    title: mathYi1Meta.title,
+    shortTitle: '高三・選修數乙(上)',
+    gradeLabel: `${mathYi1Meta.grade}・${mathYi1Meta.track}`,
+    meta: mathYi1Meta,
+    units: mathYi1Meta.units,
+    concepts: mathYi1Concepts,
+    examPresets: [
+      { label: '一段 極限 U01–02', units: [1, 2] },
+      { label: '二段 微分與邊際 U03–04', units: [3, 4] },
+      { label: '三段 積分與剩餘 U05–06', units: [5, 6] }
+    ]
+  },
+  {
+    id: 'math_yi_2',
+    title: mathYi2Meta.title,
+    shortTitle: '高三・選修數乙(下)',
+    gradeLabel: `${mathYi2Meta.grade}・${mathYi2Meta.track}`,
+    meta: mathYi2Meta,
+    units: mathYi2Meta.units,
+    concepts: mathYi2Concepts,
+    examPresets: [
+      { label: '一段 機率分布 U01–02', units: [1, 2] },
+      { label: '二段 複數與方程 U03–04', units: [3, 4] },
+      { label: '三段 線性規劃 U05', units: [5] }
+    ]
   }
 ];
 
@@ -335,7 +395,9 @@ export const BOOKS_BY_ID: Record<ReadyBookId, ReadyBookBundle> = {
   math4a: READY_BOOKS[4],
   math4b: READY_BOOKS[5],
   math_jia_1: READY_BOOKS[6],
-  math_jia_2: READY_BOOKS[7]
+  math_jia_2: READY_BOOKS[7],
+  math_yi_1: READY_BOOKS[8],
+  math_yi_2: READY_BOOKS[9]
 };
 
 export const allConcepts: ConceptItem[] = [
@@ -346,5 +408,7 @@ export const allConcepts: ConceptItem[] = [
   ...math4aConcepts,
   ...math4bConcepts,
   ...mathJia1Concepts,
-  ...mathJia2Concepts
+  ...mathJia2Concepts,
+  ...mathYi1Concepts,
+  ...mathYi2Concepts
 ];

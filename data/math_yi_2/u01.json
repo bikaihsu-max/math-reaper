@@ -1,0 +1,310 @@
+[
+  {
+    "id": "CON-12Q-2-U01-01",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "甲、離散型隨機變數",
+    "curriculumCodes": [
+      "D-12乙-1"
+    ],
+    "category": "定義",
+    "name": "離散型隨機變數與機率分布性質",
+    "enName": "Discrete Random Variable & Probability Distribution",
+    "symbol": "0 \\le P(X=x_i) \\le 1, \\quad \\sum_{i=1}^{n} P(X=x_i) = 1",
+    "statement": "設隨機試驗的樣本空間為 $S$，若有一函數 $X$ 將 $S$ 中每個試驗結果對應到一個實數，且其所有可能取值 $x_1, x_2, \\dots, x_n$ 為有限個或可數個，則稱 $X$ 為離散型隨機變數。各取值對應的機率 $p_i = P(X = x_i)$ 構成 $X$ 的機率分布，且必同時滿足兩項基本性質：(1) $0 \\le P(X = x_i) \\le 1$；(2) $\\sum_{i=1}^{n} P(X = x_i) = 1$。",
+    "conditions": "離散型隨機變數的取值點必須明確可數（例如銷量件數、客訴次數、投資淨損益層級），且所有可能取值的機率皆非負、總和恰好為 $1$。",
+    "explanation": "隨機變數的本質是把「文字化的試驗結果」翻譯成「可以做加減乘除的實數」，再透過機率分布表或機率質量函數列出每個數值出現的機會大小，方便後續量化風險與收益。",
+    "example": "某超商統計每日限量禮盒的銷量 $X \\in \\{0, 1, 2, 3\\}$，其機率分布為 $P(X = x) = k(x + 1)$。由總和為 $1$ 得 $k(1 + 2 + 3 + 4) = 10k = 1 \\implies k = \\dfrac{1}{10}$；因此單日賣出至少 $2$ 盒的機率為 $P(X \\ge 2) = P(X=2) + P(X=3) = \\dfrac{3}{10} + \\dfrac{4}{10} = \\dfrac{7}{10}$。",
+    "pitfall": "檢查合法機率分布時，切忌只算「總和等於 $1$」就草率過關！若其中任何一項機率為負數或大於 $1$，即使總和為 $1$ 仍不是合法的機率分布。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "若離散型隨機變數 $X$ 的可能取值為 $1, 2, 3$，且滿足 $P(X = k) = c \\cdot k^2$（$k = 1, 2, 3$），則常數 $c$ 之值為何？",
+      "mcqCorrect": "$\\dfrac{1}{14}$",
+      "mcqDistractors": [
+        "$\\dfrac{1}{6}$",
+        "$\\dfrac{1}{9}$",
+        "$\\dfrac{1}{3}$"
+      ],
+      "clozeTemplate": "離散型隨機變數 $X$ 的機率分布必同時滿足每個取值機率 $0 \\le P(X=x_i) \\le 1$，且所有可能取值的機率總和等於 {{blank}}。",
+      "clozeAnswer": "$1$",
+      "clozeOptions": [
+        "$1$",
+        "$0$",
+        "$n$",
+        "$E(X)$"
+      ],
+      "tfStatement": "只要某組數值 $f(x_1), f(x_2), \\dots, f(x_n)$ 的總和等於 $1$，就一定可以作為離散型隨機變數 $X$ 的機率分布。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！除了總和必須為 $1$ 之外，還必須滿足每一項機率皆介於 $0$ 與 $1$ 之間（$0 \\le f(x_i) \\le 1$），不可出現負值或大於 $1$ 的數。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U01-02",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "乙、隨機變數的期望值、變異數與標準差",
+    "curriculumCodes": [
+      "D-12乙-1"
+    ],
+    "category": "公式",
+    "name": "期望值的定義與商管風險決策",
+    "enName": "Expected Value & Business Decision Making",
+    "symbol": "E(X) = \\mu = \\sum_{i=1}^{n} x_i P(X=x_i)",
+    "statement": "設離散型隨機變數 $X$ 的所有可能取值為 $x_1, x_2, \\dots, x_n$，對應機率為 $p_i = P(X = x_i)$，則 $X$ 的期望值（亦稱數學期望或平均數）定義為 $E(X) = \\mu = \\sum_{i=1}^{n} x_i p_i$。在商管與投資決策中，$E(X)$ 代表長期重複經營或投資同一方案時的平均報酬。",
+    "conditions": "計算商管淨報酬期望值時，務必先釐清隨機變數 $X$ 代表的是「總回收金額」還是「已扣除成本的淨利（淨損益）」，正負號不可遺漏。",
+    "explanation": "期望值就是「以機率當作權重的加權平均數」。它反映的是長期大量重複下的平均水準，而不是單次操作必然拿到的金額；若期望淨利為正，長期執行該策略對決策者較有利。",
+    "example": "某新創專案投入成本 $10$ 萬元，有 $0.3$ 機率大賣並回收 $40$ 萬元（淨利 $+30$ 萬元）、$0.5$ 機率打平（淨利 $0$ 萬元）、$0.2$ 機率失敗全虧（淨利 $-10$ 萬元）。則淨利 $X$（萬元）的期望值為 $E(X) = 30(0.3) + 0(0.5) + (-10)(0.2) = 9 + 0 - 2 = 7$（萬元）。",
+    "pitfall": "兩大高頻失分點：(1) 算保單或抽獎「淨賺」期望值時忘記扣除保費或售價成本；(2) 誤以為期望值一定是隨機變數可能取到的某個數值（其實常不在取值集合內）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "某電商推出售價 $500$ 元的盲盒，內含商品市價為 $1000$ 元、$600$ 元、$200$ 元的機率分別為 $0.2, 0.5, 0.3$。以顧客購買一盒的「淨賺金額（商品市價減去售價）」$X$ 而言，期望值 $E(X)$ 為何？",
+      "mcqCorrect": "$60$ 元",
+      "mcqDistractors": [
+        "$560$ 元",
+        "$100$ 元",
+        "$-60$ 元"
+      ],
+      "clozeTemplate": "離散型隨機變數 $X$ 的期望值公式為 $E(X) = \\sum_{i=1}^{n} x_i \\cdot$ {{blank}}，可視為以各結果機率為權重的加權平均。",
+      "clozeAnswer": "$P(X=x_i)$",
+      "clozeOptions": [
+        "$P(X=x_i)$",
+        "$\\dfrac{1}{n}$",
+        "$x_i$",
+        "$[P(X=x_i)]^2$"
+      ],
+      "tfStatement": "離散型隨機變數 $X$ 的期望值 $E(X)$ 必定是 $X$ 的某一個可能取值。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！期望值是長期重複試驗的加權平均，不一定屬於取值集合；例如投擲公正硬幣得 $1$ 元或 $0$ 元，期望值為 $0.5$ 元，並不在 $\\{0, 1\\}$ 中。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U01-03",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "乙、隨機變數的期望值、變異數與標準差",
+    "curriculumCodes": [
+      "D-12乙-1"
+    ],
+    "category": "公式",
+    "name": "變異數與標準差及其速算公式",
+    "enName": "Variance, Standard Deviation & Shortcut Formula",
+    "symbol": "\\text{Var}(X) = E[(X-\\mu)^2] = E(X^2) - [E(X)]^2, \\quad \\sigma(X) = \\sqrt{\\text{Var}(X)}",
+    "statement": "設離散型隨機變數 $X$ 的期望值為 $\\mu = E(X)$，則 $X$ 的變異數定義為離差平方的期望值 $\\text{Var}(X) = E[(X - \\mu)^2] = \\sum_{i=1}^{n} (x_i - \\mu)^2 P(X = x_i)$，實務上常以速算公式 $\\text{Var}(X) = E(X^2) - [E(X)]^2$ 計算；變異數的正平方根 $\\sigma(X) = \\sqrt{\\text{Var}(X)}$ 稱為標準差，在財務決策中用以衡量報酬的波動風險。",
+    "conditions": "恆有 $\\text{Var}(X) \\ge 0$ 與 $\\sigma(X) \\ge 0$，因此必然滿足 $E(X^2) \\ge [E(X)]^2$；等號成立若且唯若 $X$ 為取值唯一的常數隨機變數。",
+    "explanation": "「平方的期望減期望的平方」是必背口訣！變異數的單位會被平方（如「元$^2$」），開根號後的標準差 $\\sigma(X)$ 才與原隨機變數 $X$ 同單位，更能直接比較不同投資案的風險高低。",
+    "example": "兩支理財商品的年報酬率（%）分別為 $X$ 與 $Y$，已知 $E(X) = 6, E(X^2) = 40$，而 $E(Y) = 6, \\text{Var}(Y) = 16$。由速算公式得 $\\text{Var}(X) = 40 - 6^2 = 4$，故 $\\sigma(X) = \\sqrt{4} = 2\\%$；因 $\\sigma(Y) = \\sqrt{16} = 4\\% > 2\\%$，兩者預期報酬相同，但商品 $X$ 的波動風險較低。",
+    "pitfall": "三大經典失誤：(1) 算 $E(X^2)$ 時誤把機率 $p_i$ 也平方，寫成 $\\sum x_i^2 p_i^2$（正確為 $\\sum x_i^2 p_i$）；(2) 題目問「標準差」卻算完變異數忘記開根號；(3) 速算公式減反，算成負數變異數。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知某投資組合的單月報酬（萬元）$X$ 滿足 $E(X) = 3$ 且 $E(X^2) = 18$，則 $X$ 的標準差 $\\sigma(X)$ 為何？",
+      "mcqCorrect": "$3$ 萬元",
+      "mcqDistractors": [
+        "$9$ 萬元",
+        "$15$ 萬元",
+        "$\\sqrt{15}$ 萬元"
+      ],
+      "clozeTemplate": "計算隨機變數 $X$ 的變異數時，除了定義式 $E[(X-\\mu)^2]$ 外，最常用的速算公式為 $\\text{Var}(X) = E(X^2) -$ {{blank}}。",
+      "clozeAnswer": "$[E(X)]^2$",
+      "clozeOptions": [
+        "$[E(X)]^2$",
+        "$E(X)$",
+        "$2E(X)$",
+        "$\\sqrt{E(X)}$"
+      ],
+      "tfStatement": "若甲、乙兩檔基金的預期年報酬率皆為 $8\\%$，且甲基金的標準差為 $3\\%$、乙基金的標準差為 $12\\%$，則乙基金的報酬波動風險大於甲基金。",
+      "tfAnswer": true,
+      "tfReason": "正確！標準差用來衡量隨機變數相對於期望值的離散與波動程度，標準差越大代表報酬起伏越劇烈、風險越高。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U01-04",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "乙、隨機變數的期望值、變異數與標準差",
+    "curriculumCodes": [
+      "D-12乙-1"
+    ],
+    "category": "性質",
+    "name": "隨機變數線性變換對期望值、變異數與標準差的影響",
+    "enName": "Linear Transformation of Random Variables",
+    "symbol": "E(aX+b) = aE(X)+b, \\quad \\text{Var}(aX+b) = a^2\\text{Var}(X), \\quad \\sigma(aX+b) = |a|\\sigma(X)",
+    "statement": "設 $X$ 為隨機變數，$a, b$ 為任意實數，令線性變換後的新隨機變數為 $Y = aX + b$，則其期望值、變異數與標準差必滿足：$E(aX + b) = aE(X) + b$、$\\text{Var}(aX + b) = a^2\\text{Var}(X)$、$\\sigma(aX + b) = |a|\\sigma(X)$。",
+    "conditions": "平移常數 $b$ 完全不影響變異數與標準差；當伸縮倍率 $a < 0$ 時，標準差必須取絕對值 $|a|$ 以確保非負。",
+    "explanation": "把整體數據「一起加減固定常數 $b$」（例如人人加發固定底薪）只會平移平均值，不會改變分散程度；把數據「乘上 $a$ 倍」（例如換匯率或調高件數倍數）則會讓變異數放大 $a^2$ 倍、標準差放大 $|a|$ 倍。",
+    "example": "某商品進貨成本為隨機變數 $X$ 元，滿足 $E(X) = 200$、$\\sigma(X) = 15$。若每件固定售價 $500$ 元，售出 $2$ 件之總利潤為 $Y = 2(500 - X) = -2X + 1000$，則 $E(Y) = -2(200) + 1000 = 600$ 元，$\\text{Var}(Y) = (-2)^2 \\cdot 15^2 = 900$，$\\sigma(Y) = |-2| \\cdot 15 = 30$ 元。",
+    "pitfall": "段考與分科測驗最愛考負係數 $a < 0$（如 $Y = -3X + 50$）：許多同學順手寫成 $\\sigma(Y) = -3\\sigma(X)$ 而掉進負標準差陷阱，另外也常有人誤將常數 $b$ 加進標準差或變異數中！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知隨機變數 $X$ 的期望值 $E(X) = 10$、標準差 $\\sigma(X) = 4$。令 $Y = -3X + 50$，則 $E(Y)$ 與 $\\sigma(Y)$ 分別為何？",
+      "mcqCorrect": "$E(Y) = 20,\\; \\sigma(Y) = 12$",
+      "mcqDistractors": [
+        "$E(Y) = 20,\\; \\sigma(Y) = -12$",
+        "$E(Y) = 20,\\; \\sigma(Y) = 36$",
+        "$E(Y) = 80,\\; \\sigma(Y) = 62$"
+      ],
+      "clozeTemplate": "對任意實數 $a, b$ 與隨機變數 $X$，線性變換後的標準差公式為 $\\sigma(aX + b) =$ {{blank}} $\\cdot \\sigma(X)$。",
+      "clozeAnswer": "$|a|$",
+      "clozeOptions": [
+        "$|a|$",
+        "$a$",
+        "$a^2$",
+        "$|a| + b$"
+      ],
+      "tfStatement": "若 $Y = -2X + 5$ 且 $\\sigma(X) = 3$，則 $Y$ 的標準差為 $\\sigma(Y) = -2 \\times 3 = -6$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！標準差恆為非負實數，線性變換時係數必須取絕對值，正確答案為 $\\sigma(Y) = |-2| \\times 3 = 6$。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U01-05",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "乙、隨機變數的期望值、變異數與標準差",
+    "curriculumCodes": [
+      "D-12乙-1"
+    ],
+    "category": "性質",
+    "name": "隨機變數獨立性與和差的期望值、變異數",
+    "enName": "Independence, Sum & Difference of Random Variables",
+    "symbol": "E(X \\pm Y) = E(X) \\pm E(Y), \\quad \\text{Var}(X \\pm Y) = \\text{Var}(X) + \\text{Var}(Y) \\; (X, Y \\text{ 獨立})",
+    "statement": "若對所有可能取值 $x, y$ 皆滿足 $P(X = x, Y = y) = P(X = x)P(Y = y)$，則稱離散型隨機變數 $X$ 與 $Y$ 相互獨立。不論 $X, Y$ 是否獨立，期望值恆滿足 $E(X \\pm Y) = E(X) \\pm E(Y)$；當 $X, Y$ **相互獨立**時，變異數滿足 $\\text{Var}(X + Y) = \\text{Var}(X) + \\text{Var}(Y)$ 且 $\\text{Var}(X - Y) = \\text{Var}(X) + \\text{Var}(Y)$。",
+    "conditions": "期望值可加性**不需要**獨立條件；變異數可加性**必須**在 $X, Y$ 相互獨立下才成立。此外，兩個獨立隨機變數相減時，變異數依然是「相加」而非相減！",
+    "explanation": "為何兩個獨立變數相減 $X - Y$ 時變異數反而變大？因為 $X - Y = X + (-1)Y$，利用係數平方性質得 $\\text{Var}(X - Y) = \\text{Var}(X) + (-1)^2\\text{Var}(Y) = \\text{Var}(X) + \\text{Var}(Y)$——兩邊各自的不確定性會疊加，不會相消！",
+    "example": "兩家彼此獨立運作的門市單日營收（萬元）分別為 $X, Y$，已知 $E(X) = 12, \\sigma(X) = 3$；$E(Y) = 10, \\sigma(Y) = 4$。則兩店單日營收差 $X - Y$ 的期望值為 $E(X - Y) = 12 - 10 = 2$（萬元），變異數為 $\\text{Var}(X - Y) = 3^2 + 4^2 = 25$，標準差為 $\\sigma(X - Y) = \\sqrt{25} = 5$（萬元）。",
+    "pitfall": "三大必防地雷：(1) 把 $\\text{Var}(X - Y)$ 誤算成 $\\text{Var}(X) - \\text{Var}(Y)$；(2) 把標準差直接相加 $\\sigma(X + Y) = \\sigma(X) + \\sigma(Y)$（錯誤！應先算變異數相加再開根號）；(3) 混淆「$2X$（同一變數乘 $2$）」與「$X_1 + X_2$（兩個獨立同分布變數相加）」，前者變異數是 $4\\text{Var}(X)$，後者是 $2\\text{Var}(X)$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設 $X$ 與 $Y$ 為兩個相互獨立的隨機變數，且 $\\text{Var}(X) = 9$、$\\text{Var}(Y) = 16$，則 $\\text{Var}(X - Y)$ 與 $\\sigma(X - Y)$ 分別為何？",
+      "mcqCorrect": "$\\text{Var}(X - Y) = 25,\\; \\sigma(X - Y) = 5$",
+      "mcqDistractors": [
+        "$\\text{Var}(X - Y) = 7,\\; \\sigma(X - Y) = \\sqrt{7}$",
+        "$\\text{Var}(X - Y) = 25,\\; \\sigma(X - Y) = 7$",
+        "$\\text{Var}(X - Y) = -7,\\; \\sigma(X - Y) = 1$"
+      ],
+      "clozeTemplate": "當 $X$ 與 $Y$ 相互獨立時，不論求 $X + Y$ 或 $X - Y$ 的變異數，皆滿足 $\\text{Var}(X \\pm Y) =$ {{blank}}。",
+      "clozeAnswer": "$\\text{Var}(X) + \\text{Var}(Y)$",
+      "clozeOptions": [
+        "$\\text{Var}(X) + \\text{Var}(Y)$",
+        "$\\text{Var}(X) \\pm \\text{Var}(Y)$",
+        "$\\sigma(X) + \\sigma(Y)$",
+        "$\\text{Var}(X) \\cdot \\text{Var}(Y)$"
+      ],
+      "tfStatement": "即使隨機變數 $X$ 與 $Y$ 不相互獨立，期望值加法性質 $E(X + Y) = E(X) + E(Y)$ 依然恆成立。",
+      "tfAnswer": true,
+      "tfReason": "正確！期望值具有線性可加性，不須假設獨立即可拆分相加；需要獨立條件的是變異數的可加性 $\\text{Var}(X \\pm Y) = \\text{Var}(X) + \\text{Var}(Y)$。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U01-06",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "乙、隨機變數的期望值、變異數與標準差",
+    "curriculumCodes": [
+      "D-12乙-1"
+    ],
+    "category": "定義",
+    "name": "伯努力試驗與單次伯努力隨機變數",
+    "enName": "Bernoulli Trial & Bernoulli Random Variable",
+    "symbol": "E(X) = p, \\quad \\text{Var}(X) = p(1-p) \\le \\frac{1}{4}",
+    "statement": "若一項隨機試驗只有「成功」與「失敗」兩種互斥結果，且成功機率為 $p$（$0 \\le p \\le 1$）、失敗機率為 $1 - p$，則稱為伯努力試驗。定義單次伯努力隨機變數 $X$：成功時 $X = 1$、失敗時 $X = 0$，則其期望值 $E(X) = p$，變異數 $\\text{Var}(X) = p(1 - p)$，標準差 $\\sigma(X) = \\sqrt{p(1 - p)}$。",
+    "conditions": "由配方法 $p(1 - p) = -\\left(p - \\dfrac{1}{2}\\right)^2 + \\dfrac{1}{4}$ 可知，單次伯努力隨機變數的變異數在 $p = \\dfrac{1}{2}$ 時達到最大值 $\\dfrac{1}{4}$（最大標準差為 $\\dfrac{1}{2}$）。",
+    "explanation": "商管中處處是伯努力試驗：客戶是否下單、晶片是否合格、貸款是否違約。當成功機率 $p = 0.5$（一半一半最難預測）時，不確定性與變異數達最大 $0.25$；越接近 $0$ 或 $1$ 時結果越穩定，變異數越小。",
+    "example": "某電商廣告單次曝光的點擊機率為 $p = 0.2$，令點擊記為 $X = 1$、未點擊記為 $X = 0$。則 $E(X) = 0.2$，$\\text{Var}(X) = 0.2 \\times (1 - 0.2) = 0.16$，$\\sigma(X) = \\sqrt{0.16} = 0.4$。",
+    "pitfall": "若題目改成「成功得 $a$ 元、失敗得 $b$ 元」（而非 $1$ 與 $0$），不可直接套用 $p(1-p)$！正確做法是先寫成線性變換 $Y = (a - b)X + b$，可得 $\\text{Var}(Y) = (a - b)^2 p(1 - p)$、$\\sigma(Y) = |a - b|\\sqrt{p(1 - p)}$。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "若 $X$ 為成功機率 $p$ 的單次伯努力隨機變數（成功取值 $1$、失敗取值 $0$），則當 $p$ 為何值時 $\\text{Var}(X)$ 達到最大值？此最大值為何？",
+      "mcqCorrect": "$p = \\dfrac{1}{2}$ 時達最大值 $\\dfrac{1}{4}$",
+      "mcqDistractors": [
+        "$p = 1$ 時達最大值 $1$",
+        "$p = \\dfrac{1}{2}$ 時達最大值 $\\dfrac{1}{2}$",
+        "$p = 0$ 時達最大值 $0$"
+      ],
+      "clozeTemplate": "單次伯努力隨機變數 $X$ 的成功機率為 $p$，其期望值為 $p$，變異數為 {{blank}}。",
+      "clozeAnswer": "$p(1-p)$",
+      "clozeOptions": [
+        "$p(1-p)$",
+        "$\\sqrt{p(1-p)}$",
+        "$p^2$",
+        "$1-p$"
+      ],
+      "tfStatement": "對單次伯努力隨機變數 $X$（僅取值 $0$ 或 $1$）而言，必滿足 $X^2 = X$，因此 $E(X^2) = E(X) = p$。",
+      "tfAnswer": true,
+      "tfReason": "正確！因為 $0^2 = 0$ 且 $1^2 = 1$，所以 $X^2$ 與 $X$ 的取值完全相同，由此可立即導出 $\\text{Var}(X) = E(X^2) - [E(X)]^2 = p - p^2 = p(1 - p)$。"
+    }
+  },
+  {
+    "id": "CON-12Q-2-U01-07",
+    "bookId": "math_yi_2",
+    "book": "選修數學乙（下）",
+    "track": [
+      "選修數乙"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "乙、隨機變數的期望值、變異數與標準差",
+    "curriculumCodes": [
+      "D-12乙-1"
+    ],
+    "category": "性質",
+    "name": "重複獨立試驗與隨機變數標準化",
+    "enName": "Repeated Independent Trials & Standardization",
+    "symbol": "Z = \\frac{X - \\mu}{\\sigma} \\implies E(Z) = 0, \\; \\sigma(Z) = 1",
+    "statement": "若 $X_1, X_2, \\dots, X_n$ 為重複獨立且同分布（期望值皆為 $\\mu$、標準差皆為 $\\sigma$）的隨機變數，其總和 $S_n = X_1 + \\cdots + X_n$ 滿足 $E(S_n) = n\\mu$ 與 $\\text{Var}(S_n) = n\\sigma^2$。對任一標準差 $\\sigma > 0$ 的隨機變數 $X$，定義其標準化隨機變數為 $Z = \\dfrac{X - \\mu}{\\sigma}$，則必恆滿足 $E(Z) = 0$、$\\text{Var}(Z) = 1$ 且 $\\sigma(Z) = 1$。",
+    "conditions": "標準化要求原隨機變數的標準差 $\\sigma > 0$（即 $X$ 不可為固定常數）；$Z$ 值為無單位純數，表示該數值高出或低於期望值幾個標準差。",
+    "explanation": "標準化其實就是特殊的線性變換 $Z = \\dfrac{1}{\\sigma}X - \\dfrac{\\mu}{\\sigma}$：減去 $\\mu$ 把中心移到 $0$，再除以 $\\sigma$ 把離散尺度縮放成 $1$。當比較不同幣別、不同量級或不同部門的績效時，轉成 $Z$ 分數最公平！",
+    "example": "甲部門月獎金 $X$ 滿足 $\\mu_X = 50, \\sigma_X = 10$（千元），小陳領 $65$ 千元；乙部門月獎金 $Y$ 滿足 $\\mu_Y = 80, \\sigma_Y = 20$（千元），小美領 $105$ 千元。標準化後小陳 $z_X = \\dfrac{65 - 50}{10} = 1.5$，小美 $z_Y = \\dfrac{105 - 80}{20} = 1.25$，故小陳在自己部門內的相對表現較為突出。",
+    "pitfall": "計算 $n$ 次獨立同分布隨機變數之「算術平均」$\\bar{X} = \\dfrac{X_1 + \\cdots + X_n}{n}$ 時，期望值仍為 $\\mu$，但標準差會縮小為 $\\dfrac{\\sigma}{\\sqrt{n}}$（不是 $\\dfrac{\\sigma}{n}$），因為總和的變異數是 $n\\sigma^2$ 而非 $n^2\\sigma^2$！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "設隨機變數 $X$ 的期望值為 $\\mu$、標準差為 $\\sigma > 0$。若將 $X$ 標準化為 $Z = \\dfrac{X - \\mu}{\\sigma}$，則關於 $Z$ 的期望值與標準差何者正確？",
+      "mcqCorrect": "$E(Z) = 0$ 且 $\\sigma(Z) = 1$",
+      "mcqDistractors": [
+        "$E(Z) = 1$ 且 $\\sigma(Z) = 0$",
+        "$E(Z) = \\mu$ 且 $\\sigma(Z) = 1$",
+        "$E(Z) = 0$ 且 $\\sigma(Z) = \\sigma$"
+      ],
+      "clozeTemplate": "將期望值為 $\\mu$、標準差為 $\\sigma > 0$ 的隨機變數 $X$ 標準化為 $Z =$ {{blank}} 後，必滿足 $E(Z) = 0$ 且 $\\sigma(Z) = 1$。",
+      "clozeAnswer": "$\\dfrac{X - \\mu}{\\sigma}$",
+      "clozeOptions": [
+        "$\\dfrac{X - \\mu}{\\sigma}$",
+        "$\\dfrac{X - \\sigma}{\\mu}$",
+        "$\\dfrac{X + \\mu}{\\sigma}$",
+        "$\\dfrac{X - \\mu}{\\sigma^2}$"
+      ],
+      "tfStatement": "任何離散型隨機變數 $X$ 都可以利用公式 $Z = \\dfrac{X - \\mu}{\\sigma}$ 進行標準化，包含取值永遠相同的常數隨機變數 $X = c$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！常數隨機變數的標準差 $\\sigma = 0$，不能放在分母作除法，因此唯有 $\\sigma > 0$ 的隨機變數才能進行標準化。"
+    }
+  }
+]

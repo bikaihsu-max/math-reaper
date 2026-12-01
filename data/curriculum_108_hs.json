@@ -150,16 +150,29 @@
       "title": "選修數學乙（上）",
       "grade": "12年級（高三上）",
       "track": "加深加廣選修",
-      "status": "planned",
-      "units": []
+      "status": "ready",
+      "units": [
+        { "unitNumber": 1, "title": "數列的極限與無窮等比級數", "codes": ["N-12乙-2"], "ready": true },
+        { "unitNumber": 2, "title": "函數與函數的極限", "codes": ["F-12乙-1", "F-12乙-2"], "ready": true },
+        { "unitNumber": 3, "title": "微分", "codes": ["F-12乙-3", "F-12乙-4"], "ready": true },
+        { "unitNumber": 4, "title": "函數性質的判定", "codes": ["F-12乙-4"], "ready": true },
+        { "unitNumber": 5, "title": "積分", "codes": ["F-12乙-5"], "ready": true },
+        { "unitNumber": 6, "title": "積分的應用", "codes": ["F-12乙-6"], "ready": true }
+      ]
     },
     {
       "id": "math_yi_2",
       "title": "選修數學乙（下）",
       "grade": "12年級（高三下）",
       "track": "加深加廣選修",
-      "status": "planned",
-      "units": []
+      "status": "ready",
+      "units": [
+        { "unitNumber": 1, "title": "離散型隨機變數", "codes": ["D-12乙-1"], "ready": true },
+        { "unitNumber": 2, "title": "二項分布", "codes": ["D-12乙-2", "D-12乙-1"], "ready": true },
+        { "unitNumber": 3, "title": "複數與複數平面", "codes": ["N-12乙-1"], "ready": true },
+        { "unitNumber": 4, "title": "多項式方程式的根", "codes": ["A-12乙-2"], "ready": true },
+        { "unitNumber": 5, "title": "線性規劃", "codes": ["A-12乙-1"], "ready": true }
+      ]
     }
   ],
   "curriculumItems": {
@@ -522,6 +535,66 @@
       "title": "二次曲線",
       "description": "拋物線、橢圓、雙曲線的幾何定義、標準式、平移與伸縮、橢圓與圓的參數式、雙曲線漸近線，以及運用旋轉變換認識含 xy 項的斜橢圓方程式。",
       "performance": ["g-V-4", "g-V-5"]
+    },
+    "N-12乙-2": {
+      "title": "無窮等比級數",
+      "description": "數列的極限與無窮等比級數求和、循環小數與 Σ 符號。",
+      "performance": ["n-V-8"]
+    },
+    "F-12乙-1": {
+      "title": "函數",
+      "description": "函數的對應關係、圖形的對稱關係（奇偶性）、凹凸性的意義，以及函數的加減與合成操作。",
+      "performance": ["f-V-1", "g-V-2"]
+    },
+    "F-12乙-2": {
+      "title": "函數的極限",
+      "description": "認識函數的連續性與函數在實數 a 的極限、極限的運算性質、介值定理與夾擠定理。",
+      "performance": ["f-V-6", "n-V-2", "a-V-1"]
+    },
+    "F-12乙-3": {
+      "title": "微分",
+      "description": "導數與導函數的極限定義、切線與導數、多項式函數之導函數，以及微分基本公式、係數積與加減性質。",
+      "performance": ["f-V-6", "n-V-7", "a-V-2"]
+    },
+    "F-12乙-4": {
+      "title": "導函數",
+      "description": "二階導數與萊布尼茲符號，函數的單調性與凹凸性判定、基本的最佳化問題，以及導數在商管經濟學上的邊際意涵。",
+      "performance": ["f-V-7", "f-V-2"]
+    },
+    "F-12乙-5": {
+      "title": "積分",
+      "description": "一次與二次（及多項式）函數的反導函數與定積分，定積分的面積與總變化量意涵，以及微積分基本定理。",
+      "performance": ["f-V-8", "f-V-2"]
+    },
+    "F-12乙-6": {
+      "title": "積分的應用",
+      "description": "連續函數值的平均、兩曲線間面積、總量變化，以及經濟學中消費者剩餘與生產者剩餘的積分意涵。",
+      "performance": ["f-V-9"]
+    },
+    "D-12乙-1": {
+      "title": "離散型隨機變數",
+      "description": "離散型隨機變數的期望值、變異數與標準差、線性變換、獨立性、伯努力試驗與重複獨立試驗。",
+      "performance": ["d-V-4"]
+    },
+    "D-12乙-2": {
+      "title": "二項分布",
+      "description": "二項分布的機率公式、期望值與變異數性質，以及應用於事件發生機率的合理性檢定與顯著水準。",
+      "performance": ["d-V-4", "d-V-5", "a-V-1"]
+    },
+    "N-12乙-1": {
+      "title": "複數",
+      "description": "複數的四則運算、共軛複數、複數平面（高斯平面）與複數絕對值的幾何意義。",
+      "performance": ["n-V-3"]
+    },
+    "A-12乙-2": {
+      "title": "方程式的虛根",
+      "description": "一元二次與高次方程式的虛根、實係數方程式的代數基本定理、虛根成對定理、有理根檢驗與勘根定理。",
+      "performance": ["a-V-2", "n-V-3"]
+    },
+    "A-12乙-1": {
+      "title": "線性規劃",
+      "description": "二元一次聯立不等式與可行解區域、一次目標函數的極值問題、平行直線系法、頂點法與整數格子點最佳解。",
+      "performance": ["a-V-4"]
     }
   }
 }
