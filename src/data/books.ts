@@ -53,6 +53,15 @@ import m4au08 from '../../data/math4a/u08.json';
 import m4au09 from '../../data/math4a/u09.json';
 import m4au10 from '../../data/math4a/u10.json';
 
+import m4bu01 from '../../data/math4b/u01.json';
+import m4bu02 from '../../data/math4b/u02.json';
+import m4bu03 from '../../data/math4b/u03.json';
+import m4bu04 from '../../data/math4b/u04.json';
+import m4bu05 from '../../data/math4b/u05.json';
+import m4bu06 from '../../data/math4b/u06.json';
+import m4bu07 from '../../data/math4b/u07.json';
+import m4bu08 from '../../data/math4b/u08.json';
+
 import mj1u01 from '../../data/math_jia_1/u01.json';
 import mj1u02 from '../../data/math_jia_1/u02.json';
 import mj1u03 from '../../data/math_jia_1/u03.json';
@@ -137,6 +146,17 @@ export const math4aConcepts: ConceptItem[] = [
   ...(m4au10 as ConceptItem[])
 ];
 
+export const math4bConcepts: ConceptItem[] = [
+  ...(m4bu01 as ConceptItem[]),
+  ...(m4bu02 as ConceptItem[]),
+  ...(m4bu03 as ConceptItem[]),
+  ...(m4bu04 as ConceptItem[]),
+  ...(m4bu05 as ConceptItem[]),
+  ...(m4bu06 as ConceptItem[]),
+  ...(m4bu07 as ConceptItem[]),
+  ...(m4bu08 as ConceptItem[])
+];
+
 export const mathJia1Concepts: ConceptItem[] = [
   ...(mj1u01 as ConceptItem[]),
   ...(mj1u02 as ConceptItem[]),
@@ -170,6 +190,7 @@ const math2Meta = getBookMetaOrThrow('math2');
 const math3aMeta = getBookMetaOrThrow('math3a');
 const math3bMeta = getBookMetaOrThrow('math3b');
 const math4aMeta = getBookMetaOrThrow('math4a');
+const math4bMeta = getBookMetaOrThrow('math4b');
 const mathJia1Meta = getBookMetaOrThrow('math_jia_1');
 
 export const READY_BOOKS: ReadyBookBundle[] = [
@@ -244,6 +265,20 @@ export const READY_BOOKS: ReadyBookBundle[] = [
     ]
   },
   {
+    id: 'math4b',
+    title: math4bMeta.title,
+    shortTitle: '高二下・數學 4B',
+    gradeLabel: `${math4bMeta.grade}・${math4bMeta.track}`,
+    meta: math4bMeta,
+    units: math4bMeta.units,
+    concepts: math4bConcepts,
+    examPresets: [
+      { label: '一段 空間與比例 U01–03', units: [1, 2, 3] },
+      { label: '二段 機率與貝氏 U04–05', units: [4, 5] },
+      { label: '三段 矩陣與圓錐 U06–08', units: [6, 7, 8] }
+    ]
+  },
+  {
     id: 'math_jia_1',
     title: mathJia1Meta.title,
     shortTitle: '高三・選修數甲(上)',
@@ -265,7 +300,8 @@ export const BOOKS_BY_ID: Record<ReadyBookId, ReadyBookBundle> = {
   math3a: READY_BOOKS[2],
   math3b: READY_BOOKS[3],
   math4a: READY_BOOKS[4],
-  math_jia_1: READY_BOOKS[5]
+  math4b: READY_BOOKS[5],
+  math_jia_1: READY_BOOKS[6]
 };
 
 export const allConcepts: ConceptItem[] = [
@@ -274,5 +310,6 @@ export const allConcepts: ConceptItem[] = [
   ...math3aConcepts,
   ...math3bConcepts,
   ...math4aConcepts,
+  ...math4bConcepts,
   ...mathJia1Concepts
 ];

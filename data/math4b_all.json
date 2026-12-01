@@ -1,0 +1,2733 @@
+[
+  {
+    "id": "CON-11B-2-U01-01",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "空間概念",
+    "section": "甲、點、線、面的基本事實",
+    "curriculumCodes": [
+      "S-11B-1"
+    ],
+    "category": "定理",
+    "name": "決定唯一平面的四大條件",
+    "enName": "Four Conditions Determining a Unique Plane",
+    "symbol": "\\text{(1) 不共線三點}\\quad\\text{(2) 一線與線外一點}\\quad\\text{(3) 相交兩直線}\\quad\\text{(4) 平行兩直線}",
+    "statement": "在三度空間中，以下四組幾何條件皆可唯一決定一個平面：(1) 不共線的三個點；(2) 一條直線與該直線外的一點；(3) 恰交於一點的兩條相異直線；(4) 兩條互相平行的相異直線。",
+    "conditions": "必須確認點與線沒有「退化」情形：三點不可共線、點不可落在給定直線上、兩直線不可重合也不可歪斜。",
+    "explanation": "三條腿的相機腳架無論放在多崎嶇的地面都絕不晃動，正是「不共線三點決定唯一平面」的生活應用；其餘三種條件其實都可轉化為「不共線三點」來理解！",
+    "example": "空間中不共面的 $4$ 個點 $A, B, C, D$（任三點不共線），每任選 $3$ 點皆可決定一個相異平面，共可決定 $C^4_3 = 4$ 個平面（恰為四面體的四個面）。",
+    "pitfall": "三大高頻陷阱：(1) 漏掉「不共線」三字——若三點共線，通過此三點的平面有**無限多個**；(2) 誤以為任意兩條相異直線皆可決定平面（忽略「歪斜線」無法共面）；(3) 誤以為空間中任意三條兩兩相交的直線必共面（若交於同一點，如牆角三稜，三線可不共面）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "空間中給定下列哪一組幾何物件，**不一定**能決定唯一一個平面？",
+      "mcqCorrect": "空間中任意三個相異的點",
+      "mcqDistractors": [
+        "一條直線與該直線外的一個點",
+        "恰交於一點的兩條相異直線",
+        "兩條互相平行的相異直線"
+      ],
+      "clozeTemplate": "空間中若有兩條相異直線，當它們互相平行或 {{blank}} 時，必可唯一決定一個平面。",
+      "clozeAnswer": "恰交於一點",
+      "clozeOptions": [
+        "恰交於一點",
+        "互為歪斜線",
+        "同時垂直於某直線",
+        "分別在兩平行平面上"
+      ],
+      "tfStatement": "空間中共有四個相異點，若其中恰有三個點共線，則這四個點必定落在同一個平面上。",
+      "tfAnswer": true,
+      "tfReason": "正確！共線的三點決定一條直線 $L$，第四個點在 $L$ 外，由「一線與線外一點」必決定唯一平面，故四點共面。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U01-02",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "空間概念",
+    "section": "乙、直線與直線的關係",
+    "curriculumCodes": [
+      "S-11B-1"
+    ],
+    "category": "定義",
+    "name": "空間中兩直線的四種位置關係",
+    "enName": "Relative Positions of Two Lines in Space",
+    "symbol": "\\text{共面：重合、相交、平行}\\quad\\big|\\quad\\text{不共面：歪斜}",
+    "statement": "空間中兩直線依是否能落在同一平面，分為四種位置關係：(1) 共面且無窮多交點為**重合**；(2) 共面且恰有一交點為**相交**；(3) 共面且無交點為**平行**；(4) 不共面且無交點為**歪斜**（互稱歪斜線）。",
+    "conditions": "「不相交」在平面幾何中等價於平行，但在三度空間中，兩相異直線不相交可能是「平行」或「歪斜」，必須再確認是否共面。",
+    "explanation": "把高架橋上的車道想像成一條直線、橋下垂直穿過的平面道路想像成另一條直線：兩條路既不相撞（不相交），方向也不同（不平行），這就是空間獨有的「歪斜線」！",
+    "example": "在正方體 $ABCD-EFGH$（底面 $ABCD$、頂面 $EFGH$，側稜為 $AE, BF, CG, DH$）的 $12$ 條稜中，與稜邊 $AB$ 平行的有 $CD, EF, GH$ 共 $3$ 條，相交的有 $AD, BC, AE, BF$ 共 $4$ 條，其餘 $4$ 條 $CG, DH, EH, FG$ 皆與 $AB$ 互為歪斜線。",
+    "pitfall": "最易誤判的空間直覺陷阱：平面上「垂直於同一直線的兩直線必平行」，但在空間中**不成立**！例如正方體共頂點的兩條底稜 $AB$ 與 $AD$ 都垂直側稜 $AE$（相交），而 $AB$ 與頂稜 $EH$ 也都垂直側稜 $AE$（歪斜）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在正方體 $ABCD-EFGH$（$AE, BF, CG, DH$ 為四條鉛直側稜）的 $12$ 條稜中，與直線 $AB$ 互為歪斜線的稜共有幾條？",
+      "mcqCorrect": "$4$ 條",
+      "mcqDistractors": [
+        "$2$ 條",
+        "$3$ 條",
+        "$6$ 條"
+      ],
+      "clozeTemplate": "空間中兩條相異直線若既不相交也不平行，代表它們無法落在同一個平面上，稱這兩條直線互為 {{blank}}。",
+      "clozeAnswer": "歪斜線",
+      "clozeOptions": [
+        "歪斜線",
+        "垂線",
+        "對稱線",
+        "平行線"
+      ],
+      "tfStatement": "在三度空間中，若直線 $L_1$ 與直線 $L_2$ 都同時垂直於第三條直線 $L_3$，則 $L_1$ 與 $L_2$ 必定互相平行。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！空間中同時垂直於 $L_3$ 的兩直線可能是平行、相交或歪斜（例如正方體同一頂點射出的三條稜兩兩互相垂直）。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U01-03",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "空間概念",
+    "section": "丙、直線與平面的關係",
+    "curriculumCodes": [
+      "S-11B-1"
+    ],
+    "category": "定義",
+    "name": "直線與平面的位置關係與線面垂直判定",
+    "enName": "Line-Plane Relations & Perpendicularity Criterion",
+    "symbol": "L \\perp L_1 \\;\\land\\; L \\perp L_2 \\;(L_1, L_2 \\subset E,\\; L_1 \\nparallel L_2) \\implies L \\perp E",
+    "statement": "空間中一直線 $L$ 與一平面 $E$ 有三種位置關係：$L$ 落在 $E$ 上（無窮多交點）、$L$ 與 $E$ 平行（無交點）、$L$ 與 $E$ 恰交於一點 $P$。當 $L$ 垂直於平面 $E$ 上所有通過點 $P$ 的直線時，稱 $L$ 垂直於平面 $E$（記作 $L \\perp E$）。實務判定時，只需確認 $L$ 垂直於平面 $E$ 上通過交點 $P$ 的**兩條不平行直線**，即可保證 $L \\perp E$。",
+    "conditions": "線面垂直判定定理要求平面 $E$ 上的兩條檢驗直線必須「不平行（即相交於一點）」；若只與一條直線或兩條平行線垂直，皆不足以保證線面垂直。",
+    "explanation": "把電線桿插在地上，只用一把三角板貼著「南北向」校準垂直，桿子還是可能往東或往西倒；只要再轉個角度貼著「東西向」再校準一次垂直，整根電線桿就穩穩垂直於整個地面了！",
+    "example": "正方體 $ABCD-EFGH$ 中，側稜 $AE$ 在底面交點 $A$ 處同時垂直於兩條相交底稜 $AB$ 與 $AD$，因此 $AE$ 垂直整個底面 $ABCD$，進而必垂直於底面內過 $A$ 的對角線 $AC$。",
+    "pitfall": "兩大必考觀念地雷：(1) 誤以為直線垂直平面上「兩條相異直線」就夠了——若那兩條線互相平行，直線仍可傾斜；(2) 若 $L \\perp E$，則 $L$ 垂直於 $E$ 上**每一條**通過交點的直線（甚至與 $E$ 上不過交點的直線亦成垂直方向）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "欲判定與平面 $E$ 交於點 $P$ 的直線 $L$ 是否垂直於整個平面 $E$，下列哪一項條件**不足以**保證 $L \\perp E$？",
+      "mcqCorrect": "$L$ 同時垂直於平面 $E$ 上兩條互相平行的直線",
+      "mcqDistractors": [
+        "$L$ 同時垂直於平面 $E$ 上通過點 $P$ 的兩條相異直線",
+        "$L$ 同時垂直於平面 $E$ 上通過點 $P$ 且夾角為 $60^\\circ$ 的兩條直線",
+        "$L$ 垂直於平面 $E$ 上所有通過點 $P$ 的直線"
+      ],
+      "clozeTemplate": "若直線 $L$ 與平面 $E$ 交於點 $P$，只需檢驗 $L$ 同時垂直於平面 $E$ 上通過點 $P$ 的 {{blank}} 條不平行直線，即可判定 $L \\perp E$。",
+      "clozeAnswer": "兩",
+      "clozeOptions": [
+        "兩",
+        "一",
+        "三",
+        "無限多"
+      ],
+      "tfStatement": "若直線 $L$ 與平面 $E$ 交於點 $P$，且 $L$ 同時垂直於平面 $E$ 上通過點 $P$ 的兩條相異直線，則 $L$ 必定垂直於平面 $E$ 上所有通過點 $P$ 的直線。",
+      "tfAnswer": true,
+      "tfReason": "正確！通過同點 $P$ 的兩條相異直線必不平行，由線面垂直判定性質可得 $L \\perp E$，進而垂直於 $E$ 上所有過 $P$ 的直線。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U01-04",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "空間概念",
+    "section": "丁、平面與平面的關係",
+    "curriculumCodes": [
+      "S-11B-1"
+    ],
+    "category": "定義",
+    "name": "兩平面的位置關係、兩面角與兩平面垂直",
+    "enName": "Relative Positions of Two Planes & Dihedral Angle",
+    "symbol": "E_1 \\cap E_2 = L,\\quad \\overrightarrow{PA} \\perp L,\\; \\overrightarrow{PB} \\perp L \\implies \\angle APB\\text{ 為兩面角}",
+    "statement": "空間中兩平面 $E_1, E_2$ 有三種位置關係：重合、平行（無交點）、相交於一直線 $L$（交線）。當兩半平面交於直線 $L$ 時，在交線 $L$ 上任取一點 $P$，分別在兩半平面內作垂直於交線 $L$ 的兩條射線 $\\overrightarrow{PA}$ 與 $\\overrightarrow{PB}$，兩射線所夾的角 $\\angle APB$ 稱為此兩半平面的**兩面角**；當兩面角為 $90^\\circ$ 時，稱兩平面互相垂直（記作 $E_1 \\perp E_2$）。",
+    "conditions": "測量兩面角時，射線 $\\overrightarrow{PA}$ 與 $\\overrightarrow{PB}$ **必須同時垂直於交線 $L$**，且該角度大小與交線上所選基準點 $P$ 的位置無關。",
+    "explanation": "把精裝書打開直立在桌上：書背就是交線 $L$，左右兩頁的底邊都在書背處垂直於書背，因此翻開的兩頁在桌面上夾出的張角，就是兩面角的大小！",
+    "example": "教室中相鄰的兩面鉛直牆壁交於鉛直牆角線 $L$，兩面牆底端與地板的踢腳線皆垂直於牆角線 $L$ 且彼此夾角為 $90^\\circ$，故此兩面牆的兩面角為 $90^\\circ$，兩牆面互相垂直。",
+    "pitfall": "兩大經典陷阱：(1) 未確認兩條射線皆「垂直於交線」就直接拿交線上某點所夾的角當兩面角；(2) 誤以為「同時垂直於第三個平面的兩平面必平行」——反例是教室相鄰兩面牆都垂直地板，卻彼此相交垂直！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知兩半平面 $E_1, E_2$ 交於直線 $L$，在 $L$ 上取一點 $P$，並分別在 $E_1, E_2$ 上取一點 $A, B$。若欲以 $\\angle APB$ 表示此兩半平面的兩面角，必須滿足下列哪一條件？",
+      "mcqCorrect": "$\\overrightarrow{PA} \\perp L$ 且 $\\overrightarrow{PB} \\perp L$",
+      "mcqDistractors": [
+        "$\\overline{PA} = \\overline{PB}$ 即可",
+        "只要 $A \\in E_1, B \\in E_2$ 且 $A, B$ 不在 $L$ 上即可",
+        "$\\angle APB$ 必須小於 $90^\\circ$"
+      ],
+      "clozeTemplate": "求兩相交半平面的兩面角時，須在交線 $L$ 上任取一點 $P$，並在兩半平面內各作一條 {{blank}} 於交線 $L$ 的射線，兩射線之夾角即為兩面角。",
+      "clozeAnswer": "垂直",
+      "clozeOptions": [
+        "垂直",
+        "平行",
+        "歪斜",
+        "等長"
+      ],
+      "tfStatement": "空間中若平面 $E_1$ 與平面 $E_2$ 都同時垂直於第三個平面 $E_3$，則 $E_1$ 與 $E_2$ 必定互相平行。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！例如教室內相鄰的兩面牆都垂直於地板，但這兩面牆是垂直相交而非平行的。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U01-05",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "空間概念",
+    "section": "戊、長方體表面上的兩點距離",
+    "curriculumCodes": [
+      "S-11B-1"
+    ],
+    "category": "方法",
+    "name": "長方體展開圖求表面最短路徑",
+    "enName": "Shortest Surface Path on a Rectangular Prism",
+    "symbol": "d_{\\min} = \\min\\left(\\sqrt{(a+b)^2+c^2},\\; \\sqrt{(b+c)^2+a^2},\\; \\sqrt{(c+a)^2+b^2}\\right)",
+    "statement": "求立體圖形表面上兩點沿表面移動的最短路徑時，須將路徑經過的相鄰側面沿公共稜線攤平為同一平面，再連接兩點作直線段。對邊長為 $a, b, c$ 的長方體，從一頂點沿表面至最遠對角頂點的三種相鄰兩面展開路徑長分別為 $\\sqrt{(a+b)^2+c^2}$、$\\sqrt{(b+c)^2+a^2}$ 與 $\\sqrt{(c+a)^2+b^2}$；若 $a \\le b \\le c$，則最短路徑恆為將**較短兩邊相加**所得之 $\\sqrt{(a+b)^2+c^2}$。",
+    "conditions": "僅比較經過「相鄰兩面」的展開路徑；展開後所連直線段必須完整落在攤平的兩塊矩形表面內（不可跑出紙面外）。",
+    "explanation": "把三個距離先平方展開：$(a+b)^2+c^2 = (a^2+b^2+c^2) + 2ab$，三種展開都有共同的 $a^2+b^2+c^2$，差別只在交叉項 $2ab, 2bc, 2ca$！要讓總和最小，當然挑**最小的兩個邊相乘**（也就是把較短的兩邊加在一起）！",
+    "example": "長、寬、高為 $6, 4, 3$ 的長方體，從一頂點沿表面到最遠對角頂點，三種展開距離平方分別為 $(3+4)^2+6^2 = 85$、$(3+6)^2+4^2 = 97$、$(4+6)^2+3^2 = 109$，故最短表面路徑長為 $\\sqrt{85}$。",
+    "pitfall": "兩大段考常考失誤：(1) 只畫了其中一種展開圖就算完答案，漏掉比較另外兩種展開方向；(2) 把「沿表面爬行距離」與「貫穿長方體內部的空間對角線長 $\\sqrt{a^2+b^2+c^2}$」搞混！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "一長方體紙盒的長、寬、高分別為 $8, 5, 2$，一隻螞蟻從某頂點出發沿紙盒表面爬行至最遠的對角頂點，其最短爬行路徑長為何？",
+      "mcqCorrect": "$\\sqrt{113}$",
+      "mcqDistractors": [
+        "$\\sqrt{125}$",
+        "$\\sqrt{173}$",
+        "$\\sqrt{93}$"
+      ],
+      "clozeTemplate": "邊長滿足 $a \\le b \\le c$ 的長方體，從一頂點沿表面至最遠對角頂點的最短路徑長為 {{blank}}。",
+      "clozeAnswer": "$\\sqrt{(a+b)^2+c^2}$",
+      "clozeOptions": [
+        "$\\sqrt{(a+b)^2+c^2}$",
+        "$\\sqrt{(b+c)^2+a^2}$",
+        "$\\sqrt{(c+a)^2+b^2}$",
+        "$\\sqrt{a^2+b^2+c^2}$"
+      ],
+      "tfStatement": "對長、寬、高分別為 $a, b, c$ 的長方體，沿表面從一頂點到最遠對角頂點的最短路徑長，必等於貫穿內部的空間對角線長 $\\sqrt{a^2+b^2+c^2}$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！沿表面爬行無法穿牆，最短表面路徑長為 $\\sqrt{a^2+b^2+c^2+2ab}$（其中 $a, b$ 為較短兩邊），嚴格大於空間對角線長。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U01-06",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "空間概念",
+    "section": "己、地球的經度與緯度",
+    "curriculumCodes": [
+      "S-11B-1"
+    ],
+    "category": "定義",
+    "name": "球面與平面的截痕：大圓與小圓",
+    "enName": "Great Circle and Small Circle of a Sphere",
+    "symbol": "r = \\sqrt{R^2 - d^2} \\quad (0 \\le d < R)",
+    "statement": "設球面半徑為 $R$，球心 $O$ 到平面 $E$ 的垂直距離為 $d$：(1) 當 $d = 0$（平面過球心）時，截痕為半徑等於 $R$ 的圓，稱為**大圓**；(2) 當 $0 < d < R$ 時，截痕為半徑 $r = \\sqrt{R^2 - d^2}$ 的圓，稱為**小圓**，截圓圓心即球心 $O$ 在平面 $E$ 上的投影點；(3) 當 $d = R$ 時，平面與球面相切於唯一一點；(4) 當 $d > R$ 時，兩者不相交。",
+    "conditions": "只有在 $0 \\le d < R$ 時截面才會形成圓；截面越靠近球心（$d$ 越小），截圓半徑 $r$ 越大。",
+    "explanation": "切西瓜時，刀子正中切過西瓜中心（$d=0$）會切出最大的圓面（大圓）；刀子切偏一點（$d>0$），球半徑 $R$ 當斜邊、球心距 $d$ 當一股，截圓半徑 $r$ 就是另一股，直接用畢氏定理 $r = \\sqrt{R^2-d^2}$ 算出！",
+    "example": "半徑 $R = 13$ 的球面被一個距離球心 $d = 5$ 的平面所截，截出的小圓半徑為 $r = \\sqrt{13^2 - 5^2} = 12$，小圓面積為 $144\\pi$。",
+    "pitfall": "誤把「球心到平面的距離 $d$」直接當成截圓半徑，或是套用畢氏定理時算成 $\\sqrt{R^2+d^2}$（球半徑 $R$ 永遠是直角三角形的斜邊，截圓半徑絕不可能超過 $R$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "一個半徑為 $10$ 的球面被平面 $E$ 所截，若球心到平面 $E$ 的距離為 $6$，則截出的小圓周長為何？",
+      "mcqCorrect": "$16\\pi$",
+      "mcqDistractors": [
+        "$8\\pi$",
+        "$12\\pi$",
+        "$64\\pi$"
+      ],
+      "clozeTemplate": "半徑為 $R$ 的球面被一平面所截，若球心到此平面的距離為 $d$（$0 < d < R$），則截出的小圓半徑為 $r =$ {{blank}}。",
+      "clozeAnswer": "$\\sqrt{R^2 - d^2}$",
+      "clozeOptions": [
+        "$\\sqrt{R^2 - d^2}$",
+        "$\\sqrt{R^2 + d^2}$",
+        "$R - d$",
+        "$\\dfrac{R^2 - d^2}{2}$"
+      ],
+      "tfStatement": "球面上任意一個大圓，其圓心都必定與該球面的球心重合，且半徑必等於球的半徑。",
+      "tfAnswer": true,
+      "tfReason": "正確！大圓是由通過球心的平面截球面所得，因此其圓心即球心、半徑即球半徑 $R$。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U01-07",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "空間概念",
+    "section": "己、地球的經度與緯度",
+    "curriculumCodes": [
+      "S-11B-1"
+    ],
+    "category": "定義",
+    "name": "地球的經線、本初子午線與經度",
+    "enName": "Meridians, Prime Meridian & Longitude",
+    "symbol": "0^\\circ \\le \\text{東經 (E)},\\;\\text{西經 (W)} \\le 180^\\circ,\\quad L_{\\text{經線}} = \\pi R",
+    "statement": "將地球視為半徑為 $R$ 的球體，通過地軸（連接北極與南極的直徑）的半平面與地球表面相截所得的**大圓半圓**，稱為**經線**（子午線）。通過英國格林威治天文台的經線定為 $0^\\circ$ **本初子午線**，向東量測為東經 $0^\\circ \\sim 180^\\circ\\text{E}$，向西量測為西經 $0^\\circ \\sim 180^\\circ\\text{W}$，其中東經 $180^\\circ$ 與西經 $180^\\circ$ 重合為同一條經線。所有經線皆為半個大圓，因此**每一條經線的長度完全相等**，均為 $\\pi R$。",
+    "conditions": "單一條經線只是「半圓」（連接北極到南極），與其相對的經線（兩者東西經相異且度數之和為 $180^\\circ$）合起來才組成一個完整的經線大圓。",
+    "explanation": "把橘子剝皮，每一瓣橘子從最頂端（北極）畫到最底端（南極）的弧線就是一條經線：每一瓣的弧線都一樣長（半個大圓 $\\pi R$），不會越往東西邊越短！",
+    "example": "東經 $120^\\circ$ 經線與西經 $60^\\circ$ 經線度數相加為 $180^\\circ$，兩條半圓經線恰好位於同一個過地軸的平面上，共同組成一個完整的大圓。",
+    "pitfall": "三大常見誤解：(1) 誤把單一條經線當成完整圓周（算成 $2\\pi R$ 而非 $\\pi R$）；(2) 誤以為經線會像緯線一樣隨度數變大而縮短；(3) 誤以為東經 $180^\\circ$ 與西經 $180^\\circ$ 是兩條不同經線。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於地球表面上的經線與經度，下列敘述何者正確？",
+      "mcqCorrect": "東經 $120^\\circ$ 經線與西經 $60^\\circ$ 經線會共同組成一個完整的大圓",
+      "mcqDistractors": [
+        "本初子午線是長度最長的經線，越靠近 $180^\\circ$ 的經線長度越短",
+        "東經 $180^\\circ$ 與西經 $180^\\circ$ 分別位於地球的兩側，是兩條不同的經線",
+        "單一條經線是一個完整的圓周，其長度為 $2\\pi R$"
+      ],
+      "clozeTemplate": "地球上每一條經線都是連接南北兩極的半個大圓，因此所有經線的長度都相等，皆為 {{blank}}（設地球半徑為 $R$）。",
+      "clozeAnswer": "$\\pi R$",
+      "clozeOptions": [
+        "$\\pi R$",
+        "$2\\pi R$",
+        "$\\dfrac{1}{2}\\pi R$",
+        "$\\pi R\\cos\\theta$"
+      ],
+      "tfStatement": "東經 $180^\\circ$ 經線與西經 $180^\\circ$ 經線實際上是同一條經線，它與 $0^\\circ$ 本初子午線合起來恰構成一個完整的大圓。",
+      "tfAnswer": true,
+      "tfReason": "正確！從本初子午線向東繞 $180^\\circ$ 與向西繞 $180^\\circ$ 會停在同一條經線上，並與本初子午線共同構成過地軸的完整大圓。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U01-08",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "空間概念",
+    "section": "己、地球的經度與緯度",
+    "curriculumCodes": [
+      "S-11B-1"
+    ],
+    "category": "公式",
+    "name": "地球的緯線、赤道與緯線圓半徑公式",
+    "enName": "Parallels of Latitude, Equator & Latitude Circle Radius",
+    "symbol": "r = R\\cos\\phi,\\quad C_{\\phi} = 2\\pi R\\cos\\phi",
+    "statement": "垂直於地軸的平面與地球表面相截所得的圓稱為**緯線**。通過球心的截圓為**赤道**（緯度 $0^\\circ$），是唯一屬於大圓的緯線；赤道以北為北緯（$0^\\circ \\sim 90^\\circ\\text{N}$），以南為南緯（$0^\\circ \\sim 90^\\circ\\text{S}$），皆為小圓（南北極 $90^\\circ$ 退化為一點）。對緯度為 $\\phi$ 的地點，該緯線圓的半徑為 $r = R\\cos\\phi$，緯線圓周長為 $2\\pi R\\cos\\phi$。",
+    "conditions": "緯度 $\\phi$ 範圍為 $0^\\circ \\le \\phi \\le 90^\\circ$，且北緯 $\\phi$ 與南緯 $\\phi$ 兩個緯線圓對稱於赤道面，半徑與周長完全相等。",
+    "explanation": "把球心 $O$ 連到北緯 $\\phi$ 的地點 $P$，這條半徑 $OP$ 與赤道平面夾角正是 $\\phi$！投影到水平方向（緯線圓半徑）就是 $R\\cos\\phi$，投影到鉛直方向（該緯線平面距赤道的高度）則是 $R\\sin\\phi$。",
+    "example": "設地球半徑 $R = 6400\\text{ km}$，則北緯 $60^\\circ$ 緯線圓的半徑為 $r = 6400\\cos 60^\\circ = 3200\\text{ km}$，周長為 $2\\pi(3200) = 6400\\pi\\text{ km}$，恰好是赤道周長（$12800\\pi\\text{ km}$）的一半。",
+    "pitfall": "最高頻失分陷阱：把緯線半徑誤記成 $R\\sin\\phi$！請用極端值秒驗：赤道 $\\phi = 0^\\circ$ 時半徑必須是最大 $R$（$\\cos 0^\\circ = 1$）；極點 $\\phi = 90^\\circ$ 時半徑必須縮成 $0$（$\\cos 90^\\circ = 0$），馬上確認必為 $\\cos\\phi$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "將地球視為半徑為 $R$ 的球體，則北緯 $60^\\circ$ 緯線圓的周長是赤道周長的幾倍？",
+      "mcqCorrect": "$\\dfrac{1}{2}$ 倍",
+      "mcqDistractors": [
+        "$\\dfrac{\\sqrt{3}}{2}$ 倍",
+        "$\\dfrac{1}{4}$ 倍",
+        "$\\dfrac{2}{3}$ 倍"
+      ],
+      "clozeTemplate": "設地球半徑為 $R$，則北緯或南緯 $\\phi$ 之緯線圓半徑為 $r =$ {{blank}}。",
+      "clozeAnswer": "$R\\cos\\phi$",
+      "clozeOptions": [
+        "$R\\cos\\phi$",
+        "$R\\sin\\phi$",
+        "$R\\tan\\phi$",
+        "$2\\pi R\\cos\\phi$"
+      ],
+      "tfStatement": "在地球表面上，北緯 $30^\\circ$ 緯線與南緯 $30^\\circ$ 緯線的半徑相等，且皆為 $R\\sin 30^\\circ = \\dfrac{1}{2}R$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！南北緯 $30^\\circ$ 緯線半徑確實相等，但半徑公式應為 $R\\cos 30^\\circ = \\dfrac{\\sqrt{3}}{2}R$；$R\\sin 30^\\circ$ 是該緯線平面距離赤道面的高度。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U02-01",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "空間坐標系",
+    "section": "甲、空間坐標系",
+    "curriculumCodes": [
+      "G-11B-4"
+    ],
+    "category": "定義",
+    "name": "右手空間直角坐標系、坐標軸與坐標平面",
+    "enName": "Right-Handed 3D Cartesian Coordinate System",
+    "symbol": "P(x, y, z),\\quad xy\\text{ 平面：}z=0,\\; yz\\text{ 平面：}x=0,\\; zx\\text{ 平面：}y=0",
+    "statement": "在空間中選定原點 $O$，作三條兩兩互相垂直的數線為 $x$ 軸、$y$ 軸、$z$ 軸，並依**右手定則**規定方向（右手四指由 $+x$ 軸轉向 $+y$ 軸時，大拇指指向 $+z$ 軸）。任意兩軸決定的平面稱為坐標平面，分別為 $xy$ 平面（$z=0$）、$yz$ 平面（$x=0$）與 $zx$ 平面（$y=0$）；三個坐標平面將空間分割為 $8$ 個區域，稱為**八個卦限**，空間中每一點皆唯一對應有序三元數對 $(x, y, z)$。",
+    "conditions": "坐標軸上的點恰有兩個坐標為 $0$（如 $x$ 軸上為 $(x, 0, 0)$），坐標平面上的點至少有一個坐標為 $0$；嚴格位於八個卦限內的點，其 $x, y, z$ 皆不為 $0$。",
+    "explanation": "把教室地板想像成 $xy$ 平面、兩面相鄰牆壁想像成 $yz$ 平面與 $zx$ 平面，牆角交點就是原點 $O$：$(x, y, z)$ 就是「往前走幾步、往右走幾步、再往上飛多高」！",
+    "example": "點 $A(3, -2, 0)$ 因 $z = 0$ 而落在 $xy$ 平面上；點 $B(0, 0, -5)$ 落在負 $z$ 軸上；點 $C(2, 4, 1)$ 的三個坐標皆正，位於第一卦限。",
+    "pitfall": "兩大常見混淆：(1) 把「$xy$ 平面」的條件誤想成 $x=0, y=0$——錯！$x=0$ 且 $y=0$ 是 **$z$ 軸**，$xy$ 平面是「缺少的 $z$ 為 $0$」；(2) 畫立體圖時把 $+x, +y, +z$ 畫成左手坐標系，導致旋轉與經緯度方向全反！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "在空間直角坐標系中，已知點 $P(a, b, c)$ 落在 $yz$ 平面上，且不在任何一條坐標軸上，則下列敘述何者必正確？",
+      "mcqCorrect": "$a = 0$，且 $b \\neq 0,\\; c \\neq 0$",
+      "mcqDistractors": [
+        "$b = 0$ 且 $c = 0$",
+        "$a \\neq 0$，且 $b = 0,\\; c = 0$",
+        "$a = 0$，且 $b, c$ 必皆為正數"
+      ],
+      "clozeTemplate": "在空間直角坐標系中，所有落在 $zx$ 平面上的點，其坐標必定滿足條件 {{blank}}。",
+      "clozeAnswer": "$y = 0$",
+      "clozeOptions": [
+        "$y = 0$",
+        "$x = 0$ 且 $z = 0$",
+        "$z = 0$",
+        "$x = 0$"
+      ],
+      "tfStatement": "在右手空間直角坐標系中，三個坐標平面 $xy, yz, zx$ 兩兩互相垂直，將空間分割為 $8$ 個卦限，其中滿足 $x>0, y>0, z>0$ 的區域稱為第一卦限。",
+      "tfAnswer": true,
+      "tfReason": "正確！三個兩兩垂直的坐標平面將空間分為 $2\\times 2\\times 2 = 8$ 個卦限，三坐標皆正者即為第一卦限。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U02-02",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "空間坐標系",
+    "section": "甲、空間坐標系",
+    "curriculumCodes": [
+      "G-11B-4"
+    ],
+    "category": "性質",
+    "name": "空間點對坐標平面與坐標軸的投影點與距離",
+    "enName": "Projections & Distances to Coordinate Planes and Axes",
+    "symbol": "d(P, xy) = |c|,\\quad d(P, x\\text{軸}) = \\sqrt{b^2+c^2}",
+    "statement": "設空間中一點 $P(a, b, c)$：(1) 對坐標平面的投影點（垂足）為「**缺誰誰歸零**」，距離為「缺的那個坐標的絕對值」，即到 $xy$ 平面投影 $(a, b, 0)$、距離 $|c|$；到 $yz$ 平面投影 $(0, b, c)$、距離 $|a|$；到 $zx$ 平面投影 $(a, 0, c)$、距離 $|b|$。(2) 對坐標軸的投影點同樣「缺誰誰歸零」，距離為「缺的兩個坐標平方和開根號」，即到 $x$ 軸投影 $(a, 0, 0)$、距離 $\\sqrt{b^2+c^2}$；到 $y$ 軸投影 $(0, b, 0)$、距離 $\\sqrt{a^2+c^2}$；到 $z$ 軸投影 $(0, 0, c)$、距離 $\\sqrt{a^2+b^2}$。",
+    "conditions": "距離恆為非負實數，取單一坐標當距離時務必加上絕對值（如 $|a|, |b|, |c|$）。",
+    "explanation": "超好記口訣「**投影缺誰誰歸零，距離就拿歸零的去算**」：投影到 $xy$ 平面是 $z$ 歸零，距離就看 $|z|$；投影到 $x$ 軸是 $y, z$ 歸零，距離就拿 $y, z$ 做畢氏定理 $\\sqrt{y^2+z^2}$！",
+    "example": "點 $P(3, -4, 12)$ 對 $xy$ 平面的投影點為 $(3, -4, 0)$，距離為 $|12| = 12$；對 $z$ 軸的投影點為 $(0, 0, 12)$，距離為 $\\sqrt{3^2+(-4)^2} = 5$；對 $x$ 軸的距離為 $\\sqrt{(-4)^2+12^2} = 4\\sqrt{10}$。",
+    "pitfall": "段考頭號殺手：把「點 $P(a, b, c)$ 到 $x$ 軸的距離」誤背成 $|a|$（錯！$|a|$ 是到 $yz$ 平面的距離）或誤算成 $\\sqrt{a^2+b^2}$！只要先寫出 $x$ 軸垂足 $(a, 0, 0)$，兩點一減立刻避免出錯！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知空間中一點 $P(-5, 8, -12)$，則點 $P$ 到 $y$ 軸的距離與到 $zx$ 平面的距離分別為何？",
+      "mcqCorrect": "$13$ 與 $8$",
+      "mcqDistractors": [
+        "$8$ 與 $13$",
+        "$13$ 與 $-8$",
+        "$\\sqrt{89}$ 與 $12$"
+      ],
+      "clozeTemplate": "空間中一點 $P(a, b, c)$ 到 $x$ 軸的垂直距離公式為 {{blank}}。",
+      "clozeAnswer": "$\\sqrt{b^2+c^2}$",
+      "clozeOptions": [
+        "$\\sqrt{b^2+c^2}$",
+        "$|a|$",
+        "$\\sqrt{a^2+b^2}$",
+        "$\\sqrt{a^2+b^2+c^2}$"
+      ],
+      "tfStatement": "空間中一點 $P(2, -3, 6)$ 到 $z$ 軸的距離等於 $|6| = 6$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$|6| = 6$ 是點 $P$ 到 $xy$ 平面的距離；點 $P$ 在 $z$ 軸上的投影點為 $(0, 0, 6)$，到 $z$ 軸的距離應為 $\\sqrt{2^2+(-3)^2} = \\sqrt{13}$。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U02-03",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "空間坐標系",
+    "section": "甲、空間坐標系",
+    "curriculumCodes": [
+      "G-11B-4"
+    ],
+    "category": "性質",
+    "name": "空間點對坐標平面、坐標軸與原點的對稱點",
+    "enName": "Symmetric Points with Respect to Planes, Axes & Origin",
+    "symbol": "P(a,b,c) \\xrightarrow{\\text{對 }xy\\text{ 平面}} (a,b,-c),\\quad \\xrightarrow{\\text{對 }x\\text{ 軸}} (a,-b,-c),\\quad \\xrightarrow{\\text{對原點}} (-a,-b,-c)",
+    "statement": "設空間中一點 $P(a, b, c)$，各種對稱點坐標均符合「**缺誰誰變號**」原則：(1) 對 $xy$ 平面對稱點為 $(a, b, -c)$、對 $yz$ 平面為 $(-a, b, c)$、對 $zx$ 平面為 $(a, -b, c)$；(2) 對 $x$ 軸對稱點為 $(a, -b, -c)$、對 $y$ 軸為 $(-a, b, -c)$、對 $z$ 軸為 $(-a, -b, c)$；(3) 對原點 $O(0, 0, 0)$ 對稱點為 $(-a, -b, -c)$。",
+    "conditions": "原點 $P$ 與對稱點 $Q$ 的中點必定恰好是點 $P$ 在該對稱平面、對稱軸或原點上的投影點。",
+    "explanation": "把「投影」與「對稱」一起記最省腦力：投影是「缺誰誰變 $0$」，對稱則是把球彈到鏡子另一邊同樣距離，所以是「**缺誰誰變負號**」——對 $xy$ 平面缺 $z$ 就變 $z$ 號，對 $x$ 軸缺 $y, z$ 就同時變 $y, z$ 號！",
+    "example": "點 $P(2, -5, 7)$ 對 $zx$ 平面的對稱點為 $(2, 5, 7)$；對 $y$ 軸的對稱點為 $(-2, -5, -7)$；對原點的對稱點為 $(-2, 5, -7)$。",
+    "pitfall": "最常失分的陷阱：把「對 $x$ 軸對稱」與「對 $yz$ 平面對稱」反過來背！只要想一下「對 $x$ 軸旋轉 $180^\\circ$ 時，$x$ 位置不會動，動的只有 $y$ 與 $z$」，就能秒分誰不變、誰變號。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "在空間直角坐標系中，將點 $P(3, -4, 5)$ 先對 $xy$ 平面取對稱點 $Q$，再將點 $Q$ 對 $x$ 軸取對稱點 $R$，則點 $R$ 的坐標為何？",
+      "mcqCorrect": "$(3, 4, 5)$",
+      "mcqDistractors": [
+        "$(-3, 4, -5)$",
+        "$(3, 4, -5)$",
+        "$(-3, -4, 5)$"
+      ],
+      "clozeTemplate": "空間中一點 $P(a, b, c)$ 對於 $y$ 軸的對稱點坐標為 {{blank}}。",
+      "clozeAnswer": "$(-a, b, -c)$",
+      "clozeOptions": [
+        "$(-a, b, -c)$",
+        "$(a, -b, c)$",
+        "$(-a, -b, -c)$",
+        "$(0, b, 0)$"
+      ],
+      "tfStatement": "點 $P(a, b, c)$ 與其對 $z$ 軸的對稱點 $Q$，兩點連線段的中點坐標恰好就是點 $P$ 在 $z$ 軸上的投影點 $(0, 0, c)$。",
+      "tfAnswer": true,
+      "tfReason": "正確！對 $z$ 軸的對稱點為 $Q(-a, -b, c)$，兩點中點為 $\\left(\\frac{a-a}{2}, \\frac{b-b}{2}, \\frac{c+c}{2}\\right) = (0, 0, c)$，正是投影點。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U02-04",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "空間坐標系",
+    "section": "甲、空間坐標系",
+    "curriculumCodes": [
+      "G-11B-4"
+    ],
+    "category": "公式",
+    "name": "空間兩點距離公式與中點坐標",
+    "enName": "Distance Formula & Midpoint in 3D Space",
+    "symbol": "\\overline{AB} = \\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2},\\quad M\\left(\\frac{x_1+x_2}{2},\\frac{y_1+y_2}{2},\\frac{z_1+z_2}{2}\\right)",
+    "statement": "設空間中兩點 $A(x_1, y_1, z_1)$ 與 $B(x_2, y_2, z_2)$，連續兩次運用畢氏定理可得兩點間的空間直線距離公式為 $\\overline{AB} = \\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2 + (z_2-z_1)^2}$；線段 $\\overline{AB}$ 的中點坐標公式為 $M\\left(\\dfrac{x_1+x_2}{2}, \\dfrac{y_1+y_2}{2}, \\dfrac{z_1+z_2}{2}\\right)$。",
+    "conditions": "距離公式中兩點坐標相減次序可互換（因平方後結果相同）；中點公式則必須將對應坐標「相加」後除以 $2$。",
+    "explanation": "把空間距離想成「以 $\\Delta x, \\Delta y, \\Delta z$ 為長、寬、高的長方體空間對角線」，完全是平面兩點距離公式自然多加一項 $(z_2-z_1)^2$！",
+    "example": "已知 $A(1, -2, 3)$ 與 $B(3, 4, 0)$，則 $\\overline{AB} = \\sqrt{(3-1)^2+(4-(-2))^2+(0-3)^2} = \\sqrt{4+36+9} = 7$，中點為 $M\\left(2, 1, \\dfrac{3}{2}\\right)$。",
+    "pitfall": "計算兩點坐標差遇到負數時最容易粗心（例如 $4 - (-2)$ 誤算成 $2$）；此外，求中點時切勿把坐標相加誤算成相減！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "空間中已知兩點 $A(2, -1, 4)$ 與 $B(-2, 5, 16)$，則線段 $\\overline{AB}$ 的長度與中點坐標分別為何？",
+      "mcqCorrect": "長度 $14$，中點 $(0, 2, 10)$",
+      "mcqDistractors": [
+        "長度 $14$，中點 $(2, -3, -6)$",
+        "長度 $12$，中點 $(0, 2, 10)$",
+        "長度 $2\\sqrt{41}$，中點 $(0, 3, 10)$"
+      ],
+      "clozeTemplate": "空間中兩點 $A(x_1, y_1, z_1)$ 與 $B(x_2, y_2, z_2)$ 的空間直線距離公式為 $\\overline{AB} =$ {{blank}}。",
+      "clozeAnswer": "$\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}$",
+      "clozeOptions": [
+        "$\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}$",
+        "$\\sqrt{(x_2+x_1)^2+(y_2+y_1)^2+(z_2+z_1)^2}$",
+        "$|x_2-x_1|+|y_2-y_1|+|z_2-z_1|$",
+        "$(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2$"
+      ],
+      "tfStatement": "空間中兩點 $A(1, 2, 3)$ 與 $B(1, -2, -3)$ 因為 $x$ 坐標相同，故兩點間的距離為 $\\sqrt{2^2+3^2} = \\sqrt{13}$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！計算坐標差時 $y_2-y_1 = -4$、$z_2-z_1 = -6$，正確距離應為 $\\sqrt{0^2+(-4)^2+(-6)^2} = \\sqrt{52} = 2\\sqrt{13}$。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U02-05",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "空間坐標系",
+    "section": "乙、球面距離",
+    "curriculumCodes": [
+      "G-11B-4",
+      "S-11B-1"
+    ],
+    "category": "公式",
+    "name": "由球面經緯度計算空間直角坐標",
+    "enName": "3D Cartesian Coordinates from Latitude and Longitude",
+    "symbol": "P = (R\\cos\\beta\\cos\\alpha,\\; R\\cos\\beta\\sin\\alpha,\\; R\\sin\\beta)",
+    "statement": "建立標準地球空間坐標系：取地球球心為原點 $O(0,0,0)$、球半徑為 $R$，北極方向為 $+z$ 軸，本初子午線（$0^\\circ$ 經線）與赤道交點方向為 $+x$ 軸，東經 $90^\\circ$ 與赤道交點方向為 $+y$ 軸。若球面上點 $P$ 之經度為 $\\alpha$（東經取正、西經取負，$-180^\\circ < \\alpha \\le 180^\\circ$）、緯度為 $\\beta$（北緯取正、南緯取負，$-90^\\circ \\le \\beta \\le 90^\\circ$），則其空間直角坐標為 $P(R\\cos\\beta\\cos\\alpha,\\; R\\cos\\beta\\sin\\alpha,\\; R\\sin\\beta)$。",
+    "conditions": "必須嚴格確認坐標軸定向（本初子午線對 $+x$、東經 $90^\\circ$ 對 $+y$、北極對 $+z$），且西經與南緯代入公式時務必取**負角**。",
+    "explanation": "分兩步拆解最不會背錯：(1) 先看緯度 $\\beta$：高度 $z = R\\sin\\beta$，水平投影到赤道面的半徑（即緯線圓半徑）為 $r = R\\cos\\beta$；(2) 再把這段水平半徑 $r$ 用經度 $\\alpha$ 在 $xy$ 平面上拆成 $x = r\\cos\\alpha$ 與 $y = r\\sin\\alpha$！",
+    "example": "設地球半徑為 $R$，求「東經 $30^\\circ$、北緯 $60^\\circ$」的空間坐標：取 $\\alpha = 30^\\circ, \\beta = 60^\\circ$，緯線半徑 $R\\cos 60^\\circ = \\dfrac{1}{2}R$，故 $x = \\dfrac{1}{2}R\\cos 30^\\circ = \\dfrac{\\sqrt{3}}{4}R$、$y = \\dfrac{1}{2}R\\sin 30^\\circ = \\dfrac{1}{4}R$、$z = R\\sin 60^\\circ = \\dfrac{\\sqrt{3}}{2}R$。",
+    "pitfall": "三大失分雷區：(1) 忘記把**西經**或**南緯**加負號（導致 $y$ 或 $z$ 坐標正負號顛倒）；(2) 把經度 $\\alpha$ 與緯度 $\\beta$ 的位置代反；(3) 算完坐標後忘記驗算 $x^2+y^2+z^2 = R^2$（這是防計算粗心的最強驗算盾牌！）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在標準地球空間坐標系（半徑為 $R$）中，位於「西經 $60^\\circ$、南緯 $30^\\circ$」地點的空間直角坐標為何？",
+      "mcqCorrect": "$\\left(\\dfrac{\\sqrt{3}}{4}R,\\; -\\dfrac{3}{4}R,\\; -\\dfrac{1}{2}R\\right)$",
+      "mcqDistractors": [
+        "$\\left(\\dfrac{\\sqrt{3}}{4}R,\\; \\dfrac{3}{4}R,\\; -\\dfrac{1}{2}R\\right)$",
+        "$\\left(-\\dfrac{\\sqrt{3}}{4}R,\\; -\\dfrac{3}{4}R,\\; -\\dfrac{1}{2}R\\right)$",
+        "$\\left(\\dfrac{1}{4}R,\\; -\\dfrac{\\sqrt{3}}{4}R,\\; -\\dfrac{\\sqrt{3}}{2}R\\right)$"
+      ],
+      "clozeTemplate": "在半徑為 $R$ 的標準地球空間坐標系中，經度為 $\\alpha$（東正西負）、緯度為 $\\beta$（北正南負）的地點，其 $z$ 坐標為 {{blank}}。",
+      "clozeAnswer": "$R\\sin\\beta$",
+      "clozeOptions": [
+        "$R\\sin\\beta$",
+        "$R\\cos\\beta$",
+        "$R\\sin\\alpha$",
+        "$R\\cos\\beta\\sin\\alpha$"
+      ],
+      "tfStatement": "在標準地球空間坐標系中，位於東經 $90^\\circ$、北緯 $45^\\circ$ 的點與位於西經 $90^\\circ$、北緯 $45^\\circ$ 的點，兩者的 $x$ 坐標皆為 $0$，且 $y$ 坐標互為相反數。",
+      "tfAnswer": true,
+      "tfReason": "正確！$\\alpha = \\pm 90^\\circ$ 時 $\\cos\\alpha = 0$、$\\sin\\alpha = \\pm 1$，故兩點分別為 $\\left(0, \\frac{\\sqrt{2}}{2}R, \\frac{\\sqrt{2}}{2}R\\right)$ 與 $\\left(0, -\\frac{\\sqrt{2}}{2}R, \\frac{\\sqrt{2}}{2}R\\right)$。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U02-06",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "空間坐標系",
+    "section": "乙、球面距離",
+    "curriculumCodes": [
+      "G-11B-4",
+      "S-11B-1"
+    ],
+    "category": "定義",
+    "name": "球面距離（大圓劣弧長）與最短航線意義",
+    "enName": "Great-Circle Distance & Shortest Flight Path",
+    "symbol": "s = R\\theta \\quad (0 \\le \\theta \\le \\pi\\text{，}\\theta\\text{ 為球心角弧度})",
+    "statement": "在半徑為 $R$ 的球面上，連接任意兩點 $A, B$ 的所有球面曲線中，最短路徑是通過球心 $O$ 與 $A, B$ 之**大圓上的劣弧**（長不超過半大圓周 $\\pi R$），該劣弧長度稱為 $A, B$ 的**球面距離**，記為 $s = R\\theta$（$\\theta = \\angle AOB$ 為以**弧度**計之球心角）。對於位於同一條非赤道緯線上的兩城市，沿大圓航線飛行在平面地圖上會向較高緯度（極點方向）彎曲，且距離必**嚴格短於**沿該緯線（小圓）飛行。",
+    "conditions": "公式 $s = R\\theta$ 中的球心角 $\\theta$ 必須使用**弧度**（$\\pi\\text{ 弧度} = 180^\\circ$），不可直接代入角度數；若兩點互為對跖點（直徑兩端），則 $\\theta = \\pi$，任意過此兩點的大圓半圓皆為最短路徑。",
+    "explanation": "為什麼從台灣飛往美東或歐洲的班機，在平面地圖上看起來都刻意往北繞到阿拉斯加或北極圈附近？因為地球是球體，拿一條繩子在地球儀上拉緊兩城市，繩子自然會貼著「大圓」往極點隆起，那才是真正的最短直線航線！",
+    "example": "比較北緯 $60^\\circ$ 上東經 $0^\\circ$ 與東經 $180^\\circ$ 兩城市路徑：沿北緯 $60^\\circ$ 緯線（半徑 $\\frac{1}{2}R$）走半圈長為 $\\pi\\left(\\frac{1}{2}R\\right) = \\frac{\\pi}{2}R$；若改沿過北極點的大圓航線，球心角僅 $30^\\circ + 30^\\circ = 60^\\circ = \\frac{\\pi}{3}$，球面距離只有 $\\frac{\\pi}{3}R$，明顯更短！",
+    "pitfall": "學測素養題必考迷思：看著平面世界地圖，誤以為同緯度兩城市間「沿緯線直飛正東或正西」最近！只有**赤道**與**經線**本身是大圓，其餘緯線全是小圓，沿非赤道緯線飛絕不是最短路徑！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "台北與美國某城市位於大約相同的北緯（非赤道），若客機欲沿最短球面距離往返兩地，則客機的實際航線應如何呈現？",
+      "mcqCorrect": "沿過球心與兩地的大圓劣弧飛行，在平面地圖上會向北（較高緯度）弧形彎曲",
+      "mcqDistractors": [
+        "嚴格沿著該北緯線向正東或正西飛行，因為平面地圖上緯線是直線",
+        "沿大圓劣弧飛行，且在平面地圖上會向南（赤道方向）彎曲",
+        "沿大圓航線與沿同緯線飛行的距離完全相等"
+      ],
+      "clozeTemplate": "球面上兩點 $A, B$ 之間的最短路徑，是通過球心與 $A, B$ 兩點之 {{blank}} 上的劣弧，其長度稱為兩點的球面距離。",
+      "clozeAnswer": "大圓",
+      "clozeOptions": [
+        "大圓",
+        "緯線小圓",
+        "切平面",
+        "直線弦"
+      ],
+      "tfStatement": "球面上位於同一條北緯 $45^\\circ$ 緯線上的兩個城市，沿著北緯 $45^\\circ$ 緯線行進的路徑就是兩城市之間的最短路徑。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！北緯 $45^\\circ$ 緯線是小圓而非大圓，最短球面距離必須沿過球心與兩地的大圓劣弧（航線會更偏北且距離更短）。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U02-07",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "空間坐標系",
+    "section": "乙、球面距離",
+    "curriculumCodes": [
+      "G-11B-4",
+      "S-11B-1"
+    ],
+    "category": "方法",
+    "name": "由空間坐標求兩點球面距離的標準步驟",
+    "enName": "Computing Great-Circle Distance via 3D Coordinates",
+    "symbol": "\\cos\\theta = \\frac{R^2+R^2-d^2}{2R^2} = 1 - \\frac{d^2}{2R^2},\\quad s = R\\theta",
+    "statement": "由空間坐標求半徑為 $R$ 的球面上兩點 $A, B$ 之球面距離，標準三步驟如下：(1) 寫出 $A, B$ 的空間直角坐標，並以兩點距離公式求空間直線弦長 $d = \\overline{AB}$；(2) 在等腰三角形 $\\triangle OAB$（$\\overline{OA}=\\overline{OB}=R$）中，以餘弦定理 $\\cos\\angle AOB = \\dfrac{R^2+R^2-d^2}{2R^2}$ 求得球心角 $\\theta$ 並換算為弧度；(3) 代入大圓弧長公式 $s = R\\theta$。若兩點位於**同一條經線**（或同在赤道）上，因其本身即為大圓，球心角直接等於兩點緯度差（或經度差），可直接算 $s = R|\\Delta\\beta|$。",
+    "conditions": "餘弦定理求得之 $\\theta$ 介於 $0$ 到 $\\pi$ 之間（自動對應劣弧）；若兩點分居南北半球且同經線，緯度差須將兩度數**相加**（如北緯 $25^\\circ$ 與南緯 $35^\\circ$ 之差為 $60^\\circ$）。",
+    "explanation": "三步口訣：「**轉坐標算弦長 $\\to$ 餘弦定理抓球心角 $\\to$ $R\\theta$ 算弧長**」；遇到同經線或赤道上的兩點直接跳過前兩步，拿角度差轉弧度乘 $R$ 秒殺！",
+    "example": "設球半徑 $R = 6$，求 $A$（東經 $0^\\circ$、北緯 $45^\\circ$）與 $B$（東經 $90^\\circ$、北緯 $45^\\circ$）的球面距離：得 $A\\left(\\frac{\\sqrt{2}}{2}R, 0, \\frac{\\sqrt{2}}{2}R\\right)$、$B\\left(0, \\frac{\\sqrt{2}}{2}R, \\frac{\\sqrt{2}}{2}R\\right)$，弦長平方 $d^2 = \\frac{1}{2}R^2 + \\frac{1}{2}R^2 + 0 = R^2$，由餘弦定理 $\\cos\\theta = \\frac{2R^2-R^2}{2R^2} = \\frac{1}{2}$，故 $\\theta = \\frac{\\pi}{3}$，球面距離 $s = 6 \\times \\frac{\\pi}{3} = 2\\pi$。",
+    "pitfall": "兩大計算雷區：(1) 算出球心角 $\\theta = 60^\\circ$ 後直接乘半徑寫成 $60R$（忘記先轉成弧度 $\\frac{\\pi}{3}$）；(2) 同緯度兩點求球面距離時，誤直接拿經度差乘 $R$（那是赤道才能用的規則，非赤道緯度兩點必須經空間坐標算弦長或球心角！）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設球面半徑為 $R$，若球面上兩點 $A, B$ 之間的空間直線距離（弦長）恰好為 $\\sqrt{2}R$，則 $A, B$ 兩點的球面距離為何？",
+      "mcqCorrect": "$\\dfrac{\\pi}{2}R$",
+      "mcqDistractors": [
+        "$\\sqrt{2}R$",
+        "$\\dfrac{\\pi}{3}R$",
+        "$\\dfrac{\\pi}{4}R$"
+      ],
+      "clozeTemplate": "在半徑為 $R$ 的球面上，已知兩點 $A, B$ 的空間直線弦長為 $d$，則球心角 $\\theta = \\angle AOB$ 滿足餘弦定理公式 $\\cos\\theta =$ {{blank}}。",
+      "clozeAnswer": "$\\dfrac{2R^2 - d^2}{2R^2}$",
+      "clozeOptions": [
+        "$\\dfrac{2R^2 - d^2}{2R^2}$",
+        "$\\dfrac{d^2 - 2R^2}{2R^2}$",
+        "$\\dfrac{R^2 - d^2}{2R^2}$",
+        "$\\dfrac{d}{2R}$"
+      ],
+      "tfStatement": "位於同一條東經 $120^\\circ$ 經線上的兩個城市，分別位於北緯 $25^\\circ$ 與南緯 $35^\\circ$，則兩城市的球心角為 $60^\\circ$，球面距離直接為 $\\dfrac{\\pi}{3}R$。",
+      "tfAnswer": true,
+      "tfReason": "正確！同一條經線本身位於大圓上，北緯 $25^\\circ$ 到南緯 $35^\\circ$ 跨越赤道，球心角即為 $25^\\circ + 35^\\circ = 60^\\circ = \\dfrac{\\pi}{3}$ 弧度，球面距離為 $\\dfrac{\\pi}{3}R$。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U03-01",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "平面上的比例",
+    "section": "甲、平面上的比例",
+    "curriculumCodes": [
+      "G-11B-3"
+    ],
+    "category": "性質",
+    "name": "相似形與比例尺的長度、面積縮放關係",
+    "enName": "Length and Area Scaling of Similar Figures",
+    "symbol": "\\text{對應邊長比} = k \\implies \\text{周長比} = k,\\quad \\text{面積比} = k^2",
+    "statement": "若兩個平面圖形相似且對應邊長比為 $k$（長度縮放為原來的 $k$ 倍），則所有一維對應線段（如周長、高、對角線、外接圓半徑）之比均為 $k$，而**面積之比為對應邊長比的平方 $k^2$**。實務上，影印機的「縮放倍率百分比」與地圖「比例尺」指的都是**長度倍率**；若欲使平面面積變為原來的 $m$ 倍，長度倍率須設為 $\\sqrt{m}$ 倍（如面積加倍須將邊長放大至 $\\sqrt{2} \\approx 141\\%$）。",
+    "conditions": "「面積比等於邊長比平方」適用於任意一對**相似**平面圖形（不限多邊形，圓形與不規則相似圖形亦皆成立），且縮放時長寬必須等比例縮放才保持相似。",
+    "explanation": "把長度想成「一維（只乘一次 $k$）」，面積是「長 $\\times$ 寬（二維，長與寬各乘一次 $k$）」所以自然乘出 $k^2$！因此想讓海報面積變 $2$ 倍，邊長只能放大 $\\sqrt{2} \\approx 141\\%$，千萬不能按 $200\\%$（那會讓面積暴增成 $4$ 倍）！",
+    "example": "在比例尺 $1:50000$ 的地圖上，某公園圖上面積為 $4\\text{ cm}^2$；因圖上 $1\\text{ cm}$ 代表實際 $500\\text{ m} = 0.5\\text{ km}$，故圖上 $1\\text{ cm}^2$ 代表實際 $(0.5)^2 = 0.25\\text{ km}^2$，該公園實際面積為 $4 \\times 0.25 = 1\\text{ km}^2$。",
+    "pitfall": "兩大必考失分點：(1) 影印縮放題把「面積變 $2$ 倍」錯算成按 $200\\%$（忽略開根號 $\\sqrt{2} \\approx 141\\%$）；(2) 地圖面積換算時忘記將比例尺平方（把 $1:1000$ 面積誤乘 $1000$ 而非 $1000^2$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "欲使用影印機將一份海報的**面積**放大為原來的 $2$ 倍（保持長寬比例不變），則影印機的邊長縮放倍率最接近下列何者？",
+      "mcqCorrect": "$141\\%$",
+      "mcqDistractors": [
+        "$200\\%$",
+        "$150\\%$",
+        "$120\\%$"
+      ],
+      "clozeTemplate": "兩個相似平面圖形的對應邊長比為 $a:b$ 時，它們的面積比必為 {{blank}}。",
+      "clozeAnswer": "$a^2 : b^2$",
+      "clozeOptions": [
+        "$a^2 : b^2$",
+        "$a : b$",
+        "$2a : 2b$",
+        "$\\sqrt{a} : \\sqrt{b}$"
+      ],
+      "tfStatement": "在一張比例尺為 $1:1000$ 的建築平面圖上，量得某廣場的圖上面積為 $5\\text{ cm}^2$，則該廣場的實際面積為 $5 \\times 1000 = 5000\\text{ cm}^2$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！面積比是長度比例尺的平方，實際面積應為 $5 \\times 1000^2 = 5\\times 10^6\\text{ cm}^2 = 500\\text{ m}^2$。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U03-02",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "平面上的比例",
+    "section": "甲、平面上的比例",
+    "curriculumCodes": [
+      "G-11B-3"
+    ],
+    "category": "性質",
+    "name": "ISO A 系列影印紙張比例與白銀比例",
+    "enName": "ISO A-Series Paper & Silver Ratio",
+    "symbol": "\\frac{a}{b} = \\frac{b}{a/2} \\implies \\frac{a}{b} = \\sqrt{2},\\quad \\text{面積}(A_n) = \\frac{1}{2^n}\\text{ m}^2",
+    "statement": "國際標準 ISO 216 的 A 系列紙張（$A_0, A_1, A_2, \\dots, A_n$）設計為「沿長邊對折切半後，所得小矩形仍與原紙張相似」。設原紙長 $a$、寬 $b$（$a > b$），對折後新紙長為 $b$、寬為 $\\dfrac{a}{2}$，由相似比例式 $\\dfrac{a}{b} = \\dfrac{b}{a/2}$ 解得長寬比為 $\\dfrac{a}{b} = \\sqrt{2}$（稱為**白銀比例** $\\sqrt{2}:1$）。規範另定最大張 $A_0$ 的面積恰為 $1\\text{ m}^2$，每對折一次號數加 $1$、面積減半且長寬各縮為 $\\dfrac{1}{\\sqrt{2}}$ 倍，故 $A_n$ 紙張面積為 $\\dfrac{1}{2^n}\\text{ m}^2$（例如 $A_4$ 為 $A_0$ 對折 $4$ 次，面積為 $\\dfrac{1}{16}\\text{ m}^2$）。",
+    "conditions": "必須沿著「**較長邊**」對折切半才能保持與原紙相似；若沿短邊對折，新長寬比將變成 $2\\sqrt{2}:1$，不再相似。",
+    "explanation": "日常生活中 $A_4$ 影印放大成 $A_3$ 時影印機預設 $141\\%$、$A_3$ 縮小成 $A_4$ 時預設 $71\\%$，背後正是白銀比例 $\\sqrt{2} \\approx 1.414$ 與 $\\frac{1}{\\sqrt{2}} \\approx 0.707$ 的完美設計，怎麼對折排版都不會變形留白！",
+    "example": "將 $A_4$ 講義放大印成 $A_3$（號數減 $1$、面積變 $2$ 倍）邊長倍率為 $\\sqrt{2} \\approx 141\\%$；若將 $A_3$ 縮小印成 $A_5$（對折 $2$ 次、面積變 $\\frac{1}{4}$ 倍），邊長倍率恰好為 $\\left(\\frac{1}{\\sqrt{2}}\\right)^2 = \\frac{1}{2} = 50\\%$。",
+    "pitfall": "兩大常見誤解：(1) 看到「號數越大」誤以為紙張越大（錯！號數 $n$ 是對折次數，所以 $A_0 > A_1 > A_2 > A_3 > A_4 > A_5$）；(2) 把影印紙的「白銀比例 $\\sqrt{2}:1$」和藝術設計的「黃金比例 $\\frac{1+\\sqrt{5}}{2}:1$」搞混！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "依據 ISO A 系列紙張規格，一張 $A_4$ 紙張的面積是一張 $A_2$ 紙張面積的幾倍？若欲將 $A_4$ 文件放大影印填滿 $A_2$ 紙張，影印機的邊長倍率應設定為多少？",
+      "mcqCorrect": "面積為 $\\dfrac{1}{4}$ 倍，邊長倍率 $200\\%$",
+      "mcqDistractors": [
+        "面積為 $\\dfrac{1}{2}$ 倍，邊長倍率 $141\\%$",
+        "面積為 $\\dfrac{1}{4}$ 倍，邊長倍率 $400\\%$",
+        "面積為 $\\dfrac{1}{8}$ 倍，邊長倍率 $283\\%$"
+      ],
+      "clozeTemplate": "ISO 規定 $A_0$ 紙張面積為 $1\\text{ m}^2$ 且每次沿長邊對折號數加 $1$，則 $A_4$ 紙張的面積為 {{blank}} $\\text{m}^2$。",
+      "clozeAnswer": "$\\dfrac{1}{16}$",
+      "clozeOptions": [
+        "$\\dfrac{1}{16}$",
+        "$\\dfrac{1}{8}$",
+        "$\\dfrac{1}{4}$",
+        "$\\dfrac{1}{32}$"
+      ],
+      "tfStatement": "一張長寬比為 $\\sqrt{2}:1$ 的矩形紙張，沿著較長邊對折切半後，所得的兩張小矩形其長寬比依然維持 $\\sqrt{2}:1$。",
+      "tfAnswer": true,
+      "tfReason": "正確！設長 $\\sqrt{2}k$、寬 $k$，沿長邊對折後新長為 $k$、新寬為 $\\dfrac{\\sqrt{2}}{2}k$，新長寬比 $\\dfrac{k}{\\frac{\\sqrt{2}}{2}k} = \\sqrt{2}$。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U03-03",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "平面上的比例",
+    "section": "甲、平面上的比例",
+    "curriculumCodes": [
+      "G-11B-3"
+    ],
+    "category": "定義",
+    "name": "單點透視法與消失點（滅點）的基本原理",
+    "enName": "One-Point Perspective & Vanishing Point",
+    "symbol": "\\text{垂直畫布之空間平行線} \\xrightarrow{\\text{投影}} \\text{畫布視平線上唯一消失點 } V",
+    "statement": "透視畫法是將空間中物體的每一點與畫家眼睛（視點 $O$）以直線相連，取視線與鉛直畫布（投影面）的交點繪出立體影像。在**單點透視法**中，畫布垂直於水平地面，畫布上與眼睛等高的水平線稱為**視平線（地平線）**。所有空間中「互相平行且垂直於畫布」的直線，在畫布上的投影皆會收斂交會於視平線上的同一個點，稱為**消失點（滅點）**；而與畫布平行的線段在畫布上仍保持平行，形成「近大遠小」的空間縱深感。",
+    "conditions": "單點透視假設畫布垂直於地面，且主體景物有一組主要平行線垂直於畫布；消失點在畫布上的高度恆等於畫家眼睛的離地高度。",
+    "explanation": "站在筆直的長廊或鐵道正中央往遠方望去，左右牆角線或兩條鐵軌明明平行，眼中卻在遠方地平線上匯聚成一點——那就是「消失點」，也是文藝復興時期建築與繪畫創造立體空間的數學秘密！",
+    "example": "站在直行鐵軌中央，眼高 $1.6\\text{ m}$：兩條垂直於畫布的平行鐵軌在畫布上會斜向交會於高度 $1.6\\text{ m}$ 之視平線上的消失點 $V$；而平行於畫布的枕木在畫布上仍維持水平平行，僅隨距離越遠畫得越短、越密。",
+    "pitfall": "常見視覺誤區：以為**所有**空間平行線在單點透視中都會交會於消失點！錯！凡是「平行於畫布」的鉛直線（如筆直的路燈、電線桿）或水平線（如鐵路枕木、橫跨馬路斑馬線），在畫布上都**依然保持平行**、絕不會交會於消失點！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在標準單點透視畫法中，畫布垂直於水平地面，則空間中哪一類直線在畫布上的投影會交會於視平線上的消失點？",
+      "mcqCorrect": "互相平行且垂直於畫布的水平直線",
+      "mcqDistractors": [
+        "與畫布互相平行的所有鉛直線段",
+        "與畫布互相平行的所有水平線段",
+        "空間中任意兩條互相歪斜的直線"
+      ],
+      "clozeTemplate": "在單點透視法中，空間裡互相平行且垂直於畫布的直線，在畫布上的投影會收斂交會於視平線上的同一個點，此點稱為 {{blank}}。",
+      "clozeAnswer": "消失點",
+      "clozeOptions": [
+        "消失點",
+        "垂足",
+        "視點",
+        "對稱中心"
+      ],
+      "tfStatement": "在單點透視畫法中，若馬路兩旁等高的鉛直路燈垂直立於地面且畫布亦垂直於地面，則這些鉛直路燈在畫布上畫出來時也會斜向交會於消失點。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！鉛直路燈與鉛直畫布互相平行，因此在畫布上仍畫成互相平行的鉛直線段（只是越遠越短），不會交會於消失點。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U03-04",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "平面上的比例",
+    "section": "甲、平面上的比例",
+    "curriculumCodes": [
+      "G-11B-3"
+    ],
+    "category": "公式",
+    "name": "單點透視法公式（一）：地面點的畫布高度比例",
+    "enName": "One-Point Perspective Formula I: Ground Point Projection Height",
+    "symbol": "\\frac{\\overline{BC}}{\\overline{OP}} = \\frac{\\overline{NC}}{\\overline{NP}} = 1 - \\frac{\\overline{PC}}{\\overline{NP}}",
+    "statement": "在單點透視側視圖中，設畫家眼睛 $O$ 離水平地面的高度為 $\\overline{OP}$（腳點為 $P$），鉛直畫布底邊接觸地面於 $C$（眼睛至畫布水平距為 $\\overline{PC}$），畫布前方地面上有一物點 $N$（至畫布水平距為 $\\overline{NC}$，至腳點水平距為 $\\overline{NP} = \\overline{PC} + \\overline{NC}$）。視線 $\\overline{ON}$ 與畫布交於投影點 $B$，因 $\\overline{BC} \\parallel \\overline{OP}$ 使得 $\\triangle NBC \\sim \\triangle NOP$，可得畫布投影高度公式：$\\dfrac{\\overline{BC}}{\\overline{OP}} = \\dfrac{\\overline{NC}}{\\overline{NP}}$。當地面點 $N$ 愈遠離畫布時，$\\dfrac{\\overline{NC}}{\\overline{NP}}$ 愈趨近 $1$，投影點 $B$ 的高度 $\\overline{BC}$ 愈升高並逼近視平線高度 $\\overline{OP}$。",
+    "conditions": "點 $P, C, N$ 依序共線於水平地面（畫布位於畫家眼睛與遠方物體之間，即 $\\overline{NP} = \\overline{PC} + \\overline{NC}$），且物點 $N$ 位於水平地面上。",
+    "explanation": "直接畫出側面的直角三角形 $\\triangle NOP$（高是眼高 $\\overline{OP}$，底是腳到物體 $\\overline{NP}$），畫布 $\\overline{BC}$ 就像在三角形中間豎起的一條平行截線！用國中相似三角形「小高比大高 $=$ 小底比大底」，完全不用死背！",
+    "example": "畫家眼高 $\\overline{OP} = 160\\text{ cm}$，眼距畫布 $\\overline{PC} = 40\\text{ cm}$。地面物點 $N$ 在畫布前方 $\\overline{NC} = 120\\text{ cm}$ 處（故 $\\overline{NP} = 160\\text{ cm}$），則點 $N$ 在畫布上投影點 $B$ 的離地高度為 $\\overline{BC} = 160 \\times \\dfrac{120}{160} = 120\\text{ cm}$。",
+    "pitfall": "超高頻失誤陷阱：把比例式分子的 $\\overline{NC}$（物點到畫布）誤代成 $\\overline{PC}$（眼睛到畫布）！只要檢查極端值：物點貼在畫布上（$\\overline{NC}=0$）時投影高必為 $0$，立刻確定分子是 $\\overline{NC}$ 而非 $\\overline{PC}$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "單點透視作圖中，畫家眼睛 $O$ 離地高 $\\overline{OP} = 150\\text{ cm}$，畫布底邊 $C$ 距腳點 $P$ 為 $\\overline{PC} = 50\\text{ cm}$。若地面上有一花盆底部 $N$ 距離腳點 $P$ 為 $\\overline{NP} = 250\\text{ cm}$（$C$ 介於 $P, N$ 之間），則花盆底部在畫布上投影點 $B$ 的離地高度 $\\overline{BC}$ 為何？",
+      "mcqCorrect": "$120\\text{ cm}$",
+      "mcqDistractors": [
+        "$30\\text{ cm}$",
+        "$100\\text{ cm}$",
+        "$125\\text{ cm}$"
+      ],
+      "clozeTemplate": "單點透視側視圖中，設眼高 $\\overline{OP}$、腳點至畫布距 $\\overline{PC}$、地面點 $N$ 至畫布距 $\\overline{NC}$ 與至腳點距 $\\overline{NP}$，則地面點 $N$ 在畫布上之投影高度 $\\overline{BC}$ 滿足 $\\dfrac{\\overline{BC}}{\\overline{OP}} =$ {{blank}}。",
+      "clozeAnswer": "$\\dfrac{\\overline{NC}}{\\overline{NP}}$",
+      "clozeOptions": [
+        "$\\dfrac{\\overline{NC}}{\\overline{NP}}$",
+        "$\\dfrac{\\overline{PC}}{\\overline{NP}}$",
+        "$\\dfrac{\\overline{PC}}{\\overline{NC}}$",
+        "$\\dfrac{\\overline{NP}}{\\overline{NC}}$"
+      ],
+      "tfStatement": "在單點透視法中，水平地面上的物點距離畫布越遠，它在畫布上對應的投影點高度就會越低（越靠近畫布底部）。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！由 $\\overline{BC} = \\overline{OP}\\left(1 - \\frac{\\overline{PC}}{\\overline{NP}}\\right)$ 可知，地面物點越遠，$\\overline{BC}$ 越大，投影點在畫布上反而越**高**並趨近視平線。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U03-05",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "平面上的比例",
+    "section": "甲、平面上的比例",
+    "curriculumCodes": [
+      "G-11B-3"
+    ],
+    "category": "公式",
+    "name": "單點透視法公式（二）：鉛直物體在畫布上的成像長度比例",
+    "enName": "One-Point Perspective Formula II: Vertical Object Image Height",
+    "symbol": "\\frac{\\overline{AB}}{\\overline{MN}} = \\frac{\\overline{PC}}{\\overline{PN}}",
+    "statement": "在單點透視架構下，設畫家眼睛距鉛直畫布之水平距離為 $\\overline{PC}$，畫布前方距眼睛腳點 $P$ 水平距離為 $\\overline{PN}$ 處立有一鉛直物體 $\\overline{MN}$（頂端 $M$、底端 $N$），其頂、底兩端視線與畫布之交點分別為 $A, B$。因 $\\overline{AB} \\parallel \\overline{MN}$ 構成 $\\triangle OAB \\sim \\triangle OMN$，對應高之比即眼睛至畫布距與眼睛至物體距之比，故鉛直物體在畫布上的成像高度滿足 $\\dfrac{\\overline{AB}}{\\overline{MN}} = \\dfrac{\\overline{PC}}{\\overline{PN}}$。亦即等高鉛直物體的成像高度與「眼睛到物體的水平距離 $\\overline{PN}$」成**反比**。",
+    "conditions": "物體 $\\overline{MN}$ 與畫布皆須為鉛直（彼此平行），且物體位於畫布前方（$\\overline{PN} > \\overline{PC}$）；注意公式結果與眼睛離地高度 $\\overline{OP}$ 無關！",
+    "explanation": "把視點 $O$ 當頂點，從 $O$ 射出兩條光線框住物體頂端 $M$ 與底端 $N$，畫布成像 $\\overline{AB}$ 就是 $\\triangle OMN$ 的平行截線！口訣「**成像比實物 $=$ 眼到畫布比眼到物體**」，離眼睛 $2$ 倍遠就畫成 $\\frac{1}{2}$ 高，離 $3$ 倍遠就畫成 $\\frac{1}{3}$ 高！",
+    "example": "畫家眼睛距畫布 $\\overline{PC} = 50\\text{ cm}$，在距眼睛水平距離 $\\overline{PN} = 10\\text{ m} = 1000\\text{ cm}$ 處立有一盞實高 $\\overline{MN} = 400\\text{ cm}$ 的路燈，則該路燈在畫布上的成像高度為 $\\overline{AB} = 400 \\times \\dfrac{50}{1000} = 20\\text{ cm}$。",
+    "pitfall": "兩大段考陷阱：(1) 題目常給「物體離**畫布**的距離 $\\overline{CN}$」，考生卻直接把 $\\overline{CN}$ 代進分母，忘記分母 $\\overline{PN} = \\overline{PC} + \\overline{CN}$ 是物體到**眼睛**的距離；(2) 把公式（一）的 $\\dfrac{\\overline{NC}}{\\overline{NP}}$ 和公式（二）的 $\\dfrac{\\overline{PC}}{\\overline{PN}}$ 分子搞混！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "單點透視中，畫家眼睛距畫布 $\\overline{PC} = 60\\text{ cm}$，前方立有一支實高 $\\overline{MN} = 300\\text{ cm}$ 的鉛直電線桿。若該電線桿在畫布上的成像高度為 $\\overline{AB} = 15\\text{ cm}$，則電線桿與畫家眼睛的水平距離 $\\overline{PN}$ 為何？",
+      "mcqCorrect": "$12\\text{ m}$",
+      "mcqDistractors": [
+        "$11.4\\text{ m}$",
+        "$6\\text{ m}$",
+        "$15\\text{ m}$"
+      ],
+      "clozeTemplate": "在單點透視法中，眼睛距畫布水平距離為 $\\overline{PC}$、距鉛直物體 $\\overline{MN}$ 水平距離為 $\\overline{PN}$，則該物體在畫布上的成像高度 $\\overline{AB}$ 滿足 $\\dfrac{\\overline{AB}}{\\overline{MN}} =$ {{blank}}。",
+      "clozeAnswer": "$\\dfrac{\\overline{PC}}{\\overline{PN}}$",
+      "clozeOptions": [
+        "$\\dfrac{\\overline{PC}}{\\overline{PN}}$",
+        "$\\dfrac{\\overline{CN}}{\\overline{PN}}$",
+        "$\\dfrac{\\overline{PN}}{\\overline{PC}}$",
+        "$\\dfrac{\\overline{PC}}{\\overline{CN}}$"
+      ],
+      "tfStatement": "在單點透視畫法中，對於高度相同的兩根鉛直柱子，若乙柱與畫家眼睛的水平距離是甲柱的 $3$ 倍，則乙柱在畫布上的成像高度必為甲柱的 $\\dfrac{1}{3}$ 倍（不論畫家眼睛離地多高）。",
+      "tfAnswer": true,
+      "tfReason": "正確！由 $\\overline{AB} = \\overline{MN}\\cdot\\dfrac{\\overline{PC}}{\\overline{PN}}$ 可知，成像高度與眼高無關，且嚴格與眼睛到物體的水平距離 $\\overline{PN}$ 成反比。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U03-06",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "平面上的比例",
+    "section": "乙、黃金比例",
+    "curriculumCodes": [
+      "G-11B-3"
+    ],
+    "category": "定義",
+    "name": "黃金分割與黃金比例",
+    "enName": "Golden Section & Golden Ratio",
+    "symbol": "\\frac{a+b}{a} = \\frac{a}{b} = \\phi,\\quad \\phi = \\frac{1+\\sqrt{5}}{2} \\approx 1.618",
+    "statement": "將一條線段分為較長段 $a$ 與較短段 $b$（$a > b > 0$），若滿足「**全長與長段之比等於長段與短段之比**」，即 $\\dfrac{a+b}{a} = \\dfrac{a}{b}$，稱此分割為**黃金分割**，該共同比值稱為**黃金比例**，通常記作 $\\phi$（或 $\\varphi$）。令 $\\phi = \\dfrac{a}{b} > 0$，整理得一元二次方程式 $\\phi^2 - \\phi - 1 = 0$，取正根得精確值 $\\phi = \\dfrac{1+\\sqrt{5}}{2} \\approx 1.618$。",
+    "conditions": "方程式 $x^2 - x - 1 = 0$ 有兩實根 $\\dfrac{1+\\sqrt{5}}{2}$ 與 $\\dfrac{1-\\sqrt{5}}{2}$，因線段比值必為正數，故黃金比例 $\\phi$ 唯一取正根；又因含 $\\sqrt{5}$，故 $\\phi$ 為**無理數**。",
+    "explanation": "黃金比例口訣「**全比長 $=$ 長比短**」，約 $1.618 : 1$（或反過來長段約佔全長的 $0.618 = 61.8\\%$），自古希臘起就被廣泛應用在帕德嫩神殿、藝術構圖與現代建築設計中！",
+    "example": "將一條長 $10\\text{ cm}$ 的線段作黃金分割，長段長為 $\\dfrac{10}{\\phi} = 10\\cdot\\dfrac{\\sqrt{5}-1}{2} = 5(\\sqrt{5}-1) \\approx 6.18\\text{ cm}$，短段長為 $10 - 5(\\sqrt{5}-1) = 15 - 5\\sqrt{5} \\approx 3.82\\text{ cm}$。",
+    "pitfall": "兩大常見迷思：(1) 把黃金比例 $\\phi \\approx 1.618$ 與其倒數 $\\dfrac{1}{\\phi} = \\dfrac{\\sqrt{5}-1}{2} \\approx 0.618$ 搞混（注意：$>1$ 的才是 $\\phi$，代表長：短）；(2) 誤以為 $1.618$ 是精確值而稱黃金比例為有理數！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "將一條長度為 $2$ 的線段作黃金分割，分成較長段 $a$ 與較短段 $b$（$a > b$），則較長段 $a$ 的精確長度為何？",
+      "mcqCorrect": "$\\sqrt{5} - 1$",
+      "mcqDistractors": [
+        "$\\dfrac{1+\\sqrt{5}}{2}$",
+        "$\\dfrac{\\sqrt{5}-1}{2}$",
+        "$3 - \\sqrt{5}$"
+      ],
+      "clozeTemplate": "黃金比例 $\\phi$ 是方程式 $x^2 - x - 1 = 0$ 的正實根，其精確值為 $\\phi =$ {{blank}}。",
+      "clozeAnswer": "$\\dfrac{1+\\sqrt{5}}{2}$",
+      "clozeOptions": [
+        "$\\dfrac{1+\\sqrt{5}}{2}$",
+        "$\\dfrac{\\sqrt{5}-1}{2}$",
+        "$\\dfrac{1+\\sqrt{3}}{2}$",
+        "$\\sqrt{2}$"
+      ],
+      "tfStatement": "黃金比例 $\\phi$ 的數值約為 $1.618 = \\dfrac{1618}{1000}$，因此黃金比例是一個有理數。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$1.618$ 只是小數近似值，黃金比例的精確值為 $\\dfrac{1+\\sqrt{5}}{2}$，因 $\\sqrt{5}$ 為無理數，故 $\\phi$ 是無理數。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U03-07",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "平面上的比例",
+    "section": "乙、黃金比例",
+    "curriculumCodes": [
+      "G-11B-3"
+    ],
+    "category": "性質",
+    "name": "黃金比例的代數恆等式與黃金矩形自相似性",
+    "enName": "Algebraic Identities of Golden Ratio & Golden Rectangle",
+    "symbol": "\\phi^2 = \\phi + 1,\\quad \\frac{1}{\\phi} = \\phi - 1 = \\frac{\\sqrt{5}-1}{2} \\approx 0.618",
+    "statement": "由方程式 $\\phi^2 - \\phi - 1 = 0$ 可導出黃金比例兩大核心代數性質：(1) **降次恆等式** $\\phi^2 = \\phi + 1$（進而可將任意高次方降為一次式，如 $\\phi^3 = 2\\phi + 1$、$\\phi^4 = 3\\phi + 2$）；(2) **倒數恆等式** $\\dfrac{1}{\\phi} = \\phi - 1 = \\dfrac{\\sqrt{5}-1}{2} \\approx 0.618$。幾何上，長寬比為 $\\phi : 1$ 的矩形稱為**黃金矩形**；從黃金矩形中裁去一個以短邊為邊長的最大正方形後，餘下的小矩形長寬比為 $\\dfrac{1}{\\phi - 1} = \\phi$，依然是黃金矩形（無窮自相似性）。",
+    "conditions": "將黃金矩形反覆裁去最大正方形時，每次裁切均須以當前矩形的「較短邊」作為正方形邊長，才能維持無限自相似。",
+    "explanation": "$\\phi \\approx 1.6180339\\dots$ 與 $\\frac{1}{\\phi} \\approx 0.6180339\\dots$ 的小數點後面**每一位數字完全一模一樣**！算 $\\phi$ 的高次方或倒數時，絕不要硬代 $\\frac{1+\\sqrt{5}}{2}$ 展開，改用 $\\phi^2 = \\phi+1$ 降次快十倍！",
+    "example": "利用 $\\phi^2 = \\phi + 1$ 化簡 $\\phi^4$：先得 $\\phi^3 = \\phi\\cdot\\phi^2 = \\phi(\\phi+1) = \\phi^2+\\phi = 2\\phi+1$，再乘 $\\phi$ 得 $\\phi^4 = 2\\phi^2+\\phi = 2(\\phi+1)+\\phi = 3\\phi+2$。",
+    "pitfall": "把「白銀比例矩形（$A_4$ 紙）」和「黃金矩形」的**自相似操作方式**搞混！$A_4$ 紙是「**對折切半**」後與自己相似；黃金矩形則是「**裁去一個最大正方形**」後餘下的矩形與自己相似！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設黃金比例為 $\\phi = \\dfrac{1+\\sqrt{5}}{2}$，利用黃金比例的代數恆等式化簡 $\\phi^3 - \\dfrac{1}{\\phi}$，結果為何？",
+      "mcqCorrect": "$\\phi + 2$",
+      "mcqDistractors": [
+        "$\\phi + 1$",
+        "$2\\phi$",
+        "$3\\phi$"
+      ],
+      "clozeTemplate": "黃金比例 $\\phi$ 是唯一滿足「倒數恰好比自己小 $1$」的正實數，寫成代數恆等式即為 $\\dfrac{1}{\\phi} =$ {{blank}}。",
+      "clozeAnswer": "$\\phi - 1$",
+      "clozeOptions": [
+        "$\\phi - 1$",
+        "$\\phi + 1$",
+        "$1 - \\phi$",
+        "$\\phi^2 - 1$"
+      ],
+      "tfStatement": "從一個長寬比為 $\\phi : 1$ 的黃金矩形中，裁去一個邊長等於原矩形短邊的最大正方形後，剩下的小矩形其長寬比依然是 $\\phi : 1$。",
+      "tfAnswer": true,
+      "tfReason": "正確！原矩形長 $\\phi$、寬 $1$，裁去 $1\\times 1$ 正方形後，剩餘小矩形長為 $1$、寬為 $\\phi - 1$，長寬比為 $\\dfrac{1}{\\phi - 1} = \\phi$。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U03-08",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "平面上的比例",
+    "section": "乙、黃金比例",
+    "curriculumCodes": [
+      "G-11B-3"
+    ],
+    "category": "性質",
+    "name": "黃金比例在正五邊形與費氏數列中的呈現",
+    "enName": "Golden Ratio in Regular Pentagon & Fibonacci Sequence",
+    "symbol": "\\frac{\\text{正五邊形對角線}}{\\text{邊長}} = \\phi,\\quad \\frac{F_{n+1}}{F_n} \\xrightarrow{n\\to\\infty} \\phi",
+    "statement": "黃金比例在經典幾何與數列中自然湧現：(1) **正五邊形與黃金三角形**：正五邊形內角為 $108^\\circ$，從同一頂點連出兩條對角線可圍出頂角 $36^\\circ$、兩底角皆 $72^\\circ$ 的等腰三角形（稱為**黃金三角形**）；透過角平分線構造相似三角形可證，**正五邊形的對角線長與邊長之比恰為 $\\phi = \\dfrac{1+\\sqrt{5}}{2}$**，且正五邊形內兩相交對角線彼此互相作黃金分割。(2) **費氏數列**：定義 $F_1 = 1, F_2 = 1$ 且 $F_n = F_{n-1} + F_{n-2}$（$n \\ge 3$），數列為 $1, 1, 2, 3, 5, 8, 13, 21, 34, \\dots$，其相鄰後項與前項的比值 $\\dfrac{F_{n+1}}{F_n}$ 隨項數 $n$ 增大而趨近於 $\\phi$。",
+    "conditions": "費氏數列相鄰項比值 $\\dfrac{F_{n+1}}{F_n}$ 並非定值（全是無理數 $\\phi$ 的有理近似值），而是以「一大一小交替夾逼」的方式隨 $n \\to \\infty$ 趨近於 $\\phi$。",
+    "explanation": "正五角星裡藏著數不清的黃金比例：每條對角線除以邊長都是 $\\phi$，五角星交點切出的長短線段比也全是 $\\phi$！另外有趣的是，用 $\\phi^n$ 降次展開時（$\\phi^2=1\\phi+1, \\phi^3=2\\phi+1, \\phi^4=3\\phi+2, \\phi^5=5\\phi+3$），前面跳出來的係數 $1, 1, 2, 3, 5, \\dots$ 竟然正是費氏數列！",
+    "example": "(1) 邊長為 $4$ 的正五邊形，其對角線長為 $4\\phi = 4\\cdot\\dfrac{1+\\sqrt{5}}{2} = 2 + 2\\sqrt{5}$；(2) 費氏數列相鄰項比值依序為 $\\frac{5}{3} \\approx 1.667, \\frac{8}{5} = 1.600, \\frac{13}{8} = 1.625, \\frac{21}{13} \\approx 1.615, \\frac{34}{21} \\approx 1.619$，迅速逼近 $\\phi \\approx 1.618$。",
+    "pitfall": "兩大段考常考陷阱：(1) 誤把費氏數列當成等比數列，以為 $\\dfrac{F_{n+1}}{F_n}$ 恆等於 $\\phi$（其實是「趨近於」$\\phi$）；(2) 看到正五邊形兩條對角線與一邊構成的三角形，誤把頂角 $36^\\circ$ 與底角 $72^\\circ$ 弄反（頂角是 $36^\\circ$，兩底角各 $72^\\circ$；若是兩邊與一條對角線圍出的鈍角等腰三角形，頂角才是 $108^\\circ$、兩底角各 $36^\\circ$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知正五邊形 $ABCDE$ 的邊長為 $2$，連接對角線 $\\overline{AC}$，則對角線 $\\overline{AC}$ 的長度與 $\\angle BAC$ 的度數分別為何？",
+      "mcqCorrect": "$1 + \\sqrt{5}$ 與 $36^\\circ$",
+      "mcqDistractors": [
+        "$1 + \\sqrt{5}$ 與 $72^\\circ$",
+        "$\\dfrac{1+\\sqrt{5}}{2}$ 與 $36^\\circ$",
+        "$2\\sqrt{5}$ 與 $54^\\circ$"
+      ],
+      "clozeTemplate": "在正五邊形中，任意一條對角線的長度與邊長的比值恰等於黃金比例 {{blank}}。",
+      "clozeAnswer": "$\\dfrac{1+\\sqrt{5}}{2}$",
+      "clozeOptions": [
+        "$\\dfrac{1+\\sqrt{5}}{2}$",
+        "$\\sqrt{2}$",
+        "$\\dfrac{\\sqrt{5}-1}{2}$",
+        "$\\sqrt{3}$"
+      ],
+      "tfStatement": "頂角為 $36^\\circ$、兩底角皆為 $72^\\circ$ 的等腰三角形稱為黃金三角形，其腰長與底邊長之比恰為黃金比例 $\\phi = \\dfrac{1+\\sqrt{5}}{2}$。",
+      "tfAnswer": true,
+      "tfReason": "正確！在正五邊形 $ABCDE$ 中，由兩條對角線 $\\overline{AC}, \\overline{AD}$ 與邊 $\\overline{CD}$ 圍出的 $\\triangle ACD$ 即為 $36^\\circ$-$72^\\circ$-$72^\\circ$ 黃金三角形，其腰長（對角線）與底邊長（邊長）之比恰為 $\\phi$。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U04-01",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "條件機率",
+    "section": "甲、條件機率",
+    "curriculumCodes": [
+      "D-11B-2"
+    ],
+    "category": "定義",
+    "name": "條件機率的定義與縮減樣本空間意涵",
+    "enName": "Conditional Probability & Reduced Sample Space",
+    "symbol": "P(B \\mid A) = \\dfrac{P(A \\cap B)}{P(A)} = \\dfrac{n(A \\cap B)}{n(A)}\\quad (P(A) > 0)",
+    "statement": "給定樣本空間 $S$ 中兩事件 $A, B$ 且 $P(A) > 0$，在「已知事件 $A$ 已經發生」的前提下，事件 $B$ 發生的機率稱為條件機率，記作 $P(B \\mid A)$，定義為 $P(B \\mid A) = \\dfrac{P(A \\cap B)}{P(A)}$。若 $S$ 為古典等可能樣本空間，則可直接化簡為計數比值 $\\dfrac{n(A \\cap B)}{n(A)}$。",
+    "conditions": "條件事件 $A$ 必須滿足 $P(A) > 0$（不可能事件不可作為條件，否則分母為 $0$ 無意義）；使用 $\\dfrac{n(A \\cap B)}{n(A)}$ 時須確保原始樣本空間為等可能。",
+    "explanation": "用文氏圖最容易懂：原本的宇宙是整個大框 $S$，一旦宣告「已知 $A$ 發生」，$A$ 外面的區域全部灰掉不算數，新的分母縮減成圓圈 $A$，我們只看交集區域 $A \\cap B$ 佔圓圈 $A$ 的多大比例！",
+    "example": "某飲料店調查 $50$ 位顧客，點「微糖」的有 $30$ 位，同時點「微糖且加珍珠」的有 $12$ 位。已知一位顧客點了微糖（事件 $A$），他同時加珍珠（事件 $B$）的條件機率為 $P(B \\mid A) = \\dfrac{12}{30} = \\dfrac{2}{5}$。",
+    "pitfall": "看到題目寫「在……的條件下／已知……」，許多人仍把全部總人數 $n(S)$ 放在分母（算成 $P(A \\cap B) = \\frac{12}{50}$），忘記分母必須縮減成條件事件的人數 $n(A)$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "某校高二社團調查 $80$ 名學生，有參加「熱音社」者 $32$ 人，同時參加「熱音社與攝影社」者 $8$ 人。今從這 $80$ 人中隨機挑出一人，已知他有參加熱音社，則他也參加攝影社的條件機率為何？",
+      "mcqCorrect": "$\\dfrac{1}{4}$",
+      "mcqDistractors": [
+        "$\\dfrac{1}{10}$",
+        "$\\dfrac{2}{5}$",
+        "$\\dfrac{3}{4}$"
+      ],
+      "clozeTemplate": "在已知事件 $A$ 發生的條件下（$P(A) > 0$），事件 $B$ 發生的條件機率定義為 $P(B \\mid A) = $ {{blank}}。",
+      "clozeAnswer": "$\\dfrac{P(A \\cap B)}{P(A)}$",
+      "clozeOptions": [
+        "$\\dfrac{P(A \\cap B)}{P(A)}$",
+        "$\\dfrac{P(A \\cap B)}{P(B)}$",
+        "$\\dfrac{P(A \\cup B)}{P(A)}$",
+        "$P(A) \\cdot P(B)$"
+      ],
+      "tfStatement": "計算條件機率 $P(B \\mid A)$ 時，代表原本的樣本空間 $S$ 縮減為事件 $A$，因此分子是 $A \\cap B$、分母是 $A$。",
+      "tfAnswer": true,
+      "tfReason": "正確！文氏圖上只保留事件 $A$ 的區域作為新樣本空間，在 $A$ 裡面同時符合 $B$ 的部分正是 $A \\cap B$。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U04-02",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "條件機率",
+    "section": "甲、條件機率",
+    "curriculumCodes": [
+      "D-11B-2"
+    ],
+    "category": "公式",
+    "name": "條件機率的乘法公式與連續抽樣",
+    "enName": "Multiplication Rule & Sampling Without Replacement",
+    "symbol": "P(A \\cap B) = P(A)P(B \\mid A) = P(B)P(A \\mid B)",
+    "statement": "由條件機率定義移項可得乘法公式：對任意兩事件 $A, B$（$P(A)>0, P(B)>0$），同時發生的機率為 $P(A \\cap B) = P(A) \\cdot P(B \\mid A) = P(B) \\cdot P(A \\mid B)$。推廣至三事件依序發生時，有 $P(A \\cap B \\cap C) = P(A) \\cdot P(B \\mid A) \\cdot P(C \\mid A \\cap B)$。在樹狀圖上，任一條從起點走到終點的路徑機率，即為該路徑上各段分支機率之連乘積。",
+    "conditions": "連乘每一段分支機率時，後續事件必須是在「前面各階段皆已發生」的條件下的條件機率；抽後放回與抽後不放回會直接改變後續條件機率的分母與分子。",
+    "explanation": "乘法公式就是畫樹狀圖時的「沿著樹枝一路乘下去」！特別有趣的是，用樹狀圖與乘法公式就能證明**抽籤公平性**：不放回抽籤時，不論第 $1$ 位或第 $2$ 位抽，每人抽中大獎的總機率其實完全一樣！",
+    "example": "摸彩箱內有 $3$ 支紅籤（中獎）與 $7$ 支白籤，甲、乙依序各抽 $1$ 支且抽後不放回。畫樹狀圖求乙中獎的機率：$P(\\text{甲中乙中}) + P(\\text{甲不中乙中}) = \\dfrac{3}{10}\\cdot\\dfrac{2}{9} + \\dfrac{7}{10}\\cdot\\dfrac{3}{9} = \\dfrac{6+21}{90} = \\dfrac{27}{90} = \\dfrac{3}{10}$，與先抽的甲完全相同！",
+    "pitfall": "常見生活迷思是「前面的人把大獎抽走了，後面抽比較吃虧」——其實那是**已知**前面結果後的條件機率；在還未開獎前，不放回抽籤對每位排隊者的中獎機率完全公平！另外計算連續不放回時，切記第二次的分母要減 $1$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "盒內有 $4$ 顆芒果糖與 $6$ 顆草莓糖，小安依序隨機取出 $2$ 顆且**取後不放回**，則兩顆「皆為芒果糖」的機率為何？",
+      "mcqCorrect": "$\\dfrac{2}{15}$",
+      "mcqDistractors": [
+        "$\\dfrac{4}{25}$",
+        "$\\dfrac{2}{5}$",
+        "$\\dfrac{4}{15}$"
+      ],
+      "clozeTemplate": "利用條件機率乘法公式計算三事件依序同時發生的機率時，$P(A \\cap B \\cap C) = P(A) \\cdot P(B \\mid A) \\cdot $ {{blank}}。",
+      "clozeAnswer": "$P(C \\mid A \\cap B)$",
+      "clozeOptions": [
+        "$P(C \\mid A \\cap B)$",
+        "$P(C \\mid B)$",
+        "$P(C)$",
+        "$P(A \\cap B \\mid C)$"
+      ],
+      "tfStatement": "袋中有 $2$ 支中獎籤與 $8$ 支銘謝惠顧籤，兩人輪流各抽 $1$ 支（抽後不放回）。在尚未開始抽籤前，後抽者抽中大獎的機率比先抽者低。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！由乘法公式與樹狀圖可知，後抽者中獎機率為 $\\frac{2}{10}\\cdot\\frac{1}{9} + \\frac{8}{10}\\cdot\\frac{2}{9} = \\frac{18}{90} = \\frac{2}{10}$，與先抽者完全相等。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U04-03",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "條件機率",
+    "section": "甲、條件機率",
+    "curriculumCodes": [
+      "D-11B-2"
+    ],
+    "category": "性質",
+    "name": "條件機率的運算性質與順序陷阱",
+    "enName": "Properties of Conditional Probability & Order Pitfall",
+    "symbol": "P(B' \\mid A) = 1 - P(B \\mid A),\\quad P(B \\cup C \\mid A) = P(B \\mid A) + P(C \\mid A) - P(B \\cap C \\mid A)",
+    "statement": "只要**固定同一個條件事件 $A$**（$P(A)>0$），條件機率 $P(\\,\\cdot \\mid A)$ 本身就是縮減樣本空間 $A$ 上的合法機率函數，因此完全滿足所有一般機率運算性質：(1) $0 \\le P(B \\mid A) \\le 1$；(2) 餘事件性質 $P(B' \\mid A) = 1 - P(B \\mid A)$；(3) 排容原理 $P(B \\cup C \\mid A) = P(B \\mid A) + P(C \\mid A) - P(B \\cap C \\mid A)$。但須特別注意：交換豎線前後位置的 $P(B \\mid A)$ 與 $P(A \\mid B)$ 一般**不相等**！",
+    "conditions": "上述補集與排容公式只在「豎線後方之條件事件**完全相同**」時成立；若條件不同（例如 $P(B \\mid A)$ 與 $P(B \\mid A')$），兩者之和**不一定**為 $1$！",
+    "explanation": "記口訣「**後面固定，前面隨便算**」：只要條件 $A$ 固定不動，前面的集合要取補集、聯集排容都跟平常機率一模一樣；一旦改動豎線後面的條件（像把 $P(B \\mid A)$ 換成 $P(B \\mid A')$ 或 $P(A \\mid B)$），宇宙已經換人，千萬不能直接相加或當成相等！",
+    "example": "調查高二學生閱讀習慣：在「每天通勤超過 $30$ 分鐘（$A$）」的學生中，有 $70\\%$ 會聽 Podcast（$B$），有 $40\\%$ 會看電子書（$C$），兩者皆有者佔 $25\\%$。則在條件 $A$ 下，不聽 Podcast 的機率為 $P(B' \\mid A) = 1 - 0.7 = 0.3$；至少使用其中一種的機率為 $P(B \\cup C \\mid A) = 0.7 + 0.4 - 0.25 = 0.85$。",
+    "pitfall": "學測高頻兩大陷阱：(1) 誤把「$P(B \\mid A) + P(B \\mid A') = 1$」當成恆等式（事實上「男生中戴眼鏡的比例」加「女生中戴眼鏡的比例」可以輕鬆超過 $100\\%$，根本不必等於 $1$！）；(2) 混淆「已知下雨帶傘的機率 $P(\\text{傘}\\mid\\text{雨})$」與「已知帶傘結果下雨的機率 $P(\\text{雨}\\mid\\text{傘})$」，兩者語意與數值皆不同。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知某事件 $A$ 滿足 $P(A) > 0$，且 $P(B \\mid A) = 0.6$、$P(C \\mid A) = 0.5$、$P(B \\cap C \\mid A) = 0.2$，則在已知 $A$ 發生的條件下，事件 $B$ 與 $C$「皆不發生」的機率 $P(B' \\cap C' \\mid A)$ 為何？",
+      "mcqCorrect": "$0.1$",
+      "mcqDistractors": [
+        "$0.2$",
+        "$0.3$",
+        "$0.9$"
+      ],
+      "clozeTemplate": "只要條件事件 $A$ 固定且 $P(A)>0$，條件機率滿足餘事件性質：$P(B \\mid A) + $ {{blank}} $= 1$。",
+      "clozeAnswer": "$P(B' \\mid A)$",
+      "clozeOptions": [
+        "$P(B' \\mid A)$",
+        "$P(B \\mid A')$",
+        "$P(A' \\mid B)$",
+        "$P(A \\mid B')$"
+      ],
+      "tfStatement": "對任意兩事件 $A, B$（$0 < P(A) < 1$），必恆有 $P(B \\mid A) + P(B \\mid A') = 1$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！兩個條件機率的條件分別為 $A$ 與 $A'$（縮減後的樣本空間不同），不可直接相加為 $1$；正確恆等式是固定同一條件的 $P(B \\mid A) + P(B' \\mid A) = 1$。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U04-04",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "條件機率",
+    "section": "乙、獨立事件",
+    "curriculumCodes": [
+      "D-11B-2"
+    ],
+    "category": "定義",
+    "name": "獨立事件的定義與條件機率等價判定",
+    "enName": "Independent Events & Conditional Equivalence",
+    "symbol": "P(A \\cap B) = P(A)P(B) \\iff P(B \\mid A) = P(B)\\; (P(A)>0)",
+    "statement": "設 $A, B$ 為樣本空間 $S$ 中的兩個事件，若兩者同時發生的機率恰好等於各自機率的乘積，即 $P(A \\cap B) = P(A)P(B)$，則稱 $A$ 與 $B$ 為獨立事件（否則稱為相依事件）。當 $P(A) > 0$ 時，獨立定義等價於 $P(B \\mid A) = P(B)$；當 $P(B) > 0$ 時，亦等價於 $P(A \\mid B) = P(A)$。",
+    "conditions": "數學定義採乘積式 $P(A \\cap B) = P(A)P(B)$，好處是不必額外要求 $P(A) > 0$ 或 $P(B) > 0$（因此不可能事件 $\\varnothing$ 與必然事件 $S$ 和任何事件皆獨立）；使用條件機率等價式 $P(B \\mid A) = P(B)$ 時須先確認 $P(A) > 0$。",
+    "explanation": "「獨立」的白話意思就是「**知不知道 $A$ 發生，對 $B$ 發生的機率毫無影響**」（$P(B \\mid A) = P(B)$）！檢驗兩事件是否獨立，千萬別靠生活直覺瞎猜，一定要乖乖算出 $P(A)$、$P(B)$ 與 $P(A \\cap B)$，檢查 $P(A \\cap B)$ 是否正好等於 $P(A)P(B)$。",
+    "example": "擲一顆公正六面骰子一次，設 $A = \\{2, 4, 6\\}$（點數為偶數）、$B = \\{1, 2, 3, 4\\}$（點數不超過 $4$）。計算得 $P(A) = \\dfrac{3}{6} = \\dfrac{1}{2}$，$P(B) = \\dfrac{4}{6} = \\dfrac{2}{3}$，交集 $A \\cap B = \\{2, 4\\}$ 得 $P(A \\cap B) = \\dfrac{2}{6} = \\dfrac{1}{3}$。檢驗 $P(A)P(B) = \\dfrac{1}{2}\\cdot\\dfrac{2}{3} = \\dfrac{1}{3} = P(A \\cap B)$，故 $A$ 與 $B$ 為獨立事件！",
+    "pitfall": "許多同學以為「同一顆骰子擲一次不可能出現獨立事件」，其實獨立是**數值比例關係**而非物理分開！相反地，看似無關的兩件事，只要 $P(A \\cap B) \\neq P(A)P(B)$ 就是相依事件。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "從 $1$ 到 $12$ 的整數中隨機選取一數，令事件 $A$ 為「選到 $3$ 的倍數」、事件 $B$ 為「選到偶數」、事件 $C$ 為「選到不超過 $5$ 的數」。下列哪一組事件為**獨立事件**？",
+      "mcqCorrect": "事件 $A$ 與事件 $B$",
+      "mcqDistractors": [
+        "事件 $A$ 與事件 $C$",
+        "事件 $B$ 與事件 $C$",
+        "以上三組皆不獨立"
+      ],
+      "clozeTemplate": "若事件 $A$ 與 $B$ 滿足 $P(A)>0$，則 $A, B$ 為獨立事件若且唯若 $P(B \\mid A) = $ {{blank}}。",
+      "clozeAnswer": "$P(B)$",
+      "clozeOptions": [
+        "$P(B)$",
+        "$P(A)$",
+        "$0$",
+        "$1 - P(B)$"
+      ],
+      "tfStatement": "從一副 $52$ 張撲克牌中隨機抽 $1$ 張，事件 $A$ 為「抽到紅心」、事件 $B$ 為「抽到 $K$」，雖然兩者來自同一次抽牌試驗，但 $A$ 與 $B$ 仍為獨立事件。",
+      "tfAnswer": true,
+      "tfReason": "正確！$P(A)=\\frac{13}{52}=\\frac{1}{4}$、$P(B)=\\frac{4}{52}=\\frac{1}{13}$，交集「紅心 $K$」之機率 $P(A \\cap B)=\\frac{1}{52}=P(A)P(B)$，符合獨立事件定義。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U04-05",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "條件機率",
+    "section": "乙、獨立事件",
+    "curriculumCodes": [
+      "D-11B-2"
+    ],
+    "category": "性質",
+    "name": "獨立事件與互斥事件的關鍵辨析",
+    "enName": "Independent vs. Mutually Exclusive Events",
+    "symbol": "\\text{互斥}: P(A \\cap B) = 0 \\quad \\text{vs.} \\quad \\text{獨立}: P(A \\cap B) = P(A)P(B)",
+    "statement": "**互斥事件**是指兩事件無法同時發生（$A \\cap B = \\varnothing$，文氏圖上兩個圓圈完全分離），故 $P(A \\cap B) = 0$；**獨立事件**是指一事件是否發生不影響另一事件的機率，故 $P(A \\cap B) = P(A)P(B)$。若兩事件皆有正機率（$P(A) > 0$ 且 $P(B) > 0$），則 $P(A)P(B) > 0 \\neq 0$，因此它們**絕不可能同時既是互斥又是獨立**！",
+    "conditions": "「互斥與獨立勢不兩立」的前提是兩事件機率皆嚴格大於 $0$（$P(A) > 0$ 且 $P(B) > 0$）；若其中至少一事件機率為 $0$（如空事件 $\\varnothing$），則 $P(A \\cap B) = 0 = P(A)P(B)$ 會同時滿足兩者。",
+    "explanation": "互斥其實是「**超級相關**（極度負相關）」！你想想：如果 $A$ 跟 $B$ 互斥，一旦我知道 $A$ 發生了，$B$ 發生的機率馬上從原本的正數瞬間掉成 $0$（$P(B \\mid A) = 0 \\neq P(B)$），影響大得不得了，怎麼可能獨立呢？",
+    "example": "抽一張撲克牌，設 $A$ 為「抽到紅心」（$P(A)=\\dfrac{1}{4}$），$B$ 為「抽到黑桃」（$P(B)=\\dfrac{1}{4}$）。因無法同時是紅心又是黑桃，故 $A, B$ **互斥**（$P(A \\cap B) = 0$）；但 $P(A)P(B) = \\dfrac{1}{16} \\neq 0$，所以 $A, B$ **並不獨立**（是相依事件）。",
+    "pitfall": "學生最愛把文氏圖「兩個不相交的圈圈」誤當成「獨立（互不干擾）」！牢記：文氏圖不相交是**互斥**（水火不容）；**獨立**無法單看圓圈有沒有重疊，必須剛好重疊出 $P(A)P(B)$ 的比例面積！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知事件 $A, B$ 滿足 $P(A) = 0.4$、$P(B) = 0.5$，下列敘述何者**正確**？",
+      "mcqCorrect": "若 $A$ 與 $B$ 為獨立事件，則 $P(A \\cup B) = 0.7$",
+      "mcqDistractors": [
+        "若 $A$ 與 $B$ 為獨立事件，則 $P(A \\cap B) = 0$",
+        "$A$ 與 $B$ 可以同時為互斥事件與獨立事件",
+        "若 $A$ 與 $B$ 為互斥事件，則 $P(A \\cup B) = 0.7$"
+      ],
+      "clozeTemplate": "若兩事件 $A, B$ 均滿足 $P(A) > 0$ 且 $P(B) > 0$，當 $A$ 與 $B$ 互斥時，它們一定是 {{blank}} 事件。",
+      "clozeAnswer": "相依（不獨立）",
+      "clozeOptions": [
+        "相依（不獨立）",
+        "獨立",
+        "餘事件",
+        "必然"
+      ],
+      "tfStatement": "文氏圖上兩個完全不相交（各自獨立分開）的圓圈 $A$ 與 $B$（皆含正機率），代表事件 $A$ 與 $B$ 互為獨立事件。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！文氏圖上完全不相交代表「互斥」（$P(A \\cap B) = 0$）；因 $P(A)P(B) > 0 \\neq 0$，兩者非但不獨立，反而是高度相依！"
+    }
+  },
+  {
+    "id": "CON-11B-2-U04-06",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "條件機率",
+    "section": "乙、獨立事件",
+    "curriculumCodes": [
+      "D-11B-2"
+    ],
+    "category": "性質",
+    "name": "獨立事件的餘事件性質與多件獨立並聯計算",
+    "enName": "Complements of Independent Events & Multiple Independence",
+    "symbol": "A, B \\text{ 獨立} \\implies (A, B'),\\, (A', B),\\, (A', B') \\text{ 皆獨立};\\quad P(\\text{至少一成功}) = 1 - \\prod_{i=1}^n P(\\text{失敗}_i)",
+    "statement": "若事件 $A$ 與 $B$ 互相獨立，則以下三組事件也必然互相獨立：(1) $A$ 與 $B'$；(2) $A'$ 與 $B$；(3) $A'$ 與 $B'$。此外，若多件事件 $A_1, A_2, \\dots, A_n$ 互相獨立，計算「至少有一件發生（如並聯系統正常運作、至少一人答對）」時，最有效率的策略是改採反面扣除法：$P(A_1 \\cup \\dots \\cup A_n) = 1 - P(A_1' \\cap \\dots \\cap A_n') = 1 - P(A_1')P(A_2')\\cdots P(A_n')$。",
+    "conditions": "使用 $P(A \\cap B \\cap C) = P(A)P(B)P(C)$ 與反面連乘法時，三（或多）事件須為「**互相獨立**」（對三事件而言，除了兩兩獨立 $P(A\\cap B)=P(A)P(B)$、$P(B\\cap C)=P(B)P(C)$、$P(C\\cap A)=P(C)P(A)$ 外，還必須滿足 $P(A\\cap B\\cap C)=P(A)P(B)P(C)$）。",
+    "explanation": "$A$ 發不發生都不干 $B$ 的事，當然也就不干「$B$ 不發生（$B'$）」的事！因此在算「至少有一道警報響起」或「至少一人投籃命中」這類獨立問題時，直接算 $1 - P(\\text{全部都沒成功})$，一招秒殺免分情況討論！",
+    "example": "某智慧門鎖設有指紋、密碼與感應卡三種彼此獨立的解鎖模組，單次正常辨識率分別為 $0.9$、$0.8$ 與 $0.75$。某次操作時「至少有一種模組成功解鎖」的機率為 $1 - (1-0.9)(1-0.8)(1-0.75) = 1 - 0.1 \\times 0.2 \\times 0.25 = 1 - 0.005 = 0.995$。",
+    "pitfall": "兩大常見錯誤：(1) 把「至少一人成功」錯算成「$P(A)+P(B)+P(C)$」（機率還會爆表超過 $1$！）；(2) 誤以為三事件只要「兩兩獨立」就自動「三事件互相獨立」——其實兩兩獨立未必保證 $P(A\\cap B\\cap C)=P(A)P(B)P(C)$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "甲、乙、丙三位射箭選手各自獨立射擊同一標靶一次，命中靶心的機率分別為 $\\dfrac{1}{2}$、$\\dfrac{2}{3}$、$\\dfrac{3}{4}$。若三人各射一箭，則「至少有一人命中靶心」的機率為何？",
+      "mcqCorrect": "$\\dfrac{23}{24}$",
+      "mcqDistractors": [
+        "$\\dfrac{1}{4}$",
+        "$\\dfrac{3}{4}$",
+        "$\\dfrac{1}{24}$"
+      ],
+      "clozeTemplate": "若事件 $A$ 與 $B$ 互相獨立，且 $P(A) = 0.4$、$P(B) = 0.3$，則「$A$ 發生但 $B$ 不發生」的機率 $P(A \\cap B') = $ {{blank}}。",
+      "clozeAnswer": "$0.28$",
+      "clozeOptions": [
+        "$0.28$",
+        "$0.12$",
+        "$0.42$",
+        "$0.18$"
+      ],
+      "tfStatement": "若事件 $A$ 與 $B$ 互相獨立，則「$A$ 不發生」與「$B$ 不發生」（即 $A'$ 與 $B'$）也必然互相獨立。",
+      "tfAnswer": true,
+      "tfReason": "正確！由獨立的餘事件性質可知，$A, B$ 獨立時，$A$ 與 $B'$、$A'$ 與 $B$ 以及 $A'$ 與 $B'$ 全部都互相獨立。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U04-07",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "條件機率",
+    "section": "乙、獨立事件",
+    "curriculumCodes": [
+      "D-11B-2"
+    ],
+    "category": "方法",
+    "name": "利用 $2\\times 2$ 交叉表判斷兩屬性是否獨立",
+    "enName": "Testing Independence via a 2x2 Contingency Table",
+    "symbol": "\\dfrac{a}{a+b} = \\dfrac{c}{c+d} = \\dfrac{a+c}{N} \\iff ad = bc",
+    "statement": "當樣本總數 $N = a+b+c+d$ 依兩項二元屬性（如 $A, A'$ 與 $B, B'$）整理成 $2 \\times 2$ 交叉表，內部四格次數依序為左上 $a$（$A \\cap B$）、右上 $b$（$A \\cap B'$）、左下 $c$（$A' \\cap B$）、右下 $d$（$A' \\cap B'$）時，屬性 $A$ 與 $B$ 為獨立事件的充要條件為「各列（或各行）的條件比例與邊際總比例完全一致」，即 $\\dfrac{a}{a+b} = \\dfrac{c}{c+d} = \\dfrac{a+c}{N}$，經過通分整理等價於交叉乘積相等：$ad = bc$。",
+    "conditions": "各格次數 $a, b, c, d$ 皆為非負整數且總數 $N = a+b+c+d > 0$；檢驗比率式 $\\dfrac{a}{a+b} = \\dfrac{c}{c+d}$ 時須確保該列小計不為 $0$，而交叉乘積判定式 $ad = bc$ 在任何非負整數下皆可直接檢驗（若某列或某行全為 $0$ 亦成立）。",
+    "explanation": "這個超實用的方法專門用來應付數 B 的「問卷調查與實驗數據分析表」！只要看橫列的比例一不一樣（例如高年級與低年級愛喝燕麥奶的比例一不一樣），或者最快一秒看「左上×右下」等不等於「右上×左下」（$ad = bc$），就能立刻秒判兩屬性是否獨立！",
+    "example": "某咖啡廳調查 $200$ 位顧客（高年級 $80$ 人、低年級 $120$ 人）是否購買燕麥奶飲品：高年級有 $20$ 人購買、$60$ 人未購；低年級有 $30$ 人購買、$90$ 人未購。檢驗條件比例：高年級購買率 $\\dfrac{20}{80} = 25\\%$，低年級購買率 $\\dfrac{30}{120} = 25\\%$，交叉乘積 $20 \\times 90 = 1800 = 60 \\times 30$，故「年級高低」與「購買燕麥奶」互相獨立！",
+    "pitfall": "常見錯誤是只看到「$a = c$（兩組人數一樣多）」就誤判為獨立！其實兩組總人數（列小計）不同時，比的是**比例** $\\frac{a}{a+b}$ 與 $\\frac{c}{c+d}$，絕對不是比原始人數 $a$ 與 $c$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "某份 $2 \\times 2$ 問卷交叉表統計結果如下：有運動習慣者中，睡眠充足有 $36$ 人、不足有 $24$ 人；無運動習慣者中，睡眠充足有 $x$ 人、不足有 $16$ 人。若「有運動習慣」與「睡眠充足」兩事件為獨立事件，則 $x$ 之值為何？",
+      "mcqCorrect": "$24$",
+      "mcqDistractors": [
+        "$36$",
+        "$16$",
+        "$12$"
+      ],
+      "clozeTemplate": "在內部四格次數依序為 $(a, b)$ 與 $(c, d)$ 的 $2 \\times 2$ 交叉表中，兩分類屬性互相獨立的等價代數條件為 {{blank}}。",
+      "clozeAnswer": "$ad = bc$",
+      "clozeOptions": [
+        "$ad = bc$",
+        "$a + d = b + c$",
+        "$a = c$",
+        "$ab = cd$"
+      ],
+      "tfStatement": "在一份男、女生人數不相等的 $2 \\times 2$ 交叉表中，若「男生選社團甲的人數」恰好等於「女生選社團甲的人數」（皆為正整數），則「性別」與「選社團甲」必為獨立事件。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！獨立比的是「比例」而非人數。若男女總人數不同（$a+b \\neq c+d$）卻有 $a = c > 0$，則 $\\frac{a}{a+b} \\neq \\frac{c}{c+d}$，兩屬性反而是相依的！"
+    }
+  },
+  {
+    "id": "CON-11B-2-U05-01",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "貝氏定理",
+    "section": "甲、列聯表",
+    "curriculumCodes": [
+      "D-11B-2"
+    ],
+    "category": "定義",
+    "name": "列聯表（交叉表）的結構與邊際次數／機率判讀",
+    "enName": "Contingency Table & Marginal / Conditional Probabilities",
+    "symbol": "P(A \\cap B) = \\dfrac{n(A \\cap B)}{N},\\quad P(A) = \\dfrac{n(A)}{N},\\quad P(B \\mid A) = \\dfrac{n(A \\cap B)}{n(A)}",
+    "statement": "列聯表（又稱交叉表或雙向表）是將同一群樣本（總數 $N$）同時依兩個分類變項（如列變項 $A, A'$ 與行變項 $B, B'$）進行歸類的統計表格。表中央的每一格呈現兩事件同時發生的**聯合次數** $n(A \\cap B)$；最右側與最底部的「合計」欄稱為**邊際次數** $n(A), n(B)$。將各格除以總數 $N$ 即得聯合機率與邊際機率；將中央格除以對應之列（或行）邊際合計，即可直接讀出條件機率 $P(B \\mid A) = \\dfrac{n(A \\cap B)}{n(A)}$。",
+    "conditions": "列聯表的列分類（如 $A_1, \\dots, A_m$）必須互斥且窮盡全部樣本，行分類（如 $B_1, \\dots, B_k$）亦同，因此所有內部格子的總和、各列合計之總和、以及各行合計之總和必皆等於總樣本數 $N$。",
+    "explanation": "讀列聯表只要掌握「**分母看誰**」三口訣：算聯合機率 $P(A \\cap B)$，分母找右下角的**總合計 $N$**；算邊際機率 $P(A)$，拿「合計欄」除以**總合計 $N$**；算條件機率 $P(B \\mid A)$，分母馬上換成條件 $A$ 那一列（或那一行）的**邊際合計**！",
+    "example": "某戲院統計 $200$ 名觀眾的購票紀錄：早場共 $80$ 人（買爆米花 $32$ 人、未買 $48$ 人）；晚場共 $120$ 人（買爆米花 $68$ 人、未買 $52$ 人），合計買爆米花 $100$ 人。直接讀表可得：邊際機率 $P(\\text{早場}) = \\dfrac{80}{200} = 0.4$；聯合機率 $P(\\text{早場且買爆米花}) = \\dfrac{32}{200} = 0.16$；條件機率 $P(\\text{買爆米花} \\mid \\text{早場}) = \\dfrac{32}{80} = 0.4$，而 $P(\\text{早場} \\mid \\text{買爆米花}) = \\dfrac{32}{100} = 0.32$。",
+    "pitfall": "看到表格最常錯把「列條件機率 $P(B \\mid A)$」與「行條件機率 $P(A \\mid B)$」搞反——關鍵在辨識題目「已知……」給的是哪一列或哪一行，把那一條的邊際合計當分母就萬無一失！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "某手搖飲店統計 $150$ 筆外送訂單的列聯表如下：冰飲共 $90$ 筆（其中無糖 $54$ 筆、有糖 $36$ 筆）；熱飲共 $60$ 筆（其中無糖 $21$ 筆、有糖 $39$ 筆）。今隨機抽出一筆訂單，已知該訂單為「無糖」，則它屬於「冰飲」的條件機率為何？",
+      "mcqCorrect": "$\\dfrac{18}{25}$",
+      "mcqDistractors": [
+        "$\\dfrac{3}{5}$",
+        "$\\dfrac{9}{25}$",
+        "$\\dfrac{7}{25}$"
+      ],
+      "clozeTemplate": "在列聯表中，若要直接求出條件機率 $P(A \\mid B)$，應將表內交集格次數 $n(A \\cap B)$ 除以事件 $B$ 的 {{blank}}。",
+      "clozeAnswer": "邊際次數 $n(B)$",
+      "clozeOptions": [
+        "邊際次數 $n(B)$",
+        "總樣本數 $N$",
+        "邊際次數 $n(A)$",
+        "互補次數 $n(B')$"
+      ],
+      "tfStatement": "在同一張列聯表中，任意一內部格子 $n(A \\cap B)$ 除以總樣本數 $N$ 得到的是聯合機率 $P(A \\cap B)$，而非條件機率 $P(B \\mid A)$。",
+      "tfAnswer": true,
+      "tfReason": "正確！除以總數 $N$ 是聯合機率 $P(A \\cap B)$；要除以條件事件的邊際合計 $n(A)$ 才是條件機率 $P(B \\mid A)$。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U05-02",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "貝氏定理",
+    "section": "甲、列聯表",
+    "curriculumCodes": [
+      "D-11B-2"
+    ],
+    "category": "方法",
+    "name": "列聯表、文氏圖與樹狀圖的三大表徵轉換",
+    "enName": "Representations: Contingency Table, Venn Diagram & Tree Diagram",
+    "symbol": "N = 1000 \\text{ (或 } 10000\\text{)} \\implies n(A \\cap B) = N \\cdot P(A) \\cdot P(B \\mid A)",
+    "statement": "面對以百分比或小數描述的多階段條件機率文字題，可依題型靈活運用三種視覺工具並互相轉換：(1) **樹狀圖**：最適合呈現依時間或因果先後發生的分支機率（由 $P(A)$ 連乘 $P(B \\mid A)$）；(2) **文氏圖**：直觀呈現兩三集合之交集、聯集與補集關係；(3) **列聯表（設總人數法）**：假設總樣本數為 $N = 1000$ 或 $10000$（視小數位數挑選，使每格皆為整數），依序將人數填入 $2 \\times 2$ 列聯表，即可免背複雜公式、直接一秒讀出所有正向與逆向條件機率！",
+    "conditions": "採「設總人數填列聯表法」時，所設 $N$ 僅為比例放大倍數，不影響最終機率比值；建議依題目最小百分比位數挑選 $N$（如兩個百分比相乘到萬分之一時設 $N = 10000$），避免出現小數人數。",
+    "explanation": "數 B 學生解條件機率與貝氏問題的「超級外掛」就是把抽象百分比變成具體人數！設總共有 $1000$ 位或 $10000$ 位受試者，畫出 $2 \\times 2$ 格子把整數填進去，原本燒腦的逆向條件機率立刻變成「小格除以合計」！",
+    "example": "某農會出貨的文旦有 $60\\%$ 來自甲產區、$40\\%$ 來自乙產區；甲產區優良品率為 $90\\%$，乙產區優良品率為 $75\\%$。設總共 $1000$ 顆文旦填入列聯表：甲區 $600$ 顆（優良 $540$、次級 $60$），乙區 $400$ 顆（優良 $300$、次級 $100$），優良合計 $840$ 顆。立即可知：隨機買到優良文旦的機率為 $\\dfrac{840}{1000} = 84\\%$；已知買到優良文旦，來自甲產區的機率為 $\\dfrac{540}{840} = \\dfrac{9}{14}$。",
+    "pitfall": "填列聯表時切忌把「條件比例（如甲產區內的優良品率 $90\\%$）」直接乘以總人數 $1000$ 填成 $900$！必須先按第一層比例拆出列合計（甲區 $600$ 顆），再以 $600 \\times 90\\% = 540$ 填入內部格子。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "某手機工廠由 $A, B$ 兩條產線供貨，$A$ 線佔總產量 $70\\%$、良率 $90\\%$；$B$ 線佔 $30\\%$、良率 $80\\%$。若設總產量 $1000$ 支製作列聯表，則表中「$B$ 線且為不良品」那一格應填入多少支？",
+      "mcqCorrect": "$60$ 支",
+      "mcqDistractors": [
+        "$200$ 支",
+        "$240$ 支",
+        "$70$ 支"
+      ],
+      "clozeTemplate": "將文字型條件機率題轉化為列聯表時，若設定總人數為 $N$，則「事件 $A$ 且事件 $B$」的格子次數等於 $N \\cdot P(A) \\cdot $ {{blank}}。",
+      "clozeAnswer": "$P(B \\mid A)$",
+      "clozeOptions": [
+        "$P(B \\mid A)$",
+        "$P(B)$",
+        "$P(A \\mid B)$",
+        "$P(B' \\mid A)$"
+      ],
+      "tfStatement": "使用「設總人數法」製作列聯表求條件機率時，假設總人數為 $1000$ 人或 $10000$ 人，最終算出的條件機率比值會完全相同。",
+      "tfAnswer": true,
+      "tfReason": "正確！將整張列聯表的每一格次數同乘常數倍，在計算分子除以分母的機率比值時會完全約分消去，結果不變。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U05-03",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "貝氏定理",
+    "section": "乙、貝氏定理",
+    "curriculumCodes": [
+      "D-11B-2"
+    ],
+    "category": "公式",
+    "name": "樣本空間的分割與全機率公式",
+    "enName": "Partition of Sample Space & Law of Total Probability",
+    "symbol": "P(B) = \\sum_{i=1}^{k} P(A_i)P(B \\mid A_i) = P(A_1)P(B \\mid A_1) + \\dots + P(A_k)P(B \\mid A_k)",
+    "statement": "若樣本空間 $S$ 中的事件 $A_1, A_2, \\dots, A_k$ 滿足：(1) 兩兩互斥（$A_i \\cap A_j = \\varnothing, \\, i \\neq j$）；(2) 聯集為整個樣本空間（$A_1 \\cup A_2 \\cup \\dots \\cup A_k = S$）；(3) 每個 $P(A_i) > 0$，則稱 $\\{A_1, \\dots, A_k\\}$ 為 $S$ 的一個**分割**。對任意事件 $B$，其發生機率等於各分區內同時發生 $B$ 的機率總和，稱為全機率公式：$P(B) = P(A_1)P(B \\mid A_1) + P(A_2)P(B \\mid A_2) + \\dots + P(A_k)P(B \\mid A_k)$。",
+    "conditions": "使用全機率公式的前提是 $A_1, \\dots, A_k$ 必須**不重疊（互斥）且不遺漏（聯集為 $S$）**，即 $\\sum_{i=1}^k P(A_i) = 1$；特別是最常見的二分分割 $\\{A, A'\\}$，有 $P(B) = P(A)P(B \\mid A) + P(A')P(B \\mid A')$。",
+    "explanation": "全機率公式就像把一塊披薩（事件 $B$）按「產區」或「分類」切成幾塊不重疊的小片，再把所有小片的面積加總起來！在樹狀圖上，就是把所有通往「結果 $B$」的分支路徑機率全部相加；在列聯表上，就是把事件 $B$ 那一整行的格子全部加起來！",
+    "example": "某物流公司將包裹交給三家快遞配送：甲佔 $50\\%$、乙佔 $30\\%$、丙佔 $20\\%$，三家隔日送達率分別為 $90\\%$、$80\\%$、$70\\%$。任選一件包裹能隔日送達的總機率為 $P(B) = 0.5\\times 0.9 + 0.3\\times 0.8 + 0.2\\times 0.7 = 0.45 + 0.24 + 0.14 = 0.83$（即 $83\\%$）。",
+    "pitfall": "常見錯誤是「直接把各組條件機率取算術平均」（像上例算成 $\\frac{0.9+0.8+0.7}{3}=0.80$），完全忽略各組原本的佔比權重 $P(A_i)$！全機率本質上是各條件機率的**加權平均**。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "某線上課程平台會員分為「學生」與「上班族」兩類，學生佔 $40\\%$、上班族佔 $60\\%$。已知學生族群的完課率為 $50\\%$，上班族的完課率為 $30\\%$。今隨機抽查一位會員，他有完課的機率為何？",
+      "mcqCorrect": "$0.38$",
+      "mcqDistractors": [
+        "$0.40$",
+        "$0.42$",
+        "$0.80$"
+      ],
+      "clozeTemplate": "事件 $A_1, A_2, \\dots, A_k$（機率皆正）構成樣本空間 $S$ 的一個分割，必須同時滿足「兩兩互斥」且 {{blank}}。",
+      "clozeAnswer": "聯集為整個樣本空間 $S$",
+      "clozeOptions": [
+        "聯集為整個樣本空間 $S$",
+        "彼此互相獨立",
+        "各自機率皆相等",
+        "交集等於事件 $B$"
+      ],
+      "tfStatement": "只要把三個分組的條件機率 $P(B \\mid A_1), P(B \\mid A_2), P(B \\mid A_3)$ 直接取算術平均，就一定等於全機率 $P(B)$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！全機率公式是依各組佔比 $P(A_i)$ 計算的「加權平均」，唯有當各組佔比完全相等（皆為 $\\frac{1}{3}$）時才會恰好等於算術平均。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U05-04",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "貝氏定理",
+    "section": "乙、貝氏定理",
+    "curriculumCodes": [
+      "D-11B-2"
+    ],
+    "category": "定理",
+    "name": "貝氏定理：由果推因的逆向條件機率",
+    "enName": "Bayes' Theorem (Prior & Posterior Probability)",
+    "symbol": "P(A_j \\mid B) = \\dfrac{P(A_j)P(B \\mid A_j)}{\\sum_{i=1}^{k} P(A_i)P(B \\mid A_i)}",
+    "statement": "設 $\\{A_1, A_2, \\dots, A_k\\}$ 為樣本空間 $S$ 的一個分割，且事件 $B$ 滿足 $P(B) > 0$。若我們在尚未觀測到結果 $B$ 之前，已知各原因 $A_i$ 的**事前機率** $P(A_i)$ 以及在各原因下產生結果 $B$ 的條件機率 $P(B \\mid A_i)$，則在**已經觀測到結果 $B$ 發生**後，反推它源自於特定原因 $A_j$ 的**事後機率**為 $P(A_j \\mid B) = \\dfrac{P(A_j \\cap B)}{P(B)} = \\dfrac{P(A_j)P(B \\mid A_j)}{\\sum_{i=1}^{k} P(A_i)P(B \\mid A_i)}$。",
+    "conditions": "$\\{A_1, \\dots, A_k\\}$ 須構成樣本空間分割，且觀測結果 $B$ 滿足 $P(B) > 0$（不可能發生的結果無法作為推論條件）。",
+    "explanation": "貝氏定理就是「**由果推因**」的偵探公式！題目通常給你「因 $\\to$ 果」的機率，卻要你反過來算「已知果 $\\to$ 推因」的機率。背口訣最省力：**分母是「所有通往結果 $B$ 的路徑總和」（全機率），分子則是其中「從指定原因 $A_j$ 走過來的那一條」**！",
+    "example": "延續快遞範例：三家快遞佔比分別為甲 $50\\%$、乙 $30\\%$、丙 $20\\%$，隔日送達率分別為 $90\\%$、$80\\%$、$70\\%$。今已知某件包裹順利**隔日送達**（果 $B$），則該包裹是由甲快遞配送（因 $A_1$）的事後機率為 $P(A_1 \\mid B) = \\dfrac{0.5 \\times 0.9}{0.5 \\times 0.9 + 0.3 \\times 0.8 + 0.2 \\times 0.7} = \\dfrac{0.45}{0.83} = \\dfrac{45}{83} \\approx 54.2\\%$（高於原本的事前機率 $50\\%$）。",
+    "pitfall": "最大陷阱是把「由因推果 $P(B \\mid A_j)$」直接當作「由果推因 $P(A_j \\mid B)$」（俗稱**條件機率倒置謬誤**）！另外，忘記把事後機率的分母寫成全機率（只算分子 $P(A_j)P(B \\mid A_j)$）也是極常見的失分點。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "兩座果園供應同一批蘋果：甲園佔 $40\\%$、乙園佔 $60\\%$。已知甲園蘋果碰傷率為 $5\\%$，乙園碰傷率為 $10\\%$。今消費者買到一顆**碰傷**的蘋果，則這顆蘋果來自「甲園」的機率為何？",
+      "mcqCorrect": "$\\dfrac{1}{4}$",
+      "mcqDistractors": [
+        "$\\dfrac{1}{3}$",
+        "$\\dfrac{2}{5}$",
+        "$\\dfrac{3}{4}$"
+      ],
+      "clozeTemplate": "在貝氏定理中，尚未獲得任何新觀測資訊前各原因 $A_i$ 的原始機率稱為「事前機率」，而在已知結果 $B$ 發生後更新得到的逆向條件機率 $P(A_j \\mid B)$ 則稱為 {{blank}}。",
+      "clozeAnswer": "事後機率",
+      "clozeOptions": [
+        "事後機率",
+        "邊際機率",
+        "聯合機率",
+        "全機率"
+      ],
+      "tfStatement": "貝氏定理的公式本質上就是結合「條件機率定義」、「乘法公式」與「全機率公式」，用來由已知結果反推某特定原因發生的機率。",
+      "tfAnswer": true,
+      "tfReason": "正確！分子 $P(A_j)P(B \\mid A_j)$ 來自乘法公式，分母 $\\sum P(A_i)P(B \\mid A_i)$ 來自全機率公式，兩者相除即由條件機率定義得到 $P(A_j \\mid B)$。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U05-05",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "貝氏定理",
+    "section": "乙、貝氏定理",
+    "curriculumCodes": [
+      "D-11B-2"
+    ],
+    "category": "方法",
+    "name": "快篩偽陽性、垃圾郵件過濾與基礎率效應",
+    "enName": "False Positive Paradox & Base Rate Effect",
+    "symbol": "P(D \\mid +) = \\dfrac{P(D)P(+ \\mid D)}{P(D)P(+ \\mid D) + P(D')P(+ \\mid D')}",
+    "statement": "在醫學檢驗、垃圾郵件過濾或異常偵測等真實情境中，目標事件本身在母體中的原始佔比（例如罕見疾病盛行率 $P(D)$）稱為**基礎率（Base Rate）**。即使試劑的靈敏度 $P(+ \\mid D)$ 與特異度 $P(- \\mid D')$ 皆高達 $95\\%$ 以上，只要基礎率 $P(D)$ 極低，健康族群人數龐大所產生的「偽陽性（False Positive）」人數 $N \\cdot P(D')P(+ \\mid D')$ 往往會遠大於真正患病的「真陽性」人數 $N \\cdot P(D)P(+ \\mid D)$，導致呈陽性者真正患病的機率 $P(D \\mid +)$ 遠低於直覺預期，此現象稱為**基礎率效應（偽陽性悖論）**。",
+    "conditions": "檢驗指標須分清四種術語：**真陽性**（有病且呈陽）、**偽陰性**（有病卻呈陰，漏診）、**偽陽性**（沒病卻呈陽，誤報）、**真陰性**（沒病且呈陰）；四者可完美放入 $2 \\times 2$ 列聯表檢視。",
+    "explanation": "為什麼準確率 $99\\%$ 的快篩測出陽性，你真正得病的機率可能竟然不到 $50\\%$？關鍵就在「健康的人實在太多了」！設想 $10000$ 人裡只有 $10$ 人染病、$9990$ 人健康，就算健康人只有 $1\\%$ 誤報，也會蹦出將近 $100$ 位假陽性，遠遠把真正的 $10$ 位病人淹沒！這也是醫院篩檢呈陽性後常安排第二次複檢的原因。",
+    "example": "某罕見疾病盛行率為 $1\\%$；一種快篩試劑對患者驗出陽性的機率（靈敏度）為 $90\\%$，對健康者誤判為陽性（偽陽性率）為 $5\\%$。設受檢總人數 $10000$ 人填列聯表：患者 $100$ 人（真陽性 $90$、偽陰性 $10$）；健康者 $9900$ 人（偽陽性 $495$、真陰性 $9405$）。總陽性人數為 $90 + 495 = 585$ 人，故快篩呈陽性者真正患病的機率僅為 $P(D \\mid +) = \\dfrac{90}{585} = \\dfrac{2}{13} \\approx 15.4\\%$！",
+    "pitfall": "現實生活與考試最常中招的「**忽略基礎率謬誤**」：看到試劑準確率 $95\\%$，就直接脫口而出「驗出陽性就有 $95\\%$ 機率得病」！記住：$95\\%$ 是 $P(+ \\mid D)$，不是 $P(D \\mid +)$，一定要把盛行率 $P(D)$ 放進列聯表一起算！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "某電子郵件系統收到的信件中，$10\\%$ 為垃圾信、$90\\%$ 為正常信。系統的過濾演算法會將 $80\\%$ 的垃圾信標記為「疑似垃圾」，也會將 $10\\%$ 的正常信誤標為「疑似垃圾」。若一封信已被標記為「疑似垃圾」，則它**真的是垃圾信**的機率為何？",
+      "mcqCorrect": "$\\dfrac{8}{17}$",
+      "mcqDistractors": [
+        "$\\dfrac{4}{5}$",
+        "$\\dfrac{8}{9}$",
+        "$\\dfrac{9}{17}$"
+      ],
+      "clozeTemplate": "在盛行率極低的疾病篩檢中，健康者被試劑誤判為陽性的情況稱為 {{blank}}；由於健康母體龐大，其人數常會大幅拉低陽性者真正患病的機率。",
+      "clozeAnswer": "偽陽性",
+      "clozeOptions": [
+        "偽陽性",
+        "偽陰性",
+        "真陽性",
+        "真陰性"
+      ],
+      "tfStatement": "某疾病檢測試劑對患者驗出陽性的機率為 $98\\%$、對健康者驗出陰性的機率也為 $98\\%$，則不論此疾病在族群中的盛行率多低，只要驗出陽性，受檢者真正患病的機率一定高達 $98\\%$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$98\\%$ 是 $P(+ \\mid D)$ 而非 $P(D \\mid +)$。當盛行率（基礎率）極低時，龐大健康族群產生的 $2\\%$ 偽陽性人數會大幅拉低真正患病的事後機率。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U05-06",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "貝氏定理",
+    "section": "丙、機率的回顧",
+    "curriculumCodes": [
+      "D-11B-1"
+    ],
+    "category": "定義",
+    "name": "古典機率與客觀機率（統計頻率機率）的異同",
+    "enName": "Classical Probability vs. Empirical (Objective) Probability",
+    "symbol": "P_{\\text{古典}}(E) = \\dfrac{n(E)}{n(S)},\\qquad P_{\\text{客觀}}(E) \\approx \\dfrac{k}{n}\\; (n \\text{ 甚大})",
+    "statement": "機率的詮釋包含不同觀點：(1) **古典機率（理論機率）**：建立在樣本空間有限且每個基本結果具有對稱**等可能性**的假設上，不必做實驗即可推算 $P(E) = \\dfrac{n(E)}{n(S)}$；(2) **客觀機率（統計頻率機率／經驗機率）**：當試驗無法保證對稱等可能（如擲圖釘、投籃命中、保險理賠率）時，透過在相同條件下進行**大量重複試驗**，以事件出現的相對次數 $\\dfrac{k}{n}$ 作為機率的客觀估計，隨試驗次數 $n$ 趨近無窮大，相對次數會穩定趨近於真實機率（大數法則精神）。",
+    "conditions": "古典機率必須嚴格檢驗「有限樣本空間」與「每個樣本點等可能」兩大前提；客觀機率則要求每次重複試驗的客觀條件須保持一致，且試驗次數 $n$ 須足夠大才能降低隨機波動誤差。",
+    "explanation": "擲一枚標準勻稱硬幣，靠對稱性直接說正面機率是 $\\frac{1}{2}$，這是**古典機率**；擲一枚不規則的塑膠瓶蓋或算一位選手的罰球命中率，沒有對稱性可算，只好實際狂擲 $5000$ 次看出現正面的比例，這就是**客觀機率**！兩者都是不隨個人好惡改變的客觀數值。",
+    "example": "某研究團隊將同一款圖釘在相同高度重複拋擲 $2000$ 次，結果「針尖朝上」出現 $1240$ 次，則以相對次數估計此圖釘針尖朝上的客觀機率為 $\\dfrac{1240}{2000} = 0.62$；相較之下，擲一顆標準公正骰子出現質數點 $\\{2, 3, 5\\}$ 的古典機率為 $\\dfrac{3}{6} = 0.5$。",
+    "pitfall": "兩大迷思：(1) 誤認「擲 $10$ 次公正硬幣出現 $8$ 次正面，下一次就應該要補出現反面」（賭徒謬誤——大數法則說的是長期「比例」趨近 $\\frac{1}{2}$，而非次數差值會自動拉平！）；(2) 面對不對稱物體（如圖釘或有瑕疵的骰子）仍強行套用古典機率「兩面所以各 $\\frac{1}{2}$」。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "下列哪一個情境的機率值，最適合以「**客觀機率（統計相對次數）**」而非「古典機率」來估計？",
+      "mcqCorrect": "統計某路口過去三年共 $10000$ 個雨天中發生交通事故的比例，藉以估計雨天肇事率",
+      "mcqDistractors": [
+        "從一副洗勻的 $52$ 張標準撲克牌中任抽一張抽到紅心的機率",
+        "同時擲兩顆公正六面骰子，點數和為 $7$ 的機率",
+        "將 $4$ 本不同的書隨機排成一列，甲書排在最左側的機率"
+      ],
+      "clozeTemplate": "無法由對稱等可能性直接推算的隨機現象，可透過在相同條件下進行大量重複試驗，以事件發生的 {{blank}} 來估計其客觀機率。",
+      "clozeAnswer": "相對次數",
+      "clozeOptions": [
+        "相對次數",
+        "樣本空間總數",
+        "個人信念值",
+        "排列組合數"
+      ],
+      "tfStatement": "某枚圖釘落地時只有「針尖朝上」與「針尖斜倒」兩種可能結果，因此由古典機率可知針尖朝上的機率必定等於 $\\dfrac{1}{2}$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！圖釘結構並不對稱，兩種結果並不具備「等可能性」，不可套用古典機率公式，應以大量重複試驗的客觀機率估計。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U05-07",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "貝氏定理",
+    "section": "丙、機率的回顧",
+    "curriculumCodes": [
+      "D-11B-1"
+    ],
+    "category": "定義",
+    "name": "主觀機率與機率公理的合理性檢視",
+    "enName": "Subjective Probability & Coherence Check",
+    "symbol": "0 \\le P(E) \\le 1,\\; P(A \\cup B) \\le P(A)+P(B),\\; P(A \\cap B) \\le \\min(P(A), P(B))",
+    "statement": "對於**無法重複試驗**且無對稱結構的單一未來事件（例如「明天台北會下雨的機率」、「某支球隊今晚奪冠的機率」、「明年央行升息的機率」），專家或個人綜合現有情報、歷史經驗與專業判斷所賦予的信心程度，稱為**主觀機率**。雖然不同專家對同一事件可給出不同的主觀機率，但同一份評估中所有事件的主觀機率仍必須嚴格遵守**機率的基本性質（一致性／合理性檢視）**：(1) $0 \\le P(E) \\le 1$；(2) $P(E') = 1 - P(E)$；(3) 若 $A \\subseteq B$，必有 $P(A) \\le P(B)$（故 $P(A \\cap B) \\le \\min(P(A), P(B))$）；(4) $P(A \\cup B) = P(A) + P(B) - P(A \\cap B) \\le \\min(1, P(A)+P(B))$；(5) 互斥且窮盡的所有結果之機率總和須為 $1$。",
+    "conditions": "主觀機率具有因人而異、隨新情報更新（可透過貝氏定理修正）的特性，但「主觀」絕不等於「亂猜」——任何違反機率公理或集合包含關係的賦值皆屬**不合理（自我矛盾）**。",
+    "explanation": "主觀機率就像氣象主播說「明天降雨機率 $70\\%$」或球評估計「中華隊奪冠機率 $40\\%$」——你可以跟另一位球評意見不同，但**你自己不能自相矛盾**！例如你不可能說「今天會下雨的機率是 $30\\%$，但今天會下大雨且打雷的機率是 $45\\%$」，因為「下大雨且打雷」是「下雨」的子事件，交集機率絕不可能大於單一事件機率！",
+    "example": "某財經分析師預測下季市場走勢，主張：「科技股上漲的機率為 $60\\%$，生技股上漲的機率為 $50\\%$，且兩者皆不上漲的機率為 $30\\%$」。檢驗其合理性：由「皆不上漲」得至少一者上漲 $P(A \\cup B) = 1 - 0.3 = 0.7$；再算交集 $P(A \\cap B) = 0.6 + 0.5 - 0.7 = 0.4$，符合 $0 \\le 0.4 \\le \\min(0.6, 0.5)$，故此組主觀機率**合理**！若改稱「兩者皆不上漲的機率為 $55\\%$」，則會推出 $P(A \\cup B) = 0.45 < 0.6 = P(A)$，與 $A \\subseteq A \\cup B$ 矛盾，立刻判定**不合理**！",
+    "pitfall": "心理學著名的「**合取謬誤（Conjunction Fallacy）**」正是違反 $P(A \\cap B) \\le P(A)$ 的經典陷阱：細節描述越生動的複合事件 $A \\cap B$，常讓人誤以為機率比單一事件 $A$ 更高，考題最愛考這類「檢查某人說法合不合理」的素養題！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "某氣象評論員針對明日天氣提出下列四組主觀機率預測，依據機率的基本性質檢視，哪一組預測**肯定不合理（自我矛盾）**？",
+      "mcqCorrect": "預測「明日會下雨」的機率為 $40\\%$，且「明日會下雨並出現彩虹」的機率為 $45\\%$",
+      "mcqDistractors": [
+        "預測「上午下雨」為 $60\\%$、「下午下雨」為 $50\\%$、「上下午至少一時段下雨」為 $80\\%$",
+        "預測明日天氣（互斥且窮盡）為晴天 $50\\%$、陰天 $30\\%$、雨天 $20\\%$",
+        "預測「明日最高溫超過 $30^\\circ\\text{C}$」為 $70\\%$、「不超過 $30^\\circ\\text{C}$」為 $30\\%$"
+      ],
+      "clozeTemplate": "即使主觀機率可依個人專業判斷給定，仍須遵守機率合理性原則：對任意兩事件 $A, B$，兩者同時發生的機率 $P(A \\cap B)$ 必定不可超過 {{blank}}。",
+      "clozeAnswer": "$\\min(P(A), P(B))$",
+      "clozeOptions": [
+        "$\\min(P(A), P(B))$",
+        "$P(A) + P(B)$",
+        "$\\max(P(A), P(B))$",
+        "$1 - P(A)$"
+      ],
+      "tfStatement": "針對同一場尚未開打的總冠軍賽，兩位專業球評各自給出「甲隊奪冠機率為 $60\\%$」與「甲隊奪冠機率為 $55\\%$」的預測，因為數值不同，所以至少有一人的主觀機率一定不合理。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！主觀機率本來就允許不同人依各自資訊與經驗給出不同數值；合理性檢視檢查的是「同一人內部各事件機率是否違反機率公理」，而非要求所有人估計一致。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U06-01",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "矩陣的運算",
+    "section": "甲、矩陣的意義與相等",
+    "curriculumCodes": [
+      "A-11B-1"
+    ],
+    "category": "定義",
+    "name": "矩陣的階數、元、方陣、零矩陣與矩陣相等",
+    "enName": "Matrix Order, Entries, Square Matrix, Zero Matrix & Equality",
+    "symbol": "A = [a_{ij}]_{m \\times n},\\quad A = B \\iff m=p,\\; n=q \\text{ 且 } a_{ij}=b_{ij}",
+    "statement": "將數值排列成 $m$ 個橫列、$n$ 個直行的矩形陣列，稱為 $m \\times n$ 階矩陣，其中第 $i$ 列、第 $j$ 行的數稱作 $(i, j)$ 元，記為 $a_{ij}$。當 $m = n$ 時稱為 $n$ 階方陣；所有元素皆為 $0$ 者稱為零矩陣（記作 $O_{m\\times n}$ 或 $O$）。兩矩陣相等（$A = B$）的充要條件為「階數相同，且每一個對應位置的元素皆相等」。",
+    "conditions": "讀取矩陣階數與元素位置時一律遵守「先橫列、後直行」原則；$1 \\le i \\le m$、$1 \\le j \\le n$ 皆為正整數。",
+    "explanation": "把矩陣想成一張固定格數的表格：階數「$m \\times n$」就是「幾列 $\\times$ 幾行」，要說兩張表完全相等，當然要先尺寸一樣，再來每一格數字分毫不差。",
+    "example": "矩陣 $A = \\begin{bmatrix} 2 & -1 & 5 \\\\ 0 & 4 & 3 \\end{bmatrix}$ 為 $2 \\times 3$ 階矩陣，其 $(2, 3)$ 元為 $a_{23} = 3$。若 $\\begin{bmatrix} x+1 & 4 \\\\ -2 & 2y \\end{bmatrix} = \\begin{bmatrix} 5 & 4 \\\\ -2 & 6 \\end{bmatrix}$，比對對應元得 $x + 1 = 5$、$2y = 6$，解得 $x = 4, y = 3$。",
+    "pitfall": "兩大高頻失誤：(1) 把「列（橫）」與「行（直）」搞反，誤把 $2 \\times 3$ 階寫成 $3 \\times 2$ 階或把 $a_{23}$ 讀成第 $3$ 列第 $2$ 行；(2) 誤以為所有零矩陣都相等，事實上 $O_{2\\times 3} \\neq O_{3\\times 2}$（階數不同）。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "已知三階方陣 $A = \\begin{bmatrix} 3 & -2 & 7 \\\\ 1 & 5 & -4 \\\\ 6 & 0 & 8 \\end{bmatrix}$ 的 $(i, j)$ 元記作 $a_{ij}$，則 $a_{23} - a_{31}$ 之值為何？",
+      "mcqCorrect": "$-10$",
+      "mcqDistractors": [
+        "$-7$",
+        "$10$",
+        "$-1$"
+      ],
+      "clozeTemplate": "一個具有 $m$ 個橫列與 $n$ 個直行的矩陣稱為 $m \\times n$ 階矩陣，其中位在第 $i$ 列、第 $j$ 行的元素記作 {{blank}}。",
+      "clozeAnswer": "$a_{ij}$",
+      "clozeOptions": [
+        "$a_{ij}$",
+        "$a_{ji}$",
+        "$a_{mn}$",
+        "$a_{i+j}$"
+      ],
+      "tfStatement": "零矩陣 $O_{2\\times 3}$ 與零矩陣 $O_{3\\times 2}$ 因為所有元素皆為 $0$，所以兩矩陣相等。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！兩矩陣相等必須先滿足「階數相同」，$2\\times 3$ 階與 $3\\times 2$ 階尺寸不同，故不相等。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U06-02",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "矩陣的運算",
+    "section": "乙、矩陣的加法、減法與係數積",
+    "curriculumCodes": [
+      "A-11B-1"
+    ],
+    "category": "公式",
+    "name": "矩陣的加減法與係數積",
+    "enName": "Matrix Addition, Subtraction & Scalar Multiplication",
+    "symbol": "[a_{ij}] \\pm [b_{ij}] = [a_{ij} \\pm b_{ij}],\\quad k[a_{ij}] = [k a_{ij}]",
+    "statement": "設 $A = [a_{ij}]_{m\\times n}$、$B = [b_{ij}]_{m\\times n}$ 為同階矩陣，則和矩陣 $A + B$ 與差矩陣 $A - B$ 皆為 $m\\times n$ 階矩陣，其 $(i, j)$ 元分別為 $a_{ij} + b_{ij}$ 與 $a_{ij} - b_{ij}$。對任意實數 $k$，係數積 $kA$ 亦為 $m\\times n$ 階矩陣，其 $(i, j)$ 元為 $k a_{ij}$。矩陣加法滿足交換律、結合律，且係數積滿足分配律 $k(A+B)=kA+kB$ 與 $(k+h)A=kA+hA$。",
+    "conditions": "矩陣相加或相減的必要條件是「階數完全相同」，不同階的矩陣無法進行加減運算；係數積 $kA$ 則對任意階數矩陣皆有意義。",
+    "explanation": "加減法就是「相同格子直接相加減」；係數積 $kA$ 就像把整張表格的所有數字同步放大（或縮小）$k$ 倍，一個元素都不能漏乘！",
+    "example": "設 $A = \\begin{bmatrix} 3 & -1 \\\\ 2 & 4 \\end{bmatrix}$、$B = \\begin{bmatrix} 1 & 5 \\\\ -2 & 0 \\end{bmatrix}$，則 $2A - B = \\begin{bmatrix} 6 & -2 \\\\ 4 & 8 \\end{bmatrix} - \\begin{bmatrix} 1 & 5 \\\\ -2 & 0 \\end{bmatrix} = \\begin{bmatrix} 5 & -7 \\\\ 6 & 8 \\end{bmatrix}$。",
+    "pitfall": "最容易與「二階行列式」性質搞混：行列式提公因數是一次只乘某一列或某一行，但**矩陣係數積 $kA$ 是把矩陣內「每一個」元素全部同乘 $k$**！另外做減法 $A - B$ 時常忘記對 $B$ 的負數元素變號。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "已知二階方陣 $A = \\begin{bmatrix} 1 & -2 \\\\ 3 & 4 \\end{bmatrix}$、$B = \\begin{bmatrix} -1 & 2 \\\\ 5 & -2 \\end{bmatrix}$，若矩陣 $X$ 滿足 $2X + A = 3B$，則 $X$ 為何？",
+      "mcqCorrect": "$\\begin{bmatrix} -2 & 4 \\\\ 6 & -5 \\end{bmatrix}$",
+      "mcqDistractors": [
+        "$\\begin{bmatrix} -4 & 8 \\\\ 12 & -10 \\end{bmatrix}$",
+        "$\\begin{bmatrix} -1 & 2 \\\\ 9 & -1 \\end{bmatrix}$",
+        "$\\begin{bmatrix} -2 & 2 \\\\ 6 & -5 \\end{bmatrix}$"
+      ],
+      "clozeTemplate": "對矩陣 $A = [a_{ij}]_{m\\times n}$ 與實數 $k$，係數積 $kA$ 是將矩陣 $A$ 的 {{blank}} 都乘以 $k$ 所得到的新矩陣。",
+      "clozeAnswer": "每一個元素",
+      "clozeOptions": [
+        "每一個元素",
+        "僅第一列元素",
+        "僅主對角線元素",
+        "任選一列或一行元素"
+      ],
+      "tfStatement": "同階矩陣的加法同時滿足交換律 $A + B = B + A$ 與結合律 $(A + B) + C = A + (B + C)$。",
+      "tfAnswer": true,
+      "tfReason": "正確！矩陣加法由各對應位置的實數加法定義，故完全繼承實數加法的交換律與結合律。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U06-03",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "矩陣的運算",
+    "section": "丙、矩陣的乘法",
+    "curriculumCodes": [
+      "A-11B-1"
+    ],
+    "category": "定義",
+    "name": "矩陣乘法的定義與可乘階數規則",
+    "enName": "Matrix Multiplication & Dimension Rule",
+    "symbol": "A_{m \\times p} B_{p \\times n} = C_{m \\times n},\\quad c_{ij} = \\sum_{k=1}^{p} a_{ik} b_{kj}",
+    "statement": "設 $A = [a_{ij}]$ 為 $m \\times p$ 階矩陣、$B = [b_{ij}]$ 為 $p \\times n$ 階矩陣（即 $A$ 的行數等於 $B$ 的列數），則乘積 $C = AB$ 為 $m \\times n$ 階矩陣，其 $(i, j)$ 元 $c_{ij} = a_{i1}b_{1j} + a_{i2}b_{2j} + \\cdots + a_{ip}b_{pj}$，恰好是 $A$ 的第 $i$ 列與 $B$ 的第 $j$ 行對應元素相乘後的總和。",
+    "conditions": "欲使乘積 $AB$ 有定義，左矩陣 $A$ 的「行數」必須等於右矩陣 $B$ 的「列數」（內標相等）；乘積結果的階數則取兩側的「外標」（$m \\times n$）。",
+    "explanation": "口訣「左列乘右行，內標合、外標留」：算 $C$ 的第 $i$ 列第 $j$ 行時，左手沿著 $A$ 的第 $i$ 橫列往右滑、右手沿著 $B$ 的第 $j$ 直行往下滑，兩兩相乘再加起來就對了！",
+    "example": "設 $A = \\begin{bmatrix} 1 & 2 & -1 \\\\ 3 & 0 & 2 \\end{bmatrix}_{2\\times 3}$、$B = \\begin{bmatrix} 2 & 1 \\\\ -1 & 4 \\\\ 3 & 0 \\end{bmatrix}_{3\\times 2}$，內標同為 $3$ 可相乘，結果為 $2\\times 2$ 階：$AB = \\begin{bmatrix} 1(2)+2(-1)+(-1)(3) & 1(1)+2(4)+(-1)(0) \\\\ 3(2)+0(-1)+2(3) & 3(1)+0(4)+2(0) \\end{bmatrix} = \\begin{bmatrix} -3 & 9 \\\\ 12 & 3 \\end{bmatrix}$。",
+    "pitfall": "初學者最容易犯的致命錯誤是把矩陣乘法當成「對應位置元素各自相乘」，或誤以為「兩矩陣同階就一定能相乘」（例如兩個 $2 \\times 3$ 階矩陣內標為 $3$ 與 $2$，根本不能相乘！）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知矩陣 $A$ 為 $3\\times 2$ 階、$B$ 為 $2\\times 4$ 階、$C$ 為 $3\\times 4$ 階，下列哪一個矩陣運算**有意義**且結果為 $3\\times 4$ 階？",
+      "mcqCorrect": "$AB + C$",
+      "mcqDistractors": [
+        "$BA + C$",
+        "$AC + B$",
+        "$A(B + C)$"
+      ],
+      "clozeTemplate": "設 $A$ 為 $m\\times p$ 階矩陣、$B$ 為 $p\\times n$ 階矩陣，則乘積矩陣 $C = AB$ 的階數為 {{blank}}。",
+      "clozeAnswer": "$m\\times n$ 階",
+      "clozeOptions": [
+        "$m\\times n$ 階",
+        "$p\\times p$ 階",
+        "$n\\times m$ 階",
+        "$m\\times p$ 階"
+      ],
+      "tfStatement": "若 $A$ 與 $B$ 皆為 $2\\times 3$ 階矩陣，因為兩矩陣階數相同，所以乘積 $AB$ 有定義，只需將對應位置元素相乘即可。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$A_{2\\times 3}$ 的行數 $3$ 不等於 $B_{2\\times 3}$ 的列數 $2$，故 $AB$ 無定義；且矩陣乘法是「左列乘右行內積」，絕非對應元直接相乘。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U06-04",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "矩陣的運算",
+    "section": "丙、矩陣的乘法",
+    "curriculumCodes": [
+      "A-11B-1"
+    ],
+    "category": "性質",
+    "name": "矩陣乘法的三大反直覺陷阱",
+    "enName": "Non-Commutativity, Failure of Cancellation & Zero Divisors",
+    "symbol": "AB \\neq BA,\\quad AB = O \\not\\Rightarrow (A = O \\text{ 或 } B = O),\\quad AB = AC \\not\\Rightarrow B = C",
+    "statement": "與實數乘法截然不同，矩陣乘法存在三大核心差異：(1) 一般不具**交換律**（$AB$ 與 $BA$ 可能階數不同，即便同階也常 $AB \\neq BA$）；(2) 存在**零因子**（可能 $A \\neq O$ 且 $B \\neq O$，乘積卻 $AB = O$）；(3) 一般不具**消去律**（即使 $AB = AC$ 且 $A \\neq O$，仍不可直接約去 $A$ 推得 $B = C$）。",
+    "conditions": "上述三大性質在方陣（含二階方陣）中即會發生；唯有在 $A$ 存在反方陣 $A^{-1}$ 時，才可由 $AB = AC$ 兩邊同左乘 $A^{-1}$ 推得 $B = C$。",
+    "explanation": "寫矩陣考題時，腦中要立刻亮起三盞紅燈：「不能隨便交換位置！不能直接把兩邊相同的矩陣劃掉！乘起來是零矩陣不代表其中一個是零！」",
+    "example": "取 $A = \\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}$、$B = \\begin{bmatrix} 0 & 0 \\\\ 0 & 1 \\end{bmatrix}$、$C = \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$：(1) $AB = \\begin{bmatrix} 0 & 0 \\\\ 0 & 0 \\end{bmatrix} = O$，但 $A, B$ 皆非零矩陣；(2) $AC = \\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix} \\neq \\begin{bmatrix} 0 & 0 \\\\ 1 & 0 \\end{bmatrix} = CA$；(3) $AB = AO = O$ 且 $A \\neq O$，但 $B \\neq O$。",
+    "pitfall": "學測多選題最愛出「若 $A^2 = O$ 則 $A = O$」或「若 $A^2 = A$ 則 $A = O$ 或 $A = I$」這類陷阱選項——兩者皆**錯誤**！反例分別為 $A = \\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}$（$A^2 = O$）與 $A = \\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}$（$A^2 = A$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設 $A, B, C$ 皆為二階方陣，下列敘述何者**必定正確**？",
+      "mcqCorrect": "若 $A = B$，則 $CA = CB$ 且 $AC = BC$",
+      "mcqDistractors": [
+        "若 $AB = O$，則必有 $A = O$ 或 $B = O$",
+        "若 $AB = AC$ 且 $A \\neq O$，則必有 $B = C$",
+        "對任意二階方陣皆滿足 $AB = BA$"
+      ],
+      "clozeTemplate": "與實數運算不同，兩個皆非零矩陣的方陣 $A, B$ 相乘後仍可能滿足 {{blank}}，稱為矩陣乘法中的零因子現象。",
+      "clozeAnswer": "$AB = O$",
+      "clozeOptions": [
+        "$AB = O$",
+        "$AB = I_2$",
+        "$A + B = O$",
+        "$AB = BA$"
+      ],
+      "tfStatement": "若二階方陣 $A$ 滿足 $A^2 = O$，則 $A$ 必定是二階零矩陣 $O$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！反例 $A = \\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix} \\neq O$，卻滿足 $A^2 = \\begin{bmatrix} 0 & 0 \\\\ 0 & 0 \\end{bmatrix} = O$。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U06-05",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "矩陣的運算",
+    "section": "丙、矩陣的乘法",
+    "curriculumCodes": [
+      "A-11B-1"
+    ],
+    "category": "性質",
+    "name": "矩陣乘法的結合律、分配律與展開陷阱",
+    "enName": "Associativity, Distributivity & Expansion Pitfall",
+    "symbol": "(AB)C = A(BC),\\quad (A+B)^2 = A^2 + AB + BA + B^2",
+    "statement": "在各乘積與加法皆有定義的前提下，矩陣乘法滿足結合律 $(AB)C = A(BC)$、左分配律 $A(B+C) = AB + AC$、右分配律 $(A+B)C = AC + BC$，以及係數可自由抽提 $k(AB) = (kA)B = A(kB)$。因一般 $AB \\neq BA$，展開平方式與平方差時須嚴守左右順序：$(A+B)^2 = A^2 + AB + BA + B^2$、$(A+B)(A-B) = A^2 - AB + BA - B^2$。",
+    "conditions": "唯有當 $A, B$ 滿足可交換條件 $AB = BA$ 時，$(A+B)^2 = A^2 + 2AB + B^2$ 與 $(A+B)(A-B) = A^2 - B^2$ 才會成立。",
+    "explanation": "「括號可以移動（結合律）、括號可以打開（分配律），但前後順序絕對不能調包！」只要把 $(A+B)^2$ 乖乖寫成 $(A+B)(A+B)$ 再逐項展開，就絕不會踩雷。",
+    "example": "設 $A = \\begin{bmatrix} 1 & 1 \\\\ 0 & 1 \\end{bmatrix}$、$B = \\begin{bmatrix} 1 & 0 \\\\ 1 & 1 \\end{bmatrix}$，得 $AB = \\begin{bmatrix} 2 & 1 \\\\ 1 & 1 \\end{bmatrix}$、$BA = \\begin{bmatrix} 1 & 1 \\\\ 1 & 2 \\end{bmatrix}$，兩者不同。驗證 $(A+B)^2 = \\begin{bmatrix} 2 & 1 \\\\ 1 & 2 \\end{bmatrix}^2 = \\begin{bmatrix} 5 & 4 \\\\ 4 & 5 \\end{bmatrix} = A^2 + AB + BA + B^2$，但不等於 $A^2 + 2AB + B^2 = \\begin{bmatrix} 6 & 4 \\\\ 4 & 4 \\end{bmatrix}$。",
+    "pitfall": "考生常下意識套用國中實數乘法公式，把 $(A+B)^2$ 直接寫成 $A^2+2AB+B^2$，或把 $(AB)^2$ 錯寫成 $A^2B^2$（正確應為 $ABAB$，除非 $AB = BA$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設 $A, B$ 為二階方陣，則 $(A + B)(A - B)$ 依矩陣乘法分配律展開後，恆等於下列何者？",
+      "mcqCorrect": "$A^2 - AB + BA - B^2$",
+      "mcqDistractors": [
+        "$A^2 - B^2$",
+        "$A^2 + AB - BA - B^2$",
+        "$A^2 - 2AB + B^2$"
+      ],
+      "clozeTemplate": "對二階方陣 $A, B$ 而言，等式 $(A + B)^2 = A^2 + 2AB + B^2$ 成立的充要條件為 {{blank}}。",
+      "clozeAnswer": "$AB = BA$",
+      "clozeOptions": [
+        "$AB = BA$",
+        "$AB = O$",
+        "$A = B$",
+        "$AB = I_2$"
+      ],
+      "tfStatement": "矩陣乘法雖然一般不滿足交換律，但在乘積與和皆有定義時，仍滿足結合律 $(AB)C = A(BC)$ 與分配律 $A(B+C) = AB + AC$。",
+      "tfAnswer": true,
+      "tfReason": "正確！結合律與左右分配律對所有可相乘之矩陣恆成立，運算時不可擅改左右順序即可。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U06-06",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "矩陣的運算",
+    "section": "丙、矩陣的乘法",
+    "curriculumCodes": [
+      "A-11B-1"
+    ],
+    "category": "定義",
+    "name": "單位方陣的定義與乘法單位元性質",
+    "enName": "Identity Matrix",
+    "symbol": "I_2 = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix},\\quad A I_n = I_n A = A",
+    "statement": "在 $n$ 階方陣中，從左上至右下的主對角線元素皆為 $1$、其餘位置元素皆為 $0$ 的方陣，稱為 $n$ 階單位方陣，記作 $I_n$（二階常簡記為 $I$ 或 $I_2$）。對任意 $n$ 階方陣 $A$，皆有 $A I_n = I_n A = A$，即單位方陣扮演矩陣乘法中的「$1$」，且與任意同階方陣皆可交換。",
+    "conditions": "單位方陣必為方陣；對任意正整數 $k$ 皆滿足 $I_n^k = I_n$；任何方陣與 $I_n$ 的線性組合（如 $A$ 與 $c I_n$）必互相可交換。",
+    "explanation": "單位方陣就是矩陣世界裡的數字 $1$：誰乘上它都維持原樣！正因為 $A$ 與 $I$ 可交換，像 $(A + 2I)^2 = A^2 + 4A + 4I$ 這種只含 $A$ 與 $I$ 的式子就能放心用一般多項式乘法展開。",
+    "example": "設 $A = \\begin{bmatrix} 3 & -2 \\\\ 5 & 1 \\end{bmatrix}$、$I_2 = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}$，檢驗得 $A I_2 = I_2 A = A$；且展開 $(A + I_2)^2 = A^2 + A I_2 + I_2 A + I_2^2 = A^2 + 2A + I_2$。",
+    "pitfall": "兩大常見錯誤：(1) 誤將全 $1$ 方陣 $\\begin{bmatrix} 1 & 1 \\\\ 1 & 1 \\end{bmatrix}$ 當作單位方陣；(2) 在矩陣多項式化簡（如把 $A^2 + 2A$ 提公因式）時錯寫成 $A(A + 2)$——矩陣不能直接加上純量 $2$，必須補上單位方陣寫成 $A(A + 2I_2)$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知二階方陣 $A$ 滿足 $A^2 = 3A - 2I_2$，其中 $I_2$ 為二階單位方陣，則 $(A - I_2)^2$ 可化簡為下列何者？",
+      "mcqCorrect": "$A - I_2$",
+      "mcqDistractors": [
+        "$A + I_2$",
+        "$5A - 3I_2$",
+        "$A - 3I_2$"
+      ],
+      "clozeTemplate": "在 $n$ 階方陣中，主對角線元素全為 $1$、其餘元素全為 $0$，且滿足 $A I_n = I_n A = A$ 的方陣稱為 {{blank}}。",
+      "clozeAnswer": "單位方陣",
+      "clozeOptions": [
+        "單位方陣",
+        "零矩陣",
+        "反方陣",
+        "係數方陣"
+      ],
+      "tfStatement": "因為單位方陣 $I_2$ 與任意二階方陣 $A$ 皆可交換，所以展開 $(A + 2I_2)(A - 2I_2)$ 時，可直接化簡為 $A^2 - 4I_2$。",
+      "tfAnswer": true,
+      "tfReason": "正確！$(A + 2I_2)(A - 2I_2) = A^2 - 2A I_2 + 2I_2 A - 4I_2^2 = A^2 - 2A + 2A - 4I_2 = A^2 - 4I_2$。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U06-07",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "矩陣的運算",
+    "section": "丁、二階反方陣",
+    "curriculumCodes": [
+      "A-11B-1"
+    ],
+    "category": "定義",
+    "name": "二階反方陣（逆矩陣）的定義與唯一性",
+    "enName": "Inverse of a 2×2 Matrix & Uniqueness",
+    "symbol": "AB = BA = I_2 \\iff B = A^{-1}",
+    "statement": "設 $A$ 為二階方陣，若存在二階方陣 $B$ 使得 $AB = BA = I_2$，則稱 $A$ 為可逆方陣，並稱 $B$ 為 $A$ 的反方陣（或逆矩陣），記作 $A^{-1}$。若 $A$ 的反方陣存在，則必唯一（若 $B, C$ 皆為 $A$ 的反方陣，則 $B = B I_2 = B(AC) = (BA)C = I_2 C = C$）。",
+    "conditions": "僅「方陣」才討論反方陣；對二階方陣而言，實際上只要找到方陣 $B$ 滿足單側條件 $AB = I_2$，便自動滿足 $BA = I_2$，故 $B = A^{-1}$。",
+    "explanation": "反方陣就像實數裡的「倒數」：實數 $a$ 乘上 $a^{-1}$ 會變回 $1$，方陣 $A$ 乘上 $A^{-1}$ 會變回單位方陣 $I_2$，而且一個可逆方陣只會有獨一無二的反方陣。",
+    "example": "設 $A = \\begin{bmatrix} 2 & 5 \\\\ 1 & 3 \\end{bmatrix}$、$B = \\begin{bmatrix} 3 & -5 \\\\ -1 & 2 \\end{bmatrix}$，計算得 $AB = \\begin{bmatrix} 6-5 & -10+10 \\\\ 3-3 & -5+6 \\end{bmatrix} = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix} = I_2$，且 $BA = I_2$，故 $B$ 即為 $A$ 唯一的反方陣 $A^{-1}$。",
+    "pitfall": "記號 $A^{-1}$ **不是**把矩陣裡的每個元素各自取倒數（例如 $\\begin{bmatrix} 2 & 5 \\\\ 1 & 3 \\end{bmatrix}^{-1} \\neq \\begin{bmatrix} \\frac{1}{2} & \\frac{1}{5} \\\\ 1 & \\frac{1}{3} \\end{bmatrix}$），也不能寫成分數 $\\dfrac{I_2}{A}$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知二階方陣 $A$ 滿足矩陣方程式 $A^2 - 2A - 3I_2 = O$，利用反方陣定義可推得 $A^{-1}$ 等於下列何者？",
+      "mcqCorrect": "$\\dfrac{1}{3}A - \\dfrac{2}{3}I_2$",
+      "mcqDistractors": [
+        "$\\dfrac{1}{3}A + \\dfrac{2}{3}I_2$",
+        "$3A - 2I_2$",
+        "$2I_2 - A$"
+      ],
+      "clozeTemplate": "若二階方陣 $A$ 存在二階方陣 $B$ 滿足 {{blank}}，則稱 $B$ 為 $A$ 唯一的反方陣，記作 $A^{-1}$。",
+      "clozeAnswer": "$AB = BA = I_2$",
+      "clozeOptions": [
+        "$AB = BA = I_2$",
+        "$AB = BA = O$",
+        "$A + B = I_2$",
+        "$A + B = O$"
+      ],
+      "tfStatement": "若二階方陣 $A$ 存在反方陣 $A^{-1}$，且滿足 $AB = AC$，則在等號兩邊同左乘 $A^{-1}$ 必可推得 $B = C$。",
+      "tfAnswer": true,
+      "tfReason": "正確！$A^{-1}(AB) = A^{-1}(AC) \\implies (A^{-1}A)B = (A^{-1}A)C \\implies I_2 B = I_2 C \\implies B = C$。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U06-08",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "矩陣的運算",
+    "section": "丁、二階反方陣",
+    "curriculumCodes": [
+      "A-11B-1"
+    ],
+    "category": "公式",
+    "name": "二階反方陣的存在條件與速算公式",
+    "enName": "Existence Criterion & Formula for 2×2 Inverse",
+    "symbol": "A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix},\\quad ad-bc \\neq 0 \\implies A^{-1} = \\frac{1}{ad-bc}\\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}",
+    "statement": "設二階方陣 $A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$，令其行列式值 $\\det(A) = ad - bc$。則 $A$ 存在反方陣的充要條件為 $ad - bc \\neq 0$；此時其反方陣公式為 $A^{-1} = \\dfrac{1}{ad - bc}\\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}$。當 $ad - bc = 0$ 時，$A$ 不存在反方陣。",
+    "conditions": "此速算公式僅適用於**二階方陣**，且分母 $ad - bc$ 絕對不可為 $0$。",
+    "explanation": "超好用三步口訣：「先算行列式放分母，**主對角互換、副對角變號**！」算完順手把 $A$ 和 $A^{-1}$ 乘起來看是不是 $I_2$，保證零失誤。",
+    "example": "求 $A = \\begin{bmatrix} 3 & 4 \\\\ 2 & 2 \\end{bmatrix}$ 的反方陣：先算 $\\det(A) = 3\\times 2 - 4\\times 2 = -2 \\neq 0$，套公式得 $A^{-1} = \\dfrac{1}{-2}\\begin{bmatrix} 2 & -4 \\\\ -2 & 3 \\end{bmatrix} = \\begin{bmatrix} -1 & 2 \\\\ 1 & -\\frac{3}{2} \\end{bmatrix}$。",
+    "pitfall": "考場上三大失分點：(1) 忘記除以 $ad - bc$，或把 $ad - bc$ 算成 $ad + bc$；(2) 把「主對角互換、副對角變號」記反成「副對角互換、主對角變號」；(3) 誤認「只要 $A \\neq O$ 就有反方陣」，忽略了像 $\\begin{bmatrix} 1 & 2 \\\\ 2 & 4 \\end{bmatrix}$ 這類 $ad - bc = 0$ 的非零不可逆方陣。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知二階方陣 $A = \\begin{bmatrix} k & 3 \\\\ 4 & k+1 \\end{bmatrix}$ **沒有**反方陣，則實數 $k$ 之值為何？",
+      "mcqCorrect": "$3$ 或 $-4$",
+      "mcqDistractors": [
+        "$-3$ 或 $4$",
+        "僅 $3$",
+        "$2$ 或 $-6$"
+      ],
+      "clozeTemplate": "二階方陣 $A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$ 存在反方陣的充要條件為 {{blank}}。",
+      "clozeAnswer": "$ad - bc \\neq 0$",
+      "clozeOptions": [
+        "$ad - bc \\neq 0$",
+        "$ad - bc = 0$",
+        "$ad + bc \\neq 0$",
+        "$a, b, c, d$ 皆不為 $0$"
+      ],
+      "tfStatement": "只要二階方陣 $A$ 不是零矩陣（$A \\neq O$），就必定存在反方陣 $A^{-1}$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！例如 $A = \\begin{bmatrix} 1 & 2 \\\\ 2 & 4 \\end{bmatrix} \\neq O$，但 $ad - bc = 4 - 4 = 0$，故沒有反方陣。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U06-09",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "矩陣的運算",
+    "section": "丁、二階反方陣",
+    "curriculumCodes": [
+      "A-11B-1"
+    ],
+    "category": "性質",
+    "name": "反方陣的運算性質與穿脫順序",
+    "enName": "Properties of Matrix Inverses",
+    "symbol": "(AB)^{-1} = B^{-1}A^{-1},\\quad (A^{-1})^{-1} = A,\\quad (kA)^{-1} = \\frac{1}{k}A^{-1}",
+    "statement": "設 $A, B$ 皆為存在反方陣的二階方陣，且 $k$ 為非零實數，則滿足下列性質：(1) 反方陣的反方陣還原為本身：$(A^{-1})^{-1} = A$；(2) 乘積的反方陣須「反序相乘」：$(AB)^{-1} = B^{-1}A^{-1}$；(3) 係數積的反方陣為 $(kA)^{-1} = \\dfrac{1}{k}A^{-1}$；(4) 對正整數 $n$，$(A^n)^{-1} = (A^{-1})^n$。",
+    "conditions": "$A, B$ 皆須為可逆方陣，且係數 $k \\neq 0$；注意和矩陣 $(A + B)$ 未必可逆，且一般 $(A + B)^{-1} \\neq A^{-1} + B^{-1}$。",
+    "explanation": "記住經典「穿襪穿鞋定律」：早上先穿襪子（$B$）再穿鞋子（$A$），晚上回家反向復原時必須先脫鞋子（$A^{-1}$）再脫襪子（$B^{-1}$），所以 $(AB)^{-1} = B^{-1}A^{-1}$，順序一定要倒過來！",
+    "example": "已知 $A^{-1} = \\begin{bmatrix} 1 & 2 \\\\ 0 & 1 \\end{bmatrix}$、$B^{-1} = \\begin{bmatrix} 2 & 0 \\\\ -1 & 1 \\end{bmatrix}$，則 $(AB)^{-1} = B^{-1}A^{-1} = \\begin{bmatrix} 2 & 0 \\\\ -1 & 1 \\end{bmatrix}\\begin{bmatrix} 1 & 2 \\\\ 0 & 1 \\end{bmatrix} = \\begin{bmatrix} 2 & 4 \\\\ -1 & -1 \\end{bmatrix}$，且 $(3A)^{-1} = \\dfrac{1}{3}A^{-1} = \\begin{bmatrix} \\frac{1}{3} & \\frac{2}{3} \\\\ 0 & \\frac{1}{3} \\end{bmatrix}$。",
+    "pitfall": "三大必考陷阱：(1) 把 $(AB)^{-1}$ 錯寫成 $A^{-1}B^{-1}$；(2) 把 $(kA)^{-1}$ 錯寫成 $k A^{-1}$ 或 $\\frac{1}{k^2}A^{-1}$；(3) 誤以為反方陣對加法也有分配律而錯寫成 $(A+B)^{-1} = A^{-1} + B^{-1}$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設 $A, B$ 皆為存在反方陣的二階方陣，則 $(2AB)^{-1}$ 恆等於下列何者？",
+      "mcqCorrect": "$\\dfrac{1}{2}B^{-1}A^{-1}$",
+      "mcqDistractors": [
+        "$\\dfrac{1}{2}A^{-1}B^{-1}$",
+        "$2B^{-1}A^{-1}$",
+        "$\\dfrac{1}{4}B^{-1}A^{-1}$"
+      ],
+      "clozeTemplate": "若二階方陣 $A, B$ 皆存在反方陣，則乘積 $AB$ 的反方陣滿足穿脫反序公式 $(AB)^{-1} = $ {{blank}}。",
+      "clozeAnswer": "$B^{-1}A^{-1}$",
+      "clozeOptions": [
+        "$B^{-1}A^{-1}$",
+        "$A^{-1}B^{-1}$",
+        "$(BA)^{-1}$",
+        "$A^{-1} + B^{-1}$"
+      ],
+      "tfStatement": "若二階方陣 $A$ 存在反方陣，則 $(A^{-1})^{-1} = A$ 且 $(A^2)^{-1} = (A^{-1})^2$。",
+      "tfAnswer": true,
+      "tfReason": "正確！由 $A^{-1}A = AA^{-1} = I_2$ 知 $(A^{-1})^{-1} = A$；又由 $(AB)^{-1} = B^{-1}A^{-1}$ 令 $B = A$ 即得 $(A^2)^{-1} = A^{-1}A^{-1} = (A^{-1})^2$。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U06-10",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "矩陣的運算",
+    "section": "丁、二階反方陣",
+    "curriculumCodes": [
+      "A-11B-1"
+    ],
+    "category": "方法",
+    "name": "利用反方陣求解矩陣方程式的左右乘辨析",
+    "enName": "Solving Matrix Equations via Left & Right Multiplication",
+    "symbol": "AX = B \\implies X = A^{-1}B,\\qquad XA = B \\implies X = BA^{-1}",
+    "statement": "當係數方陣 $A$ 存在反方陣 $A^{-1}$ 時，求解含未知矩陣 $X$ 的矩陣方程式須嚴格區分「左乘」與「右乘」：(1) 若 $AX = B$，在等號兩側同時**左乘** $A^{-1}$，得 $X = A^{-1}B$；(2) 若 $XA = B$，在等號兩側同時**右乘** $A^{-1}$，得 $X = B A^{-1}$；(3) 若 $AXB = C$（$A, B$ 皆可逆），則先左乘 $A^{-1}$ 再右乘 $B^{-1}$，得 $X = A^{-1}CB^{-1}$。",
+    "conditions": "必須先確認所消去的方陣存在反方陣，且兩邊同乘時必須放在「同一側」（同為左乘或同為右乘），絕不可一邊左乘、一邊右乘。",
+    "explanation": "把 $A$ 想像成黏在 $X$ 旁邊的貼紙：$A$ 黏在 $X$ 左邊，就要從左邊貼上 $A^{-1}$ 把它消掉，右邊的 $B$ 也要從左邊貼；$A$ 黏在 $X$ 右邊，兩邊就都要從右邊貼 $A^{-1}$！",
+    "example": "設 $A = \\begin{bmatrix} 2 & 1 \\\\ 1 & 1 \\end{bmatrix}$、$B = \\begin{bmatrix} 5 & 3 \\\\ 3 & 2 \\end{bmatrix}$，解 $XA = B$：先得 $A^{-1} = \\begin{bmatrix} 1 & -1 \\\\ -1 & 2 \\end{bmatrix}$，因 $A$ 在 $X$ 右側，兩邊同**右乘** $A^{-1}$ 得 $X = B A^{-1} = \\begin{bmatrix} 5 & 3 \\\\ 3 & 2 \\end{bmatrix}\\begin{bmatrix} 1 & -1 \\\\ -1 & 2 \\end{bmatrix} = \\begin{bmatrix} 2 & 1 \\\\ 1 & 1 \\end{bmatrix}$。",
+    "pitfall": "段考最常出現的陰險失分點：題目給的是 $XA = B$，學生卻反射性地算出 $A^{-1}B$！由於矩陣無交換律，左右乘一旦搞反，算出來的矩陣與正解會完全不同。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知二階方陣 $A, B, C$ 皆存在反方陣，且二階方陣 $X$ 滿足方程式 $AXB = C$，則 $X$ 恆等於下列何者？",
+      "mcqCorrect": "$A^{-1}CB^{-1}$",
+      "mcqDistractors": [
+        "$B^{-1}CA^{-1}$",
+        "$A^{-1}B^{-1}C$",
+        "$CA^{-1}B^{-1}$"
+      ],
+      "clozeTemplate": "已知可逆二階方陣 $A$ 與方陣 $X, B$ 滿足矩陣方程式 $XA = B$，在等號兩側同右乘 $A^{-1}$ 後可解得 $X = $ {{blank}}。",
+      "clozeAnswer": "$BA^{-1}$",
+      "clozeOptions": [
+        "$BA^{-1}$",
+        "$A^{-1}B$",
+        "$(AB)^{-1}$",
+        "$B - A$"
+      ],
+      "tfStatement": "已知可逆二階方陣 $A$ 滿足 $AX = B$，則在等號兩側同乘 $A^{-1}$ 可解得 $X = BA^{-1}$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$A$ 位於 $X$ 的左側，兩側必須同時「左乘」$A^{-1}$，正確解應為 $X = A^{-1}B$，一般不等於 $BA^{-1}$。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U07-01",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "矩陣的應用",
+    "section": "甲、反方陣的應用",
+    "curriculumCodes": [
+      "A-11B-1"
+    ],
+    "category": "方法",
+    "name": "二元一次聯立方程式的矩陣表達與反方陣求解",
+    "enName": "Solving Linear Systems Using Matrix Inverses",
+    "symbol": "\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}\\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} c_1 \\\\ c_2 \\end{bmatrix} \\implies \\begin{bmatrix} x \\\\ y \\end{bmatrix} = A^{-1}\\begin{bmatrix} c_1 \\\\ c_2 \\end{bmatrix}",
+    "statement": "任意二元一次聯立方程式 $\\begin{cases} ax + by = c_1 \\\\ cx + dy = c_2 \\end{cases}$ 皆可改寫為矩陣方程式 $A\\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} c_1 \\\\ c_2 \\end{bmatrix}$，其中 $A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$ 稱為係數方陣。當 $\\det(A) = ad - bc \\neq 0$ 時，$A^{-1}$ 存在，在等號兩側同時左乘 $A^{-1}$ 即可得唯一解 $\\begin{bmatrix} x \\\\ y \\end{bmatrix} = A^{-1}\\begin{bmatrix} c_1 \\\\ c_2 \\end{bmatrix}$。",
+    "conditions": "改寫前必須先將方程式整理成標準形式（$x, y$ 項對齊在等號左側、常數項移到右側）；僅當 $ad - bc \\neq 0$ 時此反方陣法適用且保證有唯一解。",
+    "explanation": "把聯立方程組打包成 $AX = C$ 的最大優勢在於：若題目只換右邊常數項 $C$ 而左邊係數不變，只要算一次 $A^{-1}$，後面每組常數項直接乘上 $A^{-1}$ 就能秒殺出解！",
+    "example": "解 $\\begin{cases} 3x + 2y = 8 \\\\ 2x + y = 5 \\end{cases}$：寫成 $\\begin{bmatrix} 3 & 2 \\\\ 2 & 1 \\end{bmatrix}\\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} 8 \\\\ 5 \\end{bmatrix}$，因 $\\det(A) = 3 - 4 = -1 \\neq 0$，得 $A^{-1} = \\begin{bmatrix} -1 & 2 \\\\ 2 & -3 \\end{bmatrix}$，故 $\\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} -1 & 2 \\\\ 2 & -3 \\end{bmatrix}\\begin{bmatrix} 8 \\\\ 5 \\end{bmatrix} = \\begin{bmatrix} 2 \\\\ 1 \\end{bmatrix}$，解為 $(x, y) = (2, 1)$。",
+    "pitfall": "常見兩大疏忽：(1) 方程式尚未把常數項移到等號右邊（如 $3x + 2y - 8 = 0$）就直接抓 $-8$ 進常數矩陣，導致正負號全錯；(2) 把 $A^{-1}$ 錯乘在行矩陣 $\\begin{bmatrix} c_1 \\\\ c_2 \\end{bmatrix}$ 的右側導致根本無法相乘。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知二元一次聯立方程式寫成矩陣形式為 $A\\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} 4 \\\\ -1 \\end{bmatrix}$，且係數方陣的反方陣為 $A^{-1} = \\begin{bmatrix} 2 & 3 \\\\ -1 & 2 \\end{bmatrix}$，則此方程組的解 $(x, y)$ 為何？",
+      "mcqCorrect": "$(5, -6)$",
+      "mcqDistractors": [
+        "$(11, -2)$",
+        "$(5, 6)$",
+        "$(-6, 5)$"
+      ],
+      "clozeTemplate": "當係數方陣 $A$ 可逆時，聯立方程式 $A\\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} c_1 \\\\ c_2 \\end{bmatrix}$ 的唯一解可由左乘反方陣表為 $\\begin{bmatrix} x \\\\ y \\end{bmatrix} = $ {{blank}}。",
+      "clozeAnswer": "$A^{-1}\\begin{bmatrix} c_1 \\\\ c_2 \\end{bmatrix}$",
+      "clozeOptions": [
+        "$A^{-1}\\begin{bmatrix} c_1 \\\\ c_2 \\end{bmatrix}$",
+        "$\\begin{bmatrix} c_1 \\\\ c_2 \\end{bmatrix}A^{-1}$",
+        "$A\\begin{bmatrix} c_1 \\\\ c_2 \\end{bmatrix}$",
+        "$\\begin{bmatrix} c_1 \\\\ c_2 \\end{bmatrix} - A$"
+      ],
+      "tfStatement": "以反方陣求解 $A\\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} 5 \\\\ 1 \\end{bmatrix}$ 時，寫成 $A^{-1}\\begin{bmatrix} 5 \\\\ 1 \\end{bmatrix}$ 或 $\\begin{bmatrix} 5 \\\\ 1 \\end{bmatrix}A^{-1}$ 皆可算出相同的解。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$\\begin{bmatrix} 5 \\\\ 1 \\end{bmatrix}$ 為 $2\\times 1$ 階、$A^{-1}$ 為 $2\\times 2$ 階，右乘 $A^{-1}$ 連階數都不符合乘法規定，必須左乘 $A^{-1}$。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U07-02",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "矩陣的應用",
+    "section": "甲、反方陣的應用",
+    "curriculumCodes": [
+      "A-11B-1"
+    ],
+    "category": "性質",
+    "name": "係數方陣不可逆時方程組解的判讀",
+    "enName": "Singular Coefficient Matrix & Solution Types",
+    "symbol": "\\det(A) = ad - bc = 0 \\implies \\text{無解（平行）或無限多解（重合）}",
+    "statement": "對二元一次聯立方程式 $\\begin{cases} ax + by = c_1 \\\\ cx + dy = c_2 \\end{cases}$，若係數方陣 $A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$ 不可逆（即 $ad - bc = 0$），表示兩方程式的未知數係數成比例，在幾何上對應兩直線斜率相同，因此方程組絕不會有唯一解，必為「無解（兩直線平行不重疊）」或「無限多解（兩直線重合）」。",
+    "conditions": "僅知 $ad - bc = 0$ 無法單獨區分「無解」或「無限多解」，必須進一步將係數與常數項帶回原方程組比對比例（當 $c, d, c_2 \\neq 0$ 時：$\\frac{a}{c} = \\frac{b}{d} \\neq \\frac{c_1}{c_2}$ 為無解；$\\frac{a}{c} = \\frac{b}{d} = \\frac{c_1}{c_2}$ 為無限多解）。",
+    "explanation": "看到 $ad - bc = 0$ 就知道「不能用反方陣解了」，這時別慌，直接回到原方程式看上下兩式成比例後，右邊常數項有沒有跟著成同比例：有就重合（無限多解），沒有就矛盾（無解）！",
+    "example": "兩組不可逆方程組：(1) $\\begin{cases} 2x - 4y = 6 \\\\ x - 2y = 5 \\end{cases}$ 中 $\\frac{2}{1} = \\frac{-4}{-2} \\neq \\frac{6}{5}$，兩直線平行，故**無解**；(2) $\\begin{cases} 2x - 4y = 6 \\\\ x - 2y = 3 \\end{cases}$ 中 $\\frac{2}{1} = \\frac{-4}{-2} = \\frac{6}{3}$，兩直線重合，故有**無限多解**。",
+    "pitfall": "極高頻的觀念地雷：學生看到「沒有反方陣」就反射性作答「無解」，忘記另一半可能是「無限多解」！在含參數 $k$ 的題目中，解出 $ad - bc = 0$ 得到兩個 $k$ 值時，往往一個對應無解、另一個對應無限多解，務必代回驗算！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知二元一次聯立方程式 $\\begin{cases} kx + 3y = 6 \\\\ 4x + (k+4)y = 12 \\end{cases}$ 具有**無限多組解**，則實數 $k$ 之值為何？",
+      "mcqCorrect": "$2$",
+      "mcqDistractors": [
+        "$-6$",
+        "$2$ 或 $-6$",
+        "$-2$"
+      ],
+      "clozeTemplate": "若二元一次聯立方程式的係數方陣 $A$ 沒有反方陣（即 $ad - bc = 0$），則此方程組的解的情形必為 {{blank}}。",
+      "clozeAnswer": "無解或無限多解",
+      "clozeOptions": [
+        "無解或無限多解",
+        "必定無解",
+        "必有無限多解",
+        "必有唯一解"
+      ],
+      "tfStatement": "只要二元一次聯立方程式的係數方陣沒有反方陣，這個方程組就一定「無解」。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！係數方陣不可逆（$ad-bc=0$）代表兩直線平行或重合，也可能是「無限多解」，須比對常數項比例確認。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U07-03",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "矩陣的應用",
+    "section": "乙、矩陣乘法的幾何意涵",
+    "curriculumCodes": [
+      "A-11B-1"
+    ],
+    "category": "定義",
+    "name": "矩陣乘向量的線性組合觀點",
+    "enName": "Matrix-Vector Product as Linear Combination of Columns",
+    "symbol": "\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}\\begin{bmatrix} x \\\\ y \\end{bmatrix} = x\\begin{bmatrix} a \\\\ c \\end{bmatrix} + y\\begin{bmatrix} b \\\\ d \\end{bmatrix}",
+    "statement": "將二階方陣 $A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$ 拆解為兩個直行向量 $\\vec{c}_1 = \\begin{bmatrix} a \\\\ c \\end{bmatrix}$ 與 $\\vec{c}_2 = \\begin{bmatrix} b \\\\ d \\end{bmatrix}$，則乘積 $A\\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} ax + by \\\\ cx + dy \\end{bmatrix} = x\\begin{bmatrix} a \\\\ c \\end{bmatrix} + y\\begin{bmatrix} b \\\\ d \\end{bmatrix}$。也就是說，方陣乘上行向量的結果，恰好是以分量 $x, y$ 為權重所構成之方陣各「行向量」的線性組合。",
+    "conditions": "向量須以 $2\\times 1$ 的「行矩陣（行向量）」書寫於方陣右側；乘積係數 $x, y$ 分別對應第 $1$ 行與第 $2$ 行。",
+    "explanation": "這個觀點把「代數乘法」與「幾何向量」完全打通：原本的 $x$ 步往右、$y$ 步往上，乘上矩陣 $A$ 後，就變成沿著第 $1$ 行走 $x$ 步、再沿著第 $2$ 行走 $y$ 步！",
+    "example": "設 $A = \\begin{bmatrix} 2 & -1 \\\\ 1 & 3 \\end{bmatrix}$、向量 $\\vec{v} = \\begin{bmatrix} 4 \\\\ -2 \\end{bmatrix}$，以線性組合觀點計算：$A\\vec{v} = 4\\begin{bmatrix} 2 \\\\ 1 \\end{bmatrix} + (-2)\\begin{bmatrix} -1 \\\\ 3 \\end{bmatrix} = \\begin{bmatrix} 8 + 2 \\\\ 4 - 6 \\end{bmatrix} = \\begin{bmatrix} 10 \\\\ -2 \\end{bmatrix}$。",
+    "pitfall": "容易不小心拆成「列向量」的線性組合（錯寫成 $x\\begin{bmatrix} a \\\\ b \\end{bmatrix} + y\\begin{bmatrix} c \\\\ d \\end{bmatrix}$）！務必記住：右乘行向量時，對應的是方陣的**直行**向量。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "已知二階方陣 $A = \\begin{bmatrix} 3 & -2 \\\\ 1 & 4 \\end{bmatrix}$，若將乘積 $A\\begin{bmatrix} 2 \\\\ -3 \\end{bmatrix}$ 視為 $A$ 的兩行向量之線性組合，其結果行向量為何？",
+      "mcqCorrect": "$\\begin{bmatrix} 12 \\\\ -10 \\end{bmatrix}$",
+      "mcqDistractors": [
+        "$\\begin{bmatrix} 0 \\\\ 14 \\end{bmatrix}$",
+        "$\\begin{bmatrix} 3 \\\\ -16 \\end{bmatrix}$",
+        "$\\begin{bmatrix} 12 \\\\ 10 \\end{bmatrix}$"
+      ],
+      "clozeTemplate": "矩陣與行向量的乘積 $\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}\\begin{bmatrix} x \\\\ y \\end{bmatrix}$ 可改寫為方陣兩個行向量的線性組合 {{blank}}。",
+      "clozeAnswer": "$x\\begin{bmatrix} a \\\\ c \\end{bmatrix} + y\\begin{bmatrix} b \\\\ d \\end{bmatrix}$",
+      "clozeOptions": [
+        "$x\\begin{bmatrix} a \\\\ c \\end{bmatrix} + y\\begin{bmatrix} b \\\\ d \\end{bmatrix}$",
+        "$x\\begin{bmatrix} a \\\\ b \\end{bmatrix} + y\\begin{bmatrix} c \\\\ d \\end{bmatrix}$",
+        "$y\\begin{bmatrix} a \\\\ c \\end{bmatrix} + x\\begin{bmatrix} b \\\\ d \\end{bmatrix}$",
+        "$x\\begin{bmatrix} a \\\\ d \\end{bmatrix} + y\\begin{bmatrix} b \\\\ c \\end{bmatrix}$"
+      ],
+      "tfStatement": "二階方陣 $A$ 乘上行向量 $\\begin{bmatrix} x \\\\ y \\end{bmatrix}$ 的結果，恰好等於以 $x, y$ 為係數所構成之 $A$ 的兩個「行向量」的線性組合。",
+      "tfAnswer": true,
+      "tfReason": "正確！由矩陣乘法定義直接展開即得 $\\begin{bmatrix} ax+by \\\\ cx+dy \\end{bmatrix} = x\\begin{bmatrix} a \\\\ c \\end{bmatrix} + y\\begin{bmatrix} b \\\\ d \\end{bmatrix}$。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U07-04",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "矩陣的應用",
+    "section": "乙、矩陣乘法的幾何意涵",
+    "curriculumCodes": [
+      "A-11B-1"
+    ],
+    "category": "定義",
+    "name": "二階方陣作為坐標平面的線性變換與反推原像",
+    "enName": "2×2 Linear Transformation & Finding Pre-images",
+    "symbol": "\\begin{bmatrix} x' \\\\ y' \\end{bmatrix} = A\\begin{bmatrix} x \\\\ y \\end{bmatrix},\\qquad \\begin{bmatrix} x \\\\ y \\end{bmatrix} = A^{-1}\\begin{bmatrix} x' \\\\ y' \\end{bmatrix}",
+    "statement": "在直角坐標平面上，將點 $P(x, y)$ 表為行向量 $\\begin{bmatrix} x \\\\ y \\end{bmatrix}$，給定一二階方陣 $A$，定義對應關係 $\\begin{bmatrix} x' \\\\ y' \\end{bmatrix} = A\\begin{bmatrix} x \\\\ y \\end{bmatrix}$，將點 $P(x, y)$ 映至像點 $P'(x', y')$，稱為由方陣 $A$ 決定的平面線性變換。若已知像點 $Q'(x', y')$ 且 $A$ 可逆，則原點（原像）$Q(x, y)$ 可由逆變換 $\\begin{bmatrix} x \\\\ y \\end{bmatrix} = A^{-1}\\begin{bmatrix} x' \\\\ y' \\end{bmatrix}$ 唯一反求。",
+    "conditions": "反求原像時須確認 $A$ 存在反方陣（$\\det(A) \\neq 0$）；若先後依序進行兩次線性變換 $A$（先）與 $B$（後），合成變換方陣為 $BA$（先作用的寫在右邊）。",
+    "explanation": "把二階方陣當成一台「坐標轉換機」：把點 $P$ 丟進去乘上 $A$，就會吐出新坐標 $P'$；如果想從結果 $Q'$ 倒帶回原本的位置 $Q$，只要把 $Q'$ 丟進逆機器 $A^{-1}$ 就行了！",
+    "example": "設線性變換方陣 $A = \\begin{bmatrix} 2 & 1 \\\\ 1 & 1 \\end{bmatrix}$：(1) 點 $P(3, -1)$ 的像點為 $A\\begin{bmatrix} 3 \\\\ -1 \\end{bmatrix} = \\begin{bmatrix} 5 \\\\ 2 \\end{bmatrix}$，即 $P'(5, 2)$；(2) 若某點 $Q$ 映至 $Q'(4, 1)$，因 $A^{-1} = \\begin{bmatrix} 1 & -1 \\\\ -1 & 2 \\end{bmatrix}$，反推得 $Q = A^{-1}\\begin{bmatrix} 4 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 3 \\\\ -2 \\end{bmatrix}$，即 $Q(3, -2)$。",
+    "pitfall": "兩大經典陷阱：(1) 題目問「哪一點被映至 $Q'$（求原像）」卻誤把 $Q'$ 直接乘上 $A$（求成 $Q'$ 的像點），搞混正向與逆向；(2) 兩次連續變換「先 $A$ 後 $B$」誤乘成 $AB$（正確應為 $B(A\\vec{v}) = (BA)\\vec{v}$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "坐標平面上由方陣 $A = \\begin{bmatrix} 1 & 2 \\\\ 2 & 5 \\end{bmatrix}$ 所定義的線性變換，將點 $Q(x, y)$ 對應至像點 $Q'(3, 7)$，則原點 $Q(x, y)$ 的坐標為何？",
+      "mcqCorrect": "$(1, 1)$",
+      "mcqDistractors": [
+        "$(17, 41)$",
+        "$(-1, 1)$",
+        "$(2, 1)$"
+      ],
+      "clozeTemplate": "在線性變換 $\\begin{bmatrix} x' \\\\ y' \\end{bmatrix} = A\\begin{bmatrix} x \\\\ y \\end{bmatrix}$ 中，若已知像點 $Q'(x', y')$ 且 $A$ 可逆，則原點 $Q(x, y)$ 應由 {{blank}} 反求。",
+      "clozeAnswer": "$\\begin{bmatrix} x \\\\ y \\end{bmatrix} = A^{-1}\\begin{bmatrix} x' \\\\ y' \\end{bmatrix}$",
+      "clozeOptions": [
+        "$\\begin{bmatrix} x \\\\ y \\end{bmatrix} = A^{-1}\\begin{bmatrix} x' \\\\ y' \\end{bmatrix}$",
+        "$\\begin{bmatrix} x \\\\ y \\end{bmatrix} = A\\begin{bmatrix} x' \\\\ y' \\end{bmatrix}$",
+        "$\\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} x' \\\\ y' \\end{bmatrix}A^{-1}$",
+        "$\\begin{bmatrix} x \\\\ y \\end{bmatrix} = -A\\begin{bmatrix} x' \\\\ y' \\end{bmatrix}$"
+      ],
+      "tfStatement": "若可逆二階方陣 $A$ 所定義的線性變換將點 $Q$ 映至 $Q'$，則由 $Q'$ 反推回原像 $Q$ 的逆變換方陣恰好為 $A^{-1}$。",
+      "tfAnswer": true,
+      "tfReason": "正確！由 $Q' = AQ$ 兩邊同左乘 $A^{-1}$ 即得 $Q = A^{-1}Q'$。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U07-05",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "矩陣的應用",
+    "section": "乙、矩陣乘法的幾何意涵",
+    "curriculumCodes": [
+      "A-11B-1"
+    ],
+    "category": "性質",
+    "name": "線性變換的幾何不變特性與基底反求方陣",
+    "enName": "Geometric Invariants & Determining Matrix from Basis Images",
+    "symbol": "A\\begin{bmatrix} 0 \\\\ 0 \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ 0 \\end{bmatrix},\\quad A\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix} = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}",
+    "statement": "由二階方陣 $A$ 定義的平面線性變換具有以下核心幾何性質：(1) **原點不動**：$A\\begin{bmatrix} 0 \\\\ 0 \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ 0 \\end{bmatrix}$ 恆將原點映至原點；(2) **保持共線與線段比例**：共線三點變換後仍共線、中點變換後仍為中點，任意直線映至一條直線（或當 $\\det(A)=0$ 時可能壓縮為一點）；(3) **基底決定方陣**：若 $(1, 0)$ 映至 $(a, c)$、$(0, 1)$ 映至 $(b, d)$，則方陣即為 $A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$。",
+    "conditions": "若題目給的不是 $(1, 0)$ 與 $(0, 1)$，而是任意兩個不共線點 $P, Q$ 的像點 $P', Q'$，可排成 $A\\begin{bmatrix} P & Q \\end{bmatrix} = \\begin{bmatrix} P' & Q' \\end{bmatrix}$，再右乘 $\\begin{bmatrix} P & Q \\end{bmatrix}^{-1}$ 求得 $A$。",
+    "explanation": "想知道未知方陣 $A$ 長什麼樣子，只要追蹤單位點 $(1, 0)$ 和 $(0, 1)$ 跑去哪裡就夠了——把這兩個點變換後的新坐標直直擺進第 $1$ 行與第 $2$ 行，就是完整的方陣 $A$！",
+    "example": "已知某線性變換將 $(1, 0)$ 映至 $(3, -1)$、將 $(0, 1)$ 映至 $(2, 5)$，立刻可得變換方陣 $A = \\begin{bmatrix} 3 & 2 \\\\ -1 & 5 \\end{bmatrix}$，進而算出點 $P(2, 1)$ 的像點為 $A\\begin{bmatrix} 2 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 8 \\\\ 3 \\end{bmatrix}$。",
+    "pitfall": "兩大必考地雷：(1) 把 $(1, 0)$ 與 $(0, 1)$ 的像點橫著排成「兩列」而非「兩行」，直接造成轉置錯誤；(2) 誤以為「平移變換（如 $(x, y) \\mapsto (x+2, y-3)$）」是二階方陣線性變換——因為平移會把原點移走，違反原點不動性！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知坐標平面上的二階線性變換將點 $(1, 0)$ 映至 $(4, -2)$，並將點 $(0, 1)$ 映至 $(-1, 3)$，則此變換會將點 $(2, 3)$ 映至哪一個點？",
+      "mcqCorrect": "$(5, 5)$",
+      "mcqDistractors": [
+        "$(2, 7)$",
+        "$(5, 13)$",
+        "$(11, 5)$"
+      ],
+      "clozeTemplate": "若二階方陣 $A$ 將基底點 $(1, 0)$ 映至 $(a, c)$、將 $(0, 1)$ 映至 $(b, d)$，則方陣 $A$ 的兩個 {{blank}} 依序即為 $\\begin{bmatrix} a \\\\ c \\end{bmatrix}$ 與 $\\begin{bmatrix} b \\\\ d \\end{bmatrix}$。",
+      "clozeAnswer": "行向量",
+      "clozeOptions": [
+        "行向量",
+        "列向量",
+        "對角線",
+        "反方陣"
+      ],
+      "tfStatement": "坐標平面上的平移變換（將每個點 $(x, y)$ 移至 $(x + 2, y - 3)$）可以用某個二階方陣 $A$ 寫成 $\\begin{bmatrix} x' \\\\ y' \\end{bmatrix} = A\\begin{bmatrix} x \\\\ y \\end{bmatrix}$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！任何二階方陣線性變換都必將原點 $(0, 0)$ 映至 $(0, 0)$，但此平移將 $(0, 0)$ 映至 $(2, -3)$，故非線性變換。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U07-06",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "矩陣的應用",
+    "section": "丙、矩陣與資料表格",
+    "curriculumCodes": [
+      "A-11B-1"
+    ],
+    "category": "方法",
+    "name": "矩陣作為二維資料表與商業帳務運算",
+    "enName": "Matrices as Data Tables & Business Accounting",
+    "symbol": "(\\text{分店} \\times \\text{商品})(\\text{商品} \\times \\text{金額項目}) = (\\text{分店} \\times \\text{金額項目})",
+    "statement": "在商業與日常生活中，常將含兩項分類維度的表格直接記錄為矩陣（列、行分別代表如分店與商品）。同規格表格的彙總或比較對應矩陣加減，全面調價或打折對應係數積，而「銷量表 $\\times$ 單價／成本表」則對應矩陣乘法，一次產出各分店的總營收、總成本與總利潤。",
+    "conditions": "列式相乘前務必核對「內標語意」：左矩陣的「行標題」必須與右矩陣的「列標題」屬於同一類別且排列順序一致，乘出來的數字才有實際意義。",
+    "explanation": "把階數寫成中文標籤就不會乘錯！例如「（分店 $\\times$ 飲品）$\\times$（飲品 $\\times$ 單價）」中間的「飲品」消掉，剩下的外標就是「分店 $\\times$ 總金額」，既防呆又直觀！",
+    "example": "甲、乙兩店販售紅茶與綠茶，銷量矩陣 $Q = \\begin{bmatrix} 40 & 30 \\\\ 25 & 50 \\end{bmatrix}$（列為甲／乙店，行為紅／綠茶），單價矩陣 $P = \\begin{bmatrix} 30 \\\\ 35 \\end{bmatrix}$（元／杯），則總營收 $QP = \\begin{bmatrix} 40\\times 30 + 30\\times 35 \\\\ 25\\times 30 + 50\\times 35 \\end{bmatrix} = \\begin{bmatrix} 2250 \\\\ 2500 \\end{bmatrix}$，代表甲店營收 $2250$ 元、乙店營收 $2500$ 元。",
+    "pitfall": "素養題最常錯在「單價矩陣擺成橫列而非直行」或「兩表商品排列順序相反（一表先紅後綠、一表先綠後紅）」，導致乘積不可算或張冠李戴把紅茶數量乘到綠茶價格！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "某書局 A、B 兩分店售出筆記本與原子筆的數量矩陣為 $M = \\begin{bmatrix} 10 & 20 \\\\ 15 & 12 \\end{bmatrix}$（列為分店 A、B，行為筆記本、原子筆）。已知筆記本每本 $50$ 元、原子筆每支 $25$ 元，若要以矩陣乘法一次算出兩分店各自的總營收，下列算式與結果何者正確？",
+      "mcqCorrect": "$M\\begin{bmatrix} 50 \\\\ 25 \\end{bmatrix} = \\begin{bmatrix} 1000 \\\\ 1050 \\end{bmatrix}$",
+      "mcqDistractors": [
+        "$\\begin{bmatrix} 50 & 25 \\end{bmatrix}M = \\begin{bmatrix} 875 & 1300 \\end{bmatrix}$",
+        "$M\\begin{bmatrix} 50 & 25 \\end{bmatrix} = \\begin{bmatrix} 1000 & 1050 \\end{bmatrix}$",
+        "$\\begin{bmatrix} 50 \\\\ 25 \\end{bmatrix}M = \\begin{bmatrix} 1000 \\\\ 1050 \\end{bmatrix}$"
+      ],
+      "clozeTemplate": "利用矩陣乘法將「銷量表（分店 $\\times$ 商品）」乘上「單價表（商品 $\\times$ 幣別）」時，相接的內標必須對應相同的 {{blank}}，結果才具商業意義。",
+      "clozeAnswer": "商品類別",
+      "clozeOptions": [
+        "商品類別",
+        "分店名稱",
+        "幣別單位",
+        "總營業額"
+      ],
+      "tfStatement": "若矩陣 $A$ 記錄 $3$ 家分店對 $4$ 種商品的單日銷量（$3\\times 4$ 階），矩陣 $B$ 記錄這 $4$ 種商品依同順序排列的進貨成本與售價（$4\\times 2$ 階），則 $AB$ 為 $3\\times 2$ 階矩陣，正好呈現 $3$ 家分店各自的總成本與總售價。",
+      "tfAnswer": true,
+      "tfReason": "正確！內標同為 $4$ 種商品且順序一致，外標保留「$3$ 家分店 $\\times$ $2$ 種金額項目（總成本、總售價）」。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U07-07",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "矩陣的應用",
+    "section": "丙、矩陣與資料表格",
+    "curriculumCodes": [
+      "A-11B-1"
+    ],
+    "category": "方法",
+    "name": "路徑連通矩陣（鄰接矩陣）與電腦矩陣運算觀念",
+    "enName": "Adjacency Matrix & Computational Matrix Operations",
+    "symbol": "a_{ij} \\in \\{0, 1\\},\\quad (A^k)_{ij} = \\text{由 } i \\text{ 恰經 } k \\text{ 步抵 } j \\text{ 之方法數}",
+    "statement": "在交通網路或社群關係中，可用 $0/1$ 方陣 $A = [a_{ij}]$（稱為連通矩陣或鄰接矩陣）表示各點間的直接連結：$a_{ij} = 1$ 表由 $i$ 到 $j$ 有直達路徑（或直接相連），$a_{ij} = 0$ 表無直達路徑。此時乘方矩陣 $A^2$ 的 $(i, j)$ 元恰代表從 $i$ 出發、**恰好經過 $2$ 步**抵達 $j$ 的不同路徑總數；依此類推，$(A^k)_{ij}$ 代表恰經 $k$ 步抵達的方法數。實務上處理大規模資料矩陣時，常借助試算表（如 MMULT、MINVERSE）或電腦軟體執行運算。",
+    "conditions": "若道路為雙向通行，則連通矩陣為對稱矩陣（$a_{ij} = a_{ji}$）；若不允許原地停留自連，則主對角線元素皆為 $0$（$a_{ii} = 0$）。",
+    "explanation": "為什麼 $(A^2)_{ij}$ 是走 $2$ 步的方法數？因為 $(A^2)_{ij} = \\sum_m a_{im}a_{mj}$，每一項 $a_{im}a_{mj}$ 只有在「$i$ 能直達中繼點 $m$」且「$m$ 能直達終點 $j$」時才等於 $1$，把所有中繼點加總起來就是所有兩步走法！",
+    "example": "設甲、乙、丙三鎮的單向路網連通矩陣為 $A = \\begin{bmatrix} 0 & 1 & 1 \\\\ 0 & 0 & 1 \\\\ 1 & 0 & 0 \\end{bmatrix}$，計算得 $A^2 = \\begin{bmatrix} 1 & 0 & 1 \\\\ 1 & 0 & 0 \\\\ 0 & 1 & 1 \\end{bmatrix}$，其中 $(1, 3)$ 元為 $1$，表示從甲恰經 $2$ 步抵丙恰有 $1$ 條路徑（甲 $\\to$ 乙 $\\to$ 丙）。",
+    "pitfall": "最常見的判讀誤區是把 $(A^2)_{ij}$ 誤當作「$2$ 步以內（含 $1$ 步直達與 $2$ 步轉乘）」的方法數！事實上 $A^2$ **只算恰好 $2$ 步**，若題目問「不超過 $2$ 步」的總方法數，必須計算 $A + A^2$。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "某園區有 $A, B, C$ 三個景點，其雙向步道連通矩陣為 $M = \\begin{bmatrix} 0 & 1 & 1 \\\\ 1 & 0 & 1 \\\\ 1 & 1 & 0 \\end{bmatrix}$（$1$ 表兩景點相連、$0$ 表不自連）。從 $A$ 景點出發、恰好走 $2$ 段步道後回到 $A$ 景點的方法數為何？",
+      "mcqCorrect": "$2$",
+      "mcqDistractors": [
+        "$0$",
+        "$1$",
+        "$3$"
+      ],
+      "clozeTemplate": "在由 $0$ 與 $1$ 構成的連通矩陣 $A$ 中，乘方矩陣 $A^2$ 的 $(i, j)$ 元代表從地點 $i$ 出發、恰好經過 {{blank}} 步抵達地點 $j$ 的不同路徑總數。",
+      "clozeAnswer": "$2$",
+      "clozeOptions": [
+        "$2$",
+        "至多 $2$",
+        "$1$",
+        "$4$"
+      ],
+      "tfStatement": "在路網連通矩陣 $A$ 中，矩陣 $A^2$ 的 $(i, j)$ 元代表從地點 $i$ 到地點 $j$「最多 $2$ 步（包含 $1$ 步直達與 $2$ 步轉乘）」的總路徑數。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$(A^2)_{ij}$ 僅計算「恰好經過 $2$ 步」的路徑數；若要統計 $1$ 步或 $2$ 步之總和，須計算 $A + A^2$。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U08-01",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 8,
+    "unitTitle": "圓錐曲線",
+    "section": "甲、直圓錐面",
+    "curriculumCodes": [
+      "S-11B-2"
+    ],
+    "category": "定義",
+    "name": "直圓錐面的構造要素",
+    "enName": "Right Circular Cone Surface",
+    "symbol": "\\text{軸 } L,\\; \\text{頂點 } V,\\; \\text{母線 } M,\\; \\text{半頂角 } \\alpha \\;(0^\\circ < \\alpha < 90^\\circ)",
+    "statement": "空間中給定一條固定直線 $L$（稱為**軸**）以及另一條與 $L$ 相交於定點 $V$（稱為**頂點**）且夾固定銳角 $\\alpha$（稱為**半頂角**）的直線 $M$（稱為**母線**）。將母線 $M$ 以軸 $L$ 為旋轉軸繞轉 $360^\\circ$ 所掃出的曲面，稱為直圓錐面。因母線為雙向無限延伸的直線，故直圓錐面包含頂點上下兩側無限延伸的對頂雙錐面。",
+    "conditions": "半頂角 $\\alpha$ 必滿足 $0^\\circ < \\alpha < 90^\\circ$；若 $\\alpha = 0^\\circ$ 退化為軸直線，若 $\\alpha = 90^\\circ$ 則退化為過 $V$ 且垂直於 $L$ 的平面。",
+    "explanation": "別把數學上的「直圓錐面」只想像成單側有限高的冰淇淋甜筒！它其實像兩個尖端對尖端（接在頂點 $V$）的「雙向漏斗」，而且上下開口都無限向外延伸、沒有底蓋。",
+    "example": "取 $z$ 軸為軸 $L$、原點 $V(0, 0, 0)$ 為頂點，將通過原點且與 $z$ 軸夾 $30^\\circ$ 的直線 $M$ 繞 $z$ 軸旋轉 $360^\\circ$，即形成半頂角 $\\alpha = 30^\\circ$、相對兩母線夾角（頂角）為 $2\\alpha = 60^\\circ$ 的上下對頂直圓錐面。",
+    "pitfall": "最常產生的視覺盲點是只畫出「下半錐」而忘了「上半錐」，結果在判斷雙曲線截痕時想不通為什麼會出現分離的「兩支」曲線！另外也要區分「半頂角 $\\alpha$（母線與軸的夾角）」與「頂角 $2\\alpha$（兩相對母線的夾角）」。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於空間中「直圓錐面」的幾何定義，下列敘述何者**正確**？",
+      "mcqCorrect": "由與軸相交成固定銳角之母線繞軸旋轉一周而成，包含頂點上下兩側無限延伸的對頂雙錐面",
+      "mcqDistractors": [
+        "僅包含頂點下方的單側圓錐，且具有固定的圓形底面",
+        "直圓錐面的母線與旋轉軸必須互相垂直",
+        "母線只是一條從頂點出發的射線，因此僅向單側無限延伸"
+      ],
+      "clozeTemplate": "在直圓錐面的構造中，通過頂點 $V$ 且繞軸 $L$ 旋轉產生錐面的直線稱為 {{blank}}，它與軸 $L$ 所夾的固定銳角 $\\alpha$ 稱為半頂角。",
+      "clozeAnswer": "母線",
+      "clozeOptions": [
+        "母線",
+        "準線",
+        "漸近線",
+        "對稱軸"
+      ],
+      "tfStatement": "數學定義中的「直圓錐面」是包含頂點上下兩側、沿母線雙向無限延伸的曲面，而非單側有限高的實心圓錐體。",
+      "tfAnswer": true,
+      "tfReason": "正確！母線為無限延伸的直線，繞軸旋轉後會形成上下對頂且雙向無限延伸的空心雙錐面。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U08-02",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 8,
+    "unitTitle": "圓錐曲線",
+    "section": "乙、圓錐截痕",
+    "curriculumCodes": [
+      "S-11B-2"
+    ],
+    "category": "定義",
+    "name": "四大非退化圓錐曲線的截平面總分類",
+    "enName": "Classification of Non-Degenerate Conic Sections",
+    "symbol": "\\beta = 90^\\circ \\;(\\text{圓}),\\; \\alpha < \\beta < 90^\\circ \\;(\\text{橢圓}),\\; \\beta = \\alpha \\;(\\text{拋物線}),\\; 0^\\circ \\le \\beta < \\alpha \\;(\\text{雙曲線})",
+    "statement": "設直圓錐面的半頂角為 $\\alpha$（$0^\\circ < \\alpha < 90^\\circ$），現以一**不通過頂點 $V$** 的平面 $E$ 截此直圓錐面，令 $E$ 與軸 $L$ 所夾的角為 $\\beta$（$0^\\circ \\le \\beta \\le 90^\\circ$），則所得非退化圓錐曲線依 $\\beta$ 與 $\\alpha$ 的大小關係分為四類：(1) $\\beta = 90^\\circ$ 時為**圓**；(2) $\\alpha < \\beta < 90^\\circ$ 時為**橢圓**；(3) $\\beta = \\alpha$ 時為**拋物線**；(4) $0^\\circ \\le \\beta < \\alpha$ 時為**雙曲線**。",
+    "conditions": "本分類的大前提是截平面 $E$ **絕對不可通過頂點 $V$**；一旦通過頂點 $V$，截痕就會退化為點或直線。",
+    "explanation": "想像平面原本水平橫切（$\\beta = 90^\\circ$，切出**圓**），接著慢慢把平面往下傾斜：還沒斜到跟母線平行之前（$\\alpha < \\beta < 90^\\circ$）切口拉長成封閉的**橢圓**；剛好斜到平行母線那一瞬間（$\\beta = \\alpha$）切口在無窮遠處打開變成**拋物線**；再更陡一點（$\\beta < \\alpha$）平面連另一側錐面都砍到了，就形成兩支的**雙曲線**！",
+    "example": "已知一直圓錐面的半頂角為 $\\alpha = 35^\\circ$，取不過頂點的截平面 $E$ 與軸夾角為 $\\beta$：當 $\\beta = 90^\\circ$ 為圓；$\\beta = 50^\\circ$（$> 35^\\circ$）為橢圓；$\\beta = 35^\\circ$ 為拋物線；$\\beta = 20^\\circ$（$< 35^\\circ$）為雙曲線。",
+    "pitfall": "全單元頭號失分陷阱：把「平面與軸的夾角 $\\beta$」和「平面與水平面的傾角（$90^\\circ - \\beta$）」搞混！記住判斷基準是**與軸的夾角 $\\beta$**：$\\beta$ 越大越平緩（圓、橢圓），$\\beta$ 越小越陡峭（雙曲線）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知一直圓錐面的母線與軸的夾角（半頂角）為 $\\alpha = 40^\\circ$，若一不過頂點的平面 $E$ 與軸的夾角為 $\\beta = 25^\\circ$，則平面 $E$ 與此直圓錐面的截痕為何？",
+      "mcqCorrect": "雙曲線",
+      "mcqDistractors": [
+        "橢圓",
+        "拋物線",
+        "兩條相交直線"
+      ],
+      "clozeTemplate": "設直圓錐面半頂角為 $\\alpha$，當不過頂點的截平面 $E$ 與軸 $L$ 的夾角 $\\beta$ 滿足 {{blank}} 時，截痕為拋物線。",
+      "clozeAnswer": "$\\beta = \\alpha$",
+      "clozeOptions": [
+        "$\\beta = \\alpha$",
+        "$\\beta = 90^\\circ$",
+        "$\\alpha < \\beta < 90^\\circ$",
+        "$0^\\circ \\le \\beta < \\alpha$"
+      ],
+      "tfStatement": "當不過頂點的截平面與直圓錐面軸的夾角 $\\beta$ 滿足 $\\alpha < \\beta < 90^\\circ$（其中 $\\alpha$ 為半頂角）時，其截痕圖形為雙曲線。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$\\alpha < \\beta < 90^\\circ$ 表示截平面較平緩，只切到單一錐面成封閉曲線，截痕為「橢圓」；$0^\\circ \\le \\beta < \\alpha$ 才是雙曲線。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U08-03",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 8,
+    "unitTitle": "圓錐曲線",
+    "section": "乙、圓錐截痕",
+    "curriculumCodes": [
+      "S-11B-2"
+    ],
+    "category": "性質",
+    "name": "圓截痕的幾何特徵",
+    "enName": "Circular Cross-Section of a Right Circular Cone",
+    "symbol": "E \\perp L \\;(V \\notin E) \\implies r = h \\tan\\alpha = \\sqrt{\\ell^2 - h^2}",
+    "statement": "當截平面 $E$ 不通過頂點 $V$ 且**垂直於軸 $L$**（$\\beta = 90^\\circ$）時，截痕為一個圓。此截圓的圓心 $O$ 恰好是軸 $L$ 與平面 $E$ 的交點（即頂點 $V$ 在 $E$ 上的投影點）。設頂點 $V$ 到截面 $E$ 的距離為 $h = \\overline{VO}$、截圓上任一點 $P$ 到頂點的母線長為 $\\ell = \\overline{VP}$，則 $\\triangle VOP$ 為直角三角形，截圓半徑 $r = h \\tan\\alpha = \\sqrt{\\ell^2 - h^2}$。",
+    "conditions": "平面 $E$ 必須垂直於軸 $L$ 且 $h > 0$（不可通過頂點 $V$）；一旦平面不再垂直於軸，截痕就不再是圓。",
+    "explanation": "把直圓錐面從側面剖開來看，頂點 $V$、圓心 $O$、截圓邊界點 $P$ 正好圍出一個漂亮的直角三角形 $\\triangle VOP$，直接套三角比或畢氏定理就能瞬間算出截圓半徑與面積！",
+    "example": "一直圓錐面半頂角 $\\alpha = 30^\\circ$，一垂直於軸的平面距離頂點 $h = 6$，則截圓半徑 $r = 6\\tan 30^\\circ = 2\\sqrt{3}$；若另知截圓上一點 $P$ 滿足母線長 $\\overline{VP} = 10$、距離 $h = 8$，由畢氏定理得截圓半徑 $r = \\sqrt{10^2 - 8^2} = 6$。",
+    "pitfall": "計算截圓半徑時，容易把 $r = h\\tan\\alpha$ 錯寫成 $h\\sin\\alpha$（$h$ 是直角三角形的鄰邊而非斜邊，$\\ell\\sin\\alpha$ 才是半徑！），或把「頂角 $2\\alpha$」誤當成「半頂角 $\\alpha$」代入三角函數。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "一直圓錐面之頂點為 $V$、半頂角為 $45^\\circ$，若一垂直於軸的平面 $E$ 與頂點 $V$ 的距離為 $5$，則平面 $E$ 截此直圓錐面所得之圓截痕面積為何？",
+      "mcqCorrect": "$25\\pi$",
+      "mcqDistractors": [
+        "$10\\pi$",
+        "$5\\pi$",
+        "$50\\pi$"
+      ],
+      "clozeTemplate": "以不過頂點且 {{blank}} 於軸 $L$ 的平面截直圓錐面時，截痕為一個圓，且該圓的圓心必落在軸 $L$ 上。",
+      "clozeAnswer": "垂直",
+      "clozeOptions": [
+        "垂直",
+        "平行",
+        "相切",
+        "斜交 $45^\\circ$"
+      ],
+      "tfStatement": "垂直於直圓錐面軸的截平面離頂點 $V$ 越遠，所截出的圓半徑就越大，且圓半徑與頂點到截面的距離成正比。",
+      "tfAnswer": true,
+      "tfReason": "正確！由 $r = h \\tan\\alpha$，當半頂角 $\\alpha$ 固定時，$\\tan\\alpha$ 為正定值，故截圓半徑 $r$ 與距離 $h$ 成正比。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U08-04",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 8,
+    "unitTitle": "圓錐曲線",
+    "section": "乙、圓錐截痕",
+    "curriculumCodes": [
+      "S-11B-2"
+    ],
+    "category": "性質",
+    "name": "橢圓截痕的幾何特徵與長軸計算",
+    "enName": "Elliptical Cross-Section & Major Axis Length",
+    "symbol": "\\alpha < \\beta < 90^\\circ,\\quad \\overline{AB}^2 = \\overline{VA}^2 + \\overline{VB}^2 - 2\\,\\overline{VA}\\,\\overline{VB}\\cos(2\\alpha)",
+    "statement": "當不過頂點的截平面 $E$ 與軸 $L$ 的夾角滿足 $\\alpha < \\beta < 90^\\circ$（不垂直軸、不平行任何母線）時，平面僅截到單一錐面，截痕為封閉的**橢圓**。特別注意：**直圓錐面的軸 $L$ 並不通過此橢圓的中心 $O$**！若橢圓長軸的兩端點為 $A, B$，則 $V, A, B$ 共面且 $\\angle AVB = 2\\alpha$，因此可直接在 $\\triangle VAB$ 中以餘弦定理求得長軸長 $\\overline{AB}$。",
+    "conditions": "必須確認 $\\overline{VA}$ 與 $\\overline{VB}$ 是從頂點到「長軸兩端點」（即截面上距頂點最近與最遠之兩點）的母線段長，夾角必為**頂角 $2\\alpha$** 而非半頂角 $\\alpha$。",
+    "explanation": "為什麼軸不通過橢圓中心？想像斜切一個圓錐筒：較高那一側的錐面比較窄，較低那一側比較寬，切出來的橢圓會偏向較寬（較低）的那一側，所以中心 $O$ 會偏離中軸線 $L$！求長軸長時，把剖面畫成 $\\triangle VAB$ 用餘弦定理就搞定了。",
+    "example": "一直圓錐面半頂角為 $\\alpha = 30^\\circ$（故頂角 $2\\alpha = 60^\\circ$），一平面斜截出橢圓，其長軸兩端點 $A, B$ 滿足 $\\overline{VA} = 5$、$\\overline{VB} = 8$，由餘弦定理得長軸長 $\\overline{AB} = \\sqrt{5^2 + 8^2 - 2\\times 5\\times 8\\cos 60^\\circ} = \\sqrt{25 + 64 - 40} = \\sqrt{49} = 7$。",
+    "pitfall": "兩大死神級陷阱：(1) 憑直覺誤以為「直圓錐的軸 $L$ 一定通過橢圓中心 $O$」（大錯特錯！軸只會通過長軸上偏離中心的一點）；(2) 套用餘弦定理求 $\\overline{AB}$ 時，忘記把半頂角 $\\alpha$ 乘以 $2$，誤用 $\\cos\\alpha$ 而非 $\\cos(2\\alpha)$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "一直圓錐面的半頂角為 $\\alpha = 30^\\circ$，有一不過頂點的平面斜截此錐面得一橢圓，測得其長軸兩端點 $A, B$ 與頂點 $V$ 的距離分別為 $\\overline{VA} = 3$、$\\overline{VB} = 8$，則此橢圓的長軸長 $\\overline{AB}$ 為何？",
+      "mcqCorrect": "$7$",
+      "mcqDistractors": [
+        "$\\sqrt{73}$",
+        "$5$",
+        "$\\sqrt{73 - 24\\sqrt{3}}$"
+      ],
+      "clozeTemplate": "平面斜截直圓錐面所得之橢圓截痕中，若長軸兩端點為 $A, B$，則在 $\\triangle VAB$ 中頂點處的夾角 $\\angle AVB$ 等於直圓錐面半頂角 $\\alpha$ 的 {{blank}}。",
+      "clozeAnswer": "兩倍（$2\\alpha$）",
+      "clozeOptions": [
+        "兩倍（$2\\alpha$）",
+        "一倍（$\\alpha$）",
+        "一半（$\\frac{\\alpha}{2}$）",
+        "補角（$180^\\circ - \\alpha$）"
+      ],
+      "tfStatement": "當不過頂點的平面斜截直圓錐面得到一個橢圓時，直圓錐面的軸 $L$ 必定恰好通過此橢圓的中心 $O$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！僅在截平面垂直於軸成圓時，軸才通過圓心；斜截成橢圓時，直圓錐的軸 $L$ 與截面的交點會偏離橢圓中心 $O$。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U08-05",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 8,
+    "unitTitle": "圓錐曲線",
+    "section": "乙、圓錐截痕",
+    "curriculumCodes": [
+      "S-11B-2"
+    ],
+    "category": "性質",
+    "name": "拋物線截痕的幾何特徵",
+    "enName": "Parabolic Cross-Section of a Right Circular Cone",
+    "symbol": "\\beta = \\alpha \\;(V \\notin E) \\iff E \\text{ 恰平行於一條母線}",
+    "statement": "當不過頂點的截平面 $E$ 與軸 $L$ 的夾角恰等於半頂角 $\\alpha$（$\\beta = \\alpha$）時，截平面 $E$ **恰與直圓錐面上的某一條母線平行**。此時平面 $E$ 僅與上下對頂雙錐面中的單一側相交，截痕為一條開口向單側無限延伸的對稱曲線，稱為**拋物線**，其對稱軸平行於該母線。",
+    "conditions": "截平面 $E$ 不可通過頂點 $V$（若通過頂點且 $\\beta = \\alpha$，平面將與錐面相切於該母線，截痕退化為一條直線）。",
+    "explanation": "拋物線是「封閉的橢圓」與「兩支的雙曲線」之間最精準的臨界平衡點！因為截平面剛好與一條母線平行，它永遠追不上那一側的母線而無法閉合，同時又還不夠陡，所以切不到另一半的對頂錐面。",
+    "example": "已知一直圓錐面半頂角為 $\\alpha = 25^\\circ$，欲切出拋物線截痕，必須令不過頂點的截平面與軸所夾銳角精準維持在 $\\beta = 25^\\circ$（恰平行於某一母線）；只要 $\\beta$ 稍微變成 $26^\\circ$ 就變橢圓，變成 $24^\\circ$ 就變雙曲線。",
+    "pitfall": "最容易混淆的觀念是誤以為「平行於軸（$\\beta = 0^\\circ$）」切出來的是拋物線！記清楚：**平行於「母線」才是拋物線**，平行於「軸」切到上下兩錐面是**雙曲線**！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於直圓錐面產生「拋物線截痕」的幾何條件，下列敘述何者**正確**？",
+      "mcqCorrect": "截平面不過頂點，且恰與直圓錐面上的某一條母線平行",
+      "mcqDistractors": [
+        "截平面不過頂點，且與直圓錐面的軸互相平行",
+        "截平面不過頂點，且同時與上下兩個對頂錐面相交",
+        "截平面通過頂點，且與其中一條母線相切"
+      ],
+      "clozeTemplate": "當不過頂點的截平面恰與直圓錐面的某一條 {{blank}} 平行時，截痕為單支無限延伸的拋物線。",
+      "clozeAnswer": "母線",
+      "clozeOptions": [
+        "母線",
+        "軸",
+        "水平面",
+        "焦距"
+      ],
+      "tfStatement": "以不過頂點的平面截直圓錐面所得的拋物線截痕，雖然開口會無限延伸，但它始終只會切到上下兩個對頂錐面中的「單一側」錐面。",
+      "tfAnswer": true,
+      "tfReason": "正確！拋物線對應 $\\beta = \\alpha$（恰平行於一條母線），截平面不會穿過另一側對頂錐面，故僅形成單支無限延伸的曲線。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U08-06",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 8,
+    "unitTitle": "圓錐曲線",
+    "section": "乙、圓錐截痕",
+    "curriculumCodes": [
+      "S-11B-2"
+    ],
+    "category": "性質",
+    "name": "雙曲線截痕的幾何特徵",
+    "enName": "Hyperbolic Cross-Section of a Right Circular Cone",
+    "symbol": "0^\\circ \\le \\beta < \\alpha \\;(V \\notin E) \\implies \\text{截到上下雙錐面（兩支雙曲線）}",
+    "statement": "當不過頂點的截平面 $E$ 與軸 $L$ 的夾角小於半頂角 $\\alpha$（即 $0^\\circ \\le \\beta < \\alpha$，**包含 $E$ 平行於軸 $L$ 即 $\\beta = 0^\\circ$ 的特例**）時，截平面同時與直圓錐面的**上下兩個對頂錐面**相交，形成互不相連、對稱且各向無窮遠延伸的兩支曲線，稱為**雙曲線**。",
+    "conditions": "雙曲線截痕必須同時滿足 $V \\notin E$ 與 $0^\\circ \\le \\beta < \\alpha$；若讓此平面平移至通過頂點 $V$，則兩支雙曲線會收縮退化為兩條相交於 $V$ 的直線。",
+    "explanation": "只要截平面比母線更「直立」（與軸夾角比 $\\alpha$ 還小），這把刀就不可能只切到一半，勢必上下兩個錐面都各切出一道開口曲線，合起來就是成雙成對的「雙曲線」！",
+    "example": "一直圓錐面半頂角為 $\\alpha = 40^\\circ$，以一不通過頂點且平行於軸 $L$ 的平面 $E$（此時 $\\beta = 0^\\circ < 40^\\circ$）截此錐面，平面同時切開上半錐與下半錐，截痕為上下對稱的雙曲線。",
+    "pitfall": "兩大常見迷思：(1) 誤以為只有「平行於軸（$\\beta = 0^\\circ$）」才能切出雙曲線，其實只要 $0^\\circ \\le \\beta < \\alpha$ 的斜平面都能切出雙曲線；(2) 把雙曲線的其中一支誤看成拋物線——雖然外觀都有開口，但雙曲線有兩條漸近線且成對出現，幾何性質截然不同。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設直圓錐面的軸為鉛直線 $L$、半頂角為 $30^\\circ$。今以一不過頂點且**平行於軸 $L$** 的鉛直平面 $E$ 截此直圓錐面，則截痕圖形為何？",
+      "mcqCorrect": "雙曲線",
+      "mcqDistractors": [
+        "拋物線",
+        "兩條相交直線",
+        "橢圓"
+      ],
+      "clozeTemplate": "雙曲線截痕是四大圓錐曲線中，唯一由不過頂點的截平面同時切到 {{blank}} 所形成的兩支分離曲線。",
+      "clozeAnswer": "上下兩個對頂錐面",
+      "clozeOptions": [
+        "上下兩個對頂錐面",
+        "單一側錐面",
+        "錐面頂點與底面",
+        "僅一條母線"
+      ],
+      "tfStatement": "只有當截平面「完全平行於軸 $L$（$\\beta = 0^\\circ$）」時，截痕才會是雙曲線；一旦截平面稍微傾斜，截痕就會變成拋物線或橢圓。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！只要截平面不過頂點且與軸的夾角滿足 $0^\\circ \\le \\beta < \\alpha$（不必為 $0^\\circ$），皆會同時截到上下雙錐面而形成雙曲線。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U08-07",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 8,
+    "unitTitle": "圓錐曲線",
+    "section": "乙、圓錐截痕",
+    "curriculumCodes": [
+      "S-11B-2"
+    ],
+    "category": "定義",
+    "name": "通過頂點的退化圓錐曲線",
+    "enName": "Degenerate Conic Sections",
+    "symbol": "V \\in E \\implies \\begin{cases} \\text{一點 } V & (\\alpha < \\beta \\le 90^\\circ) \\\\ \\text{一條直線} & (\\beta = \\alpha) \\\\ \\text{兩相交直線} & (0^\\circ \\le \\beta < \\alpha) \\end{cases}",
+    "statement": "當截平面 $E$ **恰好通過直圓錐面的頂點 $V$** 時，原本的四種非退化曲線會收縮為三種「退化圓錐曲線」：(1) 當 $\\alpha < \\beta \\le 90^\\circ$（對應圓與橢圓的傾角）時，僅交於**一點**（頂點 $V$）；(2) 當 $\\beta = \\alpha$（對應拋物線的傾角，平面與錐面相切）時，交集為**一條直線**（一條母線）；(3) 當 $0^\\circ \\le \\beta < \\alpha$（對應雙曲線的傾角）時，交集為**兩條相交於 $V$ 的直線**（兩條母線）。",
+    "conditions": "退化圓錐曲線必發生於 $V \\in E$；直圓錐面的所有截痕（含退化與非退化）共 $7$ 種，其中**絕不可能**出現「兩條平行直線」或「空集合」。",
+    "explanation": "把四種正常截平面都平行移動到「撞上頂點 $V$」想像一下：圓和橢圓越縮越小最後縮成「一點」；拋物線收緊貼齊母線變成「一條直線」；雙曲線兩支往中間靠攏碰頭變成「兩條交叉直線」！",
+    "example": "一直圓錐面半頂角 $\\alpha = 30^\\circ$，若平面 $E$ 通過頂點 $V$：當 $E$ 垂直於軸（$\\beta = 90^\\circ > 30^\\circ$）時截痕僅為頂點 $V$ 一點；當 $E$ 包含軸 $L$（$\\beta = 0^\\circ < 30^\\circ$）時截痕為夾角 $60^\\circ$ 的兩條相交直線。",
+    "pitfall": "學測經典陷阱選項：「以平面截一直圓錐面，截痕可能為兩條互相平行的直線」——這是**錯的**！能截出兩條平行直線的是「直圓柱面」，直圓錐面的所有母線全匯聚於頂點 $V$，不可能截出兩條平行線！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "空間中以一個平面截一直圓錐面，**絕對不可能**產生下列哪一種截痕圖形？",
+      "mcqCorrect": "兩條互相平行的直線",
+      "mcqDistractors": [
+        "恰好一個點",
+        "恰好一條直線",
+        "兩條相交於一點的直線"
+      ],
+      "clozeTemplate": "當截平面 $E$ 通過直圓錐面的頂點 $V$ 且與軸的夾角滿足 $\\beta = \\alpha$（恰與錐面相切）時，截痕退化為 {{blank}}。",
+      "clozeAnswer": "一條直線",
+      "clozeOptions": [
+        "一條直線",
+        "恰好一點",
+        "兩條相交直線",
+        "拋物線"
+      ],
+      "tfStatement": "通過直圓錐面頂點 $V$ 的平面與錐面的截痕，依平面與軸的夾角不同，可能為一點、一條直線或兩條相交於 $V$ 的直線，但絕不會是兩條平行直線。",
+      "tfAnswer": true,
+      "tfReason": "正確！通過頂點的三種退化情形分別為一點、一條母線、兩條相交母線；兩條平行直線只會出現在直圓柱面的截痕中。"
+    }
+  },
+  {
+    "id": "CON-11B-2-U08-08",
+    "bookId": "math4b",
+    "book": "數學 4B",
+    "track": [
+      "數B"
+    ],
+    "unitNumber": 8,
+    "unitTitle": "圓錐曲線",
+    "section": "乙、圓錐截痕",
+    "curriculumCodes": [
+      "S-11B-2"
+    ],
+    "category": "性質",
+    "name": "圓錐曲線在生活、自然與光學中的呈現",
+    "enName": "Conic Sections in Daily Life, Nature & Optics",
+    "symbol": "\\text{光錐投影（圓／橢圓／拋物線／雙曲線）},\\quad \\text{行星軌道與拋物面聚光}",
+    "statement": "圓錐曲線廣泛存在於生活光影、自然天體與工程光學之中：(1) **光錐投射**：手電筒圓錐形光束垂直照地面成**圓**、斜照地面且光線全落於地面成**橢圓**、最上緣光線恰與地面平行成**拋物線**；圓筒檯燈上下雙光錐靠鉛直牆面投射形成**雙曲線**；(2) **生活現象**：傾斜圓柱形水杯的水面邊界為**橢圓**；(3) **自然與光學**：太陽系行星公轉軌道為**橢圓**；衛星碟型天線與車頭燈反射罩採用**拋物面**，利用平行於軸的光波經反射後全匯聚於焦點（或由焦點發出反射為平行光）的特性。",
+    "conditions": "辨識光錐投影曲線時，關鍵在於比對「受光牆面／地面（截平面）」與「光錐軸線」的夾角 $\\beta$ 相對於「光錐半頂角 $\\alpha$」的大小關係。",
+    "explanation": "下次晚上打開桌邊靠牆的檯燈或拿手電筒照地板，就可以親眼看見數學課本裡的圓錐截痕：牆壁就像一把鉛直的刀平行光軸切下去，牆上上下對稱的光弧就是活生生的雙曲線！",
+    "example": "夜晚將光錐半頂角為 $25^\\circ$ 的手電筒向下斜照平坦地面：若光錐軸線與地面夾角為 $60^\\circ$（$> 25^\\circ$），所有光線皆落於地面，光斑邊界為**橢圓**；若軸線逐漸放平至與地面夾角恰為 $25^\\circ$，最上緣光線與地面平行，光影邊界即轉變為**拋物線**。",
+    "pitfall": "素養題最愛考的迷思：以為圓筒形檯燈緊靠鉛直牆面投射出的上下弧形光影是「拋物線」——因為鉛直牆面**平行於檯燈的鉛直光軸**（$\\beta = 0^\\circ < \\alpha$），所以牆上的光影邊界其實是**雙曲線**！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "夜晚在平坦地面上將手電筒（發出圓錐形光束）向下斜照，若光束軸線與地面的夾角大於光錐半頂角（且非垂直），使所有光線都落於地面上，則地面光斑的邊界呈現何種曲線？",
+      "mcqCorrect": "橢圓",
+      "mcqDistractors": [
+        "雙曲線",
+        "拋物線",
+        "兩條相交直線"
+      ],
+      "clozeTemplate": "衛星碟型接收天線與汽車車頭燈反射罩常設計為拋物面，是運用拋物線能將平行於對稱軸的入射波全部反射並匯聚於 {{blank}} 的光學特性。",
+      "clozeAnswer": "焦點",
+      "clozeOptions": [
+        "焦點",
+        "頂點",
+        "中心",
+        "漸近線"
+      ],
+      "tfStatement": "圓筒形檯燈緊靠鉛直牆面點亮時，因牆面與光錐的軸互相平行且不過光錐頂點，投射在牆壁上的上下明暗光影邊界呈現「拋物線」。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！牆面平行於光錐軸代表夾角 $\\beta = 0^\\circ < \\alpha$，同時截到上下光錐，因此投射在牆壁上的光影邊界是「雙曲線」而非拋物線。"
+    }
+  }
+]
