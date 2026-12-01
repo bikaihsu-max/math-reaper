@@ -9,6 +9,7 @@ const DATA_ROOT = path.resolve(__dirname, '..', 'data');
 
 const BOOKS = [
   { id: 'math1', dir: 'math1', merged: 'math1_all.json', idPrefix: 'CON-10-1' },
+  { id: 'math2', dir: 'math2', merged: 'math2_all.json', idPrefix: 'CON-10-2' },
   { id: 'math_jia_1', dir: 'math_jia_1', merged: 'math_jia_1_all.json', idPrefix: 'CON-12P-1' }
 ];
 

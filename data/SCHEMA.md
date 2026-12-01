@@ -4,9 +4,10 @@
 
 ## 檔案結構
 - `curriculum_108_hs.json`：108 課綱高中 10～12 年級條目與全 10 冊單元目錄。
-- `math1/u01.json` ～ `math1/u11.json`：**數學 1**（高一必修）全 11 單元分單元 JSON 題庫（共 99 筆觀念）。
+- `math1/u01.json` ～ `math1/u11.json`：**數學 1**（高一上必修）全 11 單元分單元 JSON 題庫（共 99 筆觀念）。
+- `math2/u01.json` ～ `math2/u12.json`：**數學 2**（高一下必修）全 12 單元分單元 JSON 題庫（共 101 筆觀念）。
 - `math_jia_1/u01.json` ～ `math_jia_1/u06.json`：**選修數學甲（上）**（高三選修數甲）全 6 單元分單元 JSON 題庫（共 61 筆觀念）。
-- `math1_all.json`、`math_jia_1_all.json`：由驗證腳本 `scripts/validate_db.mjs` 自動驗證 KaTeX 語法後彙整之整冊單檔資料庫。
+- `math1_all.json`、`math2_all.json`、`math_jia_1_all.json`：由驗證腳本 `scripts/validate_db.mjs` 自動驗證 KaTeX 語法後彙整之整冊單檔資料庫。
 
 ## 單筆觀念卡欄位說明
 | 欄位 | 型別 | 說明 |

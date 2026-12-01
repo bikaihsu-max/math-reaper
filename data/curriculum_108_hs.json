@@ -1,5 +1,5 @@
 {
-  "version": "108-hs-math-v2",
+  "version": "108-hs-math-v3",
   "source": "十二年國民基本教育課程綱要－數學領域（普通型高中 10-12 年級）",
   "books": [
     {
@@ -42,8 +42,21 @@
       "title": "數學 2",
       "grade": "10年級（高一下）",
       "track": "必修",
-      "status": "planned",
-      "units": []
+      "status": "ready",
+      "units": [
+        { "unitNumber": 1, "title": "數列與遞迴關係", "codes": ["N-10-6"], "ready": true },
+        { "unitNumber": 2, "title": "級數", "codes": ["N-10-6"], "ready": true },
+        { "unitNumber": 3, "title": "計數原理", "codes": ["N-10-7", "D-10-1", "D-10-3"], "ready": true },
+        { "unitNumber": 4, "title": "排列", "codes": ["D-10-3", "D-10-1"], "ready": true },
+        { "unitNumber": 5, "title": "組合", "codes": ["D-10-3"], "ready": true },
+        { "unitNumber": 6, "title": "古典機率", "codes": ["D-10-4", "D-10-1"], "ready": true },
+        { "unitNumber": 7, "title": "數學期望值", "codes": ["D-10-4"], "ready": true },
+        { "unitNumber": 8, "title": "一維數據分析", "codes": ["D-10-2", "N-10-3"], "ready": true },
+        { "unitNumber": 9, "title": "二維數據分析", "codes": ["D-10-2"], "ready": true },
+        { "unitNumber": 10, "title": "直角三角形的三角比", "codes": ["G-10-6", "G-10-7"], "ready": true },
+        { "unitNumber": 11, "title": "廣義角三角比與極坐標", "codes": ["G-10-5", "G-10-6", "G-10-1"], "ready": true },
+        { "unitNumber": 12, "title": "三角比的性質", "codes": ["G-10-7", "G-10-5"], "ready": true }
+      ]
     },
     {
       "id": "math3a",
@@ -172,6 +185,51 @@
       "title": "多項式不等式",
       "description": "解一次、二次或已分解之多項式不等式的解區間，連結多項式函數的圖形與區間符號。",
       "performance": ["f-V-2", "a-V-4"]
+    },
+    "N-10-6": {
+      "title": "數列、級數與遞迴關係",
+      "description": "有限項遞迴數列（以一階為主），有限項等比級數，常用的求和公式，數學歸納法。",
+      "performance": ["n-V-5"]
+    },
+    "N-10-7": {
+      "title": "邏輯",
+      "description": "認識命題及其否定，兩命題的或、且、推論關係，充分、必要、充要條件。★＃",
+      "performance": ["n-V-6"]
+    },
+    "D-10-1": {
+      "title": "集合",
+      "description": "集合的表示法，宇集、空集、子集、交集、聯集、餘集，屬於和包含關係，文氏圖。★＃",
+      "performance": ["d-V-1"]
+    },
+    "D-10-2": {
+      "title": "數據分析",
+      "description": "一維數據的平均數、中位數與百分位數、標準差。二維數據的散布圖，最適直線（迴歸直線）與相關係數，數據的標準化。",
+      "performance": ["d-V-2", "n-V-2", "g-V-5"]
+    },
+    "D-10-3": {
+      "title": "有系統的計數",
+      "description": "有系統的窮舉，樹狀圖，加法原理，乘法原理，取捨原理；直線排列與組合（含二項式展開應用）。",
+      "performance": ["d-V-6", "d-V-7"]
+    },
+    "D-10-4": {
+      "title": "複合事件的古典機率",
+      "description": "樣本空間與事件，複合事件的古典機率性質，數學期望值。",
+      "performance": ["d-V-3"]
+    },
+    "G-10-5": {
+      "title": "廣義角和極坐標",
+      "description": "廣義角的終邊與同界角，極坐標的定義，極坐標與直角坐標的轉換，斜角與斜率的等價關聯。",
+      "performance": ["g-V-3"]
+    },
+    "G-10-6": {
+      "title": "三角比",
+      "description": "銳角的正弦、餘弦、正切定義與基本關係式，推廣至廣義角的正弦、餘弦、正切與換算公式，特殊角的值，使用計算機三角鍵。",
+      "performance": ["n-V-2", "s-V-1", "g-V-2"]
+    },
+    "G-10-7": {
+      "title": "三角比的性質",
+      "description": "三角形面積公式，正弦定理，餘弦定理，正射影，海龍公式；連結斜率與直線斜角正切，使用計算機反三角鍵求斜角或兩直線夾角（含三角測量＃）。",
+      "performance": ["n-V-2", "s-V-1", "g-V-3"]
     },
     "N-12甲-1": {
       "title": "數列的極限",

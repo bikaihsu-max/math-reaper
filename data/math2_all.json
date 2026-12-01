@@ -1,0 +1,4458 @@
+[
+  {
+    "id": "CON-10-2-U01-01",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "數列與遞迴關係",
+    "section": "甲、數列",
+    "curriculumCodes": [
+      "N-10-6"
+    ],
+    "category": "定義",
+    "name": "數列、一般項與有限／無窮數列",
+    "enName": "Sequence & General Term",
+    "symbol": "\\langle a_n \\rangle = a_1, a_2, a_3, \\dots, a_n, \\dots",
+    "statement": "將一連串數依照先後次序排列，稱為數列，記作 $\\langle a_n \\rangle$。每個數稱為「項」，第 $1$ 項 $a_1$ 稱首項；若第 $n$ 項可用含正整數 $n$ 的通式表出，稱 $a_n$ 為一般項。項數有限者稱有限數列（最後一項稱末項），項數無限延伸者稱無窮數列。",
+    "conditions": "數列的指標 $n$ 預設為正整數 $n \\in \\mathbb{N}$；數列重視「順序」與「可重複」，與集合不計順序不同。",
+    "explanation": "數列其實就是定義域為正整數的函數 $f(n) = a_n$：只要知道一般項 $a_n$，代入 $n = 1, 2, 3, \\dots$ 就能瞬間算出任何指定位置的項。",
+    "example": "數列 $\\langle (-1)^n \\cdot 2n \\rangle$ 的前四項依序為 $-2, 4, -6, 8$，第 $10$ 項為 $a_{10} = (-1)^{10}\\cdot 20 = 20$。",
+    "pitfall": "數列 $\\langle 1, 2, 3 \\rangle$ 與 $\\langle 3, 2, 1 \\rangle$ 是兩個**不同**的數列（順序不同）；另外，只給前幾項（如 $1, 2, 4$）時，一般項未必唯一（可能是 $2^{n-1}$，也可能是 $\\frac{n^2-n+2}{2}$）。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "已知無窮數列的一般項為 $a_n = \\dfrac{(-1)^{n+1}}{n+1}$，則此數列的第 $4$ 項 $a_4$ 為何？",
+      "mcqCorrect": "$-\\dfrac{1}{5}$",
+      "mcqDistractors": [
+        "$\\dfrac{1}{5}$",
+        "$-\\dfrac{1}{4}$",
+        "$\\dfrac{1}{4}$"
+      ],
+      "clozeTemplate": "將一連串實數依序排列寫作 $\\langle a_n \\rangle$ 時，代表第 $n$ 項的通式 $a_n$ 稱為此數列的 {{blank}}。",
+      "clozeAnswer": "一般項",
+      "clozeOptions": [
+        "一般項",
+        "遞迴項",
+        "公差",
+        "前 $n$ 項和"
+      ],
+      "tfStatement": "數列 $1, 2, 3$ 與數列 $3, 2, 1$ 因為包含相同的數字，所以是同一個數列。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！數列強調排列順序，次序改變就是不同的數列。"
+    }
+  },
+  {
+    "id": "CON-10-2-U01-02",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "數列與遞迴關係",
+    "section": "甲、數列",
+    "curriculumCodes": [
+      "N-10-6"
+    ],
+    "category": "公式",
+    "name": "等差數列的定義與一般項公式",
+    "enName": "Arithmetic Sequence & General Term",
+    "symbol": "a_{n+1} - a_n = d,\\quad a_n = a_1 + (n-1)d = a_m + (n-m)d",
+    "statement": "若數列 $\\langle a_n \\rangle$ 中任意相鄰兩項滿足「後項減前項恆為定值 $d$」（即 $a_{k+1} - a_k = d$），則稱此數列為等差數列，$d$ 稱為公差。其一般項公式為 $a_n = a_1 + (n-1)d$，亦常寫為 $a_n = a_m + (n-m)d$。",
+    "conditions": "$d$ 可為正數、負數或 $0$；當 $d = 0$ 時成為常數數列（每項相等），仍屬於等差數列。",
+    "explanation": "從第 $1$ 項走到第 $n$ 項一共跨了 $(n-1)$ 個間隔，每個間隔都加 $d$；同理從第 $m$ 項走到第 $n$ 項跨了 $(n-m)$ 個間隔，記住這點就不必每次都先反推首項！",
+    "example": "已知等差數列 $a_3 = 11$、$a_8 = 26$，則公差 $d = \\frac{26-11}{8-3} = 3$，第 $12$ 項為 $a_{12} = 26 + (12-8)\\times 3 = 38$。",
+    "pitfall": "兩大常見失誤：(1) 把 $a_1 + (n-1)d$ 誤背成 $a_1 + nd$；(2) 把公差算成「前項減後項」導致正負號顛倒。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知一等差數列的第 $4$ 項為 $20$、第 $10$ 項為 $2$，則此數列從第幾項開始變成負數？",
+      "mcqCorrect": "第 $11$ 項",
+      "mcqDistractors": [
+        "第 $10$ 項",
+        "第 $12$ 項",
+        "第 $9$ 項"
+      ],
+      "clozeTemplate": "等差數列中已知第 $m$ 項 $a_m$ 與公差 $d$，則第 $n$ 項可直接表為 $a_n = a_m + $ {{blank}}。",
+      "clozeAnswer": "$(n-m)d$",
+      "clozeOptions": [
+        "$(n-m)d$",
+        "$(n-m+1)d$",
+        "$(n-1)d$",
+        "$(m-n)d$"
+      ],
+      "tfStatement": "常數數列 $5, 5, 5, 5, \\dots$ 因為每一項都相同、沒有增減變化，所以不是等差數列。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！常數數列滿足後項減前項恆為 $0$，是公差 $d = 0$ 的等差數列（若非零亦同時是公比 $r = 1$ 的等比數列）。"
+    }
+  },
+  {
+    "id": "CON-10-2-U01-03",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "數列與遞迴關係",
+    "section": "甲、數列",
+    "curriculumCodes": [
+      "N-10-6"
+    ],
+    "category": "性質",
+    "name": "等差中項與對稱設法",
+    "enName": "Arithmetic Mean & Symmetric Representation",
+    "symbol": "x, y, z \\text{ 成等差} \\iff 2y = x + z \\iff y = \\frac{x+z}{2}",
+    "statement": "三實數 $x, y, z$ 依序成等差數列的充要條件為 $y - x = z - y$，即 $2y = x + z$，稱 $y$ 為 $x$ 與 $z$ 的等差中項。處理已知總和的三數成等差問題時，常採對稱設法 $a - d, a, a + d$ 簡化計算。",
+    "conditions": "對任意實數 $x, z$，等差中項唯一存在且恆為兩者之算術平均數；若四數成等差已知和，可對稱設為 $a-3d, a-d, a+d, a+3d$。",
+    "explanation": "對稱設法最大的威力就是相加時公差 $d$ 會直接完全消去，馬上解出中間值 $a$！",
+    "example": "三數成等差，總和為 $21$、乘積為 $315$：設為 $7-d, 7, 7+d$，得 $7(49-d^2)=315 \\implies d^2 = 4 \\implies d = \\pm 2$，三數為 $5, 7, 9$。",
+    "pitfall": "採四數對稱設法 $a-3d, a-d, a+d, a+3d$ 時，公差實際上是 **$2d$** 而非 $d$，最後回答公差時常忘記乘以 $2$！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "已知三數 $x - 1, 2x + 1, 5x - 3$ 依序成等差數列，則實數 $x$ 之值為何？",
+      "mcqCorrect": "$3$",
+      "mcqDistractors": [
+        "$2$",
+        "$4$",
+        "$-3$"
+      ],
+      "clozeTemplate": "若 $x, y, z$ 依序成等差數列，則三者滿足的等差中項關係式為 {{blank}}。",
+      "clozeAnswer": "$2y = x + z$",
+      "clozeOptions": [
+        "$2y = x + z$",
+        "$y^2 = xz$",
+        "$x + y = 2z$",
+        "$y = x + z$"
+      ],
+      "tfStatement": "在任意等差數列中，若 $m + n = p + q$（$m,n,p,q\\in\\mathbb{N}$），則必有 $a_m + a_n = a_p + a_q$。",
+      "tfAnswer": true,
+      "tfReason": "正確！$a_m + a_n = 2a_1 + (m+n-2)d$，只要下標總和相等，兩項之和必相等。"
+    }
+  },
+  {
+    "id": "CON-10-2-U01-04",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "數列與遞迴關係",
+    "section": "甲、數列",
+    "curriculumCodes": [
+      "N-10-6"
+    ],
+    "category": "公式",
+    "name": "等比數列的定義與一般項公式",
+    "enName": "Geometric Sequence & General Term",
+    "symbol": "\\frac{a_{n+1}}{a_n} = r,\\quad a_n = a_1 r^{n-1} = a_m r^{n-m}\\; (a_1 \\neq 0, r \\neq 0)",
+    "statement": "若數列 $\\langle a_n \\rangle$ 滿足首項 $a_1 \\neq 0$，且任意相鄰兩項「後項與前項的比值恆為非零定值 $r$」（$\\dfrac{a_{k+1}}{a_k} = r$），則稱為等比數列，$r$ 稱為公比。其一般項為 $a_n = a_1 r^{n-1} = a_m r^{n-m}$。",
+    "conditions": "關鍵限制：等比數列中**每一項皆不可為 $0$**，亦即必須滿足 $a_1 \\neq 0$ 且公比 $r \\neq 0$。",
+    "explanation": "等差看「差（加幾次 $d$）」，等比看「商（乘幾次 $r$）」；已知不相鄰兩項時直接相除 $\\frac{a_n}{a_m} = r^{n-m}$ 就能立刻消去 $a_1$ 求出公比！",
+    "example": "某資金每年以年利率 $5\\%$ 複利計息，年初存入 $P$ 元，第 $n$ 年底本利和為 $P(1.05)^n$，構成公比為 $1.05$ 的等比數列。",
+    "pitfall": "三大必考陷阱：(1) 誤認全零數列 $0, 0, 0, \\dots$ 是等比數列（違反 $a_1 \\neq 0$ 與分母不可為 $0$）；(2) 把 $a_1 r^{n-1}$ 錯背成 $a_1 r^n$；(3) 偶數次方 $r^2 = 4$ 漏掉負公比 $r = -2$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知一等比數列滿足 $a_2 = 6$、$a_4 = 54$，且未限制各項正負，則此數列的第 $5$ 項 $a_5$ 可能為何？",
+      "mcqCorrect": "$162$ 或 $-162$",
+      "mcqDistractors": [
+        "僅可能為 $162$",
+        "僅可能為 $-162$",
+        "$108$ 或 $-108$"
+      ],
+      "clozeTemplate": "依據等比數列的嚴謹定義，首項 $a_1$ 與公比 $r$ 必須同時滿足條件 {{blank}}。",
+      "clozeAnswer": "$a_1 \\neq 0$ 且 $r \\neq 0$",
+      "clozeOptions": [
+        "$a_1 \\neq 0$ 且 $r \\neq 0$",
+        "$a_1 > 0$ 且 $r > 0$",
+        "$r \\neq 1$",
+        "$a_1 \\neq 0$ 且 $r \\neq 1$"
+      ],
+      "tfStatement": "數列 $0, 0, 0, 0, \\dots$ 既是公差為 $0$ 的等差數列，也是公比為 $0$ 的等比數列。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！它是等差數列，但**不是**等比數列，因為等比數列要求 $a_1 \\neq 0$ 且 $r \\neq 0$（否則相鄰項比值分母為 $0$ 無意義）。"
+    }
+  },
+  {
+    "id": "CON-10-2-U01-05",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "數列與遞迴關係",
+    "section": "甲、數列",
+    "curriculumCodes": [
+      "N-10-6"
+    ],
+    "category": "性質",
+    "name": "等比中項與正負解檢驗",
+    "enName": "Geometric Mean & Sign Verification",
+    "symbol": "x, y, z \\text{ 成等比} \\iff y^2 = xz \\;(\\text{且 } x, y, z \\neq 0)",
+    "statement": "三個非零實數 $x, y, z$ 依序成等比數列的充要條件為 $\\dfrac{y}{x} = \\dfrac{z}{y}$，即 $y^2 = xz$，稱 $y$ 為 $x$ 與 $z$ 的等比中項。當 $x, z$ 同號時，等比中項有正負兩個實數解 $y = \\pm\\sqrt{xz}$。",
+    "conditions": "必須確認 $x, y, z$ 均不為 $0$，且 $xz > 0$（兩端點須同號）實數等比中項才存在。",
+    "explanation": "等差中項只有 1 個值（$\\frac{x+z}{2}$），但實數等比中項只要兩端同號就有正負 2 個值（$\\pm\\sqrt{xz}$），因為公比可以是負數（正負交錯）！",
+    "example": "求 $4$ 與 $9$ 的等比中項：由 $y^2 = 4\\times 9 = 36$，得 $y = 6$ 或 $-6$（分別對應公比 $\\frac{3}{2}$ 與 $-\\frac{3}{2}$）。",
+    "pitfall": "在「等差與等比綜合題」解出多組根後，一定要代回檢查是否會造成某一項為 $0$（違背等比定義）或與題幹「正數／相異三數」條件衝突！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於兩個實數 $x, z$ 的實數等比中項 $y$，下列敘述何者正確？",
+      "mcqCorrect": "當 $x$ 與 $z$ 同號時，有正負兩個實數等比中項 $\\pm\\sqrt{xz}$",
+      "mcqDistractors": [
+        "對任意非零實數 $x, z$，等比中項皆存在且唯一為 $\\sqrt{xz}$",
+        "只要 $y^2 = xz$ 成立，無論 $x, y, z$ 是否為 $0$，三數皆成等比數列",
+        "若 $x = -2, z = -8$，因為兩者為負數，故不存在實數等比中項"
+      ],
+      "clozeTemplate": "三個非零實數 $x, y, z$ 依序成等比數列，當且僅當它們滿足關係式 {{blank}}。",
+      "clozeAnswer": "$y^2 = xz$",
+      "clozeOptions": [
+        "$y^2 = xz$",
+        "$2y = x + z$",
+        "$y = \\sqrt{xz}$",
+        "$x^2 = yz$"
+      ],
+      "tfStatement": "實數 $-3$ 與 $-12$ 的等比中項有兩個，分別是 $6$ 與 $-6$。",
+      "tfAnswer": true,
+      "tfReason": "正確！$-3, 6, -12$（公比 $-2$）與 $-3, -6, -12$（公比 $2$）皆為合法的等比數列。"
+    }
+  },
+  {
+    "id": "CON-10-2-U01-06",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "數列與遞迴關係",
+    "section": "乙、遞迴關係式",
+    "curriculumCodes": [
+      "N-10-6"
+    ],
+    "category": "定義",
+    "name": "遞迴關係式的定義與必備要素",
+    "enName": "Recurrence Relation & Initial Condition",
+    "symbol": "\\begin{cases} a_1 = c \\\\ a_n = f(a_{n-1}, n) \\quad (n \\ge 2) \\end{cases}",
+    "statement": "不直接給出第 $n$ 項的顯式公式，而是透過「給定初始項（如首項 $a_1$）」以及「相鄰前後項的關係式（如 $a_n$ 與 $a_{n-1}$ 的關聯）」，逐項推算出整個數列的方法，稱為數列的遞迴關係式。",
+    "conditions": "一份完整的一階遞迴關係式**必須同時包含三大要素**：(1) 初始值 $a_1$；(2) 前後項關係式；(3) 指標適用範圍（寫 $a_n$ 與 $a_{n-1}$ 時配 $n \\ge 2$；寫 $a_{n+1}$ 與 $a_n$ 時配 $n \\ge 1$）。",
+    "explanation": "一般項像「直接搭電梯到第 $n$ 樓」，遞迴關係式像「告訴你第 1 樓在哪，以及每一層怎麼爬到下一層」；很多複雜的圖形與計數問題，寫出遞迴式比直接猜通式容易得多！",
+    "example": "數列 $3, 7, 11, 15, \\dots$ 的遞迴關係式可寫為 $\\begin{cases} a_1 = 3 \\\\ a_n = a_{n-1} + 4 \\quad (n \\ge 2) \\end{cases}$。",
+    "pitfall": "寫遞迴式最常被扣分的兩件事：(1) 漏寫初始條件 $a_1$（沒有起點就定不出唯一數列）；(2) 漏寫或寫錯範圍（如寫 $a_n = a_{n-1}+3$ 卻配 $n \\ge 1$，會跑出不存在的 $a_0$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "欲完整定義一個一階遞迴數列 $\\langle a_n \\rangle$（$n \\in \\mathbb{N}$），下列哪一種寫法最嚴謹無誤？",
+      "mcqCorrect": "$\\begin{cases} a_1 = 2 \\\\ a_n = 3a_{n-1} - 1 \\quad (n \\ge 2) \\end{cases}$",
+      "mcqDistractors": [
+        "$a_n = 3a_{n-1} - 1$（未標首項與範圍）",
+        "$\\begin{cases} a_1 = 2 \\\\ a_n = 3a_{n-1} - 1 \\quad (n \\ge 1) \\end{cases}$",
+        "$\\begin{cases} a_1 = 2 \\\\ a_{n+1} = 3a_n - 1 \\quad (n \\ge 2) \\end{cases}$"
+      ],
+      "clozeTemplate": "若遞迴式寫為 $a_n = 2a_{n-1} + 5$，除須給定首項 $a_1$ 外，正整數 $n$ 的適用範圍應標註為 {{blank}}。",
+      "clozeAnswer": "$n \\ge 2$",
+      "clozeOptions": [
+        "$n \\ge 2$",
+        "$n \\ge 1$",
+        "$n \\ge 0$",
+        "$n > 2$"
+      ],
+      "tfStatement": "只知道相鄰兩項滿足 $a_n = 2a_{n-1} + 1$（$n \\ge 2$），即使不給定首項 $a_1$，依然可以唯一決定整個數列。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！不同首項 $a_1$ 會產生完全不同的數列（如 $a_1=1$ 得 $1,3,7,\\dots$；$a_1=2$ 得 $2,5,11,\\dots$），必須給定初始條件。"
+    }
+  },
+  {
+    "id": "CON-10-2-U01-07",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "數列與遞迴關係",
+    "section": "乙、遞迴關係式",
+    "curriculumCodes": [
+      "N-10-6"
+    ],
+    "category": "方法",
+    "name": "一階遞迴三大常見型態與累加求一般項",
+    "enName": "First-Order Recurrence Types & Telescoping Sum",
+    "symbol": "a_n - a_{n-1} = f(n) \\implies a_n = a_1 + \\sum_{k=2}^{n} f(k)",
+    "statement": "高中常見一階遞迴包含：(1) 等差型 $a_n = a_{n-1} + d$；(2) 等比型 $a_n = r a_{n-1}$；(3) 差分（累加）型 $a_n = a_{n-1} + f(n)$（$n \\ge 2$）。對差分型將 $k = 2, 3, \\dots, n$ 逐條列出相鄰兩項之差並全部相加，中間項會兩兩相消，即可解出一般項 $a_n$。",
+    "conditions": "列圖形遞迴式時，務必先確認「第 $n$ 個圖比第 $n-1$ 個圖**新增**的量」是 $n$ 的哪一個函數 $f(n)$，並以 $n = 2, 3$ 代入驗算。",
+    "explanation": "累加消去法就像骨牌對消：$(a_2-a_1)+(a_3-a_2)+\\cdots+(a_n-a_{n-1}) = a_n - a_1$，把遞迴瞬間轉成級數求和！",
+    "example": "設 $a_1 = 1$ 且 $a_n = a_{n-1} + n$（$n \\ge 2$），將 $a_2-a_1=2, \\dots, a_n-a_{n-1}=n$ 相加，得 $a_n - a_1 = 2+3+\\cdots+n$，故 $a_n = 1+2+\\cdots+n = \\frac{n(n+1)}{2}$。",
+    "pitfall": "寫出遞迴新增量 $f(n)$ 時最容易發生「下標錯位」（把第 $n$ 步新增的 $2n-1$ 誤寫成 $2n+1$）；寫完遞迴式後一定要代 $n=2$ 檢查 $a_2$ 是否吻合題圖！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知數列滿足 $a_1 = 2$，且 $a_n = a_{n-1} + 2n$（$n \\ge 2$），利用累加消去法可得一般項 $a_n$ 為何？",
+      "mcqCorrect": "$n^2 + n$",
+      "mcqDistractors": [
+        "$n^2 + 1$",
+        "$n^2 - n + 2$",
+        "$2n^2$"
+      ],
+      "clozeTemplate": "解差分型遞迴 $a_n - a_{n-1} = f(n)$（$n \\ge 2$）時，將 $k=2$ 到 $k=n$ 各式左右相加，左式對消後剩下 {{blank}}。",
+      "clozeAnswer": "$a_n - a_1$",
+      "clozeOptions": [
+        "$a_n - a_1$",
+        "$a_n + a_1$",
+        "$a_n - a_2$",
+        "$a_{n-1} - a_1$"
+      ],
+      "tfStatement": "圖形操作問題若原本有 $2$ 張紙，每次將其中 $1$ 張剪成 $4$ 張（淨增 $3$ 張），則操作 $n$ 次後的總張數遞迴初值應為 $a_1 = 5$（而非 $a_1 = 2$）。",
+      "tfAnswer": true,
+      "tfReason": "正確！原本未操作是 $a_0 = 2$ 張，操作第 $1$ 次後增加 $3$ 張，故 $a_1 = 5$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U01-08",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "數列與遞迴關係",
+    "section": "丙、數學歸納法",
+    "curriculumCodes": [
+      "N-10-6"
+    ],
+    "category": "定理",
+    "name": "數學歸納法原理",
+    "enName": "Principle of Mathematical Induction",
+    "symbol": "P(1)\\text{ 成立} \\;\\land\\; \\big(P(k) \\implies P(k+1)\\big) \\implies \\forall n \\in \\mathbb{N},\\; P(n)\\text{ 成立}",
+    "statement": "對於與正整數 $n$ 有關的命題 $P(n)$，若同時滿足：(1) 奠基步驟：驗證 $n = 1$ 時 $P(1)$ 成立；(2) 歸納步驟：假設 $n = k$ 時 $P(k)$ 成立（歸納假設），並嚴謹推導出 $n = k+1$ 時 $P(k+1)$ 亦成立；則可斷言 $P(n)$ 對所有正整數 $n$ 恆成立。",
+    "conditions": "僅適用於與正整數（或從某整數 $n_0$ 起之所有連續整數）有關的命題；步驟 (1) 與步驟 (2) 缺一不可，且步驟 (2) 必須真正使用到 $n = k$ 的歸納假設。",
+    "explanation": "就像推倒無窮長骨牌：步驟 (1) 是「推倒第 1 張骨牌」，步驟 (2) 是「保證只要第 $k$ 張倒了，第 $k+1$ 張必定跟著倒」，兩者齊備整排就全倒！",
+    "example": "證明 $4^n + 2$ 恆為 $6$ 的倍數：當 $n=1$ 時 $4^1+2=6$ 成立；假設 $4^k+2=6m$，則 $4^{k+1}+2 = 4(4^k+2)-6 = 4(6m)-6 = 6(4m-1)$ 亦為 $6$ 的倍數，故對所有 $n\\in\\mathbb{N}$ 成立。",
+    "pitfall": "三大經典錯誤：(1) 以為代了 $n=1,2,3,4$ 都對就算證明完成；(2) 漏掉步驟 (1) 奠基檢查（例如假命題「$n = n+1$」可從 $k=k+1$ 推出 $k+1=k+2$，卻因 $n=1$ 不成立而全錯）；(3) 在證明 $n=k+1$ 時偷偷直接拿待證結論來用（循環論證）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於使用數學歸納法證明與正整數 $n$ 相關的命題 $P(n)$，下列敘述何者正確？",
+      "mcqCorrect": "必須同時驗證 $P(1)$ 成立，且由「假設 $P(k)$ 成立」推導出「$P(k+1)$ 成立」",
+      "mcqDistractors": [
+        "只要能證明「若 $P(k)$ 成立則 $P(k+1)$ 成立」，不驗證 $P(1)$ 也可得證",
+        "只要逐一驗證 $n = 1, 2, 3, \\dots, 100$ 都成立，即等同數學歸納法完成證明",
+        "數學歸納法也可以用來直接證明對所有正實數 $x > 0$ 皆成立的不等式"
+      ],
+      "clozeTemplate": "在數學歸納法的歸納步驟中，我們先假設 $n = k$ 時命題成立，再以此推導出 {{blank}} 時命題亦成立。",
+      "clozeAnswer": "$n = k + 1$",
+      "clozeOptions": [
+        "$n = k + 1$",
+        "$n = 1$",
+        "$n = k - 1$",
+        "$n = 2k$"
+      ],
+      "tfStatement": "若某命題滿足「假設 $n=k$ 成立，即可嚴謹推出 $n=k+1$ 成立」，但 $n=1$ 不成立、改由 $n=3$ 開始成立，則可推得該命題對所有大於或等於 $3$ 的整數 $n$ 皆成立。",
+      "tfAnswer": true,
+      "tfReason": "正確！奠基步驟改從第 $3$ 張骨牌 $P(3)$ 推倒，配合 $P(k)\\Rightarrow P(k+1)$ 即可保證所有整數 $n \\ge 3$ 皆成立。"
+    }
+  },
+  {
+    "id": "CON-10-2-U02-01",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "級數",
+    "section": "甲、級數",
+    "curriculumCodes": [
+      "N-10-6"
+    ],
+    "category": "定義",
+    "name": "級數與前 $n$ 項和 $S_n$",
+    "enName": "Series & Partial Sum",
+    "symbol": "S_n = a_1 + a_2 + \\cdots + a_n",
+    "statement": "將數列 $\\langle a_n \\rangle$ 的各項以加號「$+$」依序連結所成的算式 $a_1 + a_2 + a_3 + \\cdots$ 稱為級數。將前 $n$ 項相加的總和記為 $S_n = a_1 + a_2 + \\cdots + a_n$，稱為此數列的前 $n$ 項和。",
+    "conditions": "高一必修階段處理有限項級數之和（$n \\in \\mathbb{N}$）；注意區分「數列（逗號分隔的序列）」與「級數（加號連結的和）」。",
+    "explanation": "$a_n$ 是單獨的「第 $n$ 個數」，$S_n$ 是把「第 $1$ 個一路加到第 $n$ 個」累積起來的總和；特別地，$S_1$ 永遠等於 $a_1$。",
+    "example": "數列 $2, 5, 8, 11$ 的第 $4$ 項為 $a_4 = 11$，而前 $4$ 項和為 $S_4 = 2 + 5 + 8 + 11 = 26$。",
+    "pitfall": "讀題時常把「第 $n$ 項 $a_n$」與「前 $n$ 項和 $S_n$」混為一談，導致代錯公式。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "已知數列 $\\langle a_n \\rangle$ 的前 $n$ 項和為 $S_n = a_1 + a_2 + \\cdots + a_n$，則下列等式何者恆成立？",
+      "mcqCorrect": "$S_1 = a_1$ 且 $S_5 - S_4 = a_5$",
+      "mcqDistractors": [
+        "$S_5 - S_4 = a_4$",
+        "$S_5 = 5a_5$",
+        "$S_1 = 0$"
+      ],
+      "clozeTemplate": "將數列 $a_1, a_2, \\dots, a_n$ 的各項以加號相加所得之總和 $S_n = a_1 + a_2 + \\cdots + a_n$，稱為前 $n$ 項和，簡稱有限 {{blank}}。",
+      "clozeAnswer": "級數",
+      "clozeOptions": [
+        "級數",
+        "遞迴式",
+        "公差",
+        "通項"
+      ],
+      "tfStatement": "對任意數列 $\\langle a_n \\rangle$，前 $1$ 項和 $S_1$ 必定等於首項 $a_1$。",
+      "tfAnswer": true,
+      "tfReason": "正確！由定義 $S_1$ 即為只取第 $1$ 項之和，故 $S_1 = a_1$ 恆成立。"
+    }
+  },
+  {
+    "id": "CON-10-2-U02-02",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "級數",
+    "section": "甲、級數",
+    "curriculumCodes": [
+      "N-10-6"
+    ],
+    "category": "公式",
+    "name": "等差級數求和公式",
+    "enName": "Sum of an Arithmetic Series",
+    "symbol": "S_n = \\frac{n(a_1 + a_n)}{2} = \\frac{n\\big(2a_1 + (n-1)d\\big)}{2}",
+    "statement": "設等差數列首項為 $a_1$、公差為 $d$、第 $n$ 項為 $a_n$，利用正序與倒序相加（$2S_n = n(a_1 + a_n)$）可得前 $n$ 項和公式：$S_n = \\dfrac{n(a_1 + a_n)}{2} = \\dfrac{n\\big(2a_1 + (n-1)d\\big)}{2}$。",
+    "conditions": "套用前必須確認「項數 $n$」的正確值；若題目僅給首項、公差與末項，須先由 $a_n = a_1 + (n-1)d$ 反求項數 $n$。",
+    "explanation": "第一式像梯形面積公式「（上底＋下底）× 高 ÷ 2」，知首末項最速；第二式只需首項、公差與項數，將 $a_n = a_1 + (n-1)d$ 代入第一式即得！",
+    "example": "求 $3 + 7 + 11 + \\cdots + 43$：先由 $43 = 3 + (n-1)\\cdot 4$ 得 $n = 11$ 項，再得和 $S_{11} = \\frac{11(3+43)}{2} = 253$。",
+    "pitfall": "兩大必考失誤：(1) 把末項數值 $43$ 直接當成項數 $n$ 代入公式；(2) 把第二式裡的 $2a_1$ 漏寫係數 $2$，誤背成 $\\frac{n(a_1+(n-1)d)}{2}$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "計算等差級數 $5 + 8 + 11 + \\cdots + 35$ 的總和，結果為何？",
+      "mcqCorrect": "$220$",
+      "mcqDistractors": [
+        "$700$",
+        "$200$",
+        "$240$"
+      ],
+      "clozeTemplate": "已知等差級數首項 $a_1$、公差 $d$ 與項數 $n$，其前 $n$ 項和公式為 $S_n = \\dfrac{n\\big({{blank}} + (n-1)d\\big)}{2}$。",
+      "clozeAnswer": "$2a_1$",
+      "clozeOptions": [
+        "$2a_1$",
+        "$a_1$",
+        "$a_n$",
+        "$2a_n$"
+      ],
+      "tfStatement": "前 $n$ 個正奇數之和 $1 + 3 + 5 + \\cdots + (2n-1)$ 恆等於 $n^2$。",
+      "tfAnswer": true,
+      "tfReason": "正確！由等差級數公式 $\\frac{n(1 + (2n-1))}{2} = \\frac{2n^2}{2} = n^2$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U02-03",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "級數",
+    "section": "甲、級數",
+    "curriculumCodes": [
+      "N-10-6"
+    ],
+    "category": "性質",
+    "name": "等差級數對稱項與奇數項中央項性質",
+    "enName": "Symmetry & Middle Term Property of Arithmetic Series",
+    "symbol": "S_{2m-1} = (2m-1)\\,a_m,\\quad a_1+a_n = a_2+a_{n-1} = \\cdots",
+    "statement": "在等差級數中，前後對稱的兩項之和恆相等（$a_1 + a_n = a_2 + a_{n-1} = \\cdots$）。特別地，當總項數為奇數 $2m-1$ 時，前 $2m-1$ 項和恰好等於「總項數乘以正中央項」，即 $S_{2m-1} = (2m-1)\\,a_m$。",
+    "conditions": "中央項公式 $S_{2m-1} = (2m-1)a_m$ 僅適用於**奇數項**等差級數（此時中央項指標為 $m = \\frac{(2m-1)+1}{2}$）。",
+    "explanation": "因為首末平均 $\\frac{a_1 + a_{2m-1}}{2}$ 剛好就是正中央項 $a_m$，所以知道 $S_9 = 90$ 就能瞬間秒殺 $a_5 = 10$，完全不用解 $a_1$ 跟 $d$！",
+    "example": "已知等差數列前 $11$ 項和 $S_{11} = 165$，因中央項為 $a_6$，立刻得 $a_6 = \\frac{165}{11} = 15$。",
+    "pitfall": "算中央項下標時把第 $2m-1$ 項的中央誤算成 $m-1$（例如前 $11$ 項的中央項是第 $\\frac{11+1}{2} = 6$ 項 $a_6$，不是 $a_5$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知一等差數列的第 $8$ 項 $a_8 = 12$，則此數列的前 $15$ 項總和 $S_{15}$ 為何？",
+      "mcqCorrect": "$180$",
+      "mcqDistractors": [
+        "$192$",
+        "$90$",
+        "條件不足，無法求出"
+      ],
+      "clozeTemplate": "若等差數列共有 $2m-1$ 項，則前 $2m-1$ 項之和可簡寫為 $S_{2m-1} = $ {{blank}}。",
+      "clozeAnswer": "$(2m-1)a_m$",
+      "clozeOptions": [
+        "$(2m-1)a_m$",
+        "$(2m-1)a_{m-1}$",
+        "$m a_m$",
+        "$2m a_m$"
+      ],
+      "tfStatement": "在等差數列中，已知 $a_3 + a_9 = 20$，即可確定此數列的前 $11$ 項和 $S_{11} = 110$。",
+      "tfAnswer": true,
+      "tfReason": "正確！因 $a_1 + a_{11} = a_3 + a_9 = 20$，故 $S_{11} = \\frac{11(a_1+a_{11})}{2} = \\frac{11\\times 20}{2} = 110$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U02-04",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "級數",
+    "section": "甲、級數",
+    "curriculumCodes": [
+      "N-10-6"
+    ],
+    "category": "公式",
+    "name": "等比級數求和公式（含 $r = 1$ 特例）",
+    "enName": "Sum of a Finite Geometric Series",
+    "symbol": "S_n = \\begin{cases} \\dfrac{a_1(1 - r^n)}{1 - r} = \\dfrac{a_1(r^n - 1)}{r - 1} & (r \\neq 1) \\\\ n a_1 & (r = 1) \\end{cases}",
+    "statement": "設等比數列首項為 $a_1$、公比為 $r$（$a_1 \\neq 0, r \\neq 0$），利用錯位相減法（$S_n - rS_n = a_1 - a_1 r^n$）可得前 $n$ 項和：當 $r \\neq 1$ 時，$S_n = \\dfrac{a_1(1 - r^n)}{1 - r}$；當 $r = 1$ 時，每一項皆為 $a_1$，故 $S_n = n a_1$。",
+    "conditions": "使用分式公式前必須先確認 **$r \\neq 1$**；若公比 $r$ 為未知數，務必分類討論 $r = 1$ 與 $r \\neq 1$。",
+    "explanation": "小技巧：當 $|r| < 1$ 用 $\\frac{a_1(1-r^n)}{1-r}$，當 $r > 1$ 用 $\\frac{a_1(r^n-1)}{r-1}$，分母都保持正數就不容易算錯負號！",
+    "example": "求 $1 + 2 + 4 + \\cdots + 2^9$：共有 $10$ 項（從 $2^0$ 到 $2^9$），首項 $1$、公比 $2$，故和為 $\\frac{1\\cdot(2^{10}-1)}{2-1} = 1023$。",
+    "pitfall": "全單元最高頻死神陷阱：**把末項的次方誤當成總項數 $n$**！例如 $1 + 3 + 3^2 + \\cdots + 3^{10}$ 從 $3^0$ 數到 $3^{10}$ 一共有 **$11$ 項**，分子是 $3^{11}-1$ 而非 $3^{10}-1$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "計算有限等比級數 $1 + 3 + 9 + \\cdots + 3^{10}$ 的總和，下列結果何者正確？",
+      "mcqCorrect": "$\\dfrac{3^{11} - 1}{2}$",
+      "mcqDistractors": [
+        "$\\dfrac{3^{10} - 1}{2}$",
+        "$\\dfrac{3^{11} - 1}{3}$",
+        "$\\dfrac{3^{10} + 1}{2}$"
+      ],
+      "clozeTemplate": "計算公比為未知數 $r$ 的等比級數前 $n$ 項和時，除 $r \\neq 1$ 的分式公式外，還須特別討論當 $r = 1$ 時 $S_n = $ {{blank}}。",
+      "clozeAnswer": "$n a_1$",
+      "clozeOptions": [
+        "$n a_1$",
+        "$a_1$",
+        "$0$",
+        "$a_1^n$"
+      ],
+      "tfStatement": "級數 $1 - 2 + 4 - 8 + \\cdots + (-2)^7$ 共有 $8$ 項，公比為 $-2$，故總和為 $\\dfrac{1\\cdot(1 - (-2)^8)}{1 - (-2)} = -85$。",
+      "tfAnswer": true,
+      "tfReason": "正確！從 $(-2)^0$ 到 $(-2)^7$ 共 $8$ 項，代入公式得 $\\frac{1 - 256}{3} = \\frac{-255}{3} = -85$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U02-05",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "級數",
+    "section": "甲、級數",
+    "curriculumCodes": [
+      "N-10-6"
+    ],
+    "category": "方法",
+    "name": "由前 $n$ 項和 $S_n$ 反求一般項 $a_n$",
+    "enName": "Recovering General Term from Partial Sum",
+    "symbol": "a_1 = S_1,\\quad a_n = S_n - S_{n-1}\\; (n \\ge 2)",
+    "statement": "已知任意數列 $\\langle a_n \\rangle$ 的前 $n$ 項和公式 $S_n$ 時，反求一般項 $a_n$ 須分兩段處理：(1) $n = 1$ 時，$a_1 = S_1$；(2) $n \\ge 2$ 時，$a_n = S_n - S_{n-1}$。最後須檢驗 $n = 1$ 代入 $S_n - S_{n-1}$ 是否與 $S_1$ 一致，一致才可合併成單一公式。",
+    "conditions": "公式 $a_n = S_n - S_{n-1}$ 僅對 **$n \\ge 2$** 有效；若 $S_n$ 在 $n=0$ 代入不為 $0$（含非零常數偏移），則 $a_1$ 與 $n \\ge 2$ 必無法合併，須分段書寫！",
+    "explanation": "舉例對比：$S_n = n^2 + n$ 時 $S_0 = 0$，可合併成 $a_n = 2n$；但 $S_n = n^2 + n + 1$ 時 $a_1 = 3$ 而 $n\\ge 2$ 為 $a_n = 2n$，首項硬是多出常數 $1$，絕不能合併！",
+    "example": "已知 $S_n = 3^n + 1$：$a_1 = S_1 = 4$；當 $n \\ge 2$ 時 $a_n = (3^n+1)-(3^{n-1}+1) = 2\\cdot 3^{n-1}$。代入 $n=1$ 得 $2 \\neq 4$，故須分段寫出。",
+    "pitfall": "最常忘記檢驗 $n = 1$，直接把 $S_n - S_{n-1}$ 當作對所有 $n \\ge 1$ 皆成立的通式，遇到含常數項的 $S_n$ 立刻踩雷！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知數列 $\\langle a_n \\rangle$ 的前 $n$ 項和為 $S_n = 2^n + 3$，則此數列的第 $1$ 項 $a_1$ 與第 $4$ 項 $a_4$ 分別為何？",
+      "mcqCorrect": "$a_1 = 5$，$a_4 = 8$",
+      "mcqDistractors": [
+        "$a_1 = 1$，$a_4 = 8$",
+        "$a_1 = 5$，$a_4 = 11$",
+        "$a_1 = 2$，$a_4 = 16$"
+      ],
+      "clozeTemplate": "由前 $n$ 項和 $S_n$ 反求一般項時，除須在 $n \\ge 2$ 計算 $a_n = S_n - S_{n-1}$ 外，還必須單獨檢驗首項 {{blank}} 是否符合該式。",
+      "clozeAnswer": "$a_1 = S_1$",
+      "clozeOptions": [
+        "$a_1 = S_1$",
+        "$a_0 = S_0$",
+        "$a_2 = S_2$",
+        "$a_1 = S_1 - S_0$"
+      ],
+      "tfStatement": "若數列的前 $n$ 項和為 $S_n = n^2 + 2n + 5$，則對所有正整數 $n \\ge 1$，其一般項皆可寫為 $a_n = 2n + 1$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$a_1 = S_1 = 8$，但代入 $2n+1$ 得 $3 \\neq 8$，故 $a_n = 2n+1$ 僅對 $n \\ge 2$ 成立，必須分段書寫。"
+    }
+  },
+  {
+    "id": "CON-10-2-U02-06",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "級數",
+    "section": "乙、常用級數的和公式",
+    "curriculumCodes": [
+      "N-10-6"
+    ],
+    "category": "公式",
+    "name": "連續正整數和與平方和公式",
+    "enName": "Sum of First n Integers & Squares",
+    "symbol": "1+2+\\cdots+n = \\frac{n(n+1)}{2},\\quad 1^2+2^2+\\cdots+n^2 = \\frac{n(n+1)(2n+1)}{6}",
+    "statement": "對於任意正整數 $n$，前 $n$ 個連續正整數之和為 $1 + 2 + \\cdots + n = \\dfrac{n(n+1)}{2}$；前 $n$ 個連續正整數平方之和為 $1^2 + 2^2 + \\cdots + n^2 = \\dfrac{n(n+1)(2n+1)}{6}$（後者可用數學歸納法證明）。",
+    "conditions": "必須是「從 $1$ 開始、公差為 $1$ 的連續正整數」一路加到 $n$ 才可直接套用。",
+    "explanation": "平方和公式記憶口訣：「分母是 $6$，分子是 $n$、下一個 $(n+1)$、再把前面兩個加起來 $(2n+1)$！」",
+    "example": "求 $1^2 + 2^2 + \\cdots + 10^2 = \\frac{10\\times 11\\times 21}{6} = 385$。",
+    "pitfall": "常見背錯點：把平方和分子 $(2n+1)$ 誤背成 $(n+2)$，或分母誤寫成 $2$ 或 $3$；建議代入 $n = 2$（$1^2+2^2=5$）秒速驗算公式！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "利用平方和公式計算 $1^2 + 2^2 + 3^2 + \\cdots + 9^2$ 的值為何？",
+      "mcqCorrect": "$285$",
+      "mcqDistractors": [
+        "$204$",
+        "$385$",
+        "$45$"
+      ],
+      "clozeTemplate": "前 $n$ 個連續正整數的平方和公式為 $1^2 + 2^2 + \\cdots + n^2 = $ {{blank}}。",
+      "clozeAnswer": "$\\dfrac{n(n+1)(2n+1)}{6}$",
+      "clozeOptions": [
+        "$\\dfrac{n(n+1)(2n+1)}{6}$",
+        "$\\dfrac{n(n+1)(n+2)}{6}$",
+        "$\\dfrac{n(n+1)(2n+1)}{2}$",
+        "$\\left(\\dfrac{n(n+1)}{2}\\right)^2$"
+      ],
+      "tfStatement": "將 $n = 3$ 代入平方和公式 $\\dfrac{n(n+1)(2n+1)}{6}$ 可得 $14$，與 $1^2 + 2^2 + 3^2$ 完全吻合。",
+      "tfAnswer": true,
+      "tfReason": "正確！$\\frac{3\\times 4\\times 7}{6} = 14 = 1 + 4 + 9$，代小數字驗證是防背錯最佳習慣。"
+    }
+  },
+  {
+    "id": "CON-10-2-U02-07",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "級數",
+    "section": "乙、常用級數的和公式",
+    "curriculumCodes": [
+      "N-10-6"
+    ],
+    "category": "公式",
+    "name": "連續正整數立方和公式",
+    "enName": "Sum of First n Cubes",
+    "symbol": "1^3 + 2^3 + \\cdots + n^3 = \\left(\\frac{n(n+1)}{2}\\right)^2 = (1 + 2 + \\cdots + n)^2",
+    "statement": "對於任意正整數 $n$，前 $n$ 個連續正整數的立方和恰好等於前 $n$ 個連續正整數之和的平方：$1^3 + 2^3 + \\cdots + n^3 = \\left(\\dfrac{n(n+1)}{2}\\right)^2$。",
+    "conditions": "必須是從 $1^3$ 連續加到 $n^3$（無跳項、從 $1$ 開始）；公式可透過數學歸納法或邊長為 $1+2+\\cdots+n$ 的正方積木拼圖證明。",
+    "explanation": "這個公式非常美：「**立方和＝一次方和的平方**」！例如 $1^3+2^3+3^3 = 36 = (1+2+3)^2$。",
+    "example": "求 $1^3 + 2^3 + \\cdots + 6^3 = \\left(\\frac{6\\times 7}{2}\\right)^2 = 21^2 = 441$。",
+    "pitfall": "展開時若要化簡，別忘記分母的 $2$ 也要跟著平方變成 $4$（即 $\\frac{n^2(n+1)^2}{4}$），不可只平方分子而分母留 $2$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "計算 $1^3 + 2^3 + 3^3 + \\cdots + 8^3$ 的總和為何？",
+      "mcqCorrect": "$1296$",
+      "mcqDistractors": [
+        "$36$",
+        "$204$",
+        "$2592$"
+      ],
+      "clozeTemplate": "前 $n$ 個正整數的立方和公式滿足驚人恆等式：$1^3 + 2^3 + \\cdots + n^3 = $ {{blank}}。",
+      "clozeAnswer": "$(1 + 2 + \\cdots + n)^2$",
+      "clozeOptions": [
+        "$(1 + 2 + \\cdots + n)^2$",
+        "$(1 + 2 + \\cdots + n)^3$",
+        "$(1^2 + 2^2 + \\cdots + n^2)^2$",
+        "$\\dfrac{n^2(n+1)^2}{2}$"
+      ],
+      "tfStatement": "已知 $1 + 2 + \\cdots + n = 55$，則 $1^3 + 2^3 + \\cdots + n^3$ 必定等於 $55^2 = 3025$。",
+      "tfAnswer": true,
+      "tfReason": "正確！由立方和公式直接可得 $1^3+\\cdots+n^3 = (1+\\cdots+n)^2 = 55^2 = 3025$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U02-08",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "級數",
+    "section": "乙、常用級數的和公式",
+    "curriculumCodes": [
+      "N-10-6"
+    ],
+    "category": "方法",
+    "name": "截段差值法、倍數提次方與奇偶平方和技巧",
+    "enName": "Segment Subtraction & Factoring Powers in Series",
+    "symbol": "m^2+\\cdots+n^2 = S_n - S_{m-1},\\quad (2)^2+(4)^2+\\cdots+(2k)^2 = 2^2(1^2+\\cdots+k^2)",
+    "statement": "處理非標準起點或跳項的平方／立方級數，三大標準變形為：(1) 截段差值法：從 $m$ 加到 $n$ 等於 $S_n - S_{m-1}$；(2) 倍數提次方：各項同為 $c$ 倍時須提出 $c^2$（平方和）或 $c^3$（立方和）；(3) 奇數平方和：以全體平方和減去偶數平方和。",
+    "conditions": "使用截段差值法時 $m \\ge 2$，扣除上限為 **$m - 1$**；倍數提公因數後，括號內最後一項指標應除以倍數 $c$。",
+    "explanation": "只要透過「補頭再扣頭」或「提次方公因數」，任何截段、偶數、奇數、3 的倍數平方／立方和，通通能轉回 $1$ 開頭的標準公式！",
+    "example": "求 $2^2 + 4^2 + \\cdots + 20^2 = 2^2(1^2 + 2^2 + \\cdots + 10^2) = 4\\times 385 = 1540$；而 $11^2 + \\cdots + 20^2 = S_{20} - S_{10}$。",
+    "pitfall": "三大經典雷區：(1) 算 $11^2 + \\cdots + 20^2$ 誤減 $S_{11}$ 把 $11^2$ 也減掉了（應減 $S_{10}$）；(2) 算偶數平方和只提出 $2$ 而忘記平方變 $4$；(3) 算偶數平方和提出 $4$ 後忘記把上限 $20$ 除以 $2$ 變成 $10$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "利用公式計算 $3^3 + 6^3 + 9^3 + \\cdots + 18^3$ 時，提出公因數後的正確改寫式為何？",
+      "mcqCorrect": "$27(1^3 + 2^3 + 3^3 + \\cdots + 6^3)$",
+      "mcqDistractors": [
+        "$3(1^3 + 2^3 + 3^3 + \\cdots + 6^3)$",
+        "$27(1^3 + 2^3 + 3^3 + \\cdots + 18^3)$",
+        "$9(1^3 + 2^3 + 3^3 + \\cdots + 6^3)$"
+      ],
+      "clozeTemplate": "令 $S_n = 1^2 + 2^2 + \\cdots + n^2$，則截段級數 $11^2 + 12^2 + \\cdots + 20^2$ 應表示為 {{blank}}。",
+      "clozeAnswer": "$S_{20} - S_{10}$",
+      "clozeOptions": [
+        "$S_{20} - S_{10}$",
+        "$S_{20} - S_{11}$",
+        "$S_{10}$",
+        "$S_{20} - S_9$"
+      ],
+      "tfStatement": "計算奇數平方和 $1^2 + 3^2 + 5^2 + \\cdots + 19^2$ 時，可用 $(1^2 + 2^2 + \\cdots + 20^2) - 4(1^2 + 2^2 + \\cdots + 10^2)$ 求得。",
+      "tfAnswer": true,
+      "tfReason": "正確！全體 $1^2\\sim 20^2$ 扣掉偶數 $2^2, 4^2, \\dots, 20^2 = 2^2(1^2+\\cdots+10^2)$，剩下的正好是 $1^2+3^2+\\cdots+19^2$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U03-01",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "計數原理",
+    "section": "甲、邏輯與集合",
+    "curriculumCodes": [
+      "N-10-7"
+    ],
+    "category": "定義",
+    "name": "命題、否定命題與「且／或」邏輯",
+    "enName": "Propositions, Negation, AND & OR",
+    "symbol": "\\sim P,\\quad (P \\text{ 且 } Q),\\quad (P \\text{ 或 } Q)",
+    "statement": "可明確判斷真假的敘述句稱為命題；其反面稱為否定命題，記作 $\\sim P$（真假與 $P$ 相反）。複合命題「$P$ 且 $Q$」須 $P, Q$ 皆真才為真；「$P$ 或 $Q$」只要 $P, Q$ 至少有一個為真即為真（相容或）。",
+    "conditions": "問句、祈使句或未賦值的含變數語句（如「$x > 3$」）在未指定數值前不屬命題；數學的「或」包含兩者皆真的情形。",
+    "explanation": "日常生活說「茶或咖啡」常指二選一，但數學的「或」只要中一個（甚至兩個都中）就算對！所以「$5 \\ge 5$」（意思是 $5 > 5$ 或 $5 = 5$）是**真命題**。",
+    "example": "因為 $ab = 0$ 時允許 $a, b$ 同時為 $0$，也允許只有一個為 $0$，故正確敘述為「$a = 0$ 或 $b = 0$」（不是「且」）。",
+    "pitfall": "最容易把數學的「或」誤解成互斥二選一，因而誤判「$3 \\ge 3$」為假，或誤以為 $ab = 0$ 推出「$a = 0$ 且 $b = 0$」。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "關於數學邏輯中的「且」與「或」，下列哪一個命題是**正確（真）**的？",
+      "mcqCorrect": "「$4 \\ge 4$」為真命題，因為「$4 > 4$ 或 $4 = 4$」至少有一者成立",
+      "mcqDistractors": [
+        "若實數滿足 $ab = 0$，則必滿足「$a = 0$ 且 $b = 0$」",
+        "若命題 $P$ 與 $Q$ 皆為真，則「$P$ 或 $Q$」為假命題",
+        "「$2$ 是偶數且 $2$ 是奇數」為真命題"
+      ],
+      "clozeTemplate": "在數學邏輯裡，複合命題「$P$ 或 $Q$」只有在 {{blank}} 時才為假命題。",
+      "clozeAnswer": "$P$ 與 $Q$ 皆為假",
+      "clozeOptions": [
+        "$P$ 與 $Q$ 皆為假",
+        "$P$ 與 $Q$ 皆為真",
+        "$P$ 與 $Q$ 一真一假",
+        "$P$ 為假"
+      ],
+      "tfStatement": "命題「$3 \\le 3$」因為 $3$ 並不小於 $3$，所以是一個假命題。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！「$3 \\le 3$」意即「$3 < 3$ 或 $3 = 3$」，只要其中一者為真，整個「或」命題即為真。"
+    }
+  },
+  {
+    "id": "CON-10-2-U03-02",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "計數原理",
+    "section": "甲、邏輯與集合",
+    "curriculumCodes": [
+      "N-10-7"
+    ],
+    "category": "定理",
+    "name": "邏輯的笛摩根定律",
+    "enName": "De Morgan's Laws in Logic",
+    "symbol": "\\sim(P \\text{ 且 } Q) \\equiv (\\sim P \\text{ 或 } \\sim Q),\\quad \\sim(P \\text{ 或 } Q) \\equiv (\\sim P \\text{ 且 } \\sim Q)",
+    "statement": "對複合命題取否定時，除將各子命題分別否定外，連接詞「且」與「或」必須互換：(1) 「$P$ 且 $Q$」的否定等價於「$\\sim P$ 或 $\\sim Q$」；(2) 「$P$ 或 $Q$」的否定等價於「$\\sim P$ 且 $\\sim Q$」。",
+    "conditions": "對「所有／存在」量詞或「且／或」取否定時務必同步翻轉連接詞，不可只否定個別不等式或等式。",
+    "explanation": "白話驗證：「甲和乙都及格」的反面不是「兩人都沒及格」，而是「至少有一人沒及格（甲不及格**或**乙不及格）」！",
+    "example": "「$a = 0$ 或 $b = 0$」的否定是「$a \\neq 0$ 且 $b \\neq 0$」；「$x > 1$ 且 $x < 5$」的否定是「$x \\le 1$ 或 $x \\ge 5$」。",
+    "pitfall": "寫不等式或方程條件的反面時，忘記把「或」改成「且」（例如把 $a=0$ 或 $b=0$ 的否定誤寫成 $a\\neq 0$ 或 $b\\neq 0$），或忘記把 $>$ 的否定補上等號變 $\\le$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "命題「實數 $x, y$ 滿足 $x > 0$ 且 $y > 0$」的否定命題為何？",
+      "mcqCorrect": "$x \\le 0$ 或 $y \\le 0$",
+      "mcqDistractors": [
+        "$x \\le 0$ 且 $y \\le 0$",
+        "$x < 0$ 或 $y < 0$",
+        "$x < 0$ 且 $y < 0$"
+      ],
+      "clozeTemplate": "依據邏輯的笛摩根定律，命題「$P$ 或 $Q$」的否定命題等價於 {{blank}}。",
+      "clozeAnswer": "$\\sim P$ 且 $\\sim Q$",
+      "clozeOptions": [
+        "$\\sim P$ 且 $\\sim Q$",
+        "$\\sim P$ 或 $\\sim Q$",
+        "$P$ 且 $\\sim Q$",
+        "$\\sim P$ 或 $Q$"
+      ],
+      "tfStatement": "「$a = 0$ 且 $b = 0$」的否定命題是「$a \\neq 0$ 且 $b \\neq 0$」。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！否定「且」須換成「或」，正確否定應為「$a \\neq 0$ 或 $b \\neq 0$」（即至少一者非零）。"
+    }
+  },
+  {
+    "id": "CON-10-2-U03-03",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "計數原理",
+    "section": "甲、邏輯與集合",
+    "curriculumCodes": [
+      "N-10-7"
+    ],
+    "category": "定義",
+    "name": "充分條件、必要條件與充要條件",
+    "enName": "Sufficient, Necessary & Necessary-and-Sufficient Conditions",
+    "symbol": "P \\implies Q:\\; P\\text{ 為 }Q\\text{ 的充分條件，}Q\\text{ 為 }P\\text{ 的必要條件}",
+    "statement": "若命題「若 $P$，則 $Q$」恆成立（記作 $P \\Rightarrow Q$），則稱 $P$ 是 $Q$ 的充分條件，$Q$ 是 $P$ 的必要條件。若雙向皆成立（$P \\Rightarrow Q$ 且 $Q \\Rightarrow P$，記作 $P \\Leftrightarrow Q$），則稱 $P$ 與 $Q$ 互為充分必要條件（簡稱充要條件）。",
+    "conditions": "要推翻「若 $P$，則 $Q$」，只需舉出**一個**「$P$ 成立但 $Q$ 不成立」的反例即可。",
+    "explanation": "防搞反黃金口訣：「**箭頭出發點是充分（有它就夠），箭頭指向端是必要（沒它不行）**」！問「$A$ 是 $B$ 的什麼條件」，就看箭頭是 $A \\Rightarrow B$（充分）還是 $B \\Rightarrow A$（必要）。",
+    "example": "因 $x = 3 \\Rightarrow |x| = 3$，但 $|x| = 3 \\not\\Rightarrow x = 3$（反例 $x = -3$），故「$x = 3$」是「$|x| = 3$」的充分非必要條件；反過來說「$|x| = 3$」是「$x = 3$」的必要非充分條件。",
+    "pitfall": "最容易把語序搞反！看到「$|x| = 3$ 是 $x = 3$ 的＿＿條件」，不要直接看誰推誰，要先標出主詞 $A$（$|x|=3$）與對象 $B$（$x=3$），再檢查 $A\\Rightarrow B$ 與 $B\\Rightarrow A$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "對實數 $x$ 而言，條件「$x^2 = 9$」是條件「$x = 3$」的哪一種條件？",
+      "mcqCorrect": "必要但非充分條件",
+      "mcqDistractors": [
+        "充分但非必要條件",
+        "充分必要條件",
+        "既非充分亦非必要條件"
+      ],
+      "clozeTemplate": "若 $P \\Rightarrow Q$ 成立但 $Q \\Rightarrow P$ 不成立，則 $P$ 是 $Q$ 的 {{blank}} 條件。",
+      "clozeAnswer": "充分非必要",
+      "clozeOptions": [
+        "充分非必要",
+        "必要非充分",
+        "充要",
+        "既非充分亦非必要"
+      ],
+      "tfStatement": "欲說明命題「若 $P$，則 $Q$」為假命題，只需找出一個滿足「$P$ 為真且 $Q$ 為假」的反例即可。",
+      "tfAnswer": true,
+      "tfReason": "正確！只要存在一個前提真、結論假的反例，蘊含關係 $P \\Rightarrow Q$ 就不成立。"
+    }
+  },
+  {
+    "id": "CON-10-2-U03-04",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "計數原理",
+    "section": "甲、邏輯與集合",
+    "curriculumCodes": [
+      "D-10-1"
+    ],
+    "category": "定義",
+    "name": "集合表示法、空集合與屬於／包含符號",
+    "enName": "Set Notation, Empty Set, Membership & Subset",
+    "symbol": "a \\in A,\\quad A \\subseteq B,\\quad \\varnothing \\subseteq A,\\quad \\mathbb{N} \\subseteq \\mathbb{Z} \\subseteq \\mathbb{Q} \\subseteq \\mathbb{R}",
+    "statement": "集合由確定對象（元素）組成，不計順序與重複，常用列舉法或描述法表示。元素 $a$ 在集合 $A$ 中記作 $a \\in A$（屬於）；若 $A$ 的每個元素皆屬於 $B$，稱 $A$ 為 $B$ 的子集，記作 $A \\subseteq B$（包含於）。不含任何元素的集合稱空集合 $\\varnothing$，且 $\\varnothing$ 恆為任意集合的子集。",
+    "conditions": "$\\in$ 與 $\\notin$ 只能用在「**元素對集合**」；$\\subseteq$ 只能用在「**集合對集合**」。兩集合相等 $A = B \\iff (A \\subseteq B \\text{ 且 } B \\subseteq A)$。",
+    "explanation": "把集合想成袋子、元素想成球：「球 $\\in$ 袋子」，「小袋子 $\\subseteq$ 大袋子」；空集合 $\\varnothing$ 是空袋子，而 $\\{\\varnothing\\}$ 是「裝著一個空袋子的袋子（有 1 個元素）」！",
+    "example": "對集合 $A = \\{1, 2, 3\\}$，正確寫法為 $1 \\in A$、$\\{1\\} \\subseteq A$、$\\varnothing \\subseteq A$，且 $n(A) = 3$。",
+    "pitfall": "三大經典符號誤用：(1) 寫成 $\\{1\\} \\in \\{1, 2\\}$（應為 $\\subseteq$）；(2) 寫成 $1 \\subseteq \\{1, 2\\}$（應為 $\\in$）；(3) 把空集合錯寫成 $\\{\\varnothing\\}$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設集合 $A = \\{1, 2, 3\\}$，下列符號使用何者**正確**？",
+      "mcqCorrect": "$\\{1, 2\\} \\subseteq A$ 且 $\\varnothing \\subseteq A$",
+      "mcqDistractors": [
+        "$\\{1\\} \\in A$",
+        "$2 \\subseteq A$",
+        "$\\varnothing = \\{\\varnothing\\}$"
+      ],
+      "clozeTemplate": "集合與集合之間的子集關係應使用符號 {{blank}}，而非屬於符號 $\\in$。",
+      "clozeAnswer": "$\\subseteq$",
+      "clozeOptions": [
+        "$\\subseteq$",
+        "$\\in$",
+        "$\\notin$",
+        "$\\cap$"
+      ],
+      "tfStatement": "空集合 $\\varnothing$ 是任何一個集合 $A$ 的子集（即 $\\varnothing \\subseteq A$ 恆成立）。",
+      "tfAnswer": true,
+      "tfReason": "正確！空集合不含任何元素，依規定為所有集合的子集。"
+    }
+  },
+  {
+    "id": "CON-10-2-U03-05",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "計數原理",
+    "section": "甲、邏輯與集合",
+    "curriculumCodes": [
+      "D-10-1"
+    ],
+    "category": "定義",
+    "name": "交集、聯集、差集與補集（含實數區間端點）",
+    "enName": "Intersection, Union, Difference & Complement",
+    "symbol": "A\\cap B,\\quad A\\cup B,\\quad A - B,\\quad A' = U - A",
+    "statement": "設 $U$ 為宇集，$A, B \\subseteq U$：(1) 交集 $A \\cap B = \\{x \\mid x\\in A \\text{ 且 } x\\in B\\}$；(2) 聯集 $A \\cup B = \\{x \\mid x\\in A \\text{ 或 } x\\in B\\}$；(3) 差集 $A - B = \\{x \\mid x\\in A \\text{ 且 } x\\notin B\\}$；(4) 補集（餘集）$A' = \\{x \\mid x\\in U \\text{ 且 } x\\notin A\\}$。",
+    "conditions": "取補集 $A'$ 必須先明確指定**宇集 $U$**；一般而言差集不具交換律（$A - B \\neq B - A$）。",
+    "explanation": "把實數集合畫在數線上最不容易錯：取 $A - B$ 或 $A'$ 時，凡是原本被包含的實心點（$[$）一扣掉就會變成空心點（$($），反之空心點取補集變實心點！",
+    "example": "設宇集 $U = \\mathbb{R}$，$A = [1, 4]$、$B = [2, 6)$，則 $A \\cap B = [2, 4]$，$A - B = [1, 2)$，$A' = (-\\infty, 1) \\cup (4, \\infty)$。",
+    "pitfall": "對實數區間做差集或補集時，**端點開閉括號忘記反轉**（例如 $A=[1,4], B=[2,6)$ 算 $A-B$ 錯寫成 $[1,2]$，其實 $2 \\in B$ 已被挖掉，正確是 $[1,2)$）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設宇集 $U = \\mathbb{R}$，集合 $A = [1, 5]$、$B = [3, 7]$，則差集 $A - B$ 與補集 $A'$ 依序為何？",
+      "mcqCorrect": "$A - B = [1, 3)$，$A' = (-\\infty, 1) \\cup (5, \\infty)$",
+      "mcqDistractors": [
+        "$A - B = [1, 3]$，$A' = (-\\infty, 1] \\cup [5, \\infty)$",
+        "$A - B = (5, 7]$，$A' = (-\\infty, 1) \\cup (5, \\infty)$",
+        "$A - B = [1, 3)$，$A' = (-\\infty, 1] \\cup [5, \\infty)$"
+      ],
+      "clozeTemplate": "差集 $A - B$ 表示所有屬於 $A$ 但不屬於 $B$ 的元素，亦可用交集與補集改寫為 {{blank}}。",
+      "clozeAnswer": "$A \\cap B'$",
+      "clozeOptions": [
+        "$A \\cap B'$",
+        "$A \\cup B'$",
+        "$A' \\cap B$",
+        "$(A \\cap B)'$"
+      ],
+      "tfStatement": "對任意兩個集合 $A, B$，差集 $A - B$ 與 $B - A$ 必定相等。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！例如 $A=\\{1,2\\}, B=\\{2,3\\}$，則 $A-B=\\{1\\}$ 而 $B-A=\\{3\\}$，一般並不相等。"
+    }
+  },
+  {
+    "id": "CON-10-2-U03-06",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "計數原理",
+    "section": "甲、邏輯與集合",
+    "curriculumCodes": [
+      "D-10-1"
+    ],
+    "category": "定理",
+    "name": "集合的笛摩根定律與文氏圖",
+    "enName": "De Morgan's Laws for Sets & Venn Diagrams",
+    "symbol": "(A \\cup B)' = A' \\cap B',\\quad (A \\cap B)' = A' \\cup B'",
+    "statement": "設 $U$ 為宇集，$A, B \\subseteq U$，則集合的笛摩根定律恆成立：(1) $(A \\cup B)' = A' \\cap B'$（「既不在 $A$ 也不在 $B$」等於聯集之外）；(2) $(A \\cap B)' = A' \\cup B'$（「不同時在 $A, B$ 中」等於至少不在其中之一），可透過文氏圖直觀驗證。",
+    "conditions": "必須在同一個指定宇集 $U$ 下取補集；此定律是後面計數與機率計算「皆不發生」的關鍵橋樑。",
+    "explanation": "把集合符號對照邏輯看超直觀：$\\cup$ 是「或」、$\\cap$ 是「且」、補集 $'$ 是「否定」，補集符號拆進括號時，$\\cup$ 跟 $\\cap$ 互換就對了！",
+    "example": "全班 $40$ 人中，帶傘者為 $A$、穿雨衣者為 $B$，若 $n(A\\cup B) = 32$，則「沒帶傘也沒穿雨衣」人數為 $n(A'\\cap B') = n((A\\cup B)') = 40 - 32 = 8$ 人。",
+    "pitfall": "在計數題中求「非 $A$ 且非 $B$（$A'\\cap B'$）」時，別誤用 $n(U) - n(A\\cap B)$，正確應該用全體扣掉聯集：$n(U) - n(A\\cup B)$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在宇集 $U$ 中，求「既不屬於 $A$，也不屬於 $B$」的元素個數 $n(A' \\cap B')$，應等於下列何者？",
+      "mcqCorrect": "$n(U) - n(A \\cup B)$",
+      "mcqDistractors": [
+        "$n(U) - n(A \\cap B)$",
+        "$n(U) - n(A) - n(B)$",
+        "$n(A) + n(B) - n(U)$"
+      ],
+      "clozeTemplate": "依據集合的笛摩根定律，交集的補集 $(A \\cap B)'$ 等於 {{blank}}。",
+      "clozeAnswer": "$A' \\cup B'$",
+      "clozeOptions": [
+        "$A' \\cup B'$",
+        "$A' \\cap B'$",
+        "$(A \\cup B)'$",
+        "$A - B$"
+      ],
+      "tfStatement": "在文氏圖中，兩圓 $A, B$ 外部的所有空白區域，正好對應集合 $A' \\cap B'$ 與 $(A \\cup B)'$。",
+      "tfAnswer": true,
+      "tfReason": "正確！既不在 $A$ 圓內也不在 $B$ 圓內，正是聯集 $A\\cup B$ 的補集 $(A\\cup B)' = A'\\cap B'$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U03-07",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "計數原理",
+    "section": "乙、計數原理",
+    "curriculumCodes": [
+      "D-10-3"
+    ],
+    "category": "方法",
+    "name": "有系統的窮舉法與樹狀圖",
+    "enName": "Systematic Enumeration & Tree Diagram",
+    "symbol": "\\text{依序分類} \\longrightarrow \\text{不重複、不遺漏}",
+    "statement": "當計數問題帶有不對稱限制或提前終止條件（如先勝二局即結束、硬幣湊整額）時，可採「有系統的窮舉法」（按大小或面額由大而小逐類列出）或繪製「樹狀圖」展開各階段分支，確保計數不重複、不遺漏。",
+    "conditions": "樹狀圖特別適合「後一步驟選項數會隨前一步選擇改變」或「有中途結束條件」的情境。",
+    "explanation": "不要小看窮舉與樹狀圖！當公式套不下去（例如三戰兩勝、不重複經過頂點的路徑），有條理地畫樹狀圖反而是最快、最不會漏算的方法。",
+    "example": "甲乙進行三戰兩勝制比賽（無和局），用樹狀圖列出賽程：直落二有 $2$ 種（甲甲、乙乙），打滿三局有 $4$ 種（甲乙甲、甲乙乙、乙甲甲、乙甲乙），共 $6$ 種賽程。",
+    "pitfall": "畫三戰兩勝樹狀圖時，常在「甲甲」兩連勝就該結束的節點後面又繼續多畫第 3 局分支，導致多算無效情況！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "面對下列哪一種計數情境，最適合直接繪製「樹狀圖」逐層展開而不應直接硬乘各階段選項數？",
+      "mcqCorrect": "兩隊進行三戰兩勝制（任一隊先拿 $2$ 勝即提前結束比賽）的所有可能賽況數",
+      "mcqDistractors": [
+        "四位數純數字密碼鎖（每位皆可選 $0\\sim 9$）的總組合數",
+        "正整數 $360$ 的所有正因數個數",
+        "$5$ 種主餐搭配 $4$ 種飲料的套餐總數"
+      ],
+      "clozeTemplate": "使用窮舉法計算方法數時，依固定順序分類列出的核心目標是做到 {{blank}}。",
+      "clozeAnswer": "不重複、不遺漏",
+      "clozeOptions": [
+        "不重複、不遺漏",
+        "每層分支數相同",
+        "必用階乘表示",
+        "一律先取補集"
+      ],
+      "tfStatement": "用 $50$ 元、$10$ 元、$5$ 元硬幣湊成 $65$ 元時，由最大面額 $50$ 元的枚數（$1$ 枚或 $0$ 枚）分類討論，比從最小面額開始討論更有條理且更少分支。",
+      "tfAnswer": true,
+      "tfReason": "正確！從大面額開始枚舉可大幅減少分類層數，最不容易漏算。"
+    }
+  },
+  {
+    "id": "CON-10-2-U03-08",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "計數原理",
+    "section": "乙、計數原理",
+    "curriculumCodes": [
+      "D-10-3"
+    ],
+    "category": "定理",
+    "name": "加法原理與乘法原理",
+    "enName": "Addition Principle & Multiplication Principle",
+    "symbol": "\\text{分類（互斥）用加：}\\sum m_i;\\quad \\text{分步驟（連續）用乘：}\\prod m_i",
+    "statement": "(1) 加法原理：完成一件事可分為 $k$ 類互斥方法，各類分別有 $m_1, \\dots, m_k$ 種，則總方法數為 $m_1 + m_2 + \\cdots + m_k$。(2) 乘法原理：完成一件事須連續經過 $k$ 個步驟，各步驟分別有 $m_1, \\dots, m_k$ 種選擇，則總方法數為 $m_1 \\times m_2 \\times \\cdots \\times m_k$。",
+    "conditions": "加法原理要求各分類「兩兩互斥且無遺漏」；乘法原理要求每一步驟的方法數必須「與前一步驟的具體選法無關」，否則須先分類再分步驟！",
+    "explanation": "一秒分辨口訣：「選完一類這件事就**做完了** → 用加（分類）；做完這一步事還**沒做完**，還得接著做下一步 → 用乘（分步驟）」！",
+    "example": "餐廳有 $3$ 種麵與 $4$ 種飯：只點一份主餐（分類）有 $3+4=7$ 種；點一份主餐配 $2$ 種飲料之一（先分類得 $7$ 種，再分步驟）有 $7\\times 2 = 14$ 種。",
+    "pitfall": "遇到「至少一人是老手」這類選 $2$ 人的問題，千萬別用「先挑 $1$ 老手 $\\times$ 再從剩餘所有人挑 $1$ 人」，會把「兩位都是老手」重複算兩次！正確要分成互斥兩類（$1$ 老 $1$ 新、$2$ 老）相加，或用全部扣掉「$2$ 新」。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "隊伍中有 $3$ 位資深選手與 $4$ 位新手，欲選出 $2$ 人組隊出賽（不計順序）且「至少包含 $1$ 位資深選手」，為何不能直接寫成 $3 \\times 6 = 18$？",
+      "mcqCorrect": "因為「兩位皆為資深選手」的組合被重複計算了兩次",
+      "mcqDistractors": [
+        "因為漏算了「兩位皆為新手」的情況",
+        "因為應該用加法原理寫成 $3 + 6 = 9$",
+        "因為選 $2$ 人不能使用乘法原理"
+      ],
+      "clozeTemplate": "運用加法原理將所有情況分成若干類相加前，各類之間必須滿足 {{blank}} 且涵蓋全部可能。",
+      "clozeAnswer": "兩兩互斥（無重疊）",
+      "clozeOptions": [
+        "兩兩互斥（無重疊）",
+        "各類方法數相等",
+        "依先後順序發生",
+        "各類皆含相同元素"
+      ],
+      "tfStatement": "運用乘法原理時，只要步驟順序固定，即使第二步的可選方法數會隨第一步的選擇而改變，依然可以直接相乘。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！若第二步方法數隨第一步改變，無法直接相乘，必須先依第一步的類型分類（加法），再對各類分別使用乘法原理。"
+    }
+  },
+  {
+    "id": "CON-10-2-U03-09",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "計數原理",
+    "section": "乙、計數原理",
+    "curriculumCodes": [
+      "D-10-3"
+    ],
+    "category": "公式",
+    "name": "正因數個數公式（乘法原理應用）",
+    "enName": "Number of Positive Divisors",
+    "symbol": "N = p_1^{e_1} p_2^{e_2} \\cdots p_k^{e_k} \\implies d(N) = (e_1+1)(e_2+1)\\cdots(e_k+1)",
+    "statement": "將大於 $1$ 的正整數 $N$ 作標準質因數分解為 $N = p_1^{e_1} p_2^{e_2} \\cdots p_k^{e_k}$（$p_i$ 為相異質數，$e_i \\in \\mathbb{N}$），因每個質因數 $p_i$ 的次方可選 $0, 1, \\dots, e_i$ 共 $(e_i + 1)$ 種，由乘法原理得 $N$ 的正因數總個數為 $(e_1+1)(e_2+1)\\cdots(e_k+1)$。",
+    "conditions": "底數 $p_1, \\dots, p_k$ 必須是「兩兩相異的質數」（先徹底質因數分解）；若附帶倍數條件（如為偶數、非 $3$ 的倍數），只須調整對應質因數的可選次方個數。",
+    "explanation": "為何要加 $1$？因為每個質因數除了可以選 $1, 2, \\dots, e_i$ 次，還可以選「$0$ 次（不選它）」！若題目限定是 $2$ 的倍數，質因數 $2$ 就不能選 $0$ 次，只剩 $e_1$ 種選法。",
+    "example": "$360 = 2^3 \\times 3^2 \\times 5^1$：正因數共 $(3+1)(2+1)(1+1) = 24$ 個；其中「是 $2$ 的倍數但非 $5$ 的倍數」有 $3 \\times (2+1) \\times 1 = 9$ 個。",
+    "pitfall": "常見兩大錯：(1) 題目問「不是 $5$ 的倍數」時把 $5$ 的選法寫成 $0$（結果乘起來變 $0$），其實選 $5^0$ 仍有 **$1$ 種**選法！(2) 未完全分解成質數（例如寫成 $4^2\\times 9$）就直接套公式。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "正整數 $720 = 2^4 \\times 3^2 \\times 5^1$ 的所有正因數中，「是偶數且不是 $3$ 的倍數」的正因數共有幾個？",
+      "mcqCorrect": "$8$ 個",
+      "mcqDistractors": [
+        "$0$ 個",
+        "$10$ 個",
+        "$16$ 個"
+      ],
+      "clozeTemplate": "將正整數 $N$ 標準質因數分解為 $p_1^{e_1} p_2^{e_2} \\cdots p_k^{e_k}$ 後，其正因數總個數為 {{blank}}。",
+      "clozeAnswer": "$(e_1+1)(e_2+1)\\cdots(e_k+1)$",
+      "clozeOptions": [
+        "$(e_1+1)(e_2+1)\\cdots(e_k+1)$",
+        "$e_1 e_2 \\cdots e_k$",
+        "$(e_1+1)+(e_2+1)+\\cdots+(e_k+1)$",
+        "$2^{e_1+e_2+\\cdots+e_k}$"
+      ],
+      "tfStatement": "求 $180 = 2^2 \\times 3^2 \\times 5^1$ 中「不是 $5$ 的倍數」的正因數個數時，質因數 $5$ 的次方只能取 $0$，共有 $1$ 種選法。",
+      "tfAnswer": true,
+      "tfReason": "正確！次方取 $0$（即 $5^0 = 1$）是唯一且合法的 $1$ 種選擇，故共有 $(2+1)(2+1)\\times 1 = 9$ 個。"
+    }
+  },
+  {
+    "id": "CON-10-2-U03-10",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "計數原理",
+    "section": "乙、計數原理",
+    "curriculumCodes": [
+      "D-10-3",
+      "D-10-1"
+    ],
+    "category": "定理",
+    "name": "取捨原理（排容原理）",
+    "enName": "Inclusion-Exclusion Principle",
+    "symbol": "n(A\\cup B\\cup C) = n(A)+n(B)+n(C)-n(A\\cap B)-n(B\\cap C)-n(C\\cap A)+n(A\\cap B\\cap C)",
+    "statement": "對任意有限集合 $A, B, C$：(1) 兩集合取捨原理：$n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$；(2) 三集合取捨原理：$n(A \\cup B \\cup C) = n(A) + n(B) + n(C) - n(A \\cap B) - n(B \\cap C) - n(C \\cap A) + n(A \\cap B \\cap C)$。",
+    "conditions": "所有集合皆須為有限集；求「$a$ 的倍數且 $b$ 的倍數」交集時，必須取最小公倍數 $\\operatorname{lcm}(a, b)$，不可直接相乘 $ab$（當 $a, b$ 不互質時必錯）。",
+    "explanation": "正負號口訣：「**奇數個集合用加，偶數個集合用減**」！三個圓相加時，中間三圓重疊處被加了 $3$ 次又在兩兩交集被減了 $3$ 次，變成 $0$ 次，所以最後一定要**加回** $+n(A\\cap B\\cap C)$！",
+    "example": "$1$ 到 $100$ 中是 $2$ 或 $3$ 的倍數個數：$\\lfloor\\frac{100}{2}\\rfloor + \\lfloor\\frac{100}{3}\\rfloor - \\lfloor\\frac{100}{6}\\rfloor = 50 + 33 - 16 = 67$ 個；既非 $2$ 也非 $3$ 的倍數有 $100 - 67 = 33$ 個。",
+    "pitfall": "三大經典陷阱：(1) 三集合末尾誤寫成「$- n(A\\cap B\\cap C)$」；(2) 混淆「$A, B$ 都滿足（$n(A\\cap B)$）」與「**恰**只滿足 $A, B$ 不滿足 $C$（$n(A\\cap B) - n(A\\cap B\\cap C)$）」；(3) 算 $4$ 且 $6$ 的倍數誤除以 $24$（應除以 $\\operatorname{lcm}(4,6) = 12$）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在 $1$ 到 $120$ 的正整數中，是 $4$ 的倍數或是 $6$ 的倍數者共有幾個？",
+      "mcqCorrect": "$40$ 個",
+      "mcqDistractors": [
+        "$45$ 個",
+        "$50$ 個",
+        "$30$ 個"
+      ],
+      "clozeTemplate": "三集合取捨原理展開式 $n(A\\cup B\\cup C) = n(A)+n(B)+n(C)-n(A\\cap B)-n(B\\cap C)-n(C\\cap A)$ 最後還須補上 {{blank}}。",
+      "clozeAnswer": "$+ n(A \\cap B \\cap C)$",
+      "clozeOptions": [
+        "$+ n(A \\cap B \\cap C)$",
+        "$- n(A \\cap B \\cap C)$",
+        "$+ 2n(A \\cap B \\cap C)$",
+        "$- 3n(A \\cap B \\cap C)$"
+      ],
+      "tfStatement": "調查三道考題作答情形，題幹說「答對甲、乙兩題者有 $12$ 人」，代表集合 $A \\cap B$ 的人數為 $12$（包含三題全對者在內）。",
+      "tfAnswer": true,
+      "tfReason": "正確！除非明確強調「僅／恰答對甲、乙兩題」，否則「答對甲、乙兩題」在集合語言上是指 $n(A \\cap B)$，包含 $A \\cap B \\cap C$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U04-01",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "排列",
+    "section": "甲、直線排列",
+    "curriculumCodes": [
+      "D-10-3"
+    ],
+    "category": "定義",
+    "name": "階乘與全排列（含 $0! = 1$）",
+    "enName": "Factorial & Full Permutations",
+    "symbol": "n! = n(n-1)(n-2)\\cdots 2 \\cdot 1,\\quad 0! = 1",
+    "statement": "對正整數 $n$，定義 $n$ 的階乘為從 $1$ 連乘至 $n$ 之積：$n! = n(n-1)\\cdots 2 \\cdot 1$，並特別規定 $0! = 1$。將 $n$ 個兩兩相異的事物全部排成一列（全排列），由填空格乘法原理共有 $n!$ 種排法。",
+    "conditions": "$n$ 必須為非負整數（$n = 0, 1, 2, \\dots$）；全排列前提為 $n$ 個物件「兩兩相異」且「順序不同即視為不同排法」。",
+    "explanation": "為什麼規定 $0! = 1$？一方面讓遞迴性質 $n! = n(n-1)!$ 在 $n=1$ 時仍成立（$1! = 1\\times 0!$），另一方面讓排列組合公式 $P_n^n = \\frac{n!}{0!}$ 與 $C_0^n = \\frac{n!}{0!n!}$ 都能自然成立而不必除以 $0$！",
+    "example": "將 $5$ 本不同書排在書架上一列，共有 $5! = 5\\times 4\\times 3\\times 2\\times 1 = 120$ 種排法。",
+    "pitfall": "最常誤以為 $0! = 0$，進而造成計算 $P_n^n$ 或 $C_n^n$ 時誤以為分母為 $0$ 無意義。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於階乘符號的定義與性質，下列哪一個等式**正確**？",
+      "mcqCorrect": "$0! = 1$ 且 $6! = 6 \\times 5!$",
+      "mcqDistractors": [
+        "$0! = 0$",
+        "$(3 + 2)! = 3! + 2!$",
+        "$(2 \\times 3)! = 2! \\times 3!$"
+      ],
+      "clozeTemplate": "為了讓排列組合公式在邊界情況維持一致，數學上特別規定 $0! = $ {{blank}}。",
+      "clozeAnswer": "$1$",
+      "clozeOptions": [
+        "$1$",
+        "$0$",
+        "無定義",
+        "$-1$"
+      ],
+      "tfStatement": "將 $4$ 位不同同學排成一列照相，因為順序不同視為不同排法，共有 $4! = 24$ 種排法。",
+      "tfAnswer": true,
+      "tfReason": "正確！$4$ 個相異元素的全排列數為 $4! = 4\\times 3\\times 2\\times 1 = 24$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U04-02",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "排列",
+    "section": "甲、直線排列",
+    "curriculumCodes": [
+      "D-10-3"
+    ],
+    "category": "公式",
+    "name": "直線排列公式 $P_k^n$",
+    "enName": "k-Permutations of n Distinct Objects",
+    "symbol": "P_k^n = n(n-1)\\cdots(n-k+1) = \\frac{n!}{(n-k)!}\\; (0 \\le k \\le n)",
+    "statement": "從 $n$ 個兩兩相異的事物中，不重複地任選 $k$ 個排成一列，所有排法總數記作 $P_k^n$，滿足 $P_k^n = n(n-1)\\cdots(n-k+1) = \\dfrac{n!}{(n-k)!}$，並規定 $P_0^n = 1$。",
+    "conditions": "必須同時滿足：(1) 母體 $n$ 物兩兩相異；(2) 不可重複選取；(3) 重視排列順序；(4) $0 \\le k \\le n$ 且皆為整數。",
+    "explanation": "直接背「從 $n$ 往下連乘 $k$ 個整數」最好算！例如 $P_3^7 = 7\\times 6\\times 5 = 210$；階乘分式 $\\frac{n!}{(n-k)!}$ 則常用於化簡與證明。",
+    "example": "從 $8$ 位候選人中選出會長、副會長、總務各 $1$ 人（不得兼任），因職位有順序差異，方法數為 $P_3^8 = 8\\times 7\\times 6 = 336$ 種。",
+    "pitfall": "若選出的職位「完全相同」（例如只選 $3$ 名代表，不分正副），則順序無意義，不可使用 $P_3^8$ 而應改用組合 $C_3^8$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知 $P_2^n = 56$，則正整數 $n$ 之值為何？",
+      "mcqCorrect": "$8$",
+      "mcqDistractors": [
+        "$7$",
+        "$28$",
+        "$14$"
+      ],
+      "clozeTemplate": "以階乘表示，直線排列數 $P_k^n = $ {{blank}}（其中 $0 \\le k \\le n$）。",
+      "clozeAnswer": "$\\dfrac{n!}{(n-k)!}$",
+      "clozeOptions": [
+        "$\\dfrac{n!}{(n-k)!}$",
+        "$\\dfrac{n!}{k!}$",
+        "$\\dfrac{n!}{k!(n-k)!}$",
+        "$\\dfrac{(n-k)!}{n!}$"
+      ],
+      "tfStatement": "規定 $P_0^n = 1$（從 $n$ 個不同事物中不取任何一物只有 $1$ 種方法），與公式 $\\dfrac{n!}{(n-0)!} = 1$ 完全相容。",
+      "tfAnswer": true,
+      "tfReason": "正確！$P_0^n = \\frac{n!}{n!} = 1$，邊界規定與階乘公式完全一致。"
+    }
+  },
+  {
+    "id": "CON-10-2-U04-03",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "排列",
+    "section": "甲、直線排列",
+    "curriculumCodes": [
+      "D-10-3",
+      "D-10-1"
+    ],
+    "category": "方法",
+    "name": "有條件直線排列三大策略（受限優先、扣除、取捨）",
+    "enName": "Constrained Permutation Strategies",
+    "symbol": "n(A'\\cap B') = n(U) - n(A) - n(B) + n(A\\cap B)",
+    "statement": "面對帶有限制條件的直線排列，三大核心策略為：(1) 受限優先法：先安排限制最多的位置或元素（如首位不可為 $0$）；(2) 扣除法：全體排法減去違規排法；(3) 取捨原理法：遇到「甲不在 $X$ 且乙不在 $Y$」的多重排斥條件，令違規集為 $A, B$，合規數為 $n(U) - [n(A)+n(B)-n(A\\cap B)]$。",
+    "conditions": "數字排多位數遇「偶數／$5$ 的倍數」等同時限制首尾兩位時，若含數字 $0$，必須拆成「個位為 $0$」與「個位非 $0$」兩互斥類分別計算！",
+    "explanation": "「首位不能 $0$，個位又要偶數」時，個位選 $0$ 會讓首位無負擔，個位選 $2,4$ 卻會讓首位多扣一個 $0$——所以一看到同時牽涉 $0$ 與個位條件，立刻依「個位是不是 $0$」分類就對了！",
+    "example": "甲、乙、丙、丁、戊 $5$ 人排成一列，甲不排首且乙不排末：全部 $5! = 120$，甲排首 $4!=24$，乙排末 $4!=24$，甲首且乙末 $3!=6$，故合規數 $= 120 - (24 + 24 - 6) = 78$ 種。",
+    "pitfall": "使用取捨原理計算 $n(U) - n(A\\cup B)$ 時，最容易忘記把 $n(A\\cap B)$ **加回來**，寫成 $n(U) - n(A) - n(B) - n(A\\cap B)$ 導致重複扣除！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "用數字 $0, 1, 2, 3, 4$ 排成各位數字均相異的三位數，共可排出幾個不同的三位數？",
+      "mcqCorrect": "$48$ 個",
+      "mcqDistractors": [
+        "$60$ 個",
+        "$36$ 個",
+        "$100$ 個"
+      ],
+      "clozeTemplate": "將 $5$ 人排成一列，要求「甲不排第一位且乙不排最後一位」，若以 $A$ 表甲排首位、$B$ 表乙排末位，合規排法數應列式為 $5! - (n(A) + n(B) - {\\text{（}} \\; {{blank}} \\; {\\text{）}})$。",
+      "clozeAnswer": "$n(A \\cap B)$",
+      "clozeOptions": [
+        "$n(A \\cap B)$",
+        "$n(A \\cup B)$",
+        "$n(A')$",
+        "$2n(A \\cap B)$"
+      ],
+      "tfStatement": "用數字 $0, 1, 2, 3, 4$ 排數字不重複的三位偶數時，可直接由「個位選 $0,2,4$ 有 $3$ 種、百位扣掉 $0$ 與個位剩 $3$ 種、十位剩 $3$ 種」算出 $3\\times 3\\times 3 = 27$ 種。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！當個位選 $0$ 時百位有 $4$ 種選法，當個位選 $2$ 或 $4$ 時百位才剩 $3$ 種，必須分類相加：$1\\times 4\\times 3 + 2\\times 3\\times 3 = 30$ 種。"
+    }
+  },
+  {
+    "id": "CON-10-2-U04-04",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "排列",
+    "section": "甲、直線排列",
+    "curriculumCodes": [
+      "D-10-3"
+    ],
+    "category": "方法",
+    "name": "完全相鄰（捆綁法）與完全不相鄰（插空隙法）",
+    "enName": "Grouping Method & Gap Insertion Method",
+    "symbol": "\\text{相鄰：}(m+1)! \\cdot k!;\\quad \\text{全不相鄰：}m! \\cdot P_k^{m+1}",
+    "statement": "設有 $m$ 個甲類與 $k$ 個乙類共 $m+k$ 個相異物件排成一列：(1) $k$ 個乙類完全相鄰（捆綁法）：將 $k$ 個乙綁成 $1$ 個大物件與 $m$ 個甲全排，再乘以內部排列，得 $(m+1)!\\cdot k!$；(2) $k$ 個乙類完全不相鄰（插空隙法）：先排 $m$ 個甲產生 $m+1$ 個空隙，再將 $k$ 個乙插入，得 $m!\\cdot P_k^{m+1}$。",
+    "conditions": "插空隙法須滿足 $k \\le m + 1$（否則空隙不夠，方法數為 $0$）；捆綁法切勿遺漏內部排列 $k!$。",
+    "explanation": "為什麼「$3$ 人完全不相鄰」不能用「全部減去 $3$ 人完全相鄰」？因為 $3$ 人不完全相鄰還包含了「恰有 $2$ 人相鄰、另 $1$ 人分開」的情況！唯有**僅 $2$ 人**時，不相鄰才剛好是相鄰的反面。",
+    "example": "$4$ 男 $3$ 女排一列：$3$ 女全相鄰為 $5!\\times 3! = 720$ 種；$3$ 女全分開為 $4!\\times P_3^5 = 24\\times 60 = 1440$ 種。",
+    "pitfall": "兩大死神陷阱：(1) 捆綁法只寫 $(m+1)!$ 忘記乘以綁在一起的內部排列 $k!$；(2) 超過 $2$ 個物件要求「完全不相鄰」時，誤用全體減去完全相鄰！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "$5$ 位男生與 $3$ 位女生排成一列，若要求「$3$ 位女生必須完全不相鄰」，共有幾種排法？",
+      "mcqCorrect": "$5! \\times P_3^6$",
+      "mcqDistractors": [
+        "$8! - 6! \\times 3!$",
+        "$5! \\times P_3^5$",
+        "$3! \\times P_5^4$"
+      ],
+      "clozeTemplate": "將 $4$ 位大人與 $3$ 位小孩排成一列，若要求 $3$ 位小孩必須完全相鄰，依捆綁法總排法數為 {{blank}}。",
+      "clozeAnswer": "$5! \\times 3!$",
+      "clozeOptions": [
+        "$5! \\times 3!$",
+        "$5!$",
+        "$4! \\times 3!$",
+        "$7! - 4!\\times P_3^5$"
+      ],
+      "tfStatement": "將 $4$ 男 $3$ 女排成一列，欲求「$3$ 女完全分開」的排法數，可以用「全部排法 $7!$ 減去 $3$ 女完全相鄰的排法 $5!\\times 3!$」求得。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$7! - 5!\\times 3!$ 裡還包含「恰有 $2$ 女相鄰、第 $3$ 女分開」的排法，並不是 $3$ 女完全分開；正確應用插空隙法 $4!\\times P_3^5$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U04-05",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "排列",
+    "section": "乙、有相同物的排列",
+    "curriculumCodes": [
+      "D-10-3"
+    ],
+    "category": "公式",
+    "name": "有相同物的全排列公式",
+    "enName": "Permutations with Identical Objects",
+    "symbol": "\\frac{n!}{m_1! m_2! \\cdots m_k!}\\quad (m_1 + m_2 + \\cdots + m_k = n)",
+    "statement": "設有 $k$ 種不同類別的物件，各類內部的物件彼此完全相同，個數依序為 $m_1, m_2, \\dots, m_k$，合計 $n$ 個（$m_1 + m_2 + \\cdots + m_k = n$）。將這 $n$ 個物件全部排成一列，共有 $\\dfrac{n!}{m_1! m_2! \\cdots m_k!}$ 種排法。",
+    "conditions": "必須是「**全取**這 $n$ 個物件」排成一列；若只從中取部分 $r < n$ 個來排，不可直接套用此公式，須先依相同物選取個數分類再分別計算！",
+    "explanation": "原理叫做「先假裝不同、再除以內部重複序」：先給相同物編號全排得 $n!$，抹去第 $i$ 類 $m_i$ 個編號時，每 $m_i!$ 種都會縮成同 $1$ 種，因此逐類除以 $m_i!$。",
+    "example": "將英文字母 `BANANA` 全部重排：共 $6$ 字母（$1$ 個 `B`、$3$ 個 `A`、$2$ 個 `N`），排法數為 $\\frac{6!}{1!3!2!} = 60$ 種。",
+    "pitfall": "兩大經典陷阱：(1) 算 `PAPAPA` 的排法時，是 $3$ 個 `P`、$3$ 個 `A`（$\\frac{6!}{3!3!}=20$），別看成 $3$ 組 `PA` 誤寫 $\\frac{6!}{2!2!2!}$；(2) 含 $0$ 的相同數字排多位數扣「$0$ 在首位」時，忘記剩餘 $0$ 的個數已少 $1$ 個！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "將字串 `PAPAPA` 中的 $6$ 個字母全部重新排列，共有幾種不同的排法？",
+      "mcqCorrect": "$\\dfrac{6!}{3!3!} = 20$ 種",
+      "mcqDistractors": [
+        "$\\dfrac{6!}{2!2!2!} = 90$ 種",
+        "$6! = 720$ 種",
+        "$\\dfrac{6!}{3!} = 120$ 種"
+      ],
+      "clozeTemplate": "將 $0, 0, 1, 1, 2, 2$ 六個數字全部排成六位數，用全部減去 $0$ 在首位，列式應為 $\\dfrac{6!}{2!2!2!} - $ {{blank}}。",
+      "clozeAnswer": "$\\dfrac{5!}{1!2!2!}$",
+      "clozeOptions": [
+        "$\\dfrac{5!}{1!2!2!}$",
+        "$\\dfrac{5!}{2!2!2!}$",
+        "$\\dfrac{5!}{2!2!}$",
+        "$\\dfrac{6!}{1!2!2!}$"
+      ],
+      "tfStatement": "由字組 `SNOOPY`（共 $6$ 字母，含 $2$ 個 `O`）任取 $3$ 個字母排成一列，可以直接用公式 $\\dfrac{P_3^6}{2!}$ 算出正確排法數。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！有相同物且「只取部分」時，可能選出 $0$ 個、$1$ 個或 $2$ 個 `O`，重複倍率不同，不可直接除以 $2!$，必須按取到 `O` 的個數分類計算。"
+    }
+  },
+  {
+    "id": "CON-10-2-U04-06",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "排列",
+    "section": "乙、有相同物的排列",
+    "curriculumCodes": [
+      "D-10-3"
+    ],
+    "category": "方法",
+    "name": "棋盤捷徑與定序問題（相同物排列模型）",
+    "enName": "Grid Shortest Paths & Fixed-Order Permutations",
+    "symbol": "\\text{右 }p\\text{ 步、上 }q\\text{ 步} \\implies \\frac{(p+q)!}{p!q!}",
+    "statement": "兩大高頻轉化模型均可化為有相同物排列：(1) 棋盤捷徑：從左下走到右上共需向右 $p$ 步、向上 $q$ 步，捷徑總數等於 $p$ 個「右」與 $q$ 個「上」之排列數 $\\dfrac{(p+q)!}{p!q!}$；(2) 部分元素相對順序固定（如依序射破同串氣球）：將順序鎖死的 $m$ 個物件暫視為同類相同物，排完後依指定順序唯一填入即可。",
+    "conditions": "捷徑題若要求「經 $C$ 或經 $D$」，須先檢查 $C, D$ 的相對座標位置：若能同時經過 $C$ 與 $D$（$D$ 在 $C$ 右上方或左下方），務必用取捨原理扣除同時經過 $C, D$ 的路徑！",
+    "explanation": "為什麼「順序鎖死」等同於「相同物」？因為不論哪 $m$ 個空位留給這組人，他們只能用唯一 $1$ 種規定順序站進去，相當於除以 $m!$ 消除所有內部互換！",
+    "example": "$A, B, C, D, E$ 五人排成一列，規定 $A$ 必在 $B$ 左側且 $B$ 必在 $C$ 左側（不須相鄰）：把 $A, B, C$ 視為 $3$ 個相同符號，排法數為 $\\frac{5!}{3!} = 20$ 種。",
+    "pitfall": "棋盤捷徑遇到道路有缺口（不規則格網）時，不可直接亂減，應選取一組「必經且互斥的切點」分段相加，或在各節點直接逐點累加路徑數最不易錯！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "掛有三串氣球，第一串有 $2$ 顆、第二串有 $3$ 顆、第三串有 $3$ 顆（共 $8$ 顆）。每次射擊必須射破該串目前最下方那一顆，全部射完共有幾種射破順序？",
+      "mcqCorrect": "$\\dfrac{8!}{2!3!3!}$ 種",
+      "mcqDistractors": [
+        "$8!$ 種",
+        "$2!3!3!$ 種",
+        "$3^8$ 種"
+      ],
+      "clozeTemplate": "在方格街道中，欲從起點向東走 $4$ 格、向北走 $3$ 格到達終點，共有 {{blank}} 條不同捷徑。",
+      "clozeAnswer": "$\\dfrac{7!}{4!3!} = 35$",
+      "clozeOptions": [
+        "$\\dfrac{7!}{4!3!} = 35$",
+        "$4!\\times 3! = 144$",
+        "$7! = 5040$",
+        "$3^4 = 81$"
+      ],
+      "tfStatement": "將 $6$ 個不同物件 $A, B, C, D, E, F$ 排成一列，若規定 $A$ 必須排在 $B$ 的左邊（不一定相鄰），排法數恰好為全部排法的一半 $\\dfrac{6!}{2!} = 360$ 種。",
+      "tfAnswer": true,
+      "tfReason": "正確！將 $A, B$ 視為相同物（或依對稱性 $A$ 在 $B$ 左與 $B$ 在 $A$ 左各占一半），得 $\\frac{6!}{2!} = 360$ 種。"
+    }
+  },
+  {
+    "id": "CON-10-2-U04-07",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "排列",
+    "section": "丙、重複排列",
+    "curriculumCodes": [
+      "D-10-3"
+    ],
+    "category": "公式",
+    "name": "重複排列公式 $n^k$（底數與指數判別）",
+    "enName": "Permutations with Repetition",
+    "symbol": "\\underbrace{n \\cdot n \\cdots n}_{k\\text{ 個}} = n^k",
+    "statement": "從 $n$ 種不同的事物（每種供應充足、可重複選取）中，依序選出 $k$ 個排成一列，每一個位置均有 $n$ 種獨立選擇，由乘法原理得總排法數為 $n^k$。",
+    "conditions": "分配模型中須滿足：被分配物彼此相異、接收端彼此相異，且每個被分配物「只能歸屬恰好一個」接收端（不可分身），接收端則可重複接收。",
+    "explanation": "永不寫反底數與指數的黃金口訣：「**找不能分身的那一方來做選擇！**」例如 $4$ 位新生分進 $3$ 個班級：人不能分身同時進兩班，所以由 $4$ 位新生依序選班級，每人 $3$ 選 $1$，得 $3\\times 3\\times 3\\times 3 = 3^4$！",
+    "example": "將 $5$ 封不同的信任意投入 $3$ 個不同的郵筒：每封信不能撕開投兩筒，各有 $3$ 個郵筒可選，故共 $3^5 = 243$ 種投法。",
+    "pitfall": "全單元最高頻錯誤就是**底數與指數寫反**（把 $4$ 本不同書分給 $3$ 人誤寫成 $4^3$ 而非 $3^4$）！只要問「誰不能分身」，答案立刻明朗。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "將 $4$ 本不同的參考書全部分給甲、乙、丙 $3$ 位同學（每人可兼得，亦可不得），共有幾種分法？",
+      "mcqCorrect": "$3^4 = 81$ 種",
+      "mcqDistractors": [
+        "$4^3 = 64$ 種",
+        "$P_3^4 = 24$ 種",
+        "$4! = 24$ 種"
+      ],
+      "clozeTemplate": "將 $k$ 個相異物件任意分給 $n$ 個相異容器（允許空容器）時，每個物件有 $n$ 種去處，總分法數為 {{blank}}。",
+      "clozeAnswer": "$n^k$",
+      "clozeOptions": [
+        "$n^k$",
+        "$k^n$",
+        "$P_k^n$",
+        "$n!\\cdot k!$"
+      ],
+      "tfStatement": "將 $5$ 名新生任意分發到甲、乙、丙 $3$ 個班級，總分發方法數為 $5^3 = 125$ 種。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！新生不能分身，每位新生有 $3$ 個班可選，$5$ 位新生共有 $3^5 = 243$ 種分法。"
+    }
+  },
+  {
+    "id": "CON-10-2-U04-08",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "排列",
+    "section": "丙、重複排列",
+    "curriculumCodes": [
+      "D-10-3"
+    ],
+    "category": "方法",
+    "name": "重複排列的「至少一個」反面扣除與容量上限",
+    "enName": "Complement Counting in Repetition Permutations",
+    "symbol": "\\text{甲至少得 }1\\text{ 物} = n^k - (n-1)^k",
+    "statement": "在 $k$ 個相異物件任意分給 $n$ 個相異對象的重複排列中：(1) 求「指定某對象（如甲）至少得 $1$ 物」，應以反面扣除法「全部減去甲完全未得」算得 $n^k - (n-1)^k$；(2) 求「每人有容量上限（如最多 $k-1$ 個）」，亦常用全部 $n^k$ 扣除少數超載情形。",
+    "conditions": "若要求「所有 $n$ 個對象皆至少得 $1$ 物」（滿射），不可只扣一次 $(n-1)^k$，須依取捨原理逐層加減（或先分堆再分配）。",
+    "explanation": "為何「甲至少得 $1$ 本」絕不能寫「先選 $1$ 本給甲（$k$ 種），剩 $k-1$ 本隨便分（$n^{k-1}$ 種）」？因為甲同時拿到書 A 與書 B 時，「先給 A 再分到 B」和「先給 B 再分到 A」會被當成兩種不同分法重複算！",
+    "example": "$4$ 本不同書分給甲、乙、丙 $3$ 人，甲至少得 $1$ 本：全部 $3^4 = 81$ 扣掉甲完全沒拿（全分給乙丙 $2^4 = 16$），得 $81 - 16 = 65$ 種。",
+    "pitfall": "把「甲至少得 $1$ 本」寫成 $4 \\times 3^3 = 108$（甚至比全體 $81$ 種還大！）是排列組合最經典的重複計數陷阱！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "$5$ 位旅客任意入住甲、乙、丙 $3$ 間房間，但每間最多只能住 $4$ 人，則合法的入住方法共有幾種？",
+      "mcqCorrect": "$3^5 - 3 = 240$ 種",
+      "mcqDistractors": [
+        "$3^5 - 2^5 = 211$ 種",
+        "$5^3 - 3 = 122$ 種",
+        "$3^5 - 1 = 242$ 種"
+      ],
+      "clozeTemplate": "將 $4$ 本不同書分給甲、乙、丙三人，要求「甲至少分得 $1$ 本」的正確反面扣除列式為 {{blank}}。",
+      "clozeAnswer": "$3^4 - 2^4$",
+      "clozeOptions": [
+        "$3^4 - 2^4$",
+        "$4 \\times 3^3$",
+        "$3^4 - 1$",
+        "$3^4 - 3 \\times 2^4$"
+      ],
+      "tfStatement": "將 $4$ 本不同書分給甲、乙、丙三人，要求甲「恰好」分得 $1$ 本，則可先從 $4$ 本選 $1$ 本給甲，剩餘 $3$ 本全分給乙、丙，共 $4 \\times 2^3 = 32$ 種。",
+      "tfAnswer": true,
+      "tfReason": "正確！因為剩餘 $3$ 本「完全不再分給甲」，甲只拿到那唯一 $1$ 本，故完全不會產生重複計數。"
+    }
+  },
+  {
+    "id": "CON-10-2-U05-01",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "組合",
+    "section": "甲、組合",
+    "curriculumCodes": [
+      "D-10-3"
+    ],
+    "category": "定義",
+    "name": "組合數 $C_k^n$ 與排列組合橋樑關係",
+    "enName": "Combinations & Relation to Permutations",
+    "symbol": "P_k^n = C_k^n \\cdot k!,\\quad C_k^n = \\frac{P_k^n}{k!} = \\frac{n!}{k!(n-k)!}\\; (0 \\le k \\le n)",
+    "statement": "從 $n$ 個兩兩相異的事物中，不重複地任選 $k$ 個且「不計順序」，稱為組合，所有選法總數記作 $C_k^n$。因排列可視為「先選 $k$ 個再把這 $k$ 個排成一列」（$P_k^n = C_k^n \\cdot k!$），故得組合公式 $C_k^n = \\dfrac{P_k^n}{k!} = \\dfrac{n!}{k!(n-k)!}$，並規定 $C_0^n = 1$。",
+    "conditions": "必須滿足：(1) 母體 $n$ 物兩兩相異；(2) 不可重複選取；(3) 取出物無順序差異；(4) $0 \\le k \\le n$。",
+    "explanation": "把排列分成兩步驟就是 $P_k^n = C_k^n \\times k!$：先選出來（組合），再排順序（乘 $k!$）；反過來，不需要順序就把多算的 $k!$ 除掉！",
+    "example": "從 $10$ 名球員中挑選 $3$ 名先發（不分位置），選法數為 $C_3^{10} = \\frac{10\\times 9\\times 8}{3\\times 2\\times 1} = 120$ 種。",
+    "pitfall": "關係式常錯寫成 $C_k^n \\times (n-k)! = P_k^n$！記住：被拿出來排順序的是「選出的那 $k$ 個」，所以是乘以 **$k!$**，不是 $(n-k)!$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於排列數 $P_k^n$ 與組合數 $C_k^n$（$0 \\le k \\le n$）之間的關係，下列等式何者恆成立？",
+      "mcqCorrect": "$P_k^n = C_k^n \\times k!$",
+      "mcqDistractors": [
+        "$P_k^n = C_k^n \\times (n-k)!$",
+        "$C_k^n = P_k^n \\times k!$",
+        "$P_k^n = C_k^n + k!$"
+      ],
+      "clozeTemplate": "從 $n$ 個不同事物中不計順序選出 $k$ 個的方法數為 $C_k^n = $ {{blank}}。",
+      "clozeAnswer": "$\\dfrac{n!}{k!(n-k)!}$",
+      "clozeOptions": [
+        "$\\dfrac{n!}{k!(n-k)!}$",
+        "$\\dfrac{n!}{(n-k)!}$",
+        "$\\dfrac{n!}{k!}$",
+        "$\\dfrac{k!}{n!(n-k)!}$"
+      ],
+      "tfStatement": "依組合數公式與邊界規定，$C_0^n = 1$ 且 $C_n^n = 1$ 對所有正整數 $n$ 皆成立。",
+      "tfAnswer": true,
+      "tfReason": "正確！一個都不選只有 $1$ 種方法，全部都選也只有 $1$ 種方法，皆與 $\\frac{n!}{0!n!} = 1$ 一致。"
+    }
+  },
+  {
+    "id": "CON-10-2-U05-02",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "組合",
+    "section": "甲、組合",
+    "curriculumCodes": [
+      "D-10-3"
+    ],
+    "category": "方法",
+    "name": "先選後排策略與「至少一人」防重複原則",
+    "enName": "Choose-Then-Arrange & Complement Method",
+    "symbol": "\\text{至少 }1\\text{ 女} = C_r^{m+f} - C_r^m \\neq C_1^f \\cdot C_{r-1}^{m+f-1}",
+    "statement": "處理含人數條件的排列問題（如男女皆須入選再擔任不同職務）時，採「先選後排」：先依條件用組合選出人選，最後再乘以排列數安排職位。處理「至少選到 $1$ 位女生」時，應採反面法（全部扣掉全男）或依女生實際人數互斥分類相加。",
+    "conditions": "使用反面法扣掉「全男」時，須先確認男生人數是否足夠選出 $r$ 人（若男生不足 $r$ 人，則全男選法為 $0$）。",
+    "explanation": "為何「$7$ 男 $5$ 女選 $4$ 人至少 $1$ 女」不能寫 $C_1^5 \\times C_3^{11}$？因為「先選女 A、再從剩餘 $11$ 人補選到女 B」與「先選女 B、再補選到女 A」會重複算兩次！",
+    "example": "$3$ 男 $2$ 女選 $3$ 人分任一、二、三辯（男女皆須有人）：先選人 $(C_2^3 C_1^2 + C_1^3 C_2^2) = 9$ 種，再排辯士順序 $\\times 3! = 54$ 種。",
+    "pitfall": "在「至少 1 個某類」的組合題中寫出 $C_1^a \\times C_{r-1}^{n-1}$ 是高中組合第一大死神陷阱，永遠會過度重複計數！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "從 $6$ 位男生與 $4$ 位女生中選出 $3$ 名代表（不計順序），要求「至少包含 $1$ 位女生」，正確的選法總數列式為何？",
+      "mcqCorrect": "$C_3^{10} - C_3^6$",
+      "mcqDistractors": [
+        "$C_1^4 \\times C_2^9$",
+        "$C_1^4 \\times C_2^6$",
+        "$C_3^{10} - C_3^4$"
+      ],
+      "clozeTemplate": "從 $4$ 男 $3$ 女中選出 $3$ 人擔任甲、乙、丙三個不同職務，要求男女皆須有入選，採先選後排應列式為 $(C_2^4 C_1^3 + C_1^4 C_2^3) \\times $ {{blank}}。",
+      "clozeAnswer": "$3!$",
+      "clozeOptions": [
+        "$3!$",
+        "$2!$",
+        "$C_3^7$",
+        "$1$"
+      ],
+      "tfStatement": "從含相同字母的字組 `SNOOPY` 任選 $3$ 個字母排成一列，正確作法應先依「選到 $2$ 個 `O`」與「至多 $1$ 個 `O`（$3$ 字母全異）」兩類分別先選再排，再相加。",
+      "tfAnswer": true,
+      "tfReason": "正確！分兩互斥類：含兩 `O` 為 $C_1^4 \\times \\frac{3!}{2!} = 12$，三異字母為 $C_3^5 \\times 3! = 60$，共 $72$ 種。"
+    }
+  },
+  {
+    "id": "CON-10-2-U05-03",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "組合",
+    "section": "甲、組合",
+    "curriculumCodes": [
+      "D-10-3"
+    ],
+    "category": "方法",
+    "name": "分組與分堆問題（同數量堆須除階乘）",
+    "enName": "Partitioning into Labeled vs. Unlabeled Groups",
+    "symbol": "\\text{無標記同量 }m\\text{ 堆} \\implies \\text{除以 } m!;\\quad \\text{再分給 }k\\text{ 對象} \\implies \\times k!",
+    "statement": "將 $n$ 個不同物件分成若干組：(1) 若各組「有明確區分」（如分給甲乙丙三人或 A, B, C 三房），逐組用組合連乘即可；(2) 若各組「無區分」（分堆裝入相同袋子），凡有 $m$ 堆的「元素個數相同」，必須除以 $m!$ 消除同數量堆之間的互換重複；(3) 若要將無區分分堆再分配給 $k$ 個不同對象，則先分堆再乘以 $k!$。",
+    "conditions": "關鍵判定：只對「**元素個數一樣**且**沒有標籤區分**」的堆除以階乘；元素個數皆不相同的堆（如 $4, 2, 1$）即使放相同袋子也**不必**除以階乘！",
+    "explanation": "對照三題秒懂（$6$ 本不同書）：分給甲乙丙各 $2$ 本 $= C_2^6 C_2^4 C_2^2$；平分 $3$ 相同袋 $= \\frac{C_2^6 C_2^4 C_2^2}{3!}$；分 $(4,1,1)$ 裝 $3$ 相同袋，只有兩袋「$1$ 本」同量，所以只除以 $2!$，即 $\\frac{C_4^6 C_1^2 C_1^1}{2!}$！",
+    "example": "$4$ 位志工派往 $3$ 個不同偏鄉、每鄉至少 $1$ 人：人數必為 $(2,1,1)$，先分堆得 $\\frac{C_2^4 C_1^2 C_1^1}{2!} = 6$，再分配給 $3$ 鄉 $\\times 3! = 36$ 種。",
+    "pitfall": "兩大高頻錯誤：(1) 分成 $(4,1,1)$ 入 $3$ 個相同袋子時誤除以 $3!$（其實只有兩堆同為 $1$ 本，應除以 $2!$）；(2) 分成 $(3,2,1)$ 入 $3$ 個相同袋子時也誤除以 $3!$（三堆數量都不同，完全不重複，應除以 $1$）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "將 $6$ 本不同的書分成三堆，每堆本數分別為 $4$ 本、$1$ 本、$1$ 本，裝入 $3$ 個完全相同的袋子中，共有幾種分堆法？",
+      "mcqCorrect": "$\\dfrac{C_4^6 C_1^2 C_1^1}{2!} = 15$ 種",
+      "mcqDistractors": [
+        "$\\dfrac{C_4^6 C_1^2 C_1^1}{3!} = 5$ 種",
+        "$C_4^6 C_1^2 C_1^1 = 30$ 種",
+        "$C_4^6 C_1^2 C_1^1 \\times 3! = 180$ 種"
+      ],
+      "clozeTemplate": "將 $6$ 本不同書依 $(3, 2, 1)$ 分成三堆裝入三個完全相同的袋子，因三堆個數互不相同，分堆方法數直接為 {{blank}}（不須除以階乘）。",
+      "clozeAnswer": "$C_3^6 C_2^3 C_1^1$",
+      "clozeOptions": [
+        "$C_3^6 C_2^3 C_1^1$",
+        "$\\dfrac{C_3^6 C_2^3 C_1^1}{3!}$",
+        "$\\dfrac{C_3^6 C_2^3 C_1^1}{2!}$",
+        "$C_3^6 C_2^3 C_1^1 \\times 3!$"
+      ],
+      "tfStatement": "將 $6$ 本不同書平分成 $3$ 堆（每堆 $2$ 本）後，再分給甲、乙、丙三人，其結果 $\\dfrac{C_2^6 C_2^4 C_2^2}{3!} \\times 3!$ 與直接寫 $C_2^6 C_2^4 C_2^2$ 完全相等。",
+      "tfAnswer": true,
+      "tfReason": "正確！先消去三堆順序（除 $3!$）再重新指派給三人（乘 $3!$），剛好還原為直接指定每人各拿 $2$ 本的分組公式。"
+    }
+  },
+  {
+    "id": "CON-10-2-U05-04",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "組合",
+    "section": "甲、組合",
+    "curriculumCodes": [
+      "D-10-3"
+    ],
+    "category": "方法",
+    "name": "幾何點線計數（共線點直線數與三角形數）",
+    "enName": "Geometric Counting with Collinear Points",
+    "symbol": "\\text{直線數：}C_2^n - C_2^k + 1;\\quad \\text{三角形數：}C_3^n - C_3^k",
+    "statement": "平面上共有 $n$ 個點，若其中恰有 $k$ 個點共線（$k \\ge 3$），其餘任意三點不共線：(1) 任兩點決定的不同直線總數為 $C_2^n - C_2^k + 1$；(2) 任三點所決定的三角形總數為 $C_3^n - C_3^k$。",
+    "conditions": "「決定直線」每有一組共線點集（$k \\ge 3$），扣除 $C_2^k$ 後都必須**加回 $1$**（因這 $k$ 點本身仍連成 $1$ 條直線）；「決定三角形」則不可加 $1$（共線三點無法圍成三角形）。",
+    "explanation": "為何直線要「$+1$」、三角形「不用 $+1$」？因為共線的 $k$ 個點兩兩相連雖然重複算了 $C_2^k$ 次，但它們確實構成了「那 $1$ 條」直線，全扣光就少了那 $1$ 條；而共線三點連 $0$ 個三角形都圍不出來！",
+    "example": "半圓直徑上有 $4$ 點、半圓弧上另有 $6$ 點（共 $10$ 點）：決定直線數 $= C_2^{10} - C_2^4 + 1 = 45 - 6 + 1 = 40$ 條；決定三角形數 $= C_3^{10} - C_3^4 = 120 - 4 = 116$ 個。",
+    "pitfall": "算直線總數時忘記最後補「$+1$」（或反之在算三角形總數時多手加了 $+1$），是最常見的一分之差陷阱！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "平面上有 $9$ 個點，其中恰有 $4$ 個點共線，其餘任三點皆不共線，則這 $9$ 個點共可決定幾條不同的直線？",
+      "mcqCorrect": "$31$ 條",
+      "mcqDistractors": [
+        "$30$ 條",
+        "$36$ 條",
+        "$32$ 條"
+      ],
+      "clozeTemplate": "平面上 $n$ 個點中恰有 $k$ 點共線（$k \\ge 3$），計算不同直線總數時，將 $C_2^n$ 扣掉 $C_2^k$ 後必須 {{blank}}。",
+      "clozeAnswer": "加回 $1$",
+      "clozeOptions": [
+        "加回 $1$",
+        "不須加減",
+        "加回 $k$",
+        "再減去 $1$"
+      ],
+      "tfStatement": "同一個 $n$ 點（恰 $k$ 點共線）的幾何配置中，計算可圍成的三角形個數公式為 $C_3^n - C_3^k + 1$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！共線的 $k$ 點任選 $3$ 點無法圍成任何三角形，故直接扣除即可，公式為 $C_3^n - C_3^k$（不可 $+1$）。"
+    }
+  },
+  {
+    "id": "CON-10-2-U05-05",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "組合",
+    "section": "甲、組合",
+    "curriculumCodes": [
+      "D-10-3"
+    ],
+    "category": "定理",
+    "name": "組合數互補性與巴斯卡定理",
+    "enName": "Symmetry of Binomial Coefficients & Pascal's Identity",
+    "symbol": "C_k^n = C_{n-k}^n,\\quad C_k^n = C_k^{n-1} + C_{k-1}^{n-1}",
+    "statement": "組合數具有兩大核心性質：(1) 互補（對稱）性：對 $0 \\le k \\le n$，$C_k^n = C_{n-k}^n$；(2) 巴斯卡定理（帕斯卡恆等式）：對 $1 \\le k \\le n-1$，$C_k^n = C_k^{n-1} + C_{k-1}^{n-1}$，此式亦對應巴斯卡三角形「每數等於其肩上兩數之和」。",
+    "conditions": "使用巴斯卡定理合併兩項時，兩項的**上標必須相同**、**下標必須相鄰（差 $1$）**，合併後「上標加 $1$，下標取較大者」。",
+    "explanation": "組合意義超直觀：從 $n$ 人選 $k$ 人，鎖定「甲」這個人，所有選法分成互斥兩類——「甲有入選（再從剩餘 $n-1$ 人選 $k-1$ 人：$C_{k-1}^{n-1}$）」加上「甲沒入選（從剩餘 $n-1$ 人選 $k$ 人：$C_k^{n-1}$）」！",
+    "example": "化簡 $C_0^{10} + C_1^{11} + C_2^{12} + C_3^{13}$：先把首項 $C_0^{10}$ 換成相等的 $C_0^{11}$，連鎖套用巴斯卡定理得 $C_0^{11}+C_1^{11} = C_1^{12} \\to C_2^{13} \\to C_3^{14}$！",
+    "pitfall": "套用巴斯卡定理 $C_{49}^{99} + C_{50}^{99}$ 時，常不小心把合併後的下標寫成較小者 $C_{49}^{100}$——口訣記牢：「**上標相同下標鄰，上標加 $1$ 下取大**」（得 $C_{50}^{100}$）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "利用巴斯卡定理連鎖化簡 $C_0^8 + C_1^9 + C_2^{10} + C_3^{11}$，其結果等於下列哪一個組合數？",
+      "mcqCorrect": "$C_3^{12}$",
+      "mcqDistractors": [
+        "$C_4^{12}$",
+        "$C_3^{11}$",
+        "$C_2^{12}$"
+      ],
+      "clozeTemplate": "依據巴斯卡定理，當兩組合數上標相同且下標相鄰時，$C_{k-1}^{n-1} + C_k^{n-1} = $ {{blank}}。",
+      "clozeAnswer": "$C_k^n$",
+      "clozeOptions": [
+        "$C_k^n$",
+        "$C_{k-1}^n$",
+        "$C_{k+1}^n$",
+        "$C_k^{n+1}$"
+      ],
+      "tfStatement": "解組合方程式 $C_x^{12} = C_4^{12}$ 時，因為組合數具有互補性 $C_k^n = C_{n-k}^n$，故正整數 $x$ 共有兩解：$x = 4$ 或 $x = 8$。",
+      "tfAnswer": true,
+      "tfReason": "正確！$C_4^{12} = C_{12-4}^{12} = C_8^{12}$，解 $C_a^n = C_b^n$ 時永遠要同時檢查「$a = b$」與「$a + b = n$」兩組解。"
+    }
+  },
+  {
+    "id": "CON-10-2-U05-06",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "組合",
+    "section": "乙、二項式定理",
+    "curriculumCodes": [
+      "D-10-3"
+    ],
+    "category": "定理",
+    "name": "二項式定理與一般項公式",
+    "enName": "Binomial Theorem & General Term",
+    "symbol": "(x+y)^n = \\sum_{r=0}^{n} C_r^n x^{n-r} y^r,\\quad T_{r+1} = C_r^n x^{n-r} y^r",
+    "statement": "對任意正整數 $n$，二項和的 $n$ 次方展開滿足：$(x+y)^n = C_0^n x^n + C_1^n x^{n-1}y + \\cdots + C_r^n x^{n-r}y^r + \\cdots + C_n^n y^n$。展開式共計 $(n+1)$ 項，其中 $C_r^n x^{n-r} y^r$（$r = 0, 1, \\dots, n$）稱為一般項，$C_r^n$ 稱為二項式係數。",
+    "conditions": "高中階段僅適用於指數 $n$ 為正整數（或非負整數）；處理二項差 $(ax - by)^n$ 時，須改寫成 $((ax) + (-by))^n$，將負號包入括號內一併次方。",
+    "explanation": "為何 $x^{n-r}y^r$ 的係數剛好是 $C_r^n$？因為 $(x+y)^n$ 是 $n$ 個括號相乘，每個括號各挑 $1$ 個字母，從 $n$ 個括號中挑出 $r$ 個括號出 $y$（其餘出 $x$），方法數正是 $C_r^n$！",
+    "example": "展開 $(2x - 1)^3 = C_0^3(2x)^3 + C_1^3(2x)^2(-1) + C_2^3(2x)(-1)^2 + C_3^3(-1)^3 = 8x^3 - 12x^2 + 6x - 1$。",
+    "pitfall": "展開 $(x+y)^n$ 一共有 **$n+1$ 項**（從 $r=0$ 到 $r=n$），不是 $n$ 項；因此依降冪排出的「第 $k$ 項」對應的是 $r = k - 1$ 而非 $r = k$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "將 $(a + b)^8$ 展開並合併同類項後，總共有幾項？且依 $a$ 的降冪排列，第 $3$ 項為何？",
+      "mcqCorrect": "共 $9$ 項，第 $3$ 項為 $C_2^8 a^6 b^2$",
+      "mcqDistractors": [
+        "共 $8$ 項，第 $3$ 項為 $C_3^8 a^5 b^3$",
+        "共 $9$ 項，第 $3$ 項為 $C_3^8 a^5 b^3$",
+        "共 $8$ 項，第 $3$ 項為 $C_2^8 a^6 b^2$"
+      ],
+      "clozeTemplate": "二項式 $(x+y)^n$ 展開後的一般項為 $C_r^n x^{n-r} y^r$，其中整數指標 $r$ 的合法範圍為 {{blank}}。",
+      "clozeAnswer": "$0 \\le r \\le n$",
+      "clozeOptions": [
+        "$0 \\le r \\le n$",
+        "$1 \\le r \\le n$",
+        "$0 < r < n$",
+        "$1 \\le r \\le n+1$"
+      ],
+      "tfStatement": "展開 $(x - 2y)^5$ 時，可將其視為 $(x + (-2y))^5$ 套用二項式定理，因此展開式各項的正負號會正負交錯。",
+      "tfAnswer": true,
+      "tfReason": "正確！$(-2y)^r = (-2)^r y^r$，隨 $r$ 為偶數或奇數正負交錯。"
+    }
+  },
+  {
+    "id": "CON-10-2-U05-07",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "組合",
+    "section": "乙、二項式定理",
+    "curriculumCodes": [
+      "D-10-3"
+    ],
+    "category": "方法",
+    "name": "二項展開求指定項係數與常數項",
+    "enName": "Finding Specific Coefficients & Constant Terms",
+    "symbol": "T_{r+1} = C_r^n (ax^p)^{n-r} (bx^q)^r = C_r^n a^{n-r} b^r x^{pn - (p-q)r}",
+    "statement": "求 $(ax^p + bx^q)^n$ 展開式中指定次方 $x^m$ 的係數（常數項即 $m=0$），標準流程為：(1) 寫出一般項並將係數部分與 $x$ 的次方分離；(2) 令 $x$ 的總指數等於 $m$ 解出 $r$；(3) 檢驗 $r$ 是否為滿足 $0 \\le r \\le n$ 的整數，若否表示該項係數為 $0$，若是則代回係數部分計算。",
+    "conditions": "必須嚴格區分「**二項式係數 $C_r^n$**」與「**該項的實際係數 $C_r^n a^{n-r} b^r$**」；若解出 $r$ 為分數或負數，則展開式中不存在該次方項（係數為 $0$）。",
+    "explanation": "把分式寫成負指數（如 $\\frac{2}{x} = 2x^{-1}$）再合併次方最不容易算錯！若遇到 $(1+ax)(1+x)^n$ 的乘積，則依分配律分兩路湊出目標次方再相加。",
+    "example": "求 $\\left(x^2 + \\frac{2}{x}\\right)^6$ 的常數項：一般項為 $C_r^6 (x^2)^{6-r} (2x^{-1})^r = C_r^6 \\cdot 2^r \\cdot x^{12-3r}$。令 $12-3r=0 \\implies r=4$，故常數項為 $C_4^6 \\cdot 2^4 = 15\\times 16 = 240$。",
+    "pitfall": "最常在算出 $r = 4$ 後只回答組合數 $C_4^6 = 15$，忘記乘上括號裡面帶出來的次方係數 $2^4 = 16$ 或負號 $(-1)^r$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在 $\\left(x^2 - \\dfrac{1}{x}\\right)^6$ 的展開式中，常數項之值為何？",
+      "mcqCorrect": "$15$",
+      "mcqDistractors": [
+        "$-15$",
+        "$20$",
+        "$-20$"
+      ],
+      "clozeTemplate": "求 $\\left(x^2 + \\dfrac{1}{x}\\right)^5$ 展開式的常數項時，由一般項得 $x$ 的指數為 $10 - 3r = 0$，因解出 $r = \\dfrac{10}{3}$ 非整數，故常數項為 {{blank}}。",
+      "clozeAnswer": "$0$",
+      "clozeOptions": [
+        "$0$",
+        "$1$",
+        "$C_3^5$",
+        "無窮大"
+      ],
+      "tfStatement": "在 $(2x + 3)^5$ 的展開式中，$x^3$ 項的「二項式係數」是 $C_2^5 = 10$，而 $x^3$ 項的「係數」則是 $C_2^5 \\cdot 2^3 \\cdot 3^2 = 720$。",
+      "tfAnswer": true,
+      "tfReason": "正確！「二項式係數」專指 $C_r^n$，「該項係數」則必須連同底數中的常數次方一併相乘。"
+    }
+  },
+  {
+    "id": "CON-10-2-U05-08",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "組合",
+    "section": "乙、二項式定理",
+    "curriculumCodes": [
+      "D-10-3"
+    ],
+    "category": "性質",
+    "name": "二項式係數和恆等式（$2^n$、交錯和為 $0$ 與奇偶半數和）",
+    "enName": "Binomial Coefficient Sum Identities",
+    "symbol": "\\sum_{k=0}^{n} C_k^n = 2^n,\\quad \\sum_{k=0}^{n} (-1)^k C_k^n = 0,\\quad C_0^n+C_2^n+\\cdots = C_1^n+C_3^n+\\cdots = 2^{n-1}",
+    "statement": "在 $(x+y)^n$ 展開式中代入特殊值可得三大組合數恆等式（$n \\in \\mathbb{N}$）：(1) 代 $x=1, y=1$ 得全體和 $C_0^n + C_1^n + \\cdots + C_n^n = 2^n$；(2) 代 $x=1, y=-1$ 得正負交錯和 $C_0^n - C_1^n + C_2^n - \\cdots + (-1)^n C_n^n = 0$；(3) 結合兩式得偶下標和 $=$ 奇下標和 $= 2^{n-1}$。",
+    "conditions": "全體和公式從 **$C_0^n$** 開始加到 $C_n^n$ 才等於 $2^n$；利用對稱性 $C_k^n = C_{n-k}^n$ 將總和 $2^n$ 平分為「前半和＝後半和＝$2^{n-1}$」時，僅限 **$n$ 為奇數**（此時共有偶數個項，無正中央單獨項）！",
+    "explanation": "把 $C_0^n + C_1^n + \\cdots + C_n^n = 2^n$ 用集合看也超清楚：一個 $n$ 元集合的所有子集總數（每個元素各有「選／不選」$2$ 種），正好就是 $2^n$！",
+    "example": "從 $11$ 人中至少選 $6$ 人組隊的方法數為 $C_6^{11} + C_7^{11} + \\cdots + C_{11}^{11}$：因 $n=11$ 為奇數且 $C_k^{11} = C_{11-k}^{11}$，剛好占 $2^{11}$ 的一半，即 $2^{10} = 1024$ 種。",
+    "pitfall": "兩大死神陷阱：(1) 看到 $C_1^n + C_2^n + \\cdots + C_n^n$ 漏看開頭少了 $C_0^n$，誤答 $2^n$（正確是 $2^n - 1$）；(2) $n$ 為偶數（例如 $n=10$）求 $C_5^{10} + \\cdots + C_{10}^{10}$ 時，忘記正中間多了一項 $C_5^{10}$，不能直接寫 $2^9$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "計算組合數總和 $C_1^{10} + C_2^{10} + C_3^{10} + \\cdots + C_{10}^{10}$ 的值為何？",
+      "mcqCorrect": "$2^{10} - 1 = 1023$",
+      "mcqDistractors": [
+        "$2^{10} = 1024$",
+        "$2^9 = 512$",
+        "$2^{10} - 2 = 1022$"
+      ],
+      "clozeTemplate": "對任意正整數 $n$，所有偶數下標的二項式係數之和 $C_0^n + C_2^n + C_4^n + \\cdots$ 恆等於 {{blank}}。",
+      "clozeAnswer": "$2^{n-1}$",
+      "clozeOptions": [
+        "$2^{n-1}$",
+        "$2^n$",
+        "$0$",
+        "$2^n - 1$"
+      ],
+      "tfStatement": "因為組合數具對稱性，所以當 $n = 10$ 時，後半段總和 $C_5^{10} + C_6^{10} + \\cdots + C_{10}^{10}$ 恰好等於 $\\dfrac{2^{10}}{2} = 512$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$n = 10$ 時展開共有 $11$ 項（奇數項），正中央的 $C_5^{10} = 252$ 沒有配對項，故 $C_5^{10} + \\cdots + C_{10}^{10} = \\frac{2^{10} + C_5^{10}}{2} = 512 + 126 = 638$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U06-01",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "古典機率",
+    "section": "甲、樣本空間",
+    "curriculumCodes": [
+      "D-10-4",
+      "D-10-1"
+    ],
+    "category": "定義",
+    "name": "隨機試驗、樣本空間與抽樣模式",
+    "enName": "Experiment, Sample Space & Sampling Modes",
+    "symbol": "S = \\{\\text{所有可能結果}\\},\\quad n(S)",
+    "statement": "在相同條件下可重複進行的不確定觀察過程稱為試驗；一次試驗中所有可能結果所成的集合稱為樣本空間 $S$，其每一個元素稱為樣本點。同一個動作會因「觀察標的」或「抽樣方式（依序放回 $n^k$、依序不放回 $P_k^n$、同時取出 $C_k^n$）」而有不同的樣本空間。",
+    "conditions": "列舉樣本空間前須先釐清：(1) 觀察什麼量；(2) 是否取後放回；(3) 是否計較先後次序。",
+    "explanation": "例如從 $4$ 張編號卡片抽 $2$ 張：依序不放回用有序對 $(x,y)$（$12$ 點），依序放回允許 $x=y$（$16$ 點），同時取出不計順序用無序集合 $\\{x,y\\}$（$6$ 點）。",
+    "example": "連續擲兩枚硬幣，若觀察每次正反面次序，$S = \\{(正,正),(正,反),(反,正),(反,反)\\}$ 共 $4$ 點；若僅觀察正面次數，則 $S = \\{0, 1, 2\\}$ 共 $3$ 點。",
+    "pitfall": "別誤以為一個物理動作只有唯一一種樣本空間；但後續計算古典機率時，必須挑選「每個樣本點等機率」的那一種樣本空間！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "從標有 $1, 2, 3, 4$ 的四張卡片中「依序取兩張、取後放回」與「同時任取兩張」的樣本空間個數 $n(S)$ 依序為何？",
+      "mcqCorrect": "$16$ 與 $6$",
+      "mcqDistractors": [
+        "$12$ 與 $6$",
+        "$16$ 與 $12$",
+        "$12$ 與 $16$"
+      ],
+      "clozeTemplate": "一項隨機試驗中，所有可能發生的結果所組成的集合稱為 {{blank}}，通常以符號 $S$ 表示。",
+      "clozeAnswer": "樣本空間",
+      "clozeOptions": [
+        "樣本空間",
+        "事件",
+        "機率空間",
+        "互斥集"
+      ],
+      "tfStatement": "同一個擲硬幣動作，因觀察紀錄的標的（紀錄依序正反 vs. 僅紀錄正面總數）不同，可以定義出元素個數不同的樣本空間。",
+      "tfAnswer": true,
+      "tfReason": "正確！樣本空間取決於試驗所關注的結果表徵，不過後續使用古典機率公式時必須採用等機率的樣本空間。"
+    }
+  },
+  {
+    "id": "CON-10-2-U06-02",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "古典機率",
+    "section": "乙、事件",
+    "curriculumCodes": [
+      "D-10-4",
+      "D-10-1"
+    ],
+    "category": "定義",
+    "name": "事件、集合運算與互斥事件（與補集區別）",
+    "enName": "Events, Operations & Mutually Exclusive Events",
+    "symbol": "A \\subseteq S,\\quad A \\cap B = \\varnothing \\text{（互斥）},\\quad A' = S - A \\text{（補事件）}",
+    "statement": "樣本空間 $S$ 的任一子集 $A$ 稱為事件（$\\varnothing$ 為不可能事件，$S$ 為必然事件）。事件運算直接對應集合：$A\\cap B$ 表同時發生、$A\\cup B$ 表至少發生其一、$A' = S - A$ 表 $A$ 不發生（補事件／對立事件）。若 $A \\cap B = \\varnothing$（不可能同時發生），稱 $A, B$ 為互斥事件。",
+    "conditions": "重要區別：$A$ 與其補事件 $A'$ 必定互斥（$A\\cap A' = \\varnothing$ 且 $A\\cup A' = S$）；但兩個互斥事件 $A, B$ 只需 $A\\cap B = \\varnothing$，聯集**不必**等於 $S$！",
+    "explanation": "把 $S$ 想像成宇集 $U$，事件就是子集：擲骰子時「出 $1$ 點」與「出 $2$ 點」不能同時發生（互斥），但它們不是補事件，因為還可能擲出 $3, 4, 5, 6$ 點！",
+    "example": "擲一骰子 $S=\\{1,2,3,4,5,6\\}$，設 $A=\\{1,2\\}$、$B=\\{3,4\\}$，則 $A\\cap B = \\varnothing$（$A, B$ 互斥），但 $A' = \\{3,4,5,6\\} \\neq B$。",
+    "pitfall": "最常把「互斥事件」與「互為補事件（對立事件）」劃上等號！記住：對立必互斥，但互斥未必對立。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於樣本空間 $S$ 中兩個事件 $A, B$ 的關係，下列敘述何者正確？",
+      "mcqCorrect": "任意事件 $A$ 與其補事件 $A'$ 必為互斥事件，但互斥的兩事件未必互為補事件",
+      "mcqDistractors": [
+        "只要 $A$ 與 $B$ 為互斥事件，就必定滿足 $A \\cup B = S$",
+        "空集合 $\\varnothing$ 沒有任何樣本點，所以不屬於事件",
+        "事件 $A \\cup B$ 代表「$A$ 與 $B$ 恰有一個發生，不可同時發生」"
+      ],
+      "clozeTemplate": "若兩事件 $A$ 與 $B$ 絕不可能同時發生，即滿足 {{blank}}，則稱 $A$ 與 $B$ 為互斥事件。",
+      "clozeAnswer": "$A \\cap B = \\varnothing$",
+      "clozeOptions": [
+        "$A \\cap B = \\varnothing$",
+        "$A \\cup B = S$",
+        "$A = B'$",
+        "$P(A) = P(B)$"
+      ],
+      "tfStatement": "若樣本空間 $S$ 共有 $n$ 個樣本點，則包含空事件 $\\varnothing$ 與必然事件 $S$ 在內，一共可以定義出 $2^n$ 個不同的事件。",
+      "tfAnswer": true,
+      "tfReason": "正確！事件即為 $S$ 的子集，一個 $n$ 元集合的子集總數正好是 $2^n$ 個。"
+    }
+  },
+  {
+    "id": "CON-10-2-U06-03",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "古典機率",
+    "section": "丙、古典機率的定義",
+    "curriculumCodes": [
+      "D-10-4"
+    ],
+    "category": "定義",
+    "name": "拉普拉斯古典機率定義與兩大前提",
+    "enName": "Laplace's Classical Definition of Probability",
+    "symbol": "P(A) = \\frac{n(A)}{n(S)}",
+    "statement": "設隨機試驗的樣本空間 $S$ 僅含「有限個」樣本點，且 $S$ 中「每一個樣本點出現的機會均等」，則定義事件 $A$ 發生的古典機率為 $P(A) = \\dfrac{n(A)}{n(S)}$，其中 $n(A)$、$n(S)$ 分別為 $A$ 與 $S$ 的樣本點個數。",
+    "conditions": "必須同時滿足兩大鐵律前提：(1) $S$ 為**有限集合**；(2) $S$ 內每個基本樣本點**出現機率完全相等**。不均勻骰子、圖釘或非等機率樣本空間皆不可直接套用！",
+    "explanation": "「等機率」這三個字價值千金：如果拿一個沒編號、各結果機會不等的樣本空間去算 $\\frac{n(A)}{n(S)}$，公式會立刻給出荒謬的錯答案！",
+    "example": "擲一顆公正六面骰子，$S=\\{1,2,3,4,5,6\\}$ 共 $6$ 個等機率樣本點，出現質數 $A=\\{2,3,5\\}$ 的機率為 $P(A) = \\frac{3}{6} = \\frac{1}{2}$。",
+    "pitfall": "看到袋子裡有紅、白兩色球，就直接設 $S = \\{\\text{紅}, \\text{白}\\}$ 說抽中紅球機率是 $\\frac{1}{2}$——除非紅白球數量一樣多，否則兩色根本不等機率！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "使用拉普拉斯古典機率公式 $P(A) = \\dfrac{n(A)}{n(S)}$ 計算機率時，樣本空間 $S$ 必須滿足哪兩項必要前提？",
+      "mcqCorrect": "$S$ 為有限集合，且 $S$ 中每一個樣本點出現的機會完全均等",
+      "mcqDistractors": [
+        "$S$ 為無限集合，且事件 $A$ 不可為空集合",
+        "$S$ 中的樣本點必須全為正整數，且 $n(S)$ 為偶數",
+        "只要能把所有可能結果列成集合 $S$，無論機會是否均等皆可套用"
+      ],
+      "clozeTemplate": "袋中有 $3$ 顆白球與 $1$ 顆紅球，若設 $S = \\{\\text{白}, \\text{紅}\\}$ 並直接算 $P(\\text{紅}) = \\frac{1}{2}$ 是錯誤的，因為違反了古典機率的 {{blank}} 前提。",
+      "clozeAnswer": "各樣本點機會均等",
+      "clozeOptions": [
+        "各樣本點機會均等",
+        "樣本空間有限",
+        "事件互斥",
+        "取後放回"
+      ],
+      "tfStatement": "投擲一枚質地不均勻、兩面重量明顯失衡的圖釘時，仍可直接以古典機率公式算出針尖朝上的機率為 $\\dfrac{1}{2}$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！圖釘朝上與朝下的機會並不均等，不符合古典機率前提，須以大量重複試驗的相對次數估計。"
+    }
+  },
+  {
+    "id": "CON-10-2-U06-04",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "古典機率",
+    "section": "丙、古典機率的定義",
+    "curriculumCodes": [
+      "D-10-4"
+    ],
+    "category": "方法",
+    "name": "建構等機率樣本空間原則（同色編號、多骰有序）",
+    "enName": "Constructing Equiprobable Sample Spaces",
+    "symbol": "\\text{同時擲 }k\\text{ 粒相同骰子} \\implies n(S) = 6^k \\text{（視為有編號）}",
+    "statement": "即使題目說「完全相同的硬幣、骰子或同色球」，為確保每個樣本點機會均等，建構古典機率樣本空間時一律須「暗中編號視為相異」：(1) 袋中 $3$ 白 $1$ 紅視為 $\\{\\text{白}_1,\\text{白}_2,\\text{白}_3,\\text{紅}\\}$；(2) 同時擲 $k$ 枚相同硬幣取 $n(S)=2^k$；(3) 同時擲 $k$ 粒相同骰子取有序組 $n(S)=6^k$。",
+    "conditions": "同時擲兩粒相同骰子時，$n(S) = 36$，點數和由 $2$ 到 $12$ 以「點數和為 $7$」機率最大（$\\frac{6}{36} = \\frac{1}{6}$），絕不可用無序的 $21$ 種當等機率樣本空間！",
+    "explanation": "為什麼同時丟兩枚一模一樣的 $10$ 元硬幣，「一正一反」機率是 $\\frac{1}{2}$ 而不是 $\\frac{1}{3}$？因為物理上這兩枚硬幣是獨立的兩個物體，「左正右反」跟「左反右正」是兩個不同的真實狀態！",
+    "example": "同時擲兩粒相同公正骰子，點數和為 $11$ 包含 $(5,6)$ 與 $(6,5)$ 兩種有序對，機率為 $\\frac{2}{36} = \\frac{1}{18}$（不是 $\\frac{1}{36}$）。",
+    "pitfall": "兩大萬年考題陷阱：(1) 同時擲兩骰子把「$5$ 點與 $6$ 點」只算 $1$ 種而漏算 $(6,5)$；(2) 同時擲三粒骰子算「恰兩粒同點」只算 $6\\times 5$，漏乘是哪兩粒同點的 $C_2^3 = 3$ 種位置！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "同時擲三粒完全相同的公正六面骰子，出現「恰有兩粒點數相同、另一粒不同」的機率為何？",
+      "mcqCorrect": "$\\dfrac{3 \\times 6 \\times 5}{216} = \\dfrac{5}{12}$",
+      "mcqDistractors": [
+        "$\\dfrac{6 \\times 5}{216} = \\dfrac{5}{36}$",
+        "$\\dfrac{6 \\times 5 \\times 4}{216} = \\dfrac{5}{9}$",
+        "$\\dfrac{1}{3}$"
+      ],
+      "clozeTemplate": "同時擲兩粒完全相同的公正六面骰子，等機率樣本空間大小應取 $n(S) = $ {{blank}}，其中點數和為 $7$ 的機率最大。",
+      "clozeAnswer": "$36$",
+      "clozeOptions": [
+        "$36$",
+        "$21$",
+        "$11$",
+        "$12$"
+      ],
+      "tfStatement": "同時丟兩枚外觀完全相同的公正硬幣，因為結果只有「兩正、一正一反、兩反」三種，所以出現一正一反的機率是 $\\dfrac{1}{3}$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！這三種並非等機率；將兩硬幣編號後 $S = \\{(正,正),(正,反),(反,正),(反,反)\\}$，一正一反佔 $2$ 種，機率為 $\\dfrac{2}{4} = \\dfrac{1}{2}$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U06-05",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "古典機率",
+    "section": "丙、古典機率的定義",
+    "curriculumCodes": [
+      "D-10-4",
+      "D-10-3"
+    ],
+    "category": "性質",
+    "name": "排列組合建模一致性（分子分母須同序）",
+    "enName": "Consistency Between Numerator & Denominator Models",
+    "symbol": "\\frac{C_2^3}{C_2^5} = \\frac{P_2^3}{P_2^5} = \\frac{3}{10}",
+    "statement": "處理「同時取出多球」或「依序取後不放回」的古典機率時，樣本空間既可視為無序（用組合 $C$ 計算），亦可視為有序（用排列 $P$ 計算），**只要分子 $n(A)$ 與分母 $n(S)$ 採用完全一致的觀點（同為無序或同為有序），算出的機率完全相同**。",
+    "conditions": "最嚴格的禁忌是「分子分母混用觀點」——例如分母用無序組合 $C_2^5$，分子卻計較順序寫 $3 \\times 2$，會使機率暴增 $2!$ 倍！",
+    "explanation": "袋中有 $3$ 紅 $2$ 白抽 $2$ 球要「一紅一白」：全用無序組合是 $\\frac{C_1^3 C_1^2}{C_2^5} = \\frac{6}{10}$；全用有序排列是 $\\frac{3\\times 2 + 2\\times 3}{5\\times 4} = \\frac{12}{20} = \\frac{6}{10}$，兩者一模一樣！",
+    "example": "承上，若分母用無序 $C_2^5 = 10$，分子錯算成有序 $3\\times 2 + 2\\times 3 = 12$，竟然算出機率 $\\frac{12}{10} = 1.2 > 1$，立刻抓包觀點混用！",
+    "pitfall": "檢驗古典機率答案的黃金防呆：如果機率算出來大於 $1$，八成是分母用組合（無序）、分子卻偷偷算了排列（有序）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "袋中有 $4$ 紅球與 $3$ 白球，任取 $2$ 球恰為「一紅一白」。下列哪一個列式因為「分子分母觀點不一致」而**錯誤**？",
+      "mcqCorrect": "$\\dfrac{4 \\times 3 + 3 \\times 4}{C_2^7}$",
+      "mcqDistractors": [
+        "$\\dfrac{C_1^4 C_1^3}{C_2^7}$",
+        "$\\dfrac{4 \\times 3 + 3 \\times 4}{P_2^7}$",
+        "$\\dfrac{4}{7}\\times\\dfrac{3}{6} + \\dfrac{3}{7}\\times\\dfrac{4}{6}$"
+      ],
+      "clozeTemplate": "運用排列組合計算古典機率 $P(A) = \\dfrac{n(A)}{n(S)}$ 時，分子與分母必須採用完全一致的 {{blank}} 觀點（同為有序或同為無序）。",
+      "clozeAnswer": "樣本空間",
+      "clozeOptions": [
+        "樣本空間",
+        "放回次數",
+        "期望值",
+        "事件名稱"
+      ],
+      "tfStatement": "從 $5$ 球（$3$ 紅 $2$ 白）中「同時取出 $2$ 球」與「依序取後不放回取出 $2$ 球」，抽到兩球皆為紅球的機率完全相同。",
+      "tfAnswer": true,
+      "tfReason": "正確！前者 $\\frac{C_2^3}{C_2^5} = \\frac{3}{10}$，後者 $\\frac{P_2^3}{P_2^5} = \\frac{6}{20} = \\frac{3}{10}$，完全相等。"
+    }
+  },
+  {
+    "id": "CON-10-2-U06-06",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "古典機率",
+    "section": "丁、機率的性質",
+    "curriculumCodes": [
+      "D-10-4"
+    ],
+    "category": "性質",
+    "name": "機率的界限與餘事件法則（正難則反）",
+    "enName": "Probability Bounds & Complement Rule",
+    "symbol": "P(\\varnothing)=0,\\; P(S)=1,\\; 0 \\le P(A) \\le 1,\\; P(A') = 1 - P(A)",
+    "statement": "對樣本空間 $S$ 中任意事件 $A$：(1) $P(\\varnothing) = 0$，$P(S) = 1$；(2) $0 \\le P(A) \\le 1$；(3) 餘事件（補集）法則：$P(A') = 1 - P(A)$。當題目出現「至少一個……」、「至少兩人相同……」、「不全相同……」時，常採「正難則反」，先求補事件機率再用 $1$ 相減。",
+    "conditions": "使用正難則反前，務必精確寫出事件 $A$ 的嚴格邏輯否定 $A'$（例如「至少兩粒點數相同」的補事件是「所有骰子點數**兩兩全不相同**」）。",
+    "explanation": "看到「至少」兩個字，正面算往往要分三、四種情況相加；反過來算「一個都沒有／全部都不同」通常只要一條式子就能秒殺！",
+    "example": "同時擲三粒公正骰子，求「至少兩粒點數相同」的機率：補事件為「三粒全異」機率 $\\frac{6\\times 5\\times 4}{6^3} = \\frac{5}{9}$，故所求為 $1 - \\frac{5}{9} = \\frac{4}{9}$。",
+    "pitfall": "找錯補事件是最大敗因！例如「三人中至少兩人同年級」的補事件是「三人年級全不同」，不是「三人全同年級」。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "同時擲三粒公正六面骰子，出現「點數不全相同（即不是三粒完全一樣）」的機率為何？",
+      "mcqCorrect": "$1 - \\dfrac{6}{216} = \\dfrac{35}{36}$",
+      "mcqDistractors": [
+        "$1 - \\dfrac{6\\times 5\\times 4}{216} = \\dfrac{4}{9}$",
+        "$\\dfrac{6\\times 5\\times 4}{216} = \\dfrac{5}{9}$",
+        "$1 - \\dfrac{1}{216} = \\dfrac{215}{216}$"
+      ],
+      "clozeTemplate": "依據餘事件性質，若事件 $A$ 的補事件為 $A'$，則 $P(A) = $ {{blank}}。",
+      "clozeAnswer": "$1 - P(A')$",
+      "clozeOptions": [
+        "$1 - P(A')$",
+        "$P(A') - 1$",
+        "$\\dfrac{1}{P(A')}$",
+        "$1 + P(A')$"
+      ],
+      "tfStatement": "同時擲四枚公正硬幣，「至少出現 $1$ 次正面」的補事件是「$4$ 次全部出現反面」，故所求機率為 $1 - \\dfrac{1}{16} = \\dfrac{15}{16}$。",
+      "tfAnswer": true,
+      "tfReason": "正確！「至少 $1$ 正」的否定是「$0$ 正（全反）」，機率為 $1 - \\left(\\frac{1}{2}\\right)^4 = \\frac{15}{16}$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U06-07",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "古典機率",
+    "section": "丁、機率的性質",
+    "curriculumCodes": [
+      "D-10-4"
+    ],
+    "category": "定理",
+    "name": "機率的排容公式（加法原理與互斥特例）",
+    "enName": "Addition Rule & Inclusion-Exclusion for Probability",
+    "symbol": "P(A\\cup B) = P(A) + P(B) - P(A\\cap B)",
+    "statement": "由取捨原理同除以 $n(S)$ 可得：(1) 兩事件機率排容：$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$，若 $A, B$ 互斥則簡化為 $P(A \\cup B) = P(A) + P(B)$；(2) 三事件機率排容：$P(A \\cup B \\cup C) = P(A)+P(B)+P(C)-P(A\\cap B)-P(B\\cap C)-P(C\\cap A)+P(A\\cap B\\cap C)$。",
+    "conditions": "三事件要直接寫成 $P(A\\cup B\\cup C) = P(A)+P(B)+P(C)$，必須滿足**兩兩互斥**（$A\\cap B = B\\cap C = C\\cap A = \\varnothing$），不能只看 $A\\cap B\\cap C = \\varnothing$！",
+    "explanation": "機率排容就是集合取捨原理同除 $n(S)$！只要記得「沒說互斥就不能直接相加」，搭配文氏圖就能解出各種 $P(A-B)$、$P(A'\\cap B')$ 等變化題。",
+    "example": "已知 $P(A)=0.5, P(B)=0.4, P(A\\cup B)=0.7$，則 $P(A\\cap B) = 0.5 + 0.4 - 0.7 = 0.2$，且「$A, B$ 皆不發生」為 $P(A'\\cap B') = 1 - 0.7 = 0.3$。",
+    "pitfall": "兩大誤區：(1) 忘記扣交集（如抽 $1\\sim 24$ 號球是 $2$ 或 $3$ 的倍數，忘扣 $6$ 的倍數）；(2) 在高一單元誤用還沒教的獨立乘法公式 $P(A\\cap B)=P(A)P(B)$——一般事件 $P(A\\cap B)$ 絕不等於兩者相乘！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知兩事件滿足 $P(A) = \\dfrac{1}{2}$、$P(B) = \\dfrac{1}{3}$ 且 $P(A \\cup B) = \\dfrac{5}{6}$，則關於 $A$ 與 $B$ 的關係何者必然正確？",
+      "mcqCorrect": "$P(A \\cap B) = 0$（兩事件可視為互斥）",
+      "mcqDistractors": [
+        "$P(A \\cap B) = \\dfrac{1}{6}$",
+        "$A$ 與 $B$ 必互為補事件",
+        "$P(A' \\cap B') = \\dfrac{5}{6}$"
+      ],
+      "clozeTemplate": "若三事件 $A, B, C$ 滿足 {{blank}}，則聯集機率可直接相加為 $P(A \\cup B \\cup C) = P(A) + P(B) + P(C)$。",
+      "clozeAnswer": "兩兩互斥",
+      "clozeOptions": [
+        "兩兩互斥",
+        "$A \\cap B \\cap C = \\varnothing$",
+        "機率相等",
+        "互為補事件"
+      ],
+      "tfStatement": "從 $1$ 到 $30$ 的整數中任抽一數，抽到「$2$ 的倍數或 $5$ 的倍數」的機率為 $\\dfrac{15}{30} + \\dfrac{6}{30} - \\dfrac{3}{30} = \\dfrac{3}{5}$。",
+      "tfAnswer": true,
+      "tfReason": "正確！$2$ 的倍數有 $15$ 個、$5$ 的倍數有 $6$ 個、共同交集（$10$ 的倍數）有 $3$ 個，由機率排容得 $\\frac{18}{30} = \\frac{3}{5}$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U06-08",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "古典機率",
+    "section": "丁、機率的性質",
+    "curriculumCodes": [
+      "D-10-4"
+    ],
+    "category": "方法",
+    "name": "生日問題與無放回依序嘗試機率",
+    "enName": "Birthday Problem & Sampling Without Replacement",
+    "symbol": "P(\\text{至少兩人同生日}) = 1 - \\frac{P_k^{365}}{365^k}",
+    "statement": "兩大經典應用：(1) 生日問題：$k$ 人（不計閏年）中「至少兩人生日相同」的機率，以補事件算得 $1 - \\dfrac{P_k^{365}}{365^k}$（當 $k=23$ 即破 $50\\%$，$k=50$ 更高達約 $97\\%$）；(2) 無放回逐次猜密碼／抽籤：若共有 $N$ 組可能且每次嘗試「不重複」舊失敗選項，則前 $m$ 次就猜中的機率直接等於 $\\dfrac{m}{N}$。",
+    "conditions": "無放回逐次嘗試必須扣除已試過的錯誤選項（非獨立重複試驗），不可誤算為放回的 $\\left(\\frac{N-1}{N}\\right)^m$！",
+    "explanation": "為何 $24$ 組密碼不重複試 $3$ 次就猜中的機率是 $\\frac{3}{24}$？想成把 $24$ 組密碼排成一列，正確密碼落在前 $3$ 個位置的機率就是 $\\frac{3}{24} = \\frac{1}{8}$——這也說明了抽籤「先抽後抽其實一樣公平」！",
+    "example": "忘記由 $4$ 個不同數字組成的 $4$ 位密碼（共 $4!=24$ 組），若每次都試不同組合，前 $3$ 次仍猜錯（被鎖卡）的機率為 $\\frac{23}{24}\\cdot\\frac{22}{23}\\cdot\\frac{21}{22} = \\frac{21}{24} = \\frac{7}{8}$。",
+    "pitfall": "在「每次輸入不同密碼」的題目裡，學生常誤套放回公式寫成 $\\left(\\frac{23}{24}\\right)^3$，忽略已經試錯的密碼不會再重試！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "已知正確密碼必為 $20$ 組候選密碼之一，若每次嘗試都輸入「與先前不同」的密碼，則在前 $3$ 次嘗試內就成功解鎖的機率為何？",
+      "mcqCorrect": "$\\dfrac{3}{20}$",
+      "mcqDistractors": [
+        "$1 - \\left(\\dfrac{19}{20}\\right)^3$",
+        "$\\left(\\dfrac{1}{20}\\right)^3$",
+        "$\\dfrac{1}{20}$"
+      ],
+      "clozeTemplate": "不計閏年（一年 $365$ 天），隨機找 $k$ 位互不相識的人（$k \\le 365$），其中「至少有兩人生日相同」的機率列式為 {{blank}}。",
+      "clozeAnswer": "$1 - \\dfrac{P_k^{365}}{365^k}$",
+      "clozeOptions": [
+        "$1 - \\dfrac{P_k^{365}}{365^k}$",
+        "$\\dfrac{P_k^{365}}{365^k}$",
+        "$1 - \\dfrac{C_k^{365}}{365^k}$",
+        "$\\dfrac{k}{365}$"
+      ],
+      "tfStatement": "一個 $50$ 人的班級中（不計閏年），「至少有兩位同學生日同一天」的機率超過 $95\\%$。",
+      "tfAnswer": true,
+      "tfReason": "正確！$1 - \\frac{P_{50}^{365}}{365^{50}} \\approx 97\\%$，遠高於一般人的直覺估計。"
+    }
+  },
+  {
+    "id": "CON-10-2-U07-01",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "數學期望值",
+    "section": "數學期望值的定義",
+    "curriculumCodes": [
+      "D-10-4"
+    ],
+    "category": "定義",
+    "name": "數學期望值的定義",
+    "enName": "Expected Value",
+    "symbol": "E = m_1 p_1 + m_2 p_2 + \\cdots + m_n p_n = \\sum_{i=1}^{n} m_i p_i",
+    "statement": "設樣本空間 $S$ 被分割為兩兩互斥的事件 $A_1, A_2, \\dots, A_n$（即 $S = A_1 \\cup A_2 \\cup \\cdots \\cup A_n$ 且任兩事件交集為空集合）。若事件 $A_i$ 發生的機率為 $p_i$，且發生時對應的實數值為 $m_i$，則稱 $E = m_1 p_1 + m_2 p_2 + \\cdots + m_n p_n$ 為此試驗的數學期望值（簡稱期望值）。",
+    "conditions": "事件 $A_1, \\dots, A_n$ 必須「兩兩互斥」且「窮舉樣本空間」，亦即機率總和恆須滿足 $p_1 + p_2 + \\cdots + p_n = 1$。",
+    "explanation": "期望值本質上就是以「發生機率 $p_i$」作為權數的加權平均數：愈容易發生的結果，對整體平均的影響力愈大。",
+    "example": "抽獎箱內有 10 張籤：1 張 500 元、3 張 100 元、6 張銘謝惠顧（0 元）。單抽一次的獎金期望值為 $E = 500\\times\\frac{1}{10} + 100\\times\\frac{3}{10} + 0\\times\\frac{6}{10} = 80$ 元。",
+    "pitfall": "計算時最常漏掉「0 元」或「須倒貼」的情境，導致各情境機率總和不等於 $1$；每次列式完畢務必先驗算 $\\sum p_i = 1$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "利用公式 $E = \\sum_{i=1}^{n} m_i p_i$ 計算數學期望值時，事件 $A_1, A_2, \\dots, A_n$ 必須滿足哪一項前提條件？",
+      "mcqCorrect": "兩兩互斥且聯集為整個樣本空間 $S$（故 $\\sum_{i=1}^{n} p_i = 1$）",
+      "mcqDistractors": [
+        "所有事件的發生機率 $p_i$ 必須完全相等",
+        "每個對應值 $m_i$ 都必須是正整數或金額",
+        "事件之間可以任意重疊，只要 $\\sum p_i \\ge 1$ 即可"
+      ],
+      "clozeTemplate": "計算期望值 $E = \\sum_{i=1}^{n} m_i p_i$ 前，須確認所有互斥結果的機率總和必為 {{blank}}。",
+      "clozeAnswer": "$1$",
+      "clozeOptions": [
+        "$1$",
+        "$0$",
+        "$n$",
+        "$\\frac{1}{n}$"
+      ],
+      "tfStatement": "一個隨機試驗的對應值 $m_i$ 只能是正數（如獎金），不可以是 $0$ 或負數。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$m_i$ 可以是任意實數，例如 $0$ 代表未中獎，負數代表虧損或賠償支出。"
+    }
+  },
+  {
+    "id": "CON-10-2-U07-02",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "數學期望值",
+    "section": "數學期望值的定義",
+    "curriculumCodes": [
+      "D-10-4"
+    ],
+    "category": "性質",
+    "name": "期望值的長期平均意義",
+    "enName": "Long-Run Average Interpretation",
+    "symbol": "\\text{大量重複試驗的平均值} \\approx E",
+    "statement": "數學期望值 $E$ 代表將同一隨機試驗在相同條件下「大量重複進行」時，各次觀測結果的長期平均趨勢，而非單次試驗必然出現或最可能出現的數值。",
+    "conditions": "適用於可重複進行的隨機試驗；單次試驗結果仍具有高度不確定性，僅在大數重複下平均值才會趨近於 $E$。",
+    "explanation": "擲一顆公正六面骰子，點數期望值是 $3.5$，但單擲一次永遠不可能擲出 $3.5$ 點；它的意思是擲上千次後，所有點數的平均會非常靠近 $3.5$。",
+    "example": "擲一顆公正六面骰子，點數期望值為 $E = (1+2+3+4+5+6)\\times\\frac{1}{6} = 3.5$，並非 $3$。",
+    "pitfall": "別把「期望值」誤會成「最可能發生的結果（眾數）」或「做一次一定能拿到的保底金額」，期望值甚至可以是小數或單次絕不可能出現的值。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於擲一顆公正六面骰子「點數期望值為 $3.5$」的解讀，下列何者正確？",
+      "mcqCorrect": "大量重複擲此骰子時，所有出現點數的算術平均會趨近於 $3.5$",
+      "mcqDistractors": [
+        "擲一次骰子最可能出現的點數是 $3$ 或 $4$",
+        "每擲 $2$ 次骰子，點數總和一定恰好是 $7$",
+        "因為骰子沒有 $3.5$ 點，所以該期望值無意義"
+      ],
+      "clozeTemplate": "數學期望值 $E$ 描述的是試驗在大量重複進行後的 {{blank}}，未必是單次試驗可能出現的值。",
+      "clozeAnswer": "長期平均值",
+      "clozeOptions": [
+        "長期平均值",
+        "單次必得值",
+        "最大可能值",
+        "最常出現值"
+      ],
+      "tfStatement": "如果抽獎的獎金期望值為 $120$ 元，代表每張彩券至少一定會中 $120$ 元以上。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！期望值只是長期平均，單次抽獎仍可能完全沒中獎（得 $0$ 元）。"
+    }
+  },
+  {
+    "id": "CON-10-2-U07-03",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "數學期望值",
+    "section": "機率分配與組合期望值",
+    "curriculumCodes": [
+      "D-10-4"
+    ],
+    "category": "方法",
+    "name": "列機率分配表與組合型期望值求法",
+    "enName": "Probability Distribution Table Method",
+    "symbol": "p_k = \\frac{C^{a}_{k} C^{b}_{r-k}}{C^{a+b}_{r}},\\; E = \\sum k \\cdot p_k",
+    "statement": "求非金額或抽球型問題（如一次取多球求紅球個數或金額總和）的期望值時，標準步驟為：(1) 列出所有可能結果值 $m_i$；(2) 以組合數 $C^{n}_{r}$ 算出各結果對應的古典機率 $p_i$ 並檢查 $\\sum p_i = 1$；(3) 逐項相乘再相加求 $E = \\sum m_i p_i$。",
+    "conditions": "取球、抽牌須區分「一次取出（不放回）」或「取後放回」，且所有基本事件須等可能才可用古典機率比值計算。",
+    "explanation": "將結果與對應機率整理成兩列「機率分配表」，不只一目了然，也能馬上用機率總和等於 $1$ 抓出算錯的組合數。",
+    "example": "袋中有 $3$ 紅球與 $2$ 白球，任取 $2$ 球。紅球數為 $0, 1, 2$ 的機率依序為 $\\frac{C^2_2}{C^5_2}=\\frac{1}{10}$、$\\frac{C^3_1 C^2_1}{C^5_2}=\\frac{6}{10}$、$\\frac{C^3_2}{C^5_2}=\\frac{3}{10}$，故期望紅球數為 $0\\cdot\\frac{1}{10}+1\\cdot\\frac{6}{10}+2\\cdot\\frac{3}{10}=\\frac{6}{5}$ 顆。",
+    "pitfall": "若一次抽 $2$ 張不同面額的鈔票，應先以所有「組合配對總和」分類並確實計數，不可漏算同面額配對或重複計算順序。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "袋中有 $4$ 顆白球與 $2$ 顆黑球，一次任取 $2$ 球，求取出黑球個數的數學期望值為何？",
+      "mcqCorrect": "$\\dfrac{2}{3}$ 顆",
+      "mcqDistractors": [
+        "$1$ 顆",
+        "$\\dfrac{1}{3}$ 顆",
+        "$\\dfrac{4}{3}$ 顆"
+      ],
+      "clozeTemplate": "列機率分配表計算組合型期望值時，算完所有 $p_i$ 後最重要的一步驗算是確認 {{blank}}。",
+      "clozeAnswer": "$\\sum p_i = 1$",
+      "clozeOptions": [
+        "$\\sum p_i = 1$",
+        "$\\sum m_i = 1$",
+        "$p_i$ 皆相等",
+        "$E$ 為整數"
+      ],
+      "tfStatement": "從 $4$ 白 $2$ 黑的袋中任取 $2$ 球，因為黑球只可能有 $0, 1, 2$ 顆，所以黑球個數的期望值就是 $\\frac{0+1+2}{3} = 1$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！這三種結果並非等機率，不能直接算術平均，必須以各自發生機率 $\\frac{6}{15}, \\frac{8}{15}, \\frac{1}{15}$ 加權，得 $E = \\frac{2}{3}$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U07-04",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "數學期望值",
+    "section": "期望值的應用",
+    "curriculumCodes": [
+      "D-10-4"
+    ],
+    "category": "性質",
+    "name": "淨損益期望值與公平遊戲準則",
+    "enName": "Fair Game Criterion",
+    "symbol": "E(\\text{淨損益}) = 0 \\iff E(\\text{獎金}) = \\text{入場成本}",
+    "statement": "在博奕或抽獎遊戲中，以正數表示收入、負數表示支出，稱淨損益的期望值為「淨期望值」。若玩家淨期望值 $E = 0$（等價於「毛獎金期望值＝入場費用」），則稱此遊戲對雙方公平；若 $E > 0$ 對玩家有利，若 $E < 0$ 對莊家有利。",
+    "conditions": "比較公平與否時，切記統一採「淨損益（獎金扣除成本）」或「毛獎金與成本直接相減」，兩種算法結果完全一致。",
+    "explanation": "如果玩一次要付 $50$ 元入場費，而獎金期望值是 $42$ 元，那麼玩家淨期望值就是 $42 - 50 = -8$ 元，長期玩下去平均每次虧 $8$ 元，對莊家有利。",
+    "example": "擲兩枚公正硬幣，兩正面得 $100$ 元，一正一反得 $20$ 元，兩反面得 $0$ 元。獎金期望值為 $100\\times\\frac{1}{4}+20\\times\\frac{2}{4}+0\\times\\frac{1}{4}=35$ 元，故公平入場費應訂為 $35$ 元。",
+    "pitfall": "計算淨損益時，最容易在「中獎情境忘記扣掉已付的入場費」，或是在「沒中獎時只寫 $0$ 而漏記負的入場費」。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "某摸彩活動每張彩券售價 $50$ 元，已知每張彩券的毛獎金期望值為 $38$ 元，則下列敘述何者正確？",
+      "mcqCorrect": "購買者的淨損益期望值為 $-12$ 元，長期而言對主辦方有利",
+      "mcqDistractors": [
+        "購買者的淨損益期望值為 $+38$ 元，長期而言對玩家有利",
+        "因為期望值大於 $0$，所以這是一個公平遊戲",
+        "購買者只要買 $2$ 張就必定能賺回成本"
+      ],
+      "clozeTemplate": "一場收費抽獎遊戲若對玩家與莊家雙方都公平，則玩家每次的淨損益期望值應等於 {{blank}}。",
+      "clozeAnswer": "$0$",
+      "clozeOptions": [
+        "$0$",
+        "入場費",
+        "$1$",
+        "最高獎金的一半"
+      ],
+      "tfStatement": "玩一場不收入場費、但猜錯需倒賠 $20$ 元的猜拳遊戲，若猜對得 $20$ 元且勝敗機率各半，則此遊戲對雙方公平。",
+      "tfAnswer": true,
+      "tfReason": "正確！淨損益期望值為 $20\\times\\frac{1}{2} + (-20)\\times\\frac{1}{2} = 0$，長期不贏不輸，屬公平遊戲。"
+    }
+  },
+  {
+    "id": "CON-10-2-U07-05",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "數學期望值",
+    "section": "期望值的應用",
+    "curriculumCodes": [
+      "D-10-4"
+    ],
+    "category": "方法",
+    "name": "期望值於保險精算與風險決策",
+    "enName": "Expected Value in Insurance & Decision Making",
+    "symbol": "E(\\text{利潤}) = \\text{保費} - (\\text{理賠金額} \\times \\text{事故機率})",
+    "statement": "在保險精算中，保險公司對每份保單無論是否出險均已收取保費 $C$，僅於事故發生（機率 $p$）時給付理賠金 $L$，故單份保單期望利潤為 $E = C(1-p) + (C-L)p = C - Lp$。在多方案投資評估中，常比較各方案利潤期望值以輔助決策。",
+    "conditions": "保險精算須以大量獨立保單分散風險為前提，且實際決策除比較期望值外，仍須考量自身對極端虧損的承受能力。",
+    "explanation": "把保單利潤拆成「必收的保費 $C$」減去「預期理賠支出 $Lp$」，不僅計算快一倍，也能直接看出保費訂價底線就是 $C = Lp$。",
+    "example": "某旅平險保費 $300$ 元，事故機率 $0.001$，出險理賠 $200000$ 元，則保險公司每張保單期望利潤為 $300 - 200000\\times 0.001 = 100$ 元。",
+    "pitfall": "寫成 $C(1-p) + (-L)p$ 而漏掉出險時原本已入帳的保費 $+C$，是保險題最常見的計算失誤！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "某保險每張收費 $1000$ 元，事故發生機率為 $0.002$，出險時須理賠 $300000$ 元，則保險公司每張保單的期望利潤為何？",
+      "mcqCorrect": "$400$ 元",
+      "mcqDistractors": [
+        "$398$ 元",
+        "$600$ 元",
+        "$-599000$ 元"
+      ],
+      "clozeTemplate": "若每張保單收費 $C$ 元、出險機率 $p$、理賠金 $L$ 元，則保險公司每張保單的期望利潤化簡後為 {{blank}}。",
+      "clozeAnswer": "$C - Lp$",
+      "clozeOptions": [
+        "$C - Lp$",
+        "$C(1-p) - Lp$",
+        "$Lp - C$",
+        "$(C-L)(1-p)$"
+      ],
+      "tfStatement": "保險公司賣出一張期望利潤為 $500$ 元的保單，代表每一張單獨保單到期後保險公司都會剛好賺進 $500$ 元。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！單張保單只會賺到全額保費或賠出巨額理賠，唯有賣出大量保單時，平均每張利潤才會接近 $500$ 元。"
+    }
+  },
+  {
+    "id": "CON-10-2-U07-06",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "數學期望值",
+    "section": "期望值的應用",
+    "curriculumCodes": [
+      "D-10-4"
+    ],
+    "category": "性質",
+    "name": "期望值的常數加減與倍數伸縮性質",
+    "enName": "Linearity Shortcut of Expected Value",
+    "symbol": "E(aX + b) = aE(X) + b",
+    "statement": "若原試驗所有可能結果 $m_i$ 均經過線性調整成為 $am_i + b$（其中 $a, b$ 為常數），且各情境機率 $p_i$ 不變，則調整後的新期望值滿足 $E_{\\text{新}} = a E_{\\text{原}} + b$。",
+    "conditions": "須滿足 $\\sum_{i=1}^{n} p_i = 1$ 且各事件對應機率未改變（推導：$\\sum (am_i+b)p_i = a\\sum m_i p_i + b\\sum p_i = aE + b$）。",
+    "explanation": "所有獎金同時加倍，期望值就加倍；每人入場先扣 $b$ 元或先送 $b$ 元，期望值就同步加減 $b$ 元，完全不必重算一次分配表！",
+    "example": "已知擲一顆骰子點數期望值為 $3.5$，若規定獎金為「點數的 $20$ 倍再減 $10$ 元」，則獎金期望值直接為 $20\\times 3.5 - 10 = 60$ 元。",
+    "pitfall": "此性質僅適用於「線性變換 $aX+b$」；若是非線性變換（例如取平方 $X^2$ 或取兩顆骰子較大值 $\\max(X,Y)$），絕不可直接套用 $E(X^2) = (E(X))^2$！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "已知某試驗得分的期望值為 $12$ 分，若改制為「原得分乘以 $3$ 再加 $5$ 分」，則新得分的期望值為何？",
+      "mcqCorrect": "$41$ 分",
+      "mcqDistractors": [
+        "$36$ 分",
+        "$51$ 分",
+        "$17$ 分"
+      ],
+      "clozeTemplate": "當所有結果值由 $m_i$ 調整為 $am_i + b$（機率不變）時，新期望值等於 {{blank}}。",
+      "clozeAnswer": "$aE + b$",
+      "clozeOptions": [
+        "$aE + b$",
+        "$aE$",
+        "$|a|E + b$",
+        "$aE + nb$"
+      ],
+      "tfStatement": "設 $X$ 為擲一顆公正骰子的點數，則 $X^2$ 的期望值一定等於 $(E(X))^2 = (3.5)^2 = 12.25$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！平方是非線性運算，$E(X^2) = \\frac{1+4+9+16+25+36}{6} = \\frac{91}{6} \\approx 15.17 \\ne 12.25$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U08-01",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 8,
+    "unitTitle": "一維數據分析",
+    "section": "甲、平均數",
+    "curriculumCodes": [
+      "D-10-2"
+    ],
+    "category": "定義",
+    "name": "算術平均數與離均差總和為零",
+    "enName": "Arithmetic Mean & Zero Sum of Deviations",
+    "symbol": "\\mu = \\frac{1}{n}\\sum_{i=1}^{n} x_i,\\quad \\sum_{i=1}^{n}(x_i - \\mu) = 0",
+    "statement": "設 $n$ 筆一維數據為 $x_1, x_2, \\dots, x_n$，稱 $\\mu = \\dfrac{x_1 + x_2 + \\cdots + x_n}{n}$ 為算術平均數（簡稱平均數），用來衡量數據的集中中心。各數據與平均數之差 $x_i - \\mu$ 稱為離均差，所有離均差的總和恆為 $0$。",
+    "conditions": "適用於所有實數型一維數據（$n \\ge 1$），但數值容易受到極大或極小的離群值拉動。",
+    "explanation": "算術平均數就像數線上的「重心」：高於平均的正差距與低於平均的負差距剛好完全抵銷，因此離均差總和必為 $0$。",
+    "example": "數據 $4, 7, 10, 11$ 的平均數 $\\mu = \\frac{32}{4} = 8$，離均差依序為 $-4, -1, 2, 3$，總和為 $(-4)+(-1)+2+3 = 0$。",
+    "pitfall": "新增一筆資料 $x_{n+1}$ 時，平均數並非增加 $\\frac{x_{n+1}}{n}$，而是變成 $\\frac{n\\mu + x_{n+1}}{n+1}$；只有當 $x_{n+1} = \\mu$ 時平均數才會不變。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知 $10$ 筆數據的算術平均數為 $60$，若再加入一筆新數據 $82$，則這 $11$ 筆數據的新平均數為何？",
+      "mcqCorrect": "$62$",
+      "mcqDistractors": [
+        "$68.2$",
+        "$71$",
+        "$60$"
+      ],
+      "clozeTemplate": "對任意一組 $n$ 筆數據 $x_1, \\dots, x_n$（平均數為 $\\mu$），其所有離均差的總和 $\\sum_{i=1}^{n}(x_i - \\mu)$ 恆等於 {{blank}}。",
+      "clozeAnswer": "$0$",
+      "clozeOptions": [
+        "$0$",
+        "$\\mu$",
+        "$n\\mu$",
+        "$\\sigma$"
+      ],
+      "tfStatement": "將一組 $10$ 筆數據多加入一筆數值為 $20$ 的資料後，整組數據的算術平均數一定會增加 $2$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！新平均數為 $\\frac{10\\mu + 20}{11}$，增減幅度取決於 $20$ 與原平均數 $\\mu$ 的大小差距，若 $\\mu > 20$ 平均數反而下降。"
+    }
+  },
+  {
+    "id": "CON-10-2-U08-02",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 8,
+    "unitTitle": "一維數據分析",
+    "section": "甲、平均數",
+    "curriculumCodes": [
+      "D-10-2"
+    ],
+    "category": "定義",
+    "name": "加權平均數",
+    "enName": "Weighted Arithmetic Mean",
+    "symbol": "\\bar{x}_w = \\frac{x_1 w_1 + x_2 w_2 + \\cdots + x_n w_n}{w_1 + w_2 + \\cdots + w_n}",
+    "statement": "當數據 $x_1, x_2, \\dots, x_n$ 各自具有對應權數（比重或次數）$w_1, w_2, \\dots, w_n$ 時，稱 $\\dfrac{\\sum_{i=1}^{n} x_i w_i}{\\sum_{i=1}^{n} w_i}$ 為這組數據的加權平均數。",
+    "conditions": "權數總和須不為零（通常各權數 $w_i \\ge 0$ 且 $\\sum w_i > 0$）；若權數皆為百分比或機率（$\\sum w_i = 1$），分母即為 $1$。",
+    "explanation": "加權平均數廣泛用於學期成績採計（各科乘以學分數）與合併多班平均；當各權數全部相等時，就退化成一般的算術平均數。",
+    "example": "某生三科成績為國文 $80$（$4$ 學分）、數學 $90$（$4$ 學分）、物理 $70$（$2$ 學分），加權平均為 $\\frac{80\\times 4 + 90\\times 4 + 70\\times 2}{4+4+2} = 82$ 分。",
+    "pitfall": "合併兩班平均成績時，除非兩班人數相同，否則絕不可直接把兩班平均相加除以 $2$，必須以各班人數為權數做加權平均！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "甲班 $30$ 人數學平均 $70$ 分，乙班 $20$ 人數學平均 $80$ 分，則兩班合併後的總平均分數為何？",
+      "mcqCorrect": "$74$ 分",
+      "mcqDistractors": [
+        "$75$ 分",
+        "$76$ 分",
+        "$72$ 分"
+      ],
+      "clozeTemplate": "計算加權平均數時，分子為各數值與權數乘積之和 $\\sum x_i w_i$，分母必須除以 {{blank}}。",
+      "clozeAnswer": "權數總和 $\\sum w_i$",
+      "clozeOptions": [
+        "權數總和 $\\sum w_i$",
+        "資料項數 $n$",
+        "最大權數",
+        "數值總和 $\\sum x_i$"
+      ],
+      "tfStatement": "將甲、乙兩班人數不同的班級合併計算總平均時，直接把兩班平均相加除以 $2$ 必定等於全體平均。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！人數較多的班級權重較高，必須以各班人數為權數計算加權平均，唯有兩班人數相同時才等於兩平均之半。"
+    }
+  },
+  {
+    "id": "CON-10-2-U08-03",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 8,
+    "unitTitle": "一維數據分析",
+    "section": "甲、平均數",
+    "curriculumCodes": [
+      "D-10-2",
+      "N-10-3"
+    ],
+    "category": "公式",
+    "name": "幾何平均數與平均成長率",
+    "enName": "Geometric Mean & Average Growth Rate",
+    "symbol": "G = \\sqrt[n]{x_1 x_2 \\cdots x_n},\\quad r = \\sqrt[n]{(1+r_1)(1+r_2)\\cdots(1+r_n)} - 1",
+    "statement": "設 $x_1, x_2, \\dots, x_n$ 為 $n$ 個正實數，稱 $G = \\sqrt[n]{x_1 x_2 \\cdots x_n}$ 為其幾何平均數。若連續 $n$ 期的成長率依序為 $r_1, r_2, \\dots, r_n$，則平均每期成長率 $r$ 滿足 $(1+r)^n = (1+r_1)(1+r_2)\\cdots(1+r_n)$，故 $r = \\sqrt[n]{(1+r_1)(1+r_2)\\cdots(1+r_n)} - 1$。",
+    "conditions": "幾何平均數要求所有數據 $x_i > 0$；平均成長率要求每期成長倍率 $1 + r_i > 0$（即單期跌幅不可達 $100\\%$ 以上）。",
+    "explanation": "只要數據是「連續相乘」累積出來的（複利、報酬率、通膨率、人口成長率），就必須用幾何平均數；「相加累積」才用算術平均數。",
+    "example": "某基金第一年上漲 $50\\%$，第二年下跌 $50\\%$，兩年平均年報酬率為 $\\sqrt{(1+0.5)(1-0.5)} - 1 = \\sqrt{0.75} - 1 \\approx -13.4\\%$，呈現虧損而非持平！",
+    "pitfall": "最常犯兩個錯：(1) 把成長率直接算術平均（誤以為先漲 $50\\%$ 再跌 $50\\%$ 平均為 $0\\%$）；(2) 忘記先把成長率「$+1$ 轉倍率」、開完 $n$ 次方根後再「$-1$」。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "某商品連續兩年的價格漲跌幅分別為第一年上漲 $60\\%$、第二年下跌 $60\\%$，則這兩年的平均年成長率為何？",
+      "mcqCorrect": "$-20\\%$（平均每年下跌 $20\\%$）",
+      "mcqDistractors": [
+        "$0\\%$（不漲不跌）",
+        "$-36\\%$（平均每年下跌 $36\\%$）",
+        "$+20\\%$（平均每年上漲 $20\\%$）"
+      ],
+      "clozeTemplate": "連續 $n$ 期成長率分別為 $r_1, r_2, \\dots, r_n$ 時，平均每期成長率公式為 $r = $ {{blank}}。",
+      "clozeAnswer": "$\\sqrt[n]{(1+r_1)(1+r_2)\\cdots(1+r_n)} - 1$",
+      "clozeOptions": [
+        "$\\sqrt[n]{(1+r_1)(1+r_2)\\cdots(1+r_n)} - 1$",
+        "$\\sqrt[n]{r_1 r_2 \\cdots r_n}$",
+        "$\\frac{r_1 + r_2 + \\cdots + r_n}{n}$",
+        "$\\sqrt[n]{(1+r_1)(1+r_2)\\cdots(1+r_n)}$"
+      ],
+      "tfStatement": "計算負數數據（例如 $-4$ 與 $-9$）的幾何平均數時，可以直接套用 $\\sqrt{(-4)(-9)} = 6$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！幾何平均數的定義前提要求所有參與數據均為「正實數（$> 0$）」，負數不適用幾何平均數。"
+    }
+  },
+  {
+    "id": "CON-10-2-U08-04",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 8,
+    "unitTitle": "一維數據分析",
+    "section": "乙、中位數與百分位數",
+    "curriculumCodes": [
+      "D-10-2"
+    ],
+    "category": "定義",
+    "name": "中位數與抗極端值特性",
+    "enName": "Median & Resistance to Outliers",
+    "symbol": "\\text{Me} = P_{50},\\quad \\text{至少 }50\\%\\le\\text{Me 且至少 }50\\%\\ge\\text{Me}",
+    "statement": "將 $n$ 筆數據由小到大排序為 $x_1 \\le x_2 \\le \\cdots \\le x_n$：若 $n$ 為奇數，中位數為正中央項 $x_{\\frac{n+1}{2}}$；若 $n$ 為偶數，中位數為中央兩項的平均 $\\dfrac{x_{\\frac{n}{2}} + x_{\\frac{n}{2}+1}}{2}$。中位數不易受極端值影響。",
+    "conditions": "求中位數前必須先將數據「由小到大排序」，切不可直接對未排序原始序列取中間項。",
+    "explanation": "當資料存在少數極大或極小值（如薪資分布、房價）時，平均數會被大幅拉偏，此時中位數比平均數更能代表一般人的水準。",
+    "example": "五人月薪（萬元）為 $3, 4, 4, 5, 84$：算術平均數高達 $20$ 萬，但中位數為 $4$ 萬，顯然中位數較貼近多數人實際薪資。",
+    "pitfall": "中位數與算術平均數之間沒有固定的大小關係（右偏資料常有平均＞中位數，左偏資料則可能平均＜中位數），不可誤以為中位數一定小於平均數。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "某公司 $9$ 名員工年薪由小到大排列後，若將最高薪總經理的年薪再調高 $500$ 萬元，則下列哪一個統計量「完全不會改變」？",
+      "mcqCorrect": "中位數",
+      "mcqDistractors": [
+        "算術平均數",
+        "標準差",
+        "全距"
+      ],
+      "clozeTemplate": "將偶數筆（$n = 2m$）數據由小到大排序為 $x_1 \\le x_2 \\le \\cdots \\le x_{2m}$ 時，中位數定義為 {{blank}}。",
+      "clozeAnswer": "$\\dfrac{x_m + x_{m+1}}{2}$",
+      "clozeOptions": [
+        "$\\dfrac{x_m + x_{m+1}}{2}$",
+        "$x_m$",
+        "$x_{m+1}$",
+        "$\\dfrac{x_1 + x_{2m}}{2}$"
+      ],
+      "tfStatement": "任何一組數據的算術平均數都一定大於或等於它的中位數。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！若資料存在極小的離群值（左偏分布，如全班大多考 90 分但有一人考 0 分），算術平均數會小於中位數。"
+    }
+  },
+  {
+    "id": "CON-10-2-U08-05",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 8,
+    "unitTitle": "一維數據分析",
+    "section": "乙、中位數與百分位數",
+    "curriculumCodes": [
+      "D-10-2"
+    ],
+    "category": "定義",
+    "name": "百分位數與四分位數",
+    "enName": "Percentiles & Quartiles",
+    "symbol": "Q_1 = P_{25},\\quad Q_2 = P_{50} = \\text{Me},\\quad Q_3 = P_{75}",
+    "statement": "對 $k = 1, 2, \\dots, 99$，第 $k$ 百分位數 $P_k$ 是將排序資料分割的數值，滿足：全體數據中「至少有 $k\\%$ 的數據 $\\le P_k$」，且「至少有 $(100-k)\\%$ 的數據 $\\ge P_k$」。特別地，第一、二、三四分位數即分別為 $Q_1 = P_{25}$、$Q_2 = P_{50}$、$Q_3 = P_{75}$。",
+    "conditions": "描述相對位置時須注意「包含等號（$\\le$ 與 $\\ge$）」；不同統計軟體（如 Excel）在樣本較小時採用的內插公式可能略有差異。",
+    "explanation": "大考常見的五標就是百分位數：頂標 $P_{88}$、前標 $P_{75}$、均標 $P_{50}$、後標 $P_{25}$、底標 $P_{12}$；它們代表你在全體中的相對排名位置。",
+    "example": "若某次考試 $P_{75} = 82$ 分，代表全體考生中至少有 $75\\%$ 的人分數 $\\le 82$ 分，且至少有 $25\\%$ 的人分數 $\\ge 82$ 分。",
+    "pitfall": "若恰有多人同分落在 $P_{75}$ 上，則「小於或等於 $P_{75}$」的比例可能超過 $75\\%$，因此定義說的是「至少有 $k\\%$ 小於或等於」，而非「恰有 $k\\%$ 嚴格小於」！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於第 $80$ 百分位數 $P_{80}$ 的嚴謹意義，下列敘述何者正確？",
+      "mcqCorrect": "至少有 $80\\%$ 的數據小於或等於 $P_{80}$，且至少有 $20\\%$ 的數據大於或等於 $P_{80}$",
+      "mcqDistractors": [
+        "全體數據中必定恰有 $80\\%$ 的數據嚴格小於 $P_{80}$",
+        "$P_{80}$ 必定等於這組數據算術平均數的 $0.8$ 倍",
+        "將兩組數據合併後，新資料的 $P_{80}$ 等於原兩組 $P_{80}$ 的總和"
+      ],
+      "clozeTemplate": "四分位數 $Q_1, Q_2, Q_3$ 分別對應到百分位數 {{blank}}。",
+      "clozeAnswer": "$P_{25}, P_{50}, P_{75}$",
+      "clozeOptions": [
+        "$P_{25}, P_{50}, P_{75}$",
+        "$P_{20}, P_{50}, P_{80}$",
+        "$P_{33}, P_{66}, P_{99}$",
+        "$P_{10}, P_{50}, P_{90}$"
+      ],
+      "tfStatement": "甲班與乙班的數學成績合併成一組後，合併資料的 $P_{50}$ 一定等於甲班 $P_{50}$ 與乙班 $P_{50}$ 的算術平均數。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！百分位數（含中位數）不具備直接平均或相加的性質，合併後必須重新整體排序計算。"
+    }
+  },
+  {
+    "id": "CON-10-2-U08-06",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 8,
+    "unitTitle": "一維數據分析",
+    "section": "乙、中位數與百分位數",
+    "curriculumCodes": [
+      "D-10-2"
+    ],
+    "category": "方法",
+    "name": "百分位數排序計算規則",
+    "enName": "Percentile Calculation Procedure",
+    "symbol": "a = n \\times \\frac{k}{100} \\implies \\begin{cases} x_{\\lfloor a \\rfloor + 1} & (a \\notin \\mathbb{Z}) \\\\ \\frac{x_a + x_{a+1}}{2} & (a \\in \\mathbb{Z}) \\end{cases}",
+    "statement": "將 $n$ 筆數據由小到大排成 $x_1 \\le x_2 \\le \\cdots \\le x_n$，令 $a = n \\times \\dfrac{k}{100}$：(1) 若 $a$ 不為整數，則取 $a$ 無條件進位後的項 $x_{\\lfloor a \\rfloor + 1}$；(2) 若 $a$ 為整數，則取第 $a$ 項與第 $a+1$ 項的平均 $\\dfrac{x_a + x_{a+1}}{2}$。",
+    "conditions": "僅適用已由小到大排序之離散資料（或由次數分配表列出「以下累積人數」對照序號）。",
+    "explanation": "口訣超好記：「**非整數就無條件進位取單項，整數就取這一項跟下一項的平均**」。這個公式把中位數（$k=50$）和四分位數（$k=25,75$）全部統一在一起！",
+    "example": "$12$ 筆排序資料求 $P_{25}$：$a = 12\\times 0.25 = 3$（整數），故 $P_{25} = \\frac{x_3 + x_4}{2}$；求 $P_{30}$：$a = 12\\times 0.30 = 3.6$（非整數），進位取 $P_{30} = x_4$。",
+    "pitfall": "最常在 $a$ 算出來是整數時直接取 $x_a$，忘記應該取第 $a$ 項與第 $a+1$ 項的平均！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "將 $20$ 筆數據由小到大排序為 $x_1 \\le x_2 \\le \\cdots \\le x_{20}$，依高中課綱計算規則，第 $35$ 百分位數 $P_{35}$ 與第 $42$ 百分位數 $P_{42}$ 依序為何？",
+      "mcqCorrect": "$P_{35} = \\dfrac{x_7 + x_8}{2}$，$P_{42} = x_9$",
+      "mcqDistractors": [
+        "$P_{35} = x_7$，$P_{42} = x_8$",
+        "$P_{35} = x_8$，$P_{42} = \\dfrac{x_8 + x_9}{2}$",
+        "$P_{35} = \\dfrac{x_7 + x_8}{2}$，$P_{42} = x_8$"
+      ],
+      "clozeTemplate": "計算 $n$ 筆排序資料的 $P_k$ 時，若 $a = n\\times\\frac{k}{100}$ 恰好為整數，則 $P_k = $ {{blank}}。",
+      "clozeAnswer": "$\\dfrac{x_a + x_{a+1}}{2}$",
+      "clozeOptions": [
+        "$\\dfrac{x_a + x_{a+1}}{2}$",
+        "$x_a$",
+        "$x_{a+1}$",
+        "$\\dfrac{x_{a-1} + x_a}{2}$"
+      ],
+      "tfStatement": "有 $15$ 筆由小到大排序的資料，因 $15\\times 0.4 = 6$ 為整數，故 $P_{40}$ 應取第 $6$ 筆資料 $x_6$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！當 $a = 6$ 為整數時，須取第 $6$ 筆與第 $7$ 筆的平均 $\\dfrac{x_6 + x_7}{2}$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U08-07",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 8,
+    "unitTitle": "一維數據分析",
+    "section": "丙、變異數與標準差",
+    "curriculumCodes": [
+      "D-10-2"
+    ],
+    "category": "定義",
+    "name": "變異數與標準差（定義式）",
+    "enName": "Variance & Standard Deviation (Definition)",
+    "symbol": "\\sigma^2 = \\frac{1}{n}\\sum_{i=1}^{n}(x_i - \\mu)^2,\\quad \\sigma = \\sqrt{\\frac{1}{n}\\sum_{i=1}^{n}(x_i - \\mu)^2}",
+    "statement": "設 $n$ 筆數據 $x_1, \\dots, x_n$ 的算術平均數為 $\\mu$，稱各離均差平方的平均數 $\\sigma^2 = \\dfrac{1}{n}\\sum_{i=1}^{n}(x_i - \\mu)^2$ 為變異數；將變異數開正平方根所得之 $\\sigma = \\sqrt{\\dfrac{1}{n}\\sum_{i=1}^{n}(x_i - \\mu)^2}$ 稱為標準差，用以衡量數據相對於平均數的離散程度。",
+    "conditions": "高中 108 課綱採用母體標準差定義，分母為總筆數 $n$（對應 Excel 函式 `STDEV.P`），而非樣本標準差之 $n-1$。",
+    "explanation": "直接把離均差相加會互相抵銷為 $0$，先平方再平均得到變異數 $\\sigma^2$（單位變平方），最後開根號得到標準差 $\\sigma$，單位就回到與原數據一致！",
+    "example": "數據 $2, 4, 6, 8$ 的平均數 $\\mu = 5$，變異數 $\\sigma^2 = \\frac{(-3)^2+(-1)^2+1^2+3^2}{4} = 5$，標準差 $\\sigma = \\sqrt{5}$。",
+    "pitfall": "算完離均差平方平均後常忘記「開根號」，把變異數 $\\sigma^2$ 當成標準差 $\\sigma$ 填答！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知 $4$ 筆數據為 $1, 3, 5, 7$，則此組數據的變異數 $\\sigma^2$ 與標準差 $\\sigma$ 分別為何？",
+      "mcqCorrect": "$\\sigma^2 = 5$，$\\sigma = \\sqrt{5}$",
+      "mcqDistractors": [
+        "$\\sigma^2 = \\sqrt{5}$，$\\sigma = 5$",
+        "$\\sigma^2 = 20$，$\\sigma = 2\\sqrt{5}$",
+        "$\\sigma^2 = 4$，$\\sigma = 2$"
+      ],
+      "clozeTemplate": "將變異數 $\\sigma^2$ 取正平方根得到標準差 $\\sigma$，最主要的目的是讓離散指標還原成與原數據相同的 {{blank}}。",
+      "clozeAnswer": "單位",
+      "clozeOptions": [
+        "單位",
+        "平均數",
+        "總和",
+        "筆數"
+      ],
+      "tfStatement": "依高中 108 課綱定義，計算 $n$ 筆一維數據的標準差時，離均差平方和要除以 $n$ 再開根號。",
+      "tfAnswer": true,
+      "tfReason": "正確！高中階段採母體標準差公式 $\\sigma = \\sqrt{\\frac{1}{n}\\sum_{i=1}^{n}(x_i-\\mu)^2}$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U08-08",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 8,
+    "unitTitle": "一維數據分析",
+    "section": "丙、變異數與標準差",
+    "curriculumCodes": [
+      "D-10-2"
+    ],
+    "category": "公式",
+    "name": "標準差計算公式（平方平均減平均平方）",
+    "enName": "Computational Formula for Standard Deviation",
+    "symbol": "\\sigma = \\sqrt{\\frac{1}{n}\\sum_{i=1}^{n} x_i^2 - \\mu^2}",
+    "statement": "將變異數定義式展開並利用 $\\sum x_i = n\\mu$ 化簡，可得標準差第二公式（計算公式）：$\\sigma = \\sqrt{\\dfrac{x_1^2 + x_2^2 + \\cdots + x_n^2}{n} - \\mu^2}$，即「平方的平均減去平均的平方，再開根號」。",
+    "conditions": "對所有實數型一維數據恆成立；當平均數 $\\mu$ 不是整數，或題目直接給定總和 $\\sum x_i$ 與平方和 $\\sum x_i^2$ 時，使用本公式最省時。",
+    "explanation": "推導關鍵只有一步：$\\frac{1}{n}\\sum(x_i^2 - 2\\mu x_i + \\mu^2) = \\frac{1}{n}\\sum x_i^2 - 2\\mu\\cdot\\mu + \\mu^2 = \\frac{1}{n}\\sum x_i^2 - \\mu^2$；也由此順便證明了 $\\frac{1}{n}\\sum x_i^2 \\ge \\mu^2$！",
+    "example": "已知 $5$ 筆數據和為 $20$、平方和為 $100$，則 $\\mu = 4$，$\\sigma = \\sqrt{\\frac{100}{5} - 4^2} = \\sqrt{20 - 16} = 2$。",
+    "pitfall": "公式裡的減項是「$\\mu^2$（平均的平方）」，不是減 $\\mu$，也不要忘記第一項 $\\sum x_i^2$ 必須先除以 $n$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知 $10$ 筆數據的總和為 $50$，平方和 $\\sum_{i=1}^{10} x_i^2 = 340$，則此組數據的標準差為何？",
+      "mcqCorrect": "$3$",
+      "mcqDistractors": [
+        "$9$",
+        "$\\sqrt{29}$",
+        "$\\sqrt{34}$"
+      ],
+      "clozeTemplate": "標準差第二公式可記作口訣：$\\sigma = \\sqrt{\\text{平方的平均} - \\text{平均的平方}}$，寫成式子即 $\\sigma = \\sqrt{\\frac{1}{n}\\sum_{i=1}^{n} x_i^2 - {\\text{（}} \\; {{blank}} \\; {\\text{）}}}$。",
+      "clozeAnswer": "$\\mu^2$",
+      "clozeOptions": [
+        "$\\mu^2$",
+        "$\\mu$",
+        "$n\\mu^2$",
+        "$\\frac{\\mu^2}{n}$"
+      ],
+      "tfStatement": "對任意一組實數數據，「平方的平均數」恆大於或等於「平均數的平方」。",
+      "tfAnswer": true,
+      "tfReason": "正確！因為 $\\frac{1}{n}\\sum x_i^2 - \\mu^2 = \\sigma^2 \\ge 0$，故 $\\frac{1}{n}\\sum x_i^2 \\ge \\mu^2$ 恆成立。"
+    }
+  },
+  {
+    "id": "CON-10-2-U08-09",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 8,
+    "unitTitle": "一維數據分析",
+    "section": "丙、變異數與標準差",
+    "curriculumCodes": [
+      "D-10-2"
+    ],
+    "category": "性質",
+    "name": "標準差的非負性與零標準差條件",
+    "enName": "Non-Negativity & Zero Standard Deviation",
+    "symbol": "\\sigma \\ge 0,\\quad \\sigma = 0 \\iff x_1 = x_2 = \\cdots = x_n",
+    "statement": "標準差恆滿足 $\\sigma \\ge 0$：數據分布愈分散（離平均數愈遠），標準差愈大；分布愈集中在平均數附近，標準差愈小。特別地，$\\sigma = 0$ 的充要條件是「所有數據完全相等」。",
+    "conditions": "判讀直方圖或點圖比較兩組標準差大小時，焦點是「數據遠離平均數的程度」，而非平均數本身高低。",
+    "explanation": "因為平方項 $(x_i - \\mu)^2 \\ge 0$，平方平均要等於 $0$，唯一可能是每一筆數據都剛好等於 $\\mu$。",
+    "example": "數列 $7, 7, 7, 7$ 的標準差為 $0$；而 $1, 1, 9, 9$ 比 $4, 5, 5, 6$ 遠離中心 $5$，故前者標準差遠大於後者。",
+    "pitfall": "別誤以為「平均數愈大，標準差就愈大」！例如 $100, 100, 100$ 的平均數高達 $100$，但標準差是 $0$。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "下列哪一組數據的標準差最大？",
+      "mcqCorrect": "$0, 0, 10, 10$",
+      "mcqDistractors": [
+        "$100, 100, 100, 100$",
+        "$3, 4, 6, 7$",
+        "$50, 51, 51, 52$"
+      ],
+      "clozeTemplate": "一組數據的標準差 $\\sigma = 0$，當且僅當這組數據滿足 {{blank}}。",
+      "clozeAnswer": "所有數據完全相等",
+      "clozeOptions": [
+        "所有數據完全相等",
+        "所有數據皆為 $0$",
+        "平均數等於 $0$",
+        "中位數等於平均數"
+      ],
+      "tfStatement": "若甲班數學平均分數高於乙班，則甲班的標準差必定也大於乙班。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！平均數衡量集中位置，標準差衡量離散程度，兩者彼此獨立，沒有必然的大小關聯。"
+    }
+  },
+  {
+    "id": "CON-10-2-U08-10",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 8,
+    "unitTitle": "一維數據分析",
+    "section": "丁、數據的伸縮與平移",
+    "curriculumCodes": [
+      "D-10-2"
+    ],
+    "category": "定理",
+    "name": "數據線性伸縮與平移對平均數、標準差的影響",
+    "enName": "Effect of Linear Transformation on Mean & SD",
+    "symbol": "y_i = ax_i + b \\implies \\mu_y = a\\mu_x + b,\\; \\sigma_y = |a|\\sigma_x",
+    "statement": "設數據 $x_1, \\dots, x_n$ 的平均數為 $\\mu_x$、標準差為 $\\sigma_x$。若經線性變換得新數據 $y_i = a x_i + b$（$a, b \\in \\mathbb{R}$），則新數據的平均數為 $\\mu_y = a\\mu_x + b$，變異數為 $\\sigma_y^2 = a^2\\sigma_x^2$，標準差為 $\\sigma_y = |a|\\sigma_x$。",
+    "conditions": "$a, b$ 為任意實數；當 $a < 0$ 時，標準差公式中的 $|a|$ 絕對不可漏掉絕對值！",
+    "explanation": "全班每人加 $10$ 分（平移 $+b$），大家的距離完全沒變，所以標準差不變；全班分數乘以 $a$ 倍（伸縮），彼此差距也放大 $|a|$ 倍，因此標準差乘以 $|a|$。",
+    "example": "若 $x$ 的 $\\mu_x = 50, \\sigma_x = 8$，令 $y = -2x + 120$，則 $\\mu_y = -2(50) + 120 = 20$，而 $\\sigma_y = |-2|\\times 8 = 16$（不是 $-16$）。",
+    "pitfall": "三大必考陷阱：(1) $a < 0$ 時忘記加絕對值寫成負標準差；(2) 把平移項 $+b$ 誤加進標準差；(3) 忘記變異數是乘以 $a^2$ 而非 $|a|$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知一組數據 $x$ 的平均數為 $40$、標準差為 $6$，若令新數據 $y = -\\dfrac{1}{2}x + 80$，則 $y$ 的平均數與標準差依序為何？",
+      "mcqCorrect": "$\\mu_y = 60$，$\\sigma_y = 3$",
+      "mcqDistractors": [
+        "$\\mu_y = 60$，$\\sigma_y = -3$",
+        "$\\mu_y = 60$，$\\sigma_y = 83$",
+        "$\\mu_y = 20$，$\\sigma_y = 3$"
+      ],
+      "clozeTemplate": "若新數據由 $y_i = ax_i + b$ 產生，則新標準差 $\\sigma_y = $ {{blank}}，與平移常數 $b$ 無關。",
+      "clozeAnswer": "$|a|\\sigma_x$",
+      "clozeOptions": [
+        "$|a|\\sigma_x$",
+        "$a\\sigma_x$",
+        "$|a|\\sigma_x + b$",
+        "$a^2\\sigma_x$"
+      ],
+      "tfStatement": "將全班同學的段考成績每人統一加 $5$ 分後，全班成績的平均數與標準差都會同時增加 $5$ 分。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！平均數會增加 $5$ 分，但所有人同向平移彼此間距不變，標準差完全不變。"
+    }
+  },
+  {
+    "id": "CON-10-2-U08-11",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 8,
+    "unitTitle": "一維數據分析",
+    "section": "丁、數據的伸縮與平移",
+    "curriculumCodes": [
+      "D-10-2"
+    ],
+    "category": "定義",
+    "name": "數據標準化（Z 分數）",
+    "enName": "Data Standardization (Z-Score)",
+    "symbol": "z_i = \\frac{x_i - \\mu}{\\sigma} \\implies \\mu_z = 0,\\; \\sigma_z = 1",
+    "statement": "設數據 $x_1, \\dots, x_n$ 的平均數為 $\\mu$、標準差為 $\\sigma > 0$，將每筆數據轉換為 $z_i = \\dfrac{x_i - \\mu}{\\sigma}$ 的過程稱為「數據標準化」。標準化後的數據無單位，且恆滿足平均數 $\\mu_z = 0$、標準差 $\\sigma_z = 1$。",
+    "conditions": "必須滿足 $\\sigma > 0$（若所有數據皆相同則 $\\sigma = 0$，無法標準化）。",
+    "explanation": "標準化分數 $z_i$ 的白話意思就是「你贏（或輸）全體平均幾個標準差」，把不同難易度、不同計分單位的科目拉到同一把尺上做公平比較！",
+    "example": "甲生英文考 $84$（全班 $\\mu=76, \\sigma=8$，$z=1$），數學考 $78$（全班 $\\mu=66, \\sigma=8$，$z=1.5$）；雖然英文原始分較高，但數學相對全班表現更突出。",
+    "pitfall": "若對原始數據做正向線性變換 $y = ax+b$（$a > 0$），標準化後的 $z$ 值**完全不變**；但若 $a < 0$，標準化後 $z$ 值會**變號**（變 $-z$）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "小明國文考 $82$ 分（班平均 $74$、標準差 $8$），物理考 $75$ 分（班平均 $60$、標準差 $10$）。以標準化數據衡量，哪一科在班上的相對表現較佳？",
+      "mcqCorrect": "物理較佳（物理 $z = 1.5$，國文 $z = 1.0$）",
+      "mcqDistractors": [
+        "國文較佳（因為國文原始分數 $82 > 75$）",
+        "兩科表現一樣好（因為都高於平均）",
+        "無法比較（因為兩科標準差不同）"
+      ],
+      "clozeTemplate": "將一組 $\\sigma > 0$ 的數據標準化為 $z_i = \\dfrac{x_i - \\mu}{\\sigma}$ 後，新數據的平均數與標準差恆為 {{blank}}。",
+      "clozeAnswer": "$\\mu_z = 0$ 且 $\\sigma_z = 1$",
+      "clozeOptions": [
+        "$\\mu_z = 0$ 且 $\\sigma_z = 1$",
+        "$\\mu_z = 1$ 且 $\\sigma_z = 0$",
+        "$\\mu_z = 0$ 且 $\\sigma_z = 0$",
+        "$\\mu_z = 1$ 且 $\\sigma_z = 1$"
+      ],
+      "tfStatement": "將全班分數依 $y_i = 2x_i + 10$ 調分後再各自做標準化，每位同學的標準化分數與調分前完全相同。",
+      "tfAnswer": true,
+      "tfReason": "正確！正向線性變換（$a > 0$）時，$\\frac{(ax_i+b)-(a\\mu+b)}{a\\sigma} = \\frac{x_i-\\mu}{\\sigma}$，標準化分數完全不變。"
+    }
+  },
+  {
+    "id": "CON-10-2-U09-01",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 9,
+    "unitTitle": "二維數據分析",
+    "section": "甲、散布圖",
+    "curriculumCodes": [
+      "D-10-2"
+    ],
+    "category": "定義",
+    "name": "散布圖與線性趨勢判別",
+    "enName": "Scatter Plot & Linear Trend",
+    "symbol": "\\{(x_i, y_i)\\}_{i=1}^{n} \\subset \\mathbb{R}^2",
+    "statement": "將成對的 $n$ 筆二維數據 $(x_1, y_1), (x_2, y_2), \\dots, (x_n, y_n)$ 描繪在坐標平面上形成的點圖稱為散布圖。若點群呈左下往右上走向稱正相關趨勢；左上往右下走向稱負相關趨勢；無明顯直線傾斜走向則呈零相關趨勢。",
+    "conditions": "進行相關係數或迴歸直線計算前，應先觀察散布圖確認兩變數是否大致具直線趨勢，並檢查有無異常離群點。",
+    "explanation": "散布圖是二維數據的「體檢照」：兩組算出來相關係數一樣的資料，畫成散布圖可能一組是漂亮直線、另一組卻是彎曲拋物線！",
+    "example": "記錄 $30$ 名學生的身高 $x$ 與體重 $y$ 畫出散布圖，點群大致由左下往右上傾斜，顯示身高與體重呈正相關趨勢。",
+    "pitfall": "若散布圖明顯呈現開口朝上的拋物線或圓形分布，雖有明確規律，卻不適合直接用線性相關係數或迴歸直線來強行預測。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "觀察一組二維數據的散布圖時，若點群呈現「由左上往右下」的明顯帶狀分布，則兩變數之間呈現何種線性趨勢？",
+      "mcqCorrect": "負相關（$x$ 增大時，$y$ 大致隨之減小）",
+      "mcqDistractors": [
+        "正相關（$x$ 增大時，$y$ 大致隨之增大）",
+        "零相關（完全沒有任何數學關係）",
+        "必為完全負相關（$r = -1$）"
+      ],
+      "clozeTemplate": "在計算相關係數與迴歸直線之前，應先繪製 {{blank}} 以肉眼檢視兩變數是否具有線性趨勢或離群點。",
+      "clozeAnswer": "散布圖",
+      "clozeOptions": [
+        "散布圖",
+        "圓餅圖",
+        "盒狀圖",
+        "長條圖"
+      ],
+      "tfStatement": "散布圖上的點只要大致呈現由左下往右上的帶狀分布，相關係數就必定等於 $1$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！左下往右上的帶狀分布僅代表正相關（$r > 0$）；唯有所有點「嚴格共線於同一條正斜率直線」時，$r$ 才等於 $1$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U09-02",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 9,
+    "unitTitle": "二維數據分析",
+    "section": "乙、相關係數",
+    "curriculumCodes": [
+      "D-10-2"
+    ],
+    "category": "定義",
+    "name": "相關係數的標準化定義與標準差公式",
+    "enName": "Correlation Coefficient (Standardized Form)",
+    "symbol": "r = \\frac{1}{n}\\sum_{i=1}^{n} x_i' y_i' = \\frac{\\sum_{i=1}^{n}(x_i - \\mu_x)(y_i - \\mu_y)}{n\\sigma_x\\sigma_y}",
+    "statement": "設二維數據 $(x_i, y_i)$（$i=1,\\dots,n$）各自標準化為 $x_i' = \\dfrac{x_i - \\mu_x}{\\sigma_x}$、$y_i' = \\dfrac{y_i - \\mu_y}{\\sigma_y}$，定義相關係數 $r = \\dfrac{1}{n}\\sum_{i=1}^{n} x_i' y_i' = \\dfrac{\\sum_{i=1}^{n}(x_i - \\mu_x)(y_i - \\mu_y)}{n\\sigma_x\\sigma_y}$，用來量化兩變數間線性相關的方向與強度。",
+    "conditions": "必須滿足 $\\sigma_x > 0$ 且 $\\sigma_y > 0$（亦即所有點不可全落在同一條水平線或鉛直線上，否則分母為 $0$，無定義）。",
+    "explanation": "把數據標準化後，點落在第一、三象限時 $x_i'y_i' > 0$（正貢獻），二、四象限時 $x_i'y_i' < 0$（負貢獻）；再除以 $n$ 消除筆數多寡影響，且無單位！",
+    "example": "若 $4$ 筆標準化數據為 $(1,1), (1,1), (-1,-1), (-1,-1)$，則 $r = \\frac{1+1+1+1}{4} = 1$。",
+    "pitfall": "如果所有點都落在水平線 $y = 5$ 上，此時 $\\sigma_y = 0$，相關係數公式分母為 $0$（無定義），絕不可誤答為 $r = 1$ 或 $r = -1$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "利用公式 $r = \\dfrac{\\sum_{i=1}^{n}(x_i-\\mu_x)(y_i-\\mu_y)}{n\\sigma_x\\sigma_y}$ 計算相關係數時，必須滿足哪項必要前提？",
+      "mcqCorrect": "$\\sigma_x > 0$ 且 $\\sigma_y > 0$（資料點不可全共線於水平線或鉛直線）",
+      "mcqDistractors": [
+        "$\\mu_x > 0$ 且 $\\mu_y > 0$",
+        "$x$ 與 $y$ 必須使用相同的物理單位",
+        "資料筆數 $n$ 必須大於 $30$"
+      ],
+      "clozeTemplate": "將 $x, y$ 各自標準化為 $x_i', y_i'$ 後，相關係數 $r$ 即等於所有乘積 $x_i' y_i'$ 的算術平均，即 $r = $ {{blank}}。",
+      "clozeAnswer": "$\\dfrac{1}{n}\\sum_{i=1}^{n} x_i' y_i'$",
+      "clozeOptions": [
+        "$\\dfrac{1}{n}\\sum_{i=1}^{n} x_i' y_i'$",
+        "$\\sum_{i=1}^{n} x_i' y_i'$",
+        "$\\dfrac{1}{n}\\sum_{i=1}^{n} (x_i' + y_i')$",
+        "$\\sqrt{\\dfrac{1}{n}\\sum_{i=1}^{n} x_i' y_i'}$"
+      ],
+      "tfStatement": "當所有數據點都落在同一條水平線 $y = 3$ 上時，這組數據的相關係數 $r = 1$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！所有點在水平線上時 $\\sigma_y = 0$，分母為零，相關係數公式無定義（直觀上亦無斜向線性關聯，非完全正相關）。"
+    }
+  },
+  {
+    "id": "CON-10-2-U09-03",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 9,
+    "unitTitle": "二維數據分析",
+    "section": "乙、相關係數",
+    "curriculumCodes": [
+      "D-10-2"
+    ],
+    "category": "公式",
+    "name": "相關係數的離均差計算公式（$S_{xy}, S_{xx}, S_{yy}$）",
+    "enName": "Correlation Coefficient (Sum-of-Squares Form)",
+    "symbol": "r = \\frac{S_{xy}}{\\sqrt{S_{xx}}\\sqrt{S_{yy}}}",
+    "statement": "令 $S_{xx} = \\sum_{i=1}^{n}(x_i-\\mu_x)^2$、$S_{yy} = \\sum_{i=1}^{n}(y_i-\\mu_y)^2$、$S_{xy} = \\sum_{i=1}^{n}(x_i-\\mu_x)(y_i-\\mu_y)$，將 $\\sigma_x = \\sqrt{S_{xx}/n}$、$\\sigma_y = \\sqrt{S_{yy}/n}$ 代入定義消去 $n$，得計算公式 $r = \\dfrac{S_{xy}}{\\sqrt{S_{xx}}\\sqrt{S_{yy}}}$。",
+    "conditions": "須滿足 $S_{xx} > 0$ 且 $S_{yy} > 0$；實戰手算時無需先算標準差與除以 $n$，直接列五欄表求三個總和即可。",
+    "explanation": "把 $n$ 約掉以後，形式長得跟向量夾角餘弦 $\\frac{\\vec{u}\\cdot\\vec{v}}{|\\vec{u}||\\vec{v}|}$ 一模一樣——事實上相關係數就是兩條離均差向量的夾角餘弦！",
+    "example": "若算得 $S_{xx} = 16$、$S_{yy} = 25$、$S_{xy} = -12$，則 $r = \\frac{-12}{\\sqrt{16}\\sqrt{25}} = \\frac{-12}{20} = -0.6$。",
+    "pitfall": "分母是 $\\sqrt{S_{xx}}\\sqrt{S_{yy}}$（要開根號），絕不可漏寫根號直接寫成 $\\frac{S_{xy}}{S_{xx} S_{yy}}$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知一組二維數據算得 $S_{xx} = 9$、$S_{yy} = 16$、$S_{xy} = 9$，則其相關係數 $r$ 為何？",
+      "mcqCorrect": "$0.75$",
+      "mcqDistractors": [
+        "$0.0625$",
+        "$1$",
+        "$0.5625$"
+      ],
+      "clozeTemplate": "以離均差平方和與乘積和表示，相關係數計算公式為 $r = $ {{blank}}。",
+      "clozeAnswer": "$\\dfrac{S_{xy}}{\\sqrt{S_{xx}}\\sqrt{S_{yy}}}$",
+      "clozeOptions": [
+        "$\\dfrac{S_{xy}}{\\sqrt{S_{xx}}\\sqrt{S_{yy}}}$",
+        "$\\dfrac{S_{xy}}{S_{xx} S_{yy}}$",
+        "$\\dfrac{S_{xy}}{S_{xx}}$",
+        "$\\dfrac{\\sqrt{S_{xy}}}{S_{xx} + S_{yy}}$"
+      ],
+      "tfStatement": "若兩組數據對應的 $S_{xx}, S_{yy}, S_{xy}$ 數值完全相同，但筆數 $n$ 不同，它們算出的相關係數 $r$ 依然完全相同。",
+      "tfAnswer": true,
+      "tfReason": "正確！在 $r = \\frac{S_{xy}}{\\sqrt{S_{xx}}\\sqrt{S_{yy}}}$ 中，筆數 $n$ 已經在分子分母完全約分消去。"
+    }
+  },
+  {
+    "id": "CON-10-2-U09-04",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 9,
+    "unitTitle": "二維數據分析",
+    "section": "乙、相關係數",
+    "curriculumCodes": [
+      "D-10-2"
+    ],
+    "category": "性質",
+    "name": "相關係數的有界性與完全相關（$-1 \\le r \\le 1$）",
+    "enName": "Bounds of Correlation & Perfect Linear Correlation",
+    "symbol": "-1 \\le r \\le 1,\\quad r = \\pm 1 \\iff \\text{全點共線於非水平非鉛直直線}",
+    "statement": "相關係數恆滿足 $-1 \\le r \\le 1$：$|r|$ 愈接近 $1$，線性相關程度愈強；$|r|$ 愈接近 $0$，線性相關愈弱。$r = 1$（完全正相關）當且僅當所有點落在同一條斜率為正的直線上；$r = -1$（完全負相關）當且僅當所有點落在同一條斜率為負的直線上。",
+    "conditions": "「完全相關」只代表所有點嚴格共線，與該直線斜率的絕對值大小（如斜率是 $0.1$ 還是 $10$）完全無關！",
+    "explanation": "只要所有點都排在 $y = 3x + 2$ 上，不管斜率是 $3$ 還是 $0.01$，相關係數都是 $r = 1$（絕不是 $3$）。",
+    "example": "四點 $(1, 5), (2, 8), (3, 11), (4, 14)$ 全部落在斜率為正的直線 $y = 3x + 2$ 上，故其相關係數 $r = 1$。",
+    "pitfall": "兩大必考陷阱：(1) 看到算出的 $r = 1.2$ 或 $-1.05$ 必有計算錯誤；(2) 誤以為直線斜率愈陡（例如 $y=5x$ 比 $y=x$ 陡），相關係數就愈大。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "若二維數據的所有點均嚴格落在直線 $y = -4x + 7$ 上，則其相關係數 $r$ 為何？",
+      "mcqCorrect": "$-1$",
+      "mcqDistractors": [
+        "$-4$",
+        "$-0.25$",
+        "$1$"
+      ],
+      "clozeTemplate": "相關係數的取值範圍恆為 {{blank}}，且 $|r|$ 愈靠近 $1$ 代表線性相關愈強。",
+      "clozeAnswer": "$-1 \\le r \\le 1$",
+      "clozeOptions": [
+        "$-1 \\le r \\le 1$",
+        "$0 \\le r \\le 1$",
+        "$-\\infty < r < \\infty$",
+        "$-1 < r < 1$"
+      ],
+      "tfStatement": "若甲組所有點落在直線 $y = 3x + 1$ 上、乙組所有點落在直線 $y = 0.5x + 1$ 上，則甲組的相關係數大於乙組。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！兩組所有點皆嚴格共線於斜率為正的直線，因此甲、乙兩組的相關係數都是 $r = 1$，完全相等。"
+    }
+  },
+  {
+    "id": "CON-10-2-U09-05",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 9,
+    "unitTitle": "二維數據分析",
+    "section": "乙、相關係數",
+    "curriculumCodes": [
+      "D-10-2"
+    ],
+    "category": "性質",
+    "name": "相關係數對線性變換與變數互換的性質",
+    "enName": "Invariance of Correlation under Linear Scaling",
+    "symbol": "x'=ax+b,\\; y'=cy+d \\implies r_{x'y'} = \\begin{cases} r_{xy} & (ac > 0) \\\\ -r_{xy} & (ac < 0) \\end{cases}",
+    "statement": "相關係數具有對稱性（$r_{xy} = r_{yx}$）。若將兩變數作線性伸縮平移 $x_i' = a x_i + b$、$y_i' = c y_i + d$（$a, c \\ne 0$），則新相關係數大小不變，僅由 $ac$ 正負號決定：$ac > 0$ 時 $r_{x'y'} = r_{xy}$；$ac < 0$ 時 $r_{x'y'} = -r_{xy}$。",
+    "conditions": "必須滿足 $a \\ne 0$ 且 $c \\ne 0$；平移常數 $b, d$ 與伸縮倍率大小 $|a|, |c|$ 皆不影響 $r$。",
+    "explanation": "因為相關係數本來就是先「標準化」才算的，改單位（公尺換公分、攝氏換華氏）只會正向伸縮平移，完全不改變相關係數；但若其中一軸乘上負數（鏡像翻轉），正相關就會變負相關！",
+    "example": "已知 $r_{xy} = 0.8$，若令 $u = 2x + 5$、$v = -3y + 10$，因 $a=2, c=-3$ 使 $ac = -6 < 0$，故 $r_{uv} = -0.8$。",
+    "pitfall": "最常錯在「兩軸都乘以負數」時以為會變號（其實 $ac > 0$ 負負得正，相關係數不變！），或誤以為把 $y$ 放大 $3$ 倍會讓 $r$ 變 $3$ 倍。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知兩變數 $x, y$ 的相關係數為 $r = -0.7$，若令 $u = -2x + 3$、$v = -5y - 1$，則 $u$ 與 $v$ 的相關係數為何？",
+      "mcqCorrect": "$-0.7$",
+      "mcqDistractors": [
+        "$+0.7$",
+        "$-7$",
+        "$-0.07$"
+      ],
+      "clozeTemplate": "經線性變換 $x'=ax+b$、$y'=cy+d$（$a,c\\ne 0$）後，若 $ac < 0$，則新相關係數 $r_{x'y'} = $ {{blank}}。",
+      "clozeAnswer": "$-r_{xy}$",
+      "clozeOptions": [
+        "$-r_{xy}$",
+        "$r_{xy}$",
+        "$ac\\,r_{xy}$",
+        "$|ac|\\,r_{xy}$"
+      ],
+      "tfStatement": "將二維數據的 $x$ 座標與 $y$ 座標全部互換後，算出的相關係數不會改變。",
+      "tfAnswer": true,
+      "tfReason": "正確！相關係數公式對 $x$ 與 $y$ 完全對稱，故 $r_{yx} = r_{xy}$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U09-06",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 9,
+    "unitTitle": "二維數據分析",
+    "section": "乙、相關係數",
+    "curriculumCodes": [
+      "D-10-2"
+    ],
+    "category": "性質",
+    "name": "相關係數的兩大判讀警訊（非線性與因果迷思）",
+    "enName": "Limitations of Correlation (Non-Linearity & Causation)",
+    "symbol": "r = 0 \\not\\implies \\text{無關};\\quad |r| \\approx 1 \\not\\implies \\text{因果關係}",
+    "statement": "解讀相關係數須牢記兩大界線：(1) $r$ 僅度量「線性」相關，故 $r = 0$ 只代表無線性相關，兩變數仍可能有強烈非線性關係（如拋物線或圓）；(2) 高度相關不等於因果關係，兩變數可能同受第三個共同變因影響。",
+    "conditions": "判讀統計報導與研究結論時，必須同時檢視散布圖形狀與背後機制，不可單憑單一 $r$ 值下因果結論。",
+    "explanation": "夏天冰淇淋銷量與溺水人數高度正相關（$r$ 很大），但吃冰並不會導致溺水——真正原因是第三變因「天氣炎熱」！",
+    "example": "五點 $(-2,4), (-1,1), (0,0), (1,1), (2,4)$ 嚴格滿足函數 $y = x^2$，但因左右對稱，算出的相關係數卻是 $r = 0$。",
+    "pitfall": "看到是非題寫「$r = 0$ 代表 $x$ 與 $y$ 之間沒有任何關係」或「$r = 0.95$ 代表 $x$ 的增加導致 $y$ 的增加」，一律都是錯的！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於相關係數 $r$ 的統計解讀，下列敘述何者正確？",
+      "mcqCorrect": "當 $r = 0$ 時，兩變數之間仍可能存在明確的二次曲線等非線性關係",
+      "mcqDistractors": [
+        "當 $r = 0.92$ 時，必然可推論是 $x$ 的變化造成 $y$ 的變化",
+        "資料筆數 $n$ 愈多，算出的相關係數 $|r|$ 就會愈接近 $1$",
+        "當 $r = 0$ 時，代表兩個變數之間完全獨立、毫無關聯"
+      ],
+      "clozeTemplate": "統計上「高度相關不等於 {{blank}}」，兩變數同向變動可能源於共同的第三變因。",
+      "clozeAnswer": "因果關係",
+      "clozeOptions": [
+        "因果關係",
+        "線性關係",
+        "正相關",
+        "數據對稱"
+      ],
+      "tfStatement": "如果五筆數據全部精確落在拋物線 $y = x^2$ 上且關於 $y$ 軸對稱，則它們的相關係數 $r$ 為 $0$。",
+      "tfAnswer": true,
+      "tfReason": "正確！左右對稱使正負離均差乘積完全抵銷，$S_{xy} = 0$ 故 $r = 0$，凸顯 $r$ 只測線性相關。"
+    }
+  },
+  {
+    "id": "CON-10-2-U09-07",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 9,
+    "unitTitle": "二維數據分析",
+    "section": "丙、最小平方法與迴歸直線",
+    "curriculumCodes": [
+      "D-10-2"
+    ],
+    "category": "定義",
+    "name": "最小平方法與迴歸直線（最適直線）",
+    "enName": "Method of Least Squares & Regression Line",
+    "symbol": "\\min_{m,k} \\sum_{i=1}^{n} \\big((mx_i + k) - y_i\\big)^2",
+    "statement": "給定二維數據 $(x_i, y_i)$（$i=1,\\dots,n$），尋找一條直線 $L: y = mx + k$，使各點到直線的「鉛垂誤差（殘差）平方和」$Q = \\sum_{i=1}^{n} ((mx_i + k) - y_i)^2$ 達到最小值，此法稱為最小平方法，所得直線稱為 $y$ 對 $x$ 的迴歸直線（又稱最適直線或最佳直線）。",
+    "conditions": "須滿足 $x_i$ 不全相等（即 $\\sigma_x > 0$），此時使 $Q$ 最小的直線唯一存在。",
+    "explanation": "為何極小化「鉛垂距離平方和」而不是「點到直線的垂直距離平方和」？因為我們的目的是用已知的 $x$ 去預測 $y$，誤差就是預測值 $\\hat{y}_i = mx_i + k$ 與實際值 $y_i$ 的鉛垂落差！",
+    "example": "對平均皆為 $0$ 的三點 $(-1,-1), (0,1), (1,0)$，過原點直線 $y = mx$ 的鉛垂平方和為 $(-m+1)^2 + 1^2 + m^2 = 2m^2 - 2m + 2$，配方得 $m = \\frac{1}{2}$ 時有最小值。",
+    "pitfall": "大考超高頻觀念題：最小平方法極小化的是「**鉛垂線段長度的平方和**」，絕不是「點到直線的垂直距離平方和」或「絕對值和」！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "以最小平方法求 $y$ 對 $x$ 的迴歸直線 $y = mx + k$ 時，所極小化的目標量是下列何者？",
+      "mcqCorrect": "各數據點 $(x_i, y_i)$ 到直線的鉛垂距離平方和 $\\sum_{i=1}^{n}(mx_i + k - y_i)^2$",
+      "mcqDistractors": [
+        "各數據點 $(x_i, y_i)$ 到直線的垂直距離平方和",
+        "各數據點 $(x_i, y_i)$ 到直線的鉛垂距離絕對值總和",
+        "各數據點 $(x_i, y_i)$ 到原點的距離平方和"
+      ],
+      "clozeTemplate": "最小平方法要求各數據點實際值 $y_i$ 與直線預測值 $mx_i + k$ 之差的 {{blank}} 達到最小。",
+      "clozeAnswer": "平方和",
+      "clozeOptions": [
+        "平方和",
+        "總和",
+        "絕對值和",
+        "乘積"
+      ],
+      "tfStatement": "求 $y$ 對 $x$ 的最適直線時，最小平方法是使所有數據點到該直線的「最短垂直距離平方和」達到最小。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！是使「鉛垂線段長度（$|mx_i + k - y_i|$）的平方和」達到最小，並非垂直距離。"
+    }
+  },
+  {
+    "id": "CON-10-2-U09-08",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 9,
+    "unitTitle": "二維數據分析",
+    "section": "丙、最小平方法與迴歸直線",
+    "curriculumCodes": [
+      "D-10-2"
+    ],
+    "category": "公式",
+    "name": "迴歸直線方程式與斜率公式",
+    "enName": "Equation & Slope of the Regression Line",
+    "symbol": "y - \\mu_y = r\\frac{\\sigma_y}{\\sigma_x}(x - \\mu_x) = \\frac{S_{xy}}{S_{xx}}(x - \\mu_x)",
+    "statement": "$y$ 對 $x$ 的迴歸直線方程式可寫為點斜式 $y - \\mu_y = m(x - \\mu_x)$，其中斜率 $m$ 有兩種等價求法：(1) $m = r \\cdot \\dfrac{\\sigma_y}{\\sigma_x}$；(2) $m = \\dfrac{S_{xy}}{S_{xx}} = \\dfrac{\\sum_{i=1}^{n}(x_i-\\mu_x)(y_i-\\mu_y)}{\\sum_{i=1}^{n}(x_i-\\mu_x)^2}$。",
+    "conditions": "須滿足 $\\sigma_x > 0$（即 $S_{xx} > 0$）；若先將數據標準化為 $(x', y')$，則迴歸直線簡化為 $y' = r x'$。",
+    "explanation": "已知平均數、標準差與相關係數就用第一式 $m = r\\frac{\\sigma_y}{\\sigma_x}$；直接從原始數據列表算就用第二式 $m = \\frac{S_{xy}}{S_{xx}}$（連 $S_{yy}$ 和開根號都省了！）。",
+    "example": "已知 $\\mu_x = 10, \\mu_y = 20, \\sigma_x = 4, \\sigma_y = 6, r = 0.8$，則斜率 $m = 0.8\\times\\frac{6}{4} = 1.2$，迴歸直線為 $y - 20 = 1.2(x - 10)$，即 $y = 1.2x + 8$。",
+    "pitfall": "最常把分子分母寫反（寫成 $r\\frac{\\sigma_x}{\\sigma_y}$ 或 $\\frac{S_{xy}}{S_{yy}}$）！記法：斜率是 $\\frac{\\Delta y}{\\Delta x}$，所以 $y$ 永遠在分子、$x$ 永遠在分母。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知二維數據的 $\\mu_x = 5, \\mu_y = 12, \\sigma_x = 2, \\sigma_y = 5, r = 0.6$，則 $y$ 對 $x$ 的迴歸直線斜率為何？",
+      "mcqCorrect": "$1.5$",
+      "mcqDistractors": [
+        "$0.24$",
+        "$0.6$",
+        "$3.0$"
+      ],
+      "clozeTemplate": "已知離均差平方和 $S_{xx}$ 與乘積和 $S_{xy}$ 時，$y$ 對 $x$ 的迴歸直線斜率 $m = $ {{blank}}。",
+      "clozeAnswer": "$\\dfrac{S_{xy}}{S_{xx}}$",
+      "clozeOptions": [
+        "$\\dfrac{S_{xy}}{S_{xx}}$",
+        "$\\dfrac{S_{xy}}{S_{yy}}$",
+        "$\\dfrac{S_{xx}}{S_{xy}}$",
+        "$\\dfrac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}$"
+      ],
+      "tfStatement": "迴歸直線的斜率 $m = r\\dfrac{\\sigma_y}{\\sigma_x}$ 恆與相關係數 $r$ 同號（同正、同負或同為 $0$）。",
+      "tfAnswer": true,
+      "tfReason": "正確！因為標準差 $\\sigma_x, \\sigma_y$ 皆為正數，故斜率 $m$ 的正負號完全由 $r$ 決定。"
+    }
+  },
+  {
+    "id": "CON-10-2-U09-09",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 9,
+    "unitTitle": "二維數據分析",
+    "section": "丙、最小平方法與迴歸直線",
+    "curriculumCodes": [
+      "D-10-2"
+    ],
+    "category": "性質",
+    "name": "迴歸直線必過中心點、非對稱性與內插推估",
+    "enName": "Centroid Property, Asymmetry & Interpolation",
+    "symbol": "(\\mu_x, \\mu_y) \\in L,\\quad m_{y\\text{對}x} \\cdot m_{x\\text{對}y} = r^2",
+    "statement": "迴歸直線必通過平均數中心點 $(\\mu_x, \\mu_y)$，但未必通過任何原始數據點。此外，$y$ 對 $x$ 的迴歸直線與 $x$ 對 $y$ 的迴歸直線一般並不相同（除非 $|r| = 1$）；使用迴歸直線預測時，僅在資料合理範圍內（內插）且線性相關顯著時較具參考價值。",
+    "conditions": "檢驗 $m = r\\frac{\\sigma_y}{\\sigma_x}$ 僅在 $\\sigma_x = \\sigma_y$ 時才會等於 $r$；推估前須留意原始題目的單位縮放（如千元、萬人）。",
+    "explanation": "為何「$y$ 對 $x$」和「$x$ 對 $y$」不同條？因為前者極小化「鉛垂」誤差、後者極小化「水平」誤差！但兩條直線必定交於同一個點 $(\\mu_x, \\mu_y)$。",
+    "example": "已知 $y$ 對 $x$ 迴歸直線為 $y = 2x + 3$ 且 $\\mu_x = 4$，必得 $\\mu_y = 2(4) + 3 = 11$；即使沒有任何一筆原始點是 $(4, 11)$ 也成立。",
+    "pitfall": "若題目給了 $y$ 對 $x$ 的迴歸直線 $y = 0.8x + 2$，要求「$x$ 對 $y$ 的迴歸直線」，千萬不可直接移項寫成 $x = 1.25y - 2.5$（除非 $r = \\pm 1$）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知一組二維數據的相關係數 $r = 0.8$，且 $y$ 對 $x$ 的迴歸直線為 $y = 2x + 1$，則下列敘述何者必然正確？",
+      "mcqCorrect": "此組數據的平均數點 $(\\mu_x, \\mu_y)$ 必定在直線 $y = 2x + 1$ 上",
+      "mcqDistractors": [
+        "這組數據中至少有一筆原始數據點落在直線 $y = 2x + 1$ 上",
+        "$x$ 對 $y$ 的迴歸直線方程式就是移項後的 $x = 0.5y - 0.5$",
+        "此組數據的 $\\sigma_x$ 與 $\\sigma_y$ 必定相等"
+      ],
+      "clozeTemplate": "無論數據怎麼分布，$y$ 對 $x$ 的迴歸直線與 $x$ 對 $y$ 的迴歸直線必定相交於平均數中心點 {{blank}}。",
+      "clozeAnswer": "$(\\mu_x, \\mu_y)$",
+      "clozeOptions": [
+        "$(\\mu_x, \\mu_y)$",
+        "$(0, 0)$",
+        "$(\\sigma_x, \\sigma_y)$",
+        "$(r, r)$"
+      ],
+      "tfStatement": "當相關係數 $r = 0.6$ 時，可以直接把「$y$ 對 $x$ 的迴歸直線」移項解出 $x$，當成「$x$ 對 $y$ 的迴歸直線」。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！兩者最小化的誤差方向不同（鉛垂 vs 水平），除非 $|r| = 1$（全點共線），否則兩條直線不重合。"
+    }
+  },
+  {
+    "id": "CON-10-2-U10-01",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 10,
+    "unitTitle": "直角三角形的三角比",
+    "section": "甲、銳角三角比",
+    "curriculumCodes": [
+      "G-10-6"
+    ],
+    "category": "定義",
+    "name": "銳角三角比的定義（$\\sin, \\cos, \\tan$）",
+    "enName": "Trigonometric Ratios of an Acute Angle",
+    "symbol": "\\sin A = \\frac{\\text{對邊}}{\\text{斜邊}},\\quad \\cos A = \\frac{\\text{鄰邊}}{\\text{斜邊}},\\quad \\tan A = \\frac{\\text{對邊}}{\\text{鄰邊}}",
+    "statement": "在直角 $\\triangle ABC$（$\\angle C = 90^\\circ$）中，設銳角 $\\angle A$ 的對邊長為 $a$、鄰邊長為 $b$、斜邊長為 $c$。由相似直角三角形對應邊成比例可知，下列三比值僅取決於 $\\angle A$ 大小而與三角形縮放無關，定義為銳角三角比：$\\sin A = \\dfrac{a}{c}$、$\\cos A = \\dfrac{b}{c}$、$\\tan A = \\dfrac{a}{b}$。",
+    "conditions": "必須在「直角三角形」中且 $\\angle A$ 為銳角（$0^\\circ < A < 90^\\circ$）；此時恆有 $0 < \\sin A < 1$、$0 < \\cos A < 1$、$\\tan A > 0$。",
+    "explanation": "已知任何一個銳角三角比，只要畫出一個符合比值的參考直角三角形、用畢氏定理補出第三邊，立刻能求得另外兩個三角比（知一求二）！",
+    "example": "在直角 $\\triangle ABC$ 中，兩股為 $5, 12$、斜邊為 $13$，若 $\\angle A$ 的對邊為 $5$、鄰邊為 $12$，則 $\\sin A = \\frac{5}{13}$、$\\cos A = \\frac{12}{13}$、$\\tan A = \\frac{5}{12}$。",
+    "pitfall": "當直角三角形被旋轉或倒放時，最常誤把「水平底邊當鄰邊、鉛直邊當對邊」——一定要先認出「直角對面是斜邊」，再找「所問角度的正對面才是對邊」！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知 $\\theta$ 為銳角且 $\\sin\\theta = \\dfrac{3}{5}$，則 $\\cos\\theta$ 與 $\\tan\\theta$ 依序為何？",
+      "mcqCorrect": "$\\cos\\theta = \\dfrac{4}{5}$，$\\tan\\theta = \\dfrac{3}{4}$",
+      "mcqDistractors": [
+        "$\\cos\\theta = \\dfrac{4}{5}$，$\\tan\\theta = \\dfrac{4}{3}$",
+        "$\\cos\\theta = \\dfrac{3}{4}$，$\\tan\\theta = \\dfrac{4}{5}$",
+        "$\\cos\\theta = \\dfrac{2}{5}$，$\\tan\\theta = \\dfrac{3}{2}$"
+      ],
+      "clozeTemplate": "在直角三角形中，銳角 $\\theta$ 的正切定義為 $\\tan\\theta = $ {{blank}}。",
+      "clozeAnswer": "$\\dfrac{\\text{對邊長}}{\\text{鄰邊長}}$",
+      "clozeOptions": [
+        "$\\dfrac{\\text{對邊長}}{\\text{鄰邊長}}$",
+        "$\\dfrac{\\text{鄰邊長}}{\\text{對邊長}}$",
+        "$\\dfrac{\\text{對邊長}}{\\text{斜邊長}}$",
+        "$\\dfrac{\\text{鄰邊長}}{\\text{斜邊長}}$"
+      ],
+      "tfStatement": "將一個直角三角形的所有邊長同時放大 $3$ 倍後，其內銳角 $\\angle A$ 的正弦值 $\\sin A$ 也會變成原來的 $3$ 倍。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！放大後的直角三角形與原圖相似，兩邊比值保持完全不變，故 $\\sin A$ 不變。"
+    }
+  },
+  {
+    "id": "CON-10-2-U10-02",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 10,
+    "unitTitle": "直角三角形的三角比",
+    "section": "甲、銳角三角比",
+    "curriculumCodes": [
+      "G-10-6",
+      "G-10-7"
+    ],
+    "category": "性質",
+    "name": "斜邊表兩股與正射影長",
+    "enName": "Orthogonal Projection & Legs from Hypotenuse",
+    "symbol": "\\text{對邊} = c\\sin\\theta,\\quad \\text{鄰邊（正射影長）} = c\\cos\\theta",
+    "statement": "在直角 $\\triangle ABC$（$\\angle C = 90^\\circ$）中，將定義移項可得：$\\angle A$ 的對邊長 $a = c\\sin A$、鄰邊長 $b = c\\cos A$。其中線段 $\\overline{AC}$ 稱為斜邊 $\\overline{AB}$ 在直線 $AC$ 上的正射影，其長度等於 $\\overline{AB}\\cos A$。",
+    "conditions": "僅適用於直角三角形（$0^\\circ < A < 90^\\circ$）；若已知一股反求斜邊，則是「除以」$\\sin A$ 或 $\\cos A$。",
+    "explanation": "記法超直觀：「**有斜邊，乘 $\\sin$ 得對邊、乘 $\\cos$ 得鄰邊（正射影）**」；在多層相接的直角三角形中，利用這招可以一路連乘推過去！",
+    "example": "斜邊長 $10$ 公分的線段與水平面夾 $35^\\circ$ 角，它在水平面上的正射影長度為 $10\\cos 35^\\circ$ 公分，離地垂直高度為 $10\\sin 35^\\circ$ 公分。",
+    "pitfall": "已知「對邊長 $a$」要反求「斜邊長 $c$」時，常手滑寫成 $c = a\\sin A$（正確應為 $c = \\dfrac{a}{\\sin A}$，斜邊永遠比股長大！）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在直角 $\\triangle ABC$ 中，$\\angle C = 90^\\circ$，已知 $\\angle A = \\theta$ 且對邊長 $\\overline{BC} = 6$，則斜邊長 $\\overline{AB}$ 應如何表示？",
+      "mcqCorrect": "$\\dfrac{6}{\\sin\\theta}$",
+      "mcqDistractors": [
+        "$6\\sin\\theta$",
+        "$6\\cos\\theta$",
+        "$\\dfrac{6}{\\cos\\theta}$"
+      ],
+      "clozeTemplate": "長度為 $L$ 的線段與水平直線夾銳角 $\\theta$，則此線段在該水平直線上的正射影長度為 {{blank}}。",
+      "clozeAnswer": "$L\\cos\\theta$",
+      "clozeOptions": [
+        "$L\\cos\\theta$",
+        "$L\\sin\\theta$",
+        "$L\\tan\\theta$",
+        "$\\dfrac{L}{\\cos\\theta}$"
+      ],
+      "tfStatement": "在任意銳角 $\\triangle ABC$ 中，從頂點 $A$ 作高垂足為 $D$，利用兩側正射影相加可得底邊長 $a = c\\cos B + b\\cos C$。",
+      "tfAnswer": true,
+      "tfReason": "正確！銳角三角形高落在底邊內，左右兩段正射影分別為 $c\\cos B$ 與 $b\\cos C$，相加即為 $a$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U10-03",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 10,
+    "unitTitle": "直角三角形的三角比",
+    "section": "甲、銳角三角比",
+    "curriculumCodes": [
+      "G-10-6"
+    ],
+    "category": "公式",
+    "name": "特別角（$30^\\circ, 45^\\circ, 60^\\circ$）的三角比值",
+    "enName": "Trigonometric Ratios of Special Angles",
+    "symbol": "\\sin(30^\\circ,45^\\circ,60^\\circ)=\\left(\\frac{1}{2},\\frac{\\sqrt{2}}{2},\\frac{\\sqrt{3}}{2}\\right),\\; \\tan(30^\\circ,45^\\circ,60^\\circ)=\\left(\\frac{\\sqrt{3}}{3},1,\\sqrt{3}\\right)",
+    "statement": "由等腰直角三角形（$45^\\circ\\text{-}45^\\circ\\text{-}90^\\circ$，邊比 $1:1:\\sqrt{2}$）與半正三角形（$30^\\circ\\text{-}60^\\circ\\text{-}90^\\circ$，邊比 $1:\\sqrt{3}:2$）可得特別角值：$\\sin(30^\\circ,45^\\circ,60^\\circ) = \\frac{1}{2}, \\frac{\\sqrt{2}}{2}, \\frac{\\sqrt{3}}{2}$；$\\cos(30^\\circ,45^\\circ,60^\\circ) = \\frac{\\sqrt{3}}{2}, \\frac{\\sqrt{2}}{2}, \\frac{1}{2}$；$\\tan(30^\\circ,45^\\circ,60^\\circ) = \\frac{\\sqrt{3}}{3}, 1, \\sqrt{3}$。",
+    "conditions": "亦可在等腰直角三角形外延長鄰邊等長於斜邊，利用外角性質構造出 $22.5^\\circ$，幾何求得 $\\tan 22.5^\\circ = \\sqrt{2} - 1$。",
+    "explanation": "規律超好背：$\\sin 30^\\circ, 45^\\circ, 60^\\circ$ 恰好是 $\\frac{\\sqrt{1}}{2}, \\frac{\\sqrt{2}}{2}, \\frac{\\sqrt{3}}{2}$ 遞增；$\\cos$ 剛好反過來遞減；$\\tan$ 則每次乘上 $\\sqrt{3}$！",
+    "example": "計算 $\\sin 30^\\circ \\cos 60^\\circ + \\tan^2 60^\\circ = \\frac{1}{2}\\cdot\\frac{1}{2} + (\\sqrt{3})^2 = \\frac{1}{4} + 3 = \\frac{13}{4}$。",
+    "pitfall": "最常背反 $\\tan 30^\\circ = \\frac{\\sqrt{3}}{3}$ 與 $\\tan 60^\\circ = \\sqrt{3}$；記得銳角愈大 $\\tan$ 愈大，且以 $\\tan 45^\\circ = 1$ 為分界，$30^\\circ$ 必小於 $1$、$60^\\circ$ 必大於 $1$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "計算 $\\sin 60^\\circ \\cos 30^\\circ - \\tan 30^\\circ \\tan 60^\\circ$ 之值為何？",
+      "mcqCorrect": "$-\\dfrac{1}{4}$",
+      "mcqDistractors": [
+        "$\\dfrac{1}{4}$",
+        "$-\\dfrac{1}{2}$",
+        "$\\dfrac{7}{4}$"
+      ],
+      "clozeTemplate": "特別角 $30^\\circ, 45^\\circ, 60^\\circ$ 的正切值依序為 {{blank}}。",
+      "clozeAnswer": "$\\dfrac{\\sqrt{3}}{3},\\; 1,\\; \\sqrt{3}$",
+      "clozeOptions": [
+        "$\\dfrac{\\sqrt{3}}{3},\\; 1,\\; \\sqrt{3}$",
+        "$\\sqrt{3},\\; 1,\\; \\dfrac{\\sqrt{3}}{3}$",
+        "$\\dfrac{1}{2},\\; \\dfrac{\\sqrt{2}}{2},\\; \\dfrac{\\sqrt{3}}{2}$",
+        "$\\dfrac{1}{2},\\; 1,\\; \\sqrt{3}$"
+      ],
+      "tfStatement": "對任意銳角 $\\theta$（$0^\\circ < \\theta < 90^\\circ$），當角度增大時，$\\sin\\theta$ 與 $\\tan\\theta$ 皆嚴格遞增，而 $\\cos\\theta$ 嚴格遞減。",
+      "tfAnswer": true,
+      "tfReason": "正確！特別角中 $\\sin$ 由 $\\frac{1}{2}\\to\\frac{\\sqrt{3}}{2}$、$\\tan$ 由 $\\frac{\\sqrt{3}}{3}\\to\\sqrt{3}$ 皆遞增，而 $\\cos$ 由 $\\frac{\\sqrt{3}}{2}\\to\\frac{1}{2}$ 遞減。"
+    }
+  },
+  {
+    "id": "CON-10-2-U10-04",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 10,
+    "unitTitle": "直角三角形的三角比",
+    "section": "甲、銳角三角比",
+    "curriculumCodes": [
+      "G-10-6",
+      "G-10-7"
+    ],
+    "category": "方法",
+    "name": "計算機操作三角鍵與反三角鍵（DEG 模式）",
+    "enName": "Calculator Usage & Inverse Trig Keys",
+    "symbol": "\\sin^{-1}(y) = \\theta \\iff \\sin\\theta = y\\; (\\text{DEG 模式})",
+    "statement": "使用工程計算機求非特別角三角比近似值前，須先確認處於「度（DEG）」模式。已知角度求比值按 $\\sin, \\cos, \\tan$ 鍵；已知比值反求角度則按反正弦 $\\sin^{-1}$、反餘弦 $\\cos^{-1}$ 或反正切 $\\tan^{-1}$ 鍵。",
+    "conditions": "必須確認計算機顯示 `DEG`（或 `D`），不可誤留在 `RAD`（弧度）模式；輸入 $\\sin^{-1}(y)$ 與 $\\cos^{-1}(y)$ 時須滿足 $-1 \\le y \\le 1$。",
+    "explanation": "$\\sin^{-1}$ 是「反函數」記號（問哪個角的正弦值等於輸入值），並不是把 $\\sin$ 取倒數！",
+    "example": "已知銳角滿足 $\\tan\\theta = 1.5$，在 DEG 模式下按 $\\tan^{-1}(1.5)$ 即可求得 $\\theta \\approx 56.3^\\circ$。",
+    "pitfall": "兩大操作死穴：(1) 計算機留在 `RAD` 模式直接按 $\\sin(30)$ 算出奇怪負數；(2) 把 $\\sin^{-1} x$ 誤認成倒數 $\\dfrac{1}{\\sin x}$！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "關於計算機上反三角鍵 $\\sin^{-1}$ 的意義與操作，下列敘述何者正確？",
+      "mcqCorrect": "在 DEG 模式下輸入 $\\sin^{-1}(0.5)$ 會輸出對應角度 $30^\\circ$",
+      "mcqDistractors": [
+        "$\\sin^{-1}(30^\\circ)$ 代表求 $\\dfrac{1}{\\sin 30^\\circ} = 2$",
+        "不論計算機停在 DEG 或 RAD 模式，按 $\\sin(30)$ 都會得到 $0.5$",
+        "$\\sin^{-1}(2)$ 可求出某個銳角的度數"
+      ],
+      "clozeTemplate": "以計算機處理高一度量角三角比時，操作前務必確認螢幕顯示為 {{blank}} 模式。",
+      "clozeAnswer": "DEG（度）",
+      "clozeOptions": [
+        "DEG（度）",
+        "RAD（弧度）",
+        "GRAD（百分度）",
+        "STAT（統計）"
+      ],
+      "tfStatement": "數學符號 $\\cos^{-1}(0.5)$ 代表 $\\dfrac{1}{\\cos(0.5)}$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$\\cos^{-1}$ 是「反餘弦」操作，表示「餘弦值等於 $0.5$ 的角度」（即 $60^\\circ$），並非倒數。"
+    }
+  },
+  {
+    "id": "CON-10-2-U10-05",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 10,
+    "unitTitle": "直角三角形的三角比",
+    "section": "乙、三角比的基本關係式",
+    "curriculumCodes": [
+      "G-10-6"
+    ],
+    "category": "公式",
+    "name": "商數關係式與平方關係式",
+    "enName": "Quotient & Pythagorean Identities",
+    "symbol": "\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta},\\quad \\sin^2\\theta + \\cos^2\\theta = 1",
+    "statement": "記 $(\\sin\\theta)^2$ 為 $\\sin^2\\theta$、$(\\cos\\theta)^2$ 為 $\\cos^2\\theta$，對同一銳角（及廣義角）$\\theta$ 恆有：(1) 商數關係式：$\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta}$（$\\cos\\theta \\neq 0$）；(2) 平方關係式：$\\sin^2\\theta + \\cos^2\\theta = 1$（由畢氏定理 $a^2+b^2=c^2$ 同除 $c^2$ 得證）。",
+    "conditions": "兩關係式中的角度必須是「**完全同一個角 $\\theta$**」；由平方關係配乘法公式，已知 $\\sin\\theta \\pm \\cos\\theta$ 兩邊平方必得 $1 \\pm 2\\sin\\theta\\cos\\theta$。",
+    "explanation": "看到 $\\sin\\theta + \\cos\\theta$、$\\sin\\theta\\cos\\theta$、$\\sin\\theta - \\cos\\theta$、$\\sin^3\\theta + \\cos^3\\theta$ 這組四兄弟，立刻想到「兩邊平方搭配 $\\sin^2\\theta+\\cos^2\\theta=1$」！",
+    "example": "若 $\\sin\\theta + \\cos\\theta = \\frac{4}{3}$，兩邊平方得 $1 + 2\\sin\\theta\\cos\\theta = \\frac{16}{9} \\implies \\sin\\theta\\cos\\theta = \\frac{7}{18}$。",
+    "pitfall": "三大經典錯誤：(1) 角度不同還亂套平方關係（如誤認 $\\sin^2 10^\\circ + \\cos^2 20^\\circ = 1$）；(2) 把 $\\sin^2\\theta$ 誤寫或誤解成 $\\sin(\\theta^2)$；(3) 由 $(\\sin\\theta - \\cos\\theta)^2$ 開根號時，忘記依 $\\theta$ 是否大於 $45^\\circ$ 判定正負號！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知銳角 $\\theta$ 滿足 $\\sin\\theta - \\cos\\theta = \\dfrac{1}{2}$，則 $\\sin\\theta\\cos\\theta$ 之值為何？",
+      "mcqCorrect": "$\\dfrac{3}{8}$",
+      "mcqDistractors": [
+        "$-\\dfrac{3}{8}$",
+        "$\\dfrac{5}{8}$",
+        "$\\dfrac{3}{4}$"
+      ],
+      "clozeTemplate": "將畢氏定理兩邊同除以斜邊平方，即可推得三角比平方關係式 {{blank}}。",
+      "clozeAnswer": "$\\sin^2\\theta + \\cos^2\\theta = 1$",
+      "clozeOptions": [
+        "$\\sin^2\\theta + \\cos^2\\theta = 1$",
+        "$\\sin\\theta + \\cos\\theta = 1$",
+        "$\\sin^2\\theta - \\cos^2\\theta = 1$",
+        "$\\tan^2\\theta + \\sin^2\\theta = 1$"
+      ],
+      "tfStatement": "對任意角度 $\\alpha, \\beta$，恆有 $\\sin^2\\alpha + \\cos^2\\beta = 1$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！平方關係式必須是同一個角（$\\alpha = \\beta$），例如 $\\sin^2 30^\\circ + \\cos^2 60^\\circ = \\frac{1}{4}+\\frac{1}{4} = \\frac{1}{2} \\neq 1$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U10-06",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 10,
+    "unitTitle": "直角三角形的三角比",
+    "section": "乙、三角比的基本關係式",
+    "curriculumCodes": [
+      "G-10-6"
+    ],
+    "category": "公式",
+    "name": "餘角關係式（互餘正餘弦互換）",
+    "enName": "Complementary Angle Identities",
+    "symbol": "\\sin(90^\\circ - \\theta) = \\cos\\theta,\\quad \\cos(90^\\circ - \\theta) = \\sin\\theta",
+    "statement": "在直角三角形中，兩銳角互餘（和為 $90^\\circ$），其中一角的對邊正是另一角的鄰邊，故恆有餘角關係式：$\\sin(90^\\circ - \\theta) = \\cos\\theta$、$\\cos(90^\\circ - \\theta) = \\sin\\theta$（亦常配對得 $\\sin^2\\theta + \\sin^2(90^\\circ-\\theta) = 1$）。",
+    "conditions": "在單元 10 針對銳角 $0^\\circ < \\theta < 90^\\circ$ 推導，於單元 11 可透過單位圓對稱於直線 $y = x$ 推廣至任意廣義角 $\\theta$。",
+    "explanation": "英文「cosine」的「co-」本來就是「complementary（餘角）」的縮寫，意思是「餘角的正弦」！所以 $\\sin 20^\\circ = \\cos 70^\\circ$，兩角相加 $90^\\circ$ 就能互換名稱。",
+    "example": "計算 $\\sin^2 15^\\circ + \\sin^2 75^\\circ = \\sin^2 15^\\circ + \\cos^2 15^\\circ = 1$。",
+    "pitfall": "利用餘角轉換正切時常錯寫成 $\\tan 20^\\circ = \\frac{\\sin 70^\\circ}{\\cos 70^\\circ}$——其實 $\\sin 20^\\circ = \\cos 70^\\circ$、$\\cos 20^\\circ = \\sin 70^\\circ$，所以 $\\tan 20^\\circ = \\dfrac{\\cos 70^\\circ}{\\sin 70^\\circ} = \\dfrac{1}{\\tan 70^\\circ}$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "計算 $\\sin^2 10^\\circ + \\sin^2 20^\\circ + \\sin^2 70^\\circ + \\sin^2 80^\\circ$ 之值為何？",
+      "mcqCorrect": "$2$",
+      "mcqDistractors": [
+        "$1$",
+        "$4$",
+        "$0$"
+      ],
+      "clozeTemplate": "依據餘角關係式，$\\tan 25^\\circ = \\dfrac{\\sin 25^\\circ}{\\cos 25^\\circ}$ 若全改寫為 $65^\\circ$ 的正餘弦，應等於 {{blank}}。",
+      "clozeAnswer": "$\\dfrac{\\cos 65^\\circ}{\\sin 65^\\circ}$",
+      "clozeOptions": [
+        "$\\dfrac{\\cos 65^\\circ}{\\sin 65^\\circ}$",
+        "$\\dfrac{\\sin 65^\\circ}{\\cos 65^\\circ}$",
+        "$\\cos 65^\\circ \\sin 65^\\circ$",
+        "$1 - \\tan 65^\\circ$"
+      ],
+      "tfStatement": "互餘的兩銳角 $\\alpha, \\beta$（$\\alpha + \\beta = 90^\\circ$）必定滿足 $\\tan\\alpha \\cdot \\tan\\beta = 1$。",
+      "tfAnswer": true,
+      "tfReason": "正確！$\\tan\\alpha \\cdot \\tan(90^\\circ - \\alpha) = \\frac{\\sin\\alpha}{\\cos\\alpha}\\cdot\\frac{\\cos\\alpha}{\\sin\\alpha} = 1$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U10-07",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 10,
+    "unitTitle": "直角三角形的三角比",
+    "section": "乙、三角比的基本關係式",
+    "curriculumCodes": [
+      "G-10-6",
+      "G-10-7"
+    ],
+    "category": "專有名詞",
+    "name": "坡度、仰角與俯角（直角測量模型）",
+    "enName": "Slope Grade, Angle of Elevation & Angle of Depression",
+    "symbol": "\\text{坡度} = \\frac{\\text{上升高度}}{\\text{水平位移}} \\times 100\\% = \\tan\\theta \\times 100\\%",
+    "statement": "測量三大基本概念：(1) 坡度：斜坡與水平面夾角 $\\theta$ 時，定義為「上升高度除以水平位移」的百分比，即 $\\tan\\theta \\times 100\\%$；(2) 仰角：仰望目標時「視線與水平線」的夾角；(3) 俯角：俯視目標時「視線與水平線」的夾角。雙觀測點測高常設高為 $h$，藉 $\\tan$ 表示兩段水平距離相減求解。",
+    "conditions": "仰角與俯角皆固定量測「**視線與水平線**」所夾銳角；由內錯角性質，從高處 $A$ 看低處 $B$ 的俯角恆等於從低處 $B$ 看高處 $A$ 的仰角。",
+    "explanation": "公路標誌寫「險升坡 $10\\%$」就是每水平前進 $100$ 公尺、垂直爬升 $10$ 公尺（$\\tan\\theta = 0.1$）；畫俯角圖時，先從眼睛畫出一條**水平虛線**，再往下量角度就絕不會畫錯！",
+    "example": "在地面 $A$ 點測旗桿頂仰角 $30^\\circ$，朝旗桿直走 $20$ 公尺至 $B$ 點測仰角 $45^\\circ$。設高 $h$，則 $\\frac{h}{\\tan 30^\\circ} - \\frac{h}{\\tan 45^\\circ} = 20 \\implies (\\sqrt{3}-1)h = 20 \\implies h = 10(\\sqrt{3}+1)$ 公尺。",
+    "pitfall": "兩大測繪死神陷阱：(1) 把坡度誤算成「上升高度 ÷ 斜坡長（$\\sin\\theta$）」，其實是 $\\tan\\theta$；(2) 畫俯角時誤標成「視線與鉛垂牆面」的夾角（應是與水平線夾角）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "某道路標示「坡度 $15\\%$」，若斜坡與水平面夾角為 $\\theta$，則下列敘述何者正確？",
+      "mcqCorrect": "$\\tan\\theta = 0.15$（每水平前進 $100$ 公尺，垂直上升 $15$ 公尺）",
+      "mcqDistractors": [
+        "$\\sin\\theta = 0.15$（每沿斜坡前進 $100$ 公尺，垂直上升 $15$ 公尺）",
+        "$\\cos\\theta = 0.15$",
+        "斜坡與水平面的夾角 $\\theta$ 等於 $15^\\circ$"
+      ],
+      "clozeTemplate": "無論是仰角或俯角，在幾何定義上都一律是指觀測者視線與 {{blank}} 所夾的銳角。",
+      "clozeAnswer": "水平線",
+      "clozeOptions": [
+        "水平線",
+        "鉛垂線",
+        "斜坡面",
+        "建物牆面"
+      ],
+      "tfStatement": "從塔頂 $A$ 測得地面 $B$ 點的俯角，與從地面 $B$ 點測得塔頂 $A$ 的仰角兩者度數相等。",
+      "tfAnswer": true,
+      "tfReason": "正確！兩水平線互相平行，視線為截線，俯角與仰角互為內錯角，故度數必相等。"
+    }
+  },
+  {
+    "id": "CON-10-2-U11-01",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 11,
+    "unitTitle": "廣義角三角比與極坐標",
+    "section": "甲、廣義角",
+    "curriculumCodes": [
+      "G-10-5"
+    ],
+    "category": "定義",
+    "name": "有向角、廣義角與標準位置角",
+    "enName": "Directed Angle, General Angle & Standard Position",
+    "symbol": "\\text{逆時針 } (+),\\; \\text{順時針 } (-);\\quad \\text{始邊為 } x \\text{ 軸正向}",
+    "statement": "射線 $OA$（始邊）繞頂點 $O$ 旋轉至射線 $OB$（終邊）：規定「逆時針旋轉為正角、順時針旋轉為負角」稱為有向角；度數突破 $0^\\circ\\sim 180^\\circ$ 限制（可為負或大於 $360^\\circ$）稱廣義角。將頂點置於原點、始邊重合於 **$x$ 軸正向**的廣義角稱為標準位置角。",
+    "conditions": "終邊落在第幾象限內即稱第幾象限角；終邊恰好落在 $x$ 軸或 $y$ 軸上時，不屬任一象限，統稱「象限角」（如 $0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$）。",
+    "explanation": "想像時鐘逆著走是正角（第一 → 二 → 三 → 四象限），順著走是負角（第四 → 三 → 二 → 一象限）；標準位置角讓全世界的始邊都統一對齊右方 $x$ 軸正向！",
+    "example": "標準位置角 $-120^\\circ$ 由 $x$ 軸正向順時針轉 $120^\\circ$，越過 $-90^\\circ$ 停在第三象限，故為第三象限角。",
+    "pitfall": "讀負角所在象限常方向轉反！例如 $-321^\\circ$ 順時針繞快一圈停在第一象限（等同 $+39^\\circ$），絕不是第四象限！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "下列關於標準位置角 $-320^\\circ$ 與 $270^\\circ$ 的位置描述，何者正確？",
+      "mcqCorrect": "$-320^\\circ$ 是第一象限角，$270^\\circ$ 是象限角（在 $y$ 軸負向）",
+      "mcqDistractors": [
+        "$-320^\\circ$ 是第四象限角，$270^\\circ$ 是第三象限角",
+        "$-320^\\circ$ 是第一象限角，$270^\\circ$ 是第四象限角",
+        "$-320^\\circ$ 是第三象限角，$270^\\circ$ 是象限角"
+      ],
+      "clozeTemplate": "將廣義角放在直角坐標平面上，頂點在原點且始邊與 {{blank}} 重合者，稱為標準位置角。",
+      "clozeAnswer": "$x$ 軸正向",
+      "clozeOptions": [
+        "$x$ 軸正向",
+        "$y$ 軸正向",
+        "$x$ 軸負向",
+        "任意射線"
+      ],
+      "tfStatement": "在有向角的規定中，由始邊「順時針」旋轉形成的角為正角，「逆時針」旋轉形成的角為負角。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！恰好相反，規定「逆時針為正角、順時針為負角」。"
+    }
+  },
+  {
+    "id": "CON-10-2-U11-02",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 11,
+    "unitTitle": "廣義角三角比與極坐標",
+    "section": "甲、廣義角",
+    "curriculumCodes": [
+      "G-10-5"
+    ],
+    "category": "定義",
+    "name": "同界角與半角象限判定",
+    "enName": "Coterminal Angles & Half-Angle Quadrant",
+    "symbol": "\\theta_1, \\theta_2 \\text{ 為同界角} \\iff \\theta_1 - \\theta_2 = 360^\\circ k\\; (k \\in \\mathbb{Z})",
+    "statement": "始邊與終邊完全重合的兩個廣義角互稱同界角，充要條件為兩角度數之差是 $360^\\circ$ 的整數倍（$\\theta_1 - \\theta_2 = 360^\\circ k,\\; k \\in \\mathbb{Z}$）。每個角皆有無限多個同界角，且唯一存在一個落在 $[0^\\circ, 360^\\circ)$ 的最小正同界角（或 $0^\\circ$）。",
+    "conditions": "已知 $\\theta$ 象限欲求 $\\dfrac{\\theta}{2}$ 所在象限，必須先寫含一般整數圈 $360^\\circ k$ 的不等式再除以 $2$，依 $k$ 奇偶討論，會得到**兩個對角象限**！",
+    "explanation": "把任意超大角或負角不斷加減 $360^\\circ$ 直到落在 $0^\\circ\\sim 360^\\circ$ 之間，一眼就看清終邊在哪裡！",
+    "example": "已知 $\\theta$ 為第二象限角：$360^\\circ k + 90^\\circ < \\theta < 360^\\circ k + 180^\\circ \\implies 180^\\circ k + 45^\\circ < \\frac{\\theta}{2} < 180^\\circ k + 90^\\circ$。$k$ 偶數落在第一象限、$k$ 奇數落在第三象限！",
+    "pitfall": "兩大經典陷阱：(1) 誤認相反數（如 $90^\\circ$ 與 $-90^\\circ$，差 $180^\\circ$）是同界角；(2) 求 $\\frac{\\theta}{2}$ 象限時忘記加 $360^\\circ k$，把 $90^\\circ < \\theta < 180^\\circ$ 直接除以 $2$ 漏掉第三象限的解！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知標準位置角 $\\theta$ 是第二象限角，則半角 $\\dfrac{\\theta}{2}$ 可能落在哪幾個象限？",
+      "mcqCorrect": "第一象限或第三象限",
+      "mcqDistractors": [
+        "僅可能落在第一象限",
+        "第一象限或第二象限",
+        "第二象限或第四象限"
+      ],
+      "clozeTemplate": "兩個廣義角 $\\theta_1, \\theta_2$ 互為同界角的充要條件是 $\\theta_1 - \\theta_2 = $ {{blank}}（其中 $k \\in \\mathbb{Z}$）。",
+      "clozeAnswer": "$360^\\circ k$",
+      "clozeOptions": [
+        "$360^\\circ k$",
+        "$180^\\circ k$",
+        "$90^\\circ k$",
+        "$0^\\circ$"
+      ],
+      "tfStatement": "標準位置角 $90^\\circ$ 與 $-90^\\circ$ 因為終邊都在 $y$ 軸上，所以兩者互為同界角。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$90^\\circ$ 終邊在 $y$ 軸正向，$-90^\\circ$ 終邊在 $y$ 軸負向，兩者相差 $180^\\circ$ 並非 $360^\\circ$ 的整數倍，不是同界角（$90^\\circ$ 與 $-270^\\circ$ 才是）。"
+    }
+  },
+  {
+    "id": "CON-10-2-U11-03",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 11,
+    "unitTitle": "廣義角三角比與極坐標",
+    "section": "乙、廣義角三角比",
+    "curriculumCodes": [
+      "G-10-6"
+    ],
+    "category": "定義",
+    "name": "廣義角三角比的坐標定義",
+    "enName": "Coordinate Definition of General Trig Ratios",
+    "symbol": "\\sin\\theta = \\frac{y}{r},\\quad \\cos\\theta = \\frac{x}{r},\\quad \\tan\\theta = \\frac{y}{x}\\; (x \\neq 0),\\quad r = \\sqrt{x^2+y^2} > 0",
+    "statement": "在標準位置角 $\\theta$ 的終邊上任取異於原點的一點 $P(x, y)$，令 $r = \\overline{OP} = \\sqrt{x^2 + y^2} > 0$，定義 $\\sin\\theta = \\dfrac{y}{r}$、$\\cos\\theta = \\dfrac{x}{r}$、$\\tan\\theta = \\dfrac{y}{x}$（$x \\neq 0$）。此定義與 $P$ 點在終邊上的位置無關，且當 $\\theta$ 為銳角時與直角三角形定義完全一致。",
+    "conditions": "點 $P$ 不可取原點 $(0, 0)$；距離 $r$ **恆為正數**；當終邊在 $y$ 軸上（$x = 0$，即 $\\theta = 90^\\circ + 180^\\circ k$）時，$\\tan\\theta$ **無定義**。",
+    "explanation": "只要記住「$r$ 永遠是正的距離，$\\sin$ 管 $y$（上下）、$\\cos$ 管 $x$（左右）、$\\tan$ 是斜率 $\\frac{y}{x}$」，所有廣義角跟同界角的三角比就一次打通！",
+    "example": "標準位置角 $\\theta$ 終邊過點 $P(-3, 4)$，則 $r = \\sqrt{(-3)^2+4^2} = 5$，得 $\\sin\\theta = \\frac{4}{5}$、$\\cos\\theta = -\\frac{3}{5}$、$\\tan\\theta = -\\frac{4}{3}$。",
+    "pitfall": "最常犯兩個錯：(1) 看到終邊點在第三象限就誤給 $r$ 加上負號（距離 $r$ 永遠 $> 0$！）；(2) 忘記同界角擁有完全相同的終邊與三角比值。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知標準位置角 $\\theta$ 的終邊通過點 $P(-5, -12)$，則 $\\sin\\theta + \\cos\\theta$ 之值為何？",
+      "mcqCorrect": "$-\\dfrac{17}{13}$",
+      "mcqDistractors": [
+        "$\\dfrac{17}{13}$",
+        "$-\\dfrac{7}{13}$",
+        "$\\dfrac{7}{13}$"
+      ],
+      "clozeTemplate": "依據廣義角三角比定義，當終邊落在 $y$ 軸上（即 $x = 0$）時，哪一個三角比因分母為 $0$ 而無定義？{{blank}}",
+      "clozeAnswer": "$\\tan\\theta$",
+      "clozeOptions": [
+        "$\\tan\\theta$",
+        "$\\sin\\theta$",
+        "$\\cos\\theta$",
+        "三者皆無定義"
+      ],
+      "tfStatement": "同界角 $\\theta$ 與 $\\theta + 360^\\circ k$（$k\\in\\mathbb{Z}$）因終邊重合，故兩者的 $\\sin, \\cos, \\tan$ 值（有定義時）完全相同。",
+      "tfAnswer": true,
+      "tfReason": "正確！廣義角三角比只取決於終邊上點的坐標比值，同界角終邊完全相同，故三角比值必然相等。"
+    }
+  },
+  {
+    "id": "CON-10-2-U11-04",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 11,
+    "unitTitle": "廣義角三角比與極坐標",
+    "section": "乙、廣義角三角比",
+    "curriculumCodes": [
+      "G-10-6"
+    ],
+    "category": "公式",
+    "name": "象限角（$0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$）的三角比值",
+    "enName": "Trig Ratios of Quadrantal Angles",
+    "symbol": "0^\\circ:(1,0),\\; 90^\\circ:(0,1),\\; 180^\\circ:(-1,0),\\; 270^\\circ:(0,-1) \\text{ 對應 } (\\cos\\theta, \\sin\\theta)",
+    "statement": "在單位圓（$r=1$）上讀取四軸交點 $(1,0), (0,1), (-1,0), (0,-1)$ 即得象限角值：$\\sin(0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ) = (0, 1, 0, -1)$；$\\cos(0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ) = (1, 0, -1, 0)$；$\\tan 0^\\circ = \\tan 180^\\circ = 0$，而 $\\tan 90^\\circ$ 與 $\\tan 270^\\circ$ 皆無定義。",
+    "conditions": "凡與 $90^\\circ$ 或 $270^\\circ$ 同界之角（如 $-90^\\circ, 450^\\circ$），其正切值皆無定義，絕不可寫成 $0$ 或 $1$。",
+    "explanation": "完全不必死背表格！腦中畫出單位圓的東南西北四點：東 $(1,0)$、北 $(0,1)$、西 $(-1,0)$、南 $(0,-1)$，橫坐標就是 $\\cos$、縱坐標就是 $\\sin$，一秒讀出！",
+    "example": "計算 $\\cos 180^\\circ - \\sin 270^\\circ + \\tan 0^\\circ = (-1) - (-1) + 0 = 0$。",
+    "pitfall": "兩大高頻筆誤：(1) 把 $\\cos 180^\\circ$ 誤寫成 $+1$（其實在西邊 $(-1,0)$，是 $-1$）；(2) 把 $\\tan 90^\\circ$ 誤當作 $0$ 或 $1$（正確是「無定義」）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "計算 $\\sin 90^\\circ + 2\\cos 180^\\circ - 3\\sin 270^\\circ + \\cos 0^\\circ$ 之值為何？",
+      "mcqCorrect": "$3$",
+      "mcqDistractors": [
+        "$-1$",
+        "$1$",
+        "$5$"
+      ],
+      "clozeTemplate": "在象限角 $0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$ 中，$\\cos\\theta = -1$ 發生於 {{blank}}。",
+      "clozeAnswer": "$180^\\circ$",
+      "clozeOptions": [
+        "$180^\\circ$",
+        "$270^\\circ$",
+        "$90^\\circ$",
+        "$0^\\circ$"
+      ],
+      "tfStatement": "因為 $\\cos 90^\\circ = 0$，所以 $\\tan 90^\\circ = 0$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}$，當 $\\cos 90^\\circ = 0$ 時分母為 $0$，故 $\\tan 90^\\circ$ 無定義（$\\tan 0^\\circ$ 與 $\\tan 180^\\circ$ 才是 $0$）。"
+    }
+  },
+  {
+    "id": "CON-10-2-U11-05",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 11,
+    "unitTitle": "廣義角三角比與極坐標",
+    "section": "乙、廣義角三角比",
+    "curriculumCodes": [
+      "G-10-6"
+    ],
+    "category": "性質",
+    "name": "各象限三角比正負號與廣義角知一求二",
+    "enName": "Signs of Trig Ratios by Quadrant",
+    "symbol": "\\text{I: 全正},\\; \\text{II: }\\sin>0,\\; \\text{III: }\\tan>0,\\; \\text{IV: }\\cos>0",
+    "statement": "由坐標 $(x, y)$ 正負與 $r > 0$ 得各象限正負分布：第一象限全正；第二象限僅 $\\sin > 0$；第三象限僅 $\\tan > 0$；第四象限僅 $\\cos > 0$。廣義角同樣滿足 $\\sin^2\\theta + \\cos^2\\theta = 1$ 與 $\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta}$，但開根號時須依象限決定正負號。",
+    "conditions": "已知一個三角比數值但**未指明象限**時（例如僅知 $\\sin\\theta = \\frac{3}{5}$），$\\theta$ 可能落在兩個象限（第一或第二象限），其餘三角比將有正負兩組解！",
+    "explanation": "記憶口訣：「**一全正、二正弦（$\\sin$）、三正切（$\\tan$）、四餘弦（$\\cos$）**」（英文 ASTC：All Students Take Calculus）！只要給任意兩個三角比的正負號，就能唯一鎖定象限。",
+    "example": "已知 $\\sin\\theta < 0$ 且 $\\tan\\theta > 0$：$\\sin < 0$ 限第三、四象限，$\\tan > 0$ 限第一、三象限，取交集得 $\\theta$ 必為**第三象限角**。",
+    "pitfall": "廣義角用 $\\cos\\theta = \\pm\\sqrt{1-\\sin^2\\theta}$ 開根號時，沿用銳角習慣忘記檢查所在象限而漏掉負號，是高一下段考最常失分點！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知 $\\theta$ 為第三象限角，且 $\\cos\\theta = -\\dfrac{5}{13}$，則 $\\sin\\theta$ 與 $\\tan\\theta$ 依序為何？",
+      "mcqCorrect": "$\\sin\\theta = -\\dfrac{12}{13}$，$\\tan\\theta = \\dfrac{12}{5}$",
+      "mcqDistractors": [
+        "$\\sin\\theta = \\dfrac{12}{13}$，$\\tan\\theta = -\\dfrac{12}{5}$",
+        "$\\sin\\theta = -\\dfrac{12}{13}$，$\\tan\\theta = -\\dfrac{12}{5}$",
+        "$\\sin\\theta = \\dfrac{12}{13}$，$\\tan\\theta = \\dfrac{12}{5}$"
+      ],
+      "clozeTemplate": "若標準位置角 $\\theta$ 滿足 $\\cos\\theta > 0$ 且 $\\tan\\theta < 0$，則 $\\theta$ 必為第 {{blank}} 象限角。",
+      "clozeAnswer": "四",
+      "clozeOptions": [
+        "四",
+        "二",
+        "三",
+        "一"
+      ],
+      "tfStatement": "已知標準位置角 $\\theta$ 滿足 $\\sin\\theta = \\dfrac{4}{5}$（未指定象限），則 $\\cos\\theta$ 必然等於 $\\dfrac{3}{5}$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$\\sin\\theta > 0$ 時 $\\theta$ 可為第一或第二象限角，故 $\\cos\\theta = \\dfrac{3}{5}$ 或 $-\\dfrac{3}{5}$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U11-06",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 11,
+    "unitTitle": "廣義角三角比與極坐標",
+    "section": "丙、三角比的換算公式",
+    "curriculumCodes": [
+      "G-10-6",
+      "G-10-1"
+    ],
+    "category": "性質",
+    "name": "單位圓上的終邊交點與有界性",
+    "enName": "Unit Circle Intersection & Bounds of Sine/Cosine",
+    "symbol": "P(\\cos\\theta, \\sin\\theta) \\in x^2 + y^2 = 1,\\quad -1 \\le \\sin\\theta \\le 1,\\; -1 \\le \\cos\\theta \\le 1",
+    "statement": "以原點為圓心、半徑 $r = 1$ 的圓 $x^2 + y^2 = 1$ 稱為單位圓。標準位置角 $\\theta$ 的終邊與單位圓的唯一交點坐標恆為 $(\\cos\\theta, \\sin\\theta)$。由此立得對任意廣義角 $\\theta$ 恆有 $-1 \\le \\sin\\theta \\le 1$ 與 $-1 \\le \\cos\\theta \\le 1$。",
+    "conditions": "僅適用半徑為 $1$ 的單位圓；若圓半徑為 $r > 0$，交點坐標則為 $(r\\cos\\theta, r\\sin\\theta)$。",
+    "explanation": "把 $r = 1$ 代入坐標定義，點坐標直接變成 $(\\cos\\theta, \\sin\\theta)$！整個單位圓被框在 $x\\in[-1,1], y\\in[-1,1]$ 的正方形裡，所以 $\\sin\\theta$ 跟 $\\cos\\theta$ 永遠不可能超過 $1$ 或低於 $-1$，而 $\\tan\\theta$ 則可為任意實數！",
+    "example": "圓 $x^2 + y^2 = 1$ 上與 $120^\\circ$ 終邊的交點即為 $(\\cos 120^\\circ, \\sin 120^\\circ) = \\left(-\\frac{1}{2}, \\frac{\\sqrt{3}}{2}\\right)$。",
+    "pitfall": "常把單位圓交點的橫、縱坐標寫反成 $(\\sin\\theta, \\cos\\theta)$！記住英文字母順序：**$(x, y)$ 對應 $(c, s) = (\\cos\\theta, \\sin\\theta)$**！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "標準位置角 $\\theta = 210^\\circ$ 的終邊與單位圓 $x^2 + y^2 = 1$ 的交點坐標為何？",
+      "mcqCorrect": "$\\left(-\\dfrac{\\sqrt{3}}{2}, -\\dfrac{1}{2}\\right)$",
+      "mcqDistractors": [
+        "$\\left(-\\dfrac{1}{2}, -\\dfrac{\\sqrt{3}}{2}\\right)$",
+        "$\\left(\\dfrac{\\sqrt{3}}{2}, -\\dfrac{1}{2}\\right)$",
+        "$\\left(-\\dfrac{\\sqrt{3}}{2}, \\dfrac{1}{2}\\right)$"
+      ],
+      "clozeTemplate": "標準位置角 $\\theta$ 的終邊與單位圓 $x^2+y^2=1$ 交點的直角坐標恆為 {{blank}}。",
+      "clozeAnswer": "$(\\cos\\theta, \\sin\\theta)$",
+      "clozeOptions": [
+        "$(\\cos\\theta, \\sin\\theta)$",
+        "$(\\sin\\theta, \\cos\\theta)$",
+        "$(\\tan\\theta, 1)$",
+        "$(\\cos\\theta, \\tan\\theta)$"
+      ],
+      "tfStatement": "存在某個廣義角 $\\theta$，使得 $\\cos\\theta = 1.2$ 且 $\\tan\\theta = 5$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！對任意廣義角恆有 $-1 \\le \\cos\\theta \\le 1$，故 $\\cos\\theta$ 絕不可能等於 $1.2$（但 $\\tan\\theta = 5$ 是存在的）。"
+    }
+  },
+  {
+    "id": "CON-10-2-U11-07",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 11,
+    "unitTitle": "廣義角三角比與極坐標",
+    "section": "丙、三角比的換算公式",
+    "curriculumCodes": [
+      "G-10-6",
+      "G-10-1"
+    ],
+    "category": "公式",
+    "name": "廣義角三角比四大換算公式（補角、負角、餘角）",
+    "enName": "Reduction & Symmetry Formulas for Trig Ratios",
+    "symbol": "\\sin(180^\\circ-\\theta)=\\sin\\theta,\\; \\cos(180^\\circ-\\theta)=-\\cos\\theta,\\; \\cos(-\\theta)=\\cos\\theta,\\; \\sin(-\\theta)=-\\sin\\theta",
+    "statement": "由單位圓對稱性推得下列換算公式（對任意廣義角 $\\theta$ 皆成立，涉及 $\\tan$ 時須有定義）：(1) 對稱 $y$ 軸（$180^\\circ-\\theta$）：$\\sin$ 不變，$\\cos, \\tan$ 變號；(2) 對稱原點（$180^\\circ+\\theta$）：$\\tan$ 不變，$\\sin, \\cos$ 變號；(3) 對稱 $x$ 軸（$-\\theta$）：$\\cos$ 不變，$\\sin, \\tan$ 變號；(4) 對稱 $y=x$（$90^\\circ-\\theta$）：$\\sin$ 與 $\\cos$ 互換（延伸 $90^\\circ+\\theta$ 得 $\\sin(90^\\circ+\\theta)=\\cos\\theta,\\; \\cos(90^\\circ+\\theta)=-\\sin\\theta$）。",
+    "conditions": "實戰通用口訣「**將 $\\theta$ 暫視為銳角，先看原角所在象限定正負，再依軸線決定變不變名（$180^\\circ, 360^\\circ$ 不變名；$90^\\circ, 270^\\circ$ 正餘弦互換）**」——且推導出的恆等式對**所有廣義角 $\\theta$** 皆成立！",
+    "explanation": "例如求 $\\cos 120^\\circ$：$120^\\circ = 180^\\circ - 60^\\circ$ 在第二象限（$\\cos$ 負），遇 $180^\\circ$ 不變名，立刻得 $-\\cos 60^\\circ = -\\frac{1}{2}$！",
+    "example": "化簡 $\\sin(-30^\\circ) + \\cos(-60^\\circ) + \\tan 225^\\circ = (-\\sin 30^\\circ) + \\cos 60^\\circ + \\tan 45^\\circ = -\\frac{1}{2} + \\frac{1}{2} + 1 = 1$。",
+    "pitfall": "三大經典錯誤：(1) 誤以為負號全提出去，寫出 $\\cos(-\\theta) = -\\cos\\theta$（錯！$\\cos(-\\theta) = +\\cos\\theta$，它對稱 $x$ 軸，$x$ 坐標不變！）；(2) 誤以為公式只對銳角 $\\theta$ 成立；(3) $90^\\circ + \\theta$ 把 $\\cos(90^\\circ + \\theta)$ 漏寫負號（第二象限 $\\cos$ 為負，應為 $-\\sin\\theta$）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "對任意廣義角 $\\theta$（有定義時），下列哪一個三角比換算恆等式**錯誤**？",
+      "mcqCorrect": "$\\cos(-\\theta) = -\\cos\\theta$",
+      "mcqDistractors": [
+        "$\\sin(180^\\circ - \\theta) = \\sin\\theta$",
+        "$\\tan(180^\\circ + \\theta) = \\tan\\theta$",
+        "$\\cos(90^\\circ + \\theta) = -\\sin\\theta$"
+      ],
+      "clozeTemplate": "因為角 $\\theta$ 與角 $-\\theta$ 的終邊關於 $x$ 軸對稱，橫坐標相同而縱坐標相反，故 $\\cos(-\\theta) = \\cos\\theta$ 且 $\\sin(-\\theta) = $ {{blank}}。",
+      "clozeAnswer": "$-\\sin\\theta$",
+      "clozeOptions": [
+        "$-\\sin\\theta$",
+        "$\\sin\\theta$",
+        "$-\\cos\\theta$",
+        "$\\cos\\theta$"
+      ],
+      "tfStatement": "互補的兩個廣義角（例如 $\\theta$ 與 $180^\\circ - \\theta$）必滿足正弦相等、餘弦互為相反數，即 $\\sin(180^\\circ-\\theta)=\\sin\\theta$ 且 $\\cos(180^\\circ-\\theta)=-\\cos\\theta$。",
+      "tfAnswer": true,
+      "tfReason": "正確！此性質在後續正弦定理（SSA 兩解）與餘弦定理（鄰補角、圓內接四邊形對角互補）中極度重要。"
+    }
+  },
+  {
+    "id": "CON-10-2-U11-08",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 11,
+    "unitTitle": "廣義角三角比與極坐標",
+    "section": "丙、三角比的換算公式",
+    "curriculumCodes": [
+      "G-10-6"
+    ],
+    "category": "方法",
+    "name": "廣義角三角比大小比較法",
+    "enName": "Comparing General Trigonometric Ratios",
+    "symbol": "0^\\circ < \\alpha < \\beta < 90^\\circ \\implies \\sin\\alpha < \\sin\\beta,\\; \\cos\\alpha > \\cos\\beta",
+    "statement": "比較多個廣義角三角比大小時，標準步驟為：(1) 利用同界角與換算公式，將所有三角比化為「同一名稱（如全化成 $\\sin$）的銳角」並保留各自正負號；(2) 先比正負；(3) 同號者再利用銳角區間內 $\\sin$ 遞增、$\\cos$ 遞減比較大小。",
+    "conditions": "單調性「角度愈大 $\\sin$ 愈大、$\\cos$ 愈小」**僅在銳角 $(0^\\circ, 90^\\circ)$ 成立**；進入第二～四象限後不可直接拿原角度比大小！",
+    "explanation": "把全部統一轉成「$\\pm\\sin(\\text{銳角})$」，就像是換成同一種幣別再比價，絕對不會被第二象限的鈍角騙到！",
+    "example": "比較 $\\sin 50^\\circ$ 與 $\\sin 140^\\circ$：先換算 $\\sin 140^\\circ = \\sin(180^\\circ - 40^\\circ) = \\sin 40^\\circ$，因 $50^\\circ > 40^\\circ$，故 $\\sin 50^\\circ > \\sin 140^\\circ$！",
+    "pitfall": "沒先換算就直接看數字大而誤判 $\\sin 140^\\circ > \\sin 50^\\circ$，或忘記兩個負數比較大小時「絕對值愈大反而愈小」（如 $-\\sin 50^\\circ < -\\sin 40^\\circ$）！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "令 $a = \\sin 50^\\circ$、$b = \\sin 140^\\circ$、$c = \\cos 50^\\circ$，則 $a, b, c$ 的大小關係為何？",
+      "mcqCorrect": "$a > b = c$",
+      "mcqDistractors": [
+        "$b > a > c$",
+        "$a = c > b$",
+        "$b > c > a$"
+      ],
+      "clozeTemplate": "比較 $\\sin 130^\\circ$ 與 $\\sin 60^\\circ$ 的大小時，應先將 $\\sin 130^\\circ$ 換算為銳角 {{blank}}，再由銳角正弦遞增性判別。",
+      "clozeAnswer": "$\\sin 50^\\circ$",
+      "clozeOptions": [
+        "$\\sin 50^\\circ$",
+        "$-\\sin 50^\\circ$",
+        "$\\sin 40^\\circ$",
+        "$\\cos 50^\\circ$"
+      ],
+      "tfStatement": "因為 $200^\\circ > 150^\\circ$，所以 $\\sin 200^\\circ > \\sin 150^\\circ$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$\\sin 200^\\circ = -\\sin 20^\\circ < 0$，而 $\\sin 150^\\circ = +\\sin 30^\\circ > 0$，顯然 $\\sin 200^\\circ < \\sin 150^\\circ$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U11-09",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 11,
+    "unitTitle": "廣義角三角比與極坐標",
+    "section": "丁、直角坐標與極坐標的轉換",
+    "curriculumCodes": [
+      "G-10-5"
+    ],
+    "category": "公式",
+    "name": "極坐標定義與直角坐標雙向轉換",
+    "enName": "Polar Coordinates & Conversion with Cartesian Coordinates",
+    "symbol": "P[r, \\theta] \\longleftrightarrow (x, y) = (r\\cos\\theta, r\\sin\\theta),\\quad r = \\sqrt{x^2+y^2}",
+    "statement": "在平面上定極點 $O$（原點）與極軸（$x$ 軸正向），異於 $O$ 的點 $P$ 若距離 $\\overline{OP} = r > 0$、廣義方向角為 $\\theta$，記極坐標為 $P[r, \\theta]$（中括號）。轉換公式：(1) 極轉直角：$(x, y) = (r\\cos\\theta, r\\sin\\theta)$；(2) 直角轉極：先算 $r = \\sqrt{x^2+y^2}$，再依點所在象限搭配 $\\cos\\theta = \\frac{x}{r}, \\sin\\theta = \\frac{y}{r}$ 決定 $\\theta$。",
+    "conditions": "因同界角對應同一點，極坐標表示法**不唯一**（如 $[3, 90^\\circ] = [3, -270^\\circ]$）；唯有約定 $0^\\circ \\le \\theta < 360^\\circ$ 且 $r > 0$ 時，除極點外表示法才唯一。",
+    "explanation": "直角坐標像「走幾格東、再走幾格北」；極坐標像雷達螢幕「距離 $r$ 公里、方位角 $\\theta$ 度」！兩種寫法用小括號 $(x,y)$ 與中括號 $[r,\\theta]$ 清楚區分。",
+    "example": "極坐標 $[4, 150^\\circ]$ 轉直角坐標：$(4\\cos 150^\\circ, 4\\sin 150^\\circ) = (-2\\sqrt{3}, 2)$；直角坐標 $(-2, -2)$ 轉極坐標：$r = 2\\sqrt{2}$，在第三象限參考角 $45^\\circ$，得 $[2\\sqrt{2}, 225^\\circ]$。",
+    "pitfall": "兩大轉換雷區：(1) 極轉直角把 $x, y$ 寫反成 $(r\\sin\\theta, r\\cos\\theta)$；(2) 直角轉極坐標只算 $\\frac{y}{x} = 1$ 就直接填 $45^\\circ$，忽略點 $(-2,-2)$ 在第三象限而錯漏加 $180^\\circ$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "將直角坐標點 $P(-\\sqrt{3}, -1)$ 化為極坐標 $[r, \\theta]$（限定 $0^\\circ \\le \\theta < 360^\\circ$），結果為何？",
+      "mcqCorrect": "$[2, 210^\\circ]$",
+      "mcqDistractors": [
+        "$[2, 30^\\circ]$",
+        "$[2, 240^\\circ]$",
+        "$[2, 150^\\circ]$"
+      ],
+      "clozeTemplate": "已知點的極坐標為 $P[r, \\theta]$（極點與原點重合、極軸為 $x$ 軸正向），則其直角坐標 $(x, y) = $ {{blank}}。",
+      "clozeAnswer": "$(r\\cos\\theta, r\\sin\\theta)$",
+      "clozeOptions": [
+        "$(r\\cos\\theta, r\\sin\\theta)$",
+        "$(r\\sin\\theta, r\\cos\\theta)$",
+        "$(r\\tan\\theta, r)$",
+        "$(r + \\cos\\theta, r + \\sin\\theta)$"
+      ],
+      "tfStatement": "極坐標 $[5, 60^\\circ]$ 與極坐標 $[5, -300^\\circ]$ 在坐標平面上代表完全同一個點。",
+      "tfAnswer": true,
+      "tfReason": "正確！半徑同為 $5$，且 $60^\\circ - (-300^\\circ) = 360^\\circ$ 互為同界角，故對應同一點。"
+    }
+  },
+  {
+    "id": "CON-10-2-U12-01",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 12,
+    "unitTitle": "三角比的性質",
+    "section": "甲、三角形面積公式",
+    "curriculumCodes": [
+      "G-10-7"
+    ],
+    "category": "公式",
+    "name": "三角形面積公式（兩邊與夾角正弦）",
+    "enName": "Area of a Triangle (SAS Sine Formula)",
+    "symbol": "\\triangle ABC = \\frac{1}{2}bc\\sin A = \\frac{1}{2}ca\\sin B = \\frac{1}{2}ab\\sin C",
+    "statement": "在任意 $\\triangle ABC$ 中（三對邊為 $a, b, c$），不論內角為銳角、直角或鈍角，底邊上的高恆等於鄰邊乘以夾角正弦，故面積恆滿足 $\\triangle ABC = \\dfrac{1}{2}bc\\sin A = \\dfrac{1}{2}ca\\sin B = \\dfrac{1}{2}ab\\sin C$。",
+    "conditions": "必須代入「**兩邊長及其夾角**」的正弦值；亦常用於「面積分割法」（總面積等於兩子三角形面積和）求內角平分線長。",
+    "explanation": "因為 $\\sin(180^\\circ - A) = \\sin A$，即使 $\\angle A$ 是鈍角，高落在底邊延長線上依然等於 $b\\sin(180^\\circ - A) = b\\sin A$，一條公式通吃銳、直、鈍角三角形！",
+    "example": "在 $\\triangle ABC$ 中，$b = 6, c = 8, \\angle A = 150^\\circ$，則面積為 $\\frac{1}{2}\\times 6\\times 8\\times\\sin 150^\\circ = 24\\times\\frac{1}{2} = 12$。",
+    "pitfall": "兩大必考陷阱：(1) 忘記乘以係數 $\\dfrac{1}{2}$；(2) 未確認角度是否為該兩邊的「夾角」（如已知 $a, b$ 與 $\\angle A$ 卻盲目代入 $\\frac{1}{2}ab\\sin A$，完全錯！）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在 $\\triangle ABC$ 中，已知 $\\overline{AB} = 6$、$\\overline{AC} = 10$、$\\angle A = 120^\\circ$，且 $\\overline{AD}$ 為 $\\angle A$ 的內角平分線交 $\\overline{BC}$ 於 $D$，利用面積分割法可求得 $\\overline{AD}$ 長度為何？",
+      "mcqCorrect": "$\\dfrac{15}{4}$",
+      "mcqDistractors": [
+        "$\\dfrac{15\\sqrt{3}}{4}$",
+        "$\\dfrac{15}{2}$",
+        "$4$"
+      ],
+      "clozeTemplate": "已知三角形兩邊長 $a, b$，欲以面積公式計算 $\\triangle ABC$ 面積，必須搭配這兩邊的夾角正弦，寫作 {{blank}}。",
+      "clozeAnswer": "$\\dfrac{1}{2}ab\\sin C$",
+      "clozeOptions": [
+        "$\\dfrac{1}{2}ab\\sin C$",
+        "$\\dfrac{1}{2}ab\\sin A$",
+        "$ab\\sin C$",
+        "$\\dfrac{1}{2}ab\\cos C$"
+      ],
+      "tfStatement": "在 $\\triangle ABC$ 中，已知兩邊長 $a = 5, b = 8$ 與內角 $\\angle A = 30^\\circ$，則 $\\triangle ABC$ 的面積必為 $\\dfrac{1}{2}\\times 5\\times 8\\times\\sin 30^\\circ = 10$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$\\angle A$ 是邊 $a$ 的對角，並非邊 $a, b$ 的夾角（夾角是 $\\angle C$），不可直接代入 $\\frac{1}{2}ab\\sin A$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U12-02",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 12,
+    "unitTitle": "三角比的性質",
+    "section": "乙、正弦定理",
+    "curriculumCodes": [
+      "G-10-7"
+    ],
+    "category": "定理",
+    "name": "正弦定理與外接圓半徑",
+    "enName": "Law of Sines & Circumradius",
+    "symbol": "\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R,\\quad a:b:c = \\sin A:\\sin B:\\sin C",
+    "statement": "在任意 $\\triangle ABC$ 中（對邊為 $a, b, c$，外接圓半徑為 $R$），各邊長與其對角正弦值之比皆相等，且等於外接圓直徑 $2R$：$\\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B} = \\dfrac{c}{\\sin C} = 2R$。由此可得連比性質 $a:b:c = \\sin A:\\sin B:\\sin C$ 與邊長表示式 $a = 2R\\sin A$。",
+    "conditions": "只要知道「任一邊長及其對角」，就能立刻求出該三角形的外接圓半徑 $R$（外心到三頂點的等距離即為 $R$）。",
+    "explanation": "把面積公式 $\\frac{1}{2}bc\\sin A = \\frac{1}{2}ca\\sin B = \\frac{1}{2}ab\\sin C$ 同除以 $\\frac{1}{2}abc$ 並取倒數，三秒鐘就推完正弦定理連等式！",
+    "example": "在 $\\triangle ABC$ 中，$a = 6, \\angle A = 30^\\circ$，則外接圓直徑 $2R = \\frac{6}{\\sin 30^\\circ} = 12$，故外接圓半徑 $R = 6$。",
+    "pitfall": "兩大必考死神陷阱：(1) 忘記比值等於**直徑 $2R$**，把算出的 $2R$ 直接當成半徑 $R$ 填答；(2) 誤以為邊長比等於內角度數比（$a:b:c$ 是 $\\sin A:\\sin B:\\sin C$，**不是** $A:B:C$！）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在 $\\triangle ABC$ 中，已知三內角比例 $\\angle A : \\angle B : \\angle C = 1 : 2 : 3$，則對應三邊長比 $a : b : c$ 為何？",
+      "mcqCorrect": "$1 : \\sqrt{3} : 2$",
+      "mcqDistractors": [
+        "$1 : 2 : 3$",
+        "$1 : \\sqrt{2} : \\sqrt{3}$",
+        "$2 : \\sqrt{3} : 1$"
+      ],
+      "clozeTemplate": "設 $\\triangle ABC$ 的外接圓半徑為 $R$，則正弦定理的完整比值等於外接圓直徑，即 $\\dfrac{a}{\\sin A} = $ {{blank}}。",
+      "clozeAnswer": "$2R$",
+      "clozeOptions": [
+        "$2R$",
+        "$R$",
+        "$\\dfrac{R}{2}$",
+        "$\\pi R$"
+      ],
+      "tfStatement": "在 $\\triangle ABC$ 中，若 $\\angle A : \\angle B : \\angle C = 2 : 3 : 4$，由正弦定理可知三邊長比 $a : b : c$ 也等於 $2 : 3 : 4$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！正弦定理說的是邊長比等於「對角正弦值之比」$\\sin A : \\sin B : \\sin C$，絕非內角度數比。"
+    }
+  },
+  {
+    "id": "CON-10-2-U12-03",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 12,
+    "unitTitle": "三角比的性質",
+    "section": "乙、正弦定理",
+    "curriculumCodes": [
+      "G-10-7"
+    ],
+    "category": "方法",
+    "name": "正弦定理適用條件與 SSA 兩解檢核",
+    "enName": "Ambiguous Case (SSA) in Law of Sines",
+    "symbol": "\\sin B = k \\in (0, 1) \\implies B = \\theta \\text{ 或 } 180^\\circ - \\theta \\;(\\text{須檢驗 } A + B < 180^\\circ)",
+    "statement": "正弦定理適用於兩類解三角形條件：(1) AAS／ASA（已知兩角與一邊，必唯一解）；(2) SSA（已知兩邊與其中一邊之對角）。在 SSA 中由 $\\sin B = k$（$0 < k < 1$）求角 $B$ 時，因補角正弦相等，須同時檢驗銳角 $\\theta$ 與鈍角 $180^\\circ - \\theta$ 是否皆滿足 $\\angle A + \\angle B < 180^\\circ$，可能產生兩解、一解或無解。",
+    "conditions": "若算得 $\\sin B > 1$ 則無解；若算得 $\\sin B = 1$ 則 $B = 90^\\circ$（須檢驗 $A < 90^\\circ$）；若 $0 < \\sin B < 1$，永遠要檢查鈍角解 $180^\\circ - \\theta$！",
+    "explanation": "計算機的 $\\sin^{-1}$ 鍵只會吐出銳角 $\\theta$，它不會主動提醒你還有一個補角 $180^\\circ - \\theta$！檢驗口訣：「**加已知角有沒有超過 $180^\\circ$，沒超過就合法**」（或看大邊對大角）。",
+    "example": "在 $\\triangle ABC$ 中，$a = 2, b = 2\\sqrt{2}, \\angle A = 30^\\circ$：由正弦定理 $\\sin B = \\frac{2\\sqrt{2}\\sin 30^\\circ}{2} = \\frac{\\sqrt{2}}{2}$，得 $B = 45^\\circ$ 或 $135^\\circ$；因 $30^\\circ + 135^\\circ = 165^\\circ < 180^\\circ$，兩解皆合法！",
+    "pitfall": "在 SSA 題型算出 $\\sin B = \\frac{\\sqrt{3}}{2}$ 就順手只寫 $B = 60^\\circ$，漏掉另一組完全合法的鈍角解 $B = 120^\\circ$，是最經典的半分解失誤！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在 $\\triangle ABC$ 中，已知 $a = 4$、$b = 4\\sqrt{3}$、$\\angle A = 30^\\circ$，則內角 $\\angle B$ 的所有可能度數為何？",
+      "mcqCorrect": "$60^\\circ$ 或 $120^\\circ$",
+      "mcqDistractors": [
+        "僅可能為 $60^\\circ$",
+        "僅可能為 $120^\\circ$",
+        "無解"
+      ],
+      "clozeTemplate": "在 SSA 條件下以正弦定理求得 $\\sin B = k$（$0 < k < 1$），除銳角 $\\theta$ 外，還必須檢驗補角 $180^\\circ - \\theta$ 是否滿足 {{blank}}。",
+      "clozeAnswer": "$\\angle A + \\angle B < 180^\\circ$",
+      "clozeOptions": [
+        "$\\angle A + \\angle B < 180^\\circ$",
+        "$\\angle A + \\angle B = 180^\\circ$",
+        "$\\angle B < 90^\\circ$",
+        "$a > b$"
+      ],
+      "tfStatement": "在 $\\triangle ABC$ 中，已知 $a = 10, b = 6, \\angle A = 60^\\circ$，因 $b < a$ 必有 $\\angle B < \\angle A = 60^\\circ$，故 $\\angle B$ 不可能是鈍角，只有唯一銳角解。",
+      "tfAnswer": true,
+      "tfReason": "正確！大邊對大角，既然 $b < a$ 且 $A = 60^\\circ$，$B$ 必小於 $60^\\circ$，鈍角補角必使 $A + B > 180^\\circ$ 不合，故唯一解。"
+    }
+  },
+  {
+    "id": "CON-10-2-U12-04",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 12,
+    "unitTitle": "三角比的性質",
+    "section": "乙、正弦定理",
+    "curriculumCodes": [
+      "G-10-7"
+    ],
+    "category": "方法",
+    "name": "方位角判讀與航行測距（正弦定理應用）",
+    "enName": "Bearings & Navigation Distance Measurement",
+    "symbol": "\\text{北 }\\alpha\\text{ 東} = \\text{東 }(90^\\circ - \\alpha)\\text{ 北};\\quad \\text{最近距離} = d\\sin\\theta",
+    "statement": "航行與測量常以正北或正南射線為基準，偏向東或西的角度標示方位（如「北 $30^\\circ$ 東」即由正北向東偏轉 $30^\\circ$，等同東 $60^\\circ$ 北）。船隻沿直線航行，於兩點測得燈塔方位角可構成三角形，先用內錯角與平行線求內角，再用正弦定理求距離；與燈塔的最近距離即過燈塔作航線之垂線段長。",
+    "conditions": "每當觀測者移動到新的觀測點 $B$，都必須在 $B$ 點重新畫一組與原點平行的南北—東西十字基準線！",
+    "explanation": "把「北 $30^\\circ$ 東」念成「面向北方，往東轉 $30^\\circ$」就絕對不會畫反；而「東南方」就是南 $45^\\circ$ 東。",
+    "example": "船由 $A$ 向正東航行 $10$ 公里到 $B$，在 $A$ 測燈塔 $P$ 在北 $60^\\circ$ 東（$\\angle PAB = 30^\\circ$），在 $B$ 測 $P$ 在北 $30^\\circ$ 東（$\\angle PBA = 120^\\circ$），則 $\\angle P = 30^\\circ$，由等腰或正弦定理得 $\\overline{BP} = 10$ 公里，船與燈塔最近距離為 $10\\sin 60^\\circ = 5\\sqrt{3}$ 公里。",
+    "pitfall": "最容易把「北 $30^\\circ$ 東」畫成「東 $30^\\circ$ 北」（與水平線夾 $30^\\circ$），或在移動後的第二個點沒畫新十字座標導致三角形內角算錯！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "關於方位角的表示，下列哪兩個方位描述指向完全相同的方向？",
+      "mcqCorrect": "「北 $35^\\circ$ 東」與「東 $55^\\circ$ 北」",
+      "mcqDistractors": [
+        "「北 $35^\\circ$ 東」與「東 $35^\\circ$ 北」",
+        "「南 $40^\\circ$ 西」與「北 $40^\\circ$ 東」",
+        "「西 $20^\\circ$ 北」與「北 $20^\\circ$ 西」"
+      ],
+      "clozeTemplate": "船隻沿直線航道前進，與道旁定點燈塔 $P$ 的最短距離，在幾何上即為燈塔 $P$ 到航線的 {{blank}} 長度。",
+      "clozeAnswer": "垂線段",
+      "clozeOptions": [
+        "垂線段",
+        "角平分線",
+        "中線",
+        "外接圓半徑"
+      ],
+      "tfStatement": "方位角「西南方」代表由正南向西偏轉 $45^\\circ$，即「南 $45^\\circ$ 西」。",
+      "tfAnswer": true,
+      "tfReason": "正確！東北、東南、西北、西南四個方向皆指偏轉 $45^\\circ$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U12-05",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 12,
+    "unitTitle": "三角比的性質",
+    "section": "丙、餘弦定理",
+    "curriculumCodes": [
+      "G-10-7"
+    ],
+    "category": "定理",
+    "name": "餘弦定理（邊長形式與角度形式）",
+    "enName": "Law of Cosines (Side & Angle Forms)",
+    "symbol": "a^2 = b^2 + c^2 - 2bc\\cos A,\\quad \\cos A = \\frac{b^2 + c^2 - a^2}{2bc}",
+    "statement": "在任意 $\\triangle ABC$ 中（對邊為 $a, b, c$），餘弦定理連結三邊與一內角：(1) 邊長形式（SAS 求第三邊）：$a^2 = b^2 + c^2 - 2bc\\cos A$（另兩邊同理輪換）；(2) 角度形式（SSS 求內角）：$\\cos A = \\dfrac{b^2 + c^2 - a^2}{2bc}$。當 $\\angle A = 90^\\circ$ 時退化為畢氏定理 $a^2 = b^2 + c^2$。",
+    "conditions": "使用餘弦定理求角的最大優勢：在 $(0^\\circ, 180^\\circ)$ 內 $\\cos$ 值與角度嚴格一一對應（銳角正、直角零、鈍角負），絕不會產生像正弦定理那樣的銳鈍角兩解模糊！",
+    "explanation": "把餘弦定理看成「**萬用廣義畢氏定理**」：不管是不是直角，先寫兩夾邊平方和，再減掉修正項 $2bc\\cos A$ 就對了！",
+    "example": "已知 $\\triangle ABC$ 三邊為 $a=7, b=5, c=3$，則 $\\cos A = \\frac{5^2+3^2-7^2}{2\\cdot 5\\cdot 3} = \\frac{-15}{30} = -\\frac{1}{2}$，立刻唯一鎖定 $\\angle A = 120^\\circ$！",
+    "pitfall": "三大經典失誤：(1) 算鈍角時忘記 $\\cos 120^\\circ = -\\frac{1}{2}$ 的負號而沒做到「負負得正」；(2) 忘記乘以係數 $2$ 或把減號背成加號；(3) 算出 $a^2$ 後忘記開根號直接當成邊長 $a$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在 $\\triangle ABC$ 中，已知 $b = 4$、$c = 5$、$\\angle A = 120^\\circ$，則對邊長 $a$ 為何？",
+      "mcqCorrect": "$\\sqrt{61}$",
+      "mcqDistractors": [
+        "$\\sqrt{21}$",
+        "$61$",
+        "$\\sqrt{41}$"
+      ],
+      "clozeTemplate": "已知 $\\triangle ABC$ 三邊長 $a, b, c$，由餘弦定理的角度形式可得 $\\cos C = $ {{blank}}。",
+      "clozeAnswer": "$\\dfrac{a^2 + b^2 - c^2}{2ab}$",
+      "clozeOptions": [
+        "$\\dfrac{a^2 + b^2 - c^2}{2ab}$",
+        "$\\dfrac{a^2 + b^2 + c^2}{2ab}$",
+        "$\\dfrac{c^2 - a^2 - b^2}{2ab}$",
+        "$\\dfrac{a^2 + b^2 - c^2}{ab}$"
+      ],
+      "tfStatement": "已知三角形三邊長（SSS）求最大內角時，利用餘弦定理算出的 $\\cos$ 值在 $(0^\\circ, 180^\\circ)$ 內唯一對應一個角度，不會有銳鈍角兩解的問題。",
+      "tfAnswer": true,
+      "tfReason": "正確！$\\cos\\theta$ 在 $(0^\\circ, 180^\\circ)$ 嚴格遞減，每個值對應唯一角度，且由正負號直接判別銳鈍角。"
+    }
+  },
+  {
+    "id": "CON-10-2-U12-06",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 12,
+    "unitTitle": "三角比的性質",
+    "section": "丙、餘弦定理",
+    "curriculumCodes": [
+      "G-10-7"
+    ],
+    "category": "性質",
+    "name": "餘弦定理判定銳角、直角與鈍角三角形",
+    "enName": "Classifying Acute, Right & Obtuse Triangles",
+    "symbol": "c\\text{ 為最長邊}:\\; a^2+b^2 > c^2 \\text{（銳）},\\; = c^2 \\text{（直）},\\; < c^2 \\text{（鈍）}",
+    "statement": "由 $\\cos C = \\dfrac{a^2+b^2-c^2}{2ab}$ 的正負號可知：對單一內角 $\\angle C$，$a^2+b^2 > c^2 \\iff \\angle C$ 為銳角；$a^2+b^2 = c^2 \\iff \\angle C$ 為直角；$a^2+b^2 < c^2 \\iff \\angle C$ 為鈍角。判定整個三角形類型時，須先確認能構成三角形（兩短邊和 $>$ 最長邊），再專對**最長邊的對角**檢驗即可。",
+    "conditions": "絕對必須挑「**最長邊 $c$**」來檢驗！因為任何三角形（即使是鈍角三角形）都至少有兩個銳角，挑較短邊檢驗必得平方和大於第三邊平方，無法判斷整顆三角形是否為銳角三角形！",
+    "explanation": "大邊對大角，所以只要「最大角」是銳角，另外兩個更小的角鐵定也都是銳角！第一步別忘了先檢查三角不等式 $a + b > c$ 確認三角形真的存在。",
+    "example": "三邊長 $4, 5, 7$：先驗 $4+5 = 9 > 7$（可成三角形），再看最長邊 $7$：$4^2 + 5^2 = 41 < 49 = 7^2$，故為鈍角三角形。",
+    "pitfall": "在是非題看到「若 $\\triangle ABC$ 滿足 $a^2 + b^2 > c^2$，則 $\\triangle ABC$ 必為銳角三角形」——這是**錯的**！題目沒說 $c$ 是最長邊（若 $c$ 是短邊，整個三角形仍可能是鈍角三角形）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知 $\\triangle ABC$ 的三邊長分別為 $5, 6, x$，若欲使 $\\triangle ABC$ 為銳角三角形且 $x$ 為最長邊，則正數 $x$ 須滿足哪一個範圍？",
+      "mcqCorrect": "$6 \\le x < \\sqrt{61}$",
+      "mcqDistractors": [
+        "$6 \\le x < 11$",
+        "$\\sqrt{11} < x < \\sqrt{61}$",
+        "$x < \\sqrt{61}$"
+      ],
+      "clozeTemplate": "欲由三邊長判定整個三角形是否為銳角三角形，必須針對 {{blank}} 檢驗另兩邊平方和是否大於其平方。",
+      "clozeAnswer": "最長邊",
+      "clozeOptions": [
+        "最長邊",
+        "最短邊",
+        "任意一邊",
+        "兩邊之差"
+      ],
+      "tfStatement": "若 $\\triangle ABC$ 的三邊長滿足 $a^2 + b^2 > c^2$，則 $\\triangle ABC$ 必定是一個銳角三角形。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$a^2+b^2 > c^2$ 只能保證「$\\angle C$ 是銳角」，若未指定 $c$ 為最長邊，另一角仍可能是直角或鈍角。"
+    }
+  },
+  {
+    "id": "CON-10-2-U12-07",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 12,
+    "unitTitle": "三角比的性質",
+    "section": "丙、餘弦定理",
+    "curriculumCodes": [
+      "G-10-7"
+    ],
+    "category": "方法",
+    "name": "餘弦定理三大進階幾何與空間模型",
+    "enName": "Advanced Cosine Law Models (Shared Angle, Cyclic Quad & 3D)",
+    "symbol": "\\cos\\theta + \\cos(180^\\circ - \\theta) = 0;\\quad \\text{空間角錐} = \\text{鉛直直角} + \\text{底面餘弦}",
+    "statement": "餘弦定理的三大高頻綜合解題模型：(1) 共角／鄰補角雙餘弦（求中線或邊上分點連線長）：對共同角 $\\angle B$ 在大、小三角形各列一次 $\\cos B$ 相等，或對鄰補角列 $\\cos\\theta_1 + \\cos\\theta_2 = 0$；(2) 圓內接四邊形：利用對角互補（$\\cos B + \\cos D = 0$）列雙餘弦求對角線；(3) 空間三角測量（角錐模型）：拆解成數個「鉛直直角三角形（以高 $h$ 表出底面邊長）」加「水平底面三角形（以餘弦或畢氏定理求解）」。",
+    "conditions": "處理空間角錐測高題時，務必區分「鉛直面上的仰角」與「水平底面上的方位夾角」，絕不可混畫在同一個平面三角形裡！",
+    "explanation": "看到「求三角形中線／分點連線」或「圓內接四邊形求對角線」，腦中直接浮現兩個字：**雙餘弦**——只要讓共角相等或補角相加為 $0$，未知邊立刻解出！",
+    "example": "圓內接四邊形 $ABCD$ 四邊依序為 $1, 2, 3, 4$，設對角線 $\\overline{AC}=x$，因 $\\angle B + \\angle D = 180^\\circ$，由 $\\frac{1^2+2^2-x^2}{2\\cdot 1\\cdot 2} + \\frac{3^2+4^2-x^2}{2\\cdot 3\\cdot 4} = 0$ 即可一次解出 $x$。",
+    "pitfall": "在空間角錐測量題中，常把「從東邊測塔頂仰角 $30^\\circ$」跟「東南兩點夾角 $90^\\circ$」混在同一個三角形算，正確應先在各自鉛直面寫出底邊 $h\\cot$（即 $\\frac{h}{\\tan}$），最後把所有底邊放進水平底面三角形解 $h$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在圓內接四邊形 $ABCD$ 中，欲利用對角線 $\\overline{AC}$ 將其分為 $\\triangle ABC$ 與 $\\triangle ADC$ 並以雙餘弦定理求解，關鍵是利用哪一項幾何性質？",
+      "mcqCorrect": "圓內接四邊形對角互補，故 $\\cos B + \\cos D = 0$",
+      "mcqDistractors": [
+        "圓內接四邊形對角相等，故 $\\cos B = \\cos D$",
+        "圓內接四邊形對邊相等，故 $a = c$",
+        "圓內接四邊形四內角皆為 $90^\\circ$"
+      ],
+      "clozeTemplate": "解立體「空間角錐測高」問題的標準策略，是先在各鉛直直角三角形中以高 $h$ 與仰角表出水平邊長，最後再到 {{blank}} 三角形中套用畢氏或餘弦定理求解。",
+      "clozeAnswer": "水平底面",
+      "clozeOptions": [
+        "水平底面",
+        "側面等腰",
+        "頂點切面",
+        "任意斜截面"
+      ],
+      "tfStatement": "求 $\\triangle ABC$ 邊 $\\overline{BC}$ 上某分點 $D$ 的連線長 $\\overline{AD}$ 時，可對 $\\triangle ABD$ 與 $\\triangle ABC$ 的共同內角 $\\angle B$ 分別寫出 $\\cos B$ 並令兩式相等求解。",
+      "tfAnswer": true,
+      "tfReason": "正確！這是標準的「共角雙餘弦」解法，無需知道 $\\angle B$ 的確切度數即可直接求出 $\\overline{AD}$。"
+    }
+  },
+  {
+    "id": "CON-10-2-U12-08",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 12,
+    "unitTitle": "三角比的性質",
+    "section": "丁、三角比的應用",
+    "curriculumCodes": [
+      "G-10-7"
+    ],
+    "category": "公式",
+    "name": "海龍公式（已知三邊長求面積）",
+    "enName": "Heron's Formula",
+    "symbol": "\\triangle ABC = \\sqrt{s(s-a)(s-b)(s-c)},\\quad s = \\frac{a+b+c}{2}",
+    "statement": "已知 $\\triangle ABC$ 的三邊長為 $a, b, c$，令半周長 $s = \\dfrac{a+b+c}{2}$，則三角形面積為 $\\triangle ABC = \\sqrt{s(s-a)(s-b)(s-c)}$（由 $\\frac{1}{2}bc\\sqrt{1-\\cos^2 A}$ 代入餘弦定理並反覆因式分解導得）。",
+    "conditions": "三邊必須滿足三角不等式（即 $s > a, s > b, s > c$）。當三邊為整數且周長為偶數時最省力；若三邊含複雜根號（如 $\\sqrt{5}, \\sqrt{10}, \\sqrt{13}$），改用「餘弦定理求 $\\cos \\to \\sin \\to \\frac{1}{2}bc\\sin A$」反而更快速！",
+    "explanation": "海龍公式四個括號的結構非常對稱：根號裡面放「半周長 $s$」乘以「半周長依序減去三邊長」！",
+    "example": "三邊長 $5, 6, 7$：半周長 $s = \\frac{5+6+7}{2} = 9$，面積 $= \\sqrt{9(9-5)(9-6)(9-7)} = \\sqrt{9\\times 4\\times 3\\times 2} = 6\\sqrt{6}$。",
+    "pitfall": "兩大低級失誤：(1) 把「周長 $a+b+c$」直接當成 $s$ 忘記除以 $2$；(2) 乘完 $s(s-a)(s-b)(s-c)$ 忘記開平方根！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知 $\\triangle ABC$ 的三邊長為 $13, 14, 15$，利用海龍公式求得其面積為何？",
+      "mcqCorrect": "$84$",
+      "mcqDistractors": [
+        "$168$",
+        "$42$",
+        "$91$"
+      ],
+      "clozeTemplate": "海龍公式 $\\sqrt{s(s-a)(s-b)(s-c)}$ 中的符號 $s$ 代表三角形的 {{blank}}。",
+      "clozeAnswer": "半周長 $\\dfrac{a+b+c}{2}$",
+      "clozeOptions": [
+        "半周長 $\\dfrac{a+b+c}{2}$",
+        "周長 $a+b+c$",
+        "三邊平均 $\\dfrac{a+b+c}{3}$",
+        "外接圓半徑 $R$"
+      ],
+      "tfStatement": "當三角形三邊長為 $\\sqrt{5}, \\sqrt{8}, \\sqrt{13}$ 等含根號數值時，直接用餘弦定理（平方會消掉根號）再轉 $\\frac{1}{2}bc\\sin A$ 通常比硬代海龍公式簡便得多。",
+      "tfAnswer": true,
+      "tfReason": "正確！餘弦定理只需邊長平方，能瞬間消除根號，避免海龍公式中繁瑣的四重根式乘積。"
+    }
+  },
+  {
+    "id": "CON-10-2-U12-09",
+    "bookId": "math2",
+    "book": "數學 2",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 12,
+    "unitTitle": "三角比的性質",
+    "section": "丁、三角比的應用",
+    "curriculumCodes": [
+      "G-10-7",
+      "G-10-5"
+    ],
+    "category": "定義",
+    "name": "直線的斜角、斜率 $m = \\tan\\theta$ 與兩直線夾角",
+    "enName": "Inclination Angle of a Line & Angle Between Two Lines",
+    "symbol": "-90^\\circ < \\theta \\le 90^\\circ,\\quad m = \\tan\\theta\\; (\\theta \\neq 90^\\circ)",
+    "statement": "依 108 課綱定義，不平行亦不垂直 $x$ 軸的直線 $L$，以 $x$ 軸正向為始邊，逆時針（正）或順時針（負）旋轉至 $L$ 且旋轉量不超過 $90^\\circ$ 的有向角稱為 $L$ 的斜角 $\\theta$；並規定水平線斜角為 $0^\\circ$、鉛直線斜角為 $90^\\circ$，故斜角範圍為 $-90^\\circ < \\theta \\le 90^\\circ$。當 $\\theta \\neq 90^\\circ$ 時，直線斜率恆滿足 $m = \\tan\\theta$。",
+    "conditions": "108 課綱採有向角範圍 $(-90^\\circ, 90^\\circ]$，恰好與計算機 $\\tan^{-1}(m)$ 的輸出區間一致！鉛直線 $\\theta = 90^\\circ$ 無斜率，亦對應 $\\tan 90^\\circ$ 無定義。",
+    "explanation": "求兩相交直線夾角的標準動作：各自化為斜截式讀斜率 $m_1, m_2$ → 用特別角或 $\\tan^{-1}$ 求斜角 $\\theta_1, \\theta_2$ → 作圖或相減得一對**互補夾角**（$\\phi$ 與 $180^\\circ - \\phi$）！",
+    "example": "直線 $L_1: y = \\sqrt{3}x + 1$ 斜角 $\\theta_1 = 60^\\circ$；直線 $L_2: y = -x + 2$ 斜率 $-1$，故斜角 $\\theta_2 = -45^\\circ$；兩線交角為 $60^\\circ - (-45^\\circ) = 105^\\circ$ 與其補角 $75^\\circ$。",
+    "pitfall": "兩大必考陷阱：(1) 依 108 課綱規定，負斜率（如 $m = -1$）對應的斜角是**負角 $-45^\\circ$**（順時針旋轉），與舊版常寫 $135^\\circ$ 不同；(2) 求兩相交非垂直直線的「夾角」時，別漏寫另一個互補角！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "依 108 課綱直線斜角的有向角定義，直線 $L: \\sqrt{3}x + 3y - 6 = 0$ 的斜率 $m$ 與斜角 $\\theta$ 依序為何？",
+      "mcqCorrect": "$m = -\\dfrac{\\sqrt{3}}{3}$，$\\theta = -30^\\circ$",
+      "mcqDistractors": [
+        "$m = \\dfrac{\\sqrt{3}}{3}$，$\\theta = 30^\\circ$",
+        "$m = -\\sqrt{3}$，$\\theta = -60^\\circ$",
+        "$m = -\\dfrac{\\sqrt{3}}{3}$，$\\theta = 150^\\circ$"
+      ],
+      "clozeTemplate": "依 108 課綱定義，平面上任意直線的斜角 $\\theta$（含水平線 $0^\\circ$ 與鉛直線 $90^\\circ$）其取值範圍為 {{blank}}。",
+      "clozeAnswer": "$-90^\\circ < \\theta \\le 90^\\circ$",
+      "clozeOptions": [
+        "$-90^\\circ < \\theta \\le 90^\\circ$",
+        "$0^\\circ \\le \\theta < 180^\\circ$",
+        "$-90^\\circ \\le \\theta \\le 90^\\circ$",
+        "$0^\\circ < \\theta < 90^\\circ$"
+      ],
+      "tfStatement": "兩條相交但不互相垂直的直線，其所夾的角包含一組互補的銳角與鈍角。",
+      "tfAnswer": true,
+      "tfReason": "正確！兩非垂直相交直線會形成兩對對頂角，分別為銳角 $\\phi$ 與其補角 $180^\\circ - \\phi$。"
+    }
+  }
+]

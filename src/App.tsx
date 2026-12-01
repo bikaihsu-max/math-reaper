@@ -26,13 +26,13 @@ const ACTIVE_BOOK_STORAGE_KEY = 'math_reaper_active_book_v1';
 function loadInitialBookId(): ReadyBookId {
   try {
     const saved = window.localStorage.getItem(ACTIVE_BOOK_STORAGE_KEY);
-    if (saved === 'math1' || saved === 'math_jia_1') {
+    if (saved === 'math1' || saved === 'math2' || saved === 'math_jia_1') {
       return saved;
     }
   } catch {
     // 忽略隱私模式或禁用儲存空間的例外
   }
-  return 'math_jia_1';
+  return 'math2';
 }
 
 export const App: React.FC = () => {
