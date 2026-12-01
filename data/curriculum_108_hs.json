@@ -63,8 +63,19 @@
       "title": "數學 3A",
       "grade": "11年級（高二上）",
       "track": "必修 A 類",
-      "status": "planned",
-      "units": []
+      "status": "ready",
+      "units": [
+        { "unitNumber": 1, "title": "弧度量", "codes": ["N-11A-1"], "ready": true },
+        { "unitNumber": 2, "title": "三角函數的圖形", "codes": ["F-11A-1", "N-11A-1"], "ready": true },
+        { "unitNumber": 3, "title": "三角的和差角公式", "codes": ["G-11A-5"], "ready": true },
+        { "unitNumber": 4, "title": "正餘弦的疊合", "codes": ["F-11A-2", "G-11A-5"], "ready": true },
+        { "unitNumber": 5, "title": "指數函數", "codes": ["F-11A-4"], "ready": true },
+        { "unitNumber": 6, "title": "對數與對數律", "codes": ["A-11A-4"], "ready": true },
+        { "unitNumber": 7, "title": "對數函數", "codes": ["F-11A-4", "A-11A-4"], "ready": true },
+        { "unitNumber": 8, "title": "平面向量", "codes": ["G-11A-1"], "ready": true },
+        { "unitNumber": 9, "title": "平面向量的運算", "codes": ["G-11A-6", "G-11A-4"], "ready": true },
+        { "unitNumber": 10, "title": "二元一次聯立方程式", "codes": ["A-11A-1", "G-11A-6"], "ready": true }
+      ]
     },
     {
       "id": "math3b",
@@ -230,6 +241,56 @@
       "title": "三角比的性質",
       "description": "三角形面積公式，正弦定理，餘弦定理，正射影，海龍公式；連結斜率與直線斜角正切，使用計算機反三角鍵求斜角或兩直線夾角（含三角測量＃）。",
       "performance": ["n-V-2", "s-V-1", "g-V-3"]
+    },
+    "N-11A-1": {
+      "title": "弧度量",
+      "description": "弧度量的定義，弧長與扇形面積，弧度量與度度量的互換，計算機的 rad 鍵。",
+      "performance": ["n-V-7", "n-V-2"]
+    },
+    "F-11A-1": {
+      "title": "三角函數的圖形",
+      "description": "sin、cos、tan 函數的圖形、定義域、值域、週期性與平移伸縮，週期現象的數學模型。",
+      "performance": ["f-V-3", "n-V-7", "g-V-2"]
+    },
+    "G-11A-5": {
+      "title": "三角的和差角公式",
+      "description": "正弦與餘弦的和差角、二倍角與半角公式，以及正切對應公式之推論應用。",
+      "performance": ["s-V-1", "g-V-4"]
+    },
+    "F-11A-2": {
+      "title": "正餘弦的疊合",
+      "description": "同頻正弦與餘弦波疊合後的頻率、振幅，以及利用疊合求最大最小值。",
+      "performance": ["f-V-3", "s-V-1"]
+    },
+    "F-11A-4": {
+      "title": "指數與對數函數",
+      "description": "指數函數及其圖形、按比例成長或衰退的數學模型、對數函數的圖形（與指數函數之對稱性）以及在科學和金融上的應用，任意指數函數 a^x 皆可改寫成 10^(kx)。",
+      "performance": ["f-V-4", "g-V-2"]
+    },
+    "A-11A-4": {
+      "title": "對數律",
+      "description": "從 10^x 及指數律認識一般底與常用對數的對數律、換底公式，其基本應用並用於求解指數方程式。",
+      "performance": ["a-V-1", "n-V-2"]
+    },
+    "G-11A-1": {
+      "title": "平面向量",
+      "description": "坐標平面上的向量表示法、係數積與加減運算、平行判定、線性組合與分點公式。",
+      "performance": ["g-V-1"]
+    },
+    "G-11A-4": {
+      "title": "三角不等式",
+      "description": "向量的長度與向量三角不等式，並涵蓋實數的三角不等式作為特例。",
+      "performance": ["g-V-4", "n-V-4"]
+    },
+    "G-11A-6": {
+      "title": "平面向量的運算",
+      "description": "正射影與內積，面積與二階行列式，兩向量的平行與垂直判定，兩向量的夾角與直線交角，柯西不等式。",
+      "performance": ["g-V-5"]
+    },
+    "A-11A-1": {
+      "title": "二元一次方程組的矩陣表達",
+      "description": "定義方陣符號及其乘以向量的線性組合意涵，二階行列式性質與克拉瑪公式，方程組唯一解、無窮多組解、無解的幾何與向量判定。",
+      "performance": ["g-V-4", "a-V-3"]
     },
     "N-12甲-1": {
       "title": "數列的極限",

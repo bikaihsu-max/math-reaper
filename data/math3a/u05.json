@@ -1,0 +1,362 @@
+[
+  {
+    "id": "CON-11A-1-U05-01",
+    "bookId": "math3a",
+    "book": "數學 3A",
+    "track": ["數A"],
+    "unitNumber": 5,
+    "unitTitle": "指數函數",
+    "section": "甲、指數函數及其圖形",
+    "curriculumCodes": ["F-11A-4"],
+    "category": "定義",
+    "name": "指數函數 $y = a^x$ 的定義與基本圖形特徵",
+    "enName": "Definition & Basic Graph Features of Exponential Functions",
+    "symbol": "y = a^x\\; (a > 0,\\; a \\neq 1),\\quad \\text{定義域 } \\mathbb{R},\\; \\text{值域 } (0, \\infty)",
+    "statement": "設常數 $a > 0$ 且 $a \\neq 1$，函數 $f(x) = a^x$ 稱為以 $a$ 為底的指數函數。其定義域為全體實數 $\\mathbb{R}$，值域為全體正實數 $(0, \\infty)$；圖形恆位於 $x$ 軸上方、不與 $x$ 軸相交，恆通過定點 $(0, 1)$，且以 $x$ 軸（$y = 0$）為水平漸近線。",
+    "conditions": "底數必須嚴格滿足 $a > 0$ 且 $a \\neq 1$：若 $a \\le 0$，對無理數或分數指數（如 $x = \\frac{1}{2}$）無實數意義；若 $a = 1$，則 $1^x \\equiv 1$ 退化為常數函數。",
+    "explanation": "無論指數 $x$ 多小（甚至取到 $-1000$），$a^x$ 永遠是正數，只會無限貼近 $x$ 軸卻永遠碰不到它；而且任何合法底數的 $0$ 次方都是 $1$，所以 $(0, 1)$ 是所有基本指數函數共有的錨點。",
+    "example": "指數函數 $f(x) = 2^x$ 依序通過 $(-1, \\frac{1}{2}), (0, 1), (1, 2), (2, 4)$；當 $x \\to -\\infty$ 時 $2^x \\to 0^+$，圖形貼近水平漸近線 $y = 0$ 而永不觸及。",
+    "pitfall": "兩大經典誤區：(1) 誤認負指數會讓函數值變負（例如誤以為 $2^{-3} = -8$，其實是 $\\frac{1}{8} > 0$）；(2) 將指數函數的定點 $(0, 1)$ 與對數函數的定點 $(1, 0)$ 搞混。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於指數函數 $y = a^x$（其中 $a > 0$ 且 $a \\neq 1$）的圖形性質，下列敘述何者**正確**？",
+      "mcqCorrect": "圖形恆通過定點 $(0, 1)$，且以 $x$ 軸為水平漸近線",
+      "mcqDistractors": [
+        "圖形恆通過定點 $(1, 0)$，且以 $y$ 軸為鉛直漸近線",
+        "當 $x$ 為足夠小的負數時，函數值 $a^x$ 可變為負數",
+        "其定義域為 $(0, \\infty)$，值域為全體實數 $\\mathbb{R}$"
+      ],
+      "clozeTemplate": "對任意底數 $a > 0$ 且 $a \\neq 1$，指數函數 $y = a^x$ 的圖形恆位於 $x$ 軸上方，其值域為 {{blank}}。",
+      "clozeAnswer": "$(0, \\infty)$",
+      "clozeOptions": [
+        "$(0, \\infty)$",
+        "$[0, \\infty)$",
+        "$\\mathbb{R}$",
+        "$(1, \\infty)$"
+      ],
+      "tfStatement": "函數 $y = 1^x$ 與 $y = (-2)^x$ 都屬於高中數學所定義的指數函數。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！指數函數要求底數 $a > 0$ 且 $a \\neq 1$；$y = 1^x$ 退化為常數函數，而 $(-2)^x$ 在 $x = \\frac{1}{2}$ 等實數處無實數值。"
+    }
+  },
+  {
+    "id": "CON-11A-1-U05-02",
+    "bookId": "math3a",
+    "book": "數學 3A",
+    "track": ["數A"],
+    "unitNumber": 5,
+    "unitTitle": "指數函數",
+    "section": "甲、指數函數及其圖形",
+    "curriculumCodes": ["F-11A-4"],
+    "category": "性質",
+    "name": "指數函數的單調性與底數大小對圖形位置影響",
+    "enName": "Monotonicity & Effect of Base Size on Exponential Graphs",
+    "symbol": "a > 1: x_1 < x_2 \\iff a^{x_1} < a^{x_2};\\quad 0 < a < 1: x_1 < x_2 \\iff a^{x_1} > a^{x_2}",
+    "statement": "當底數 $a > 1$ 時，$y = a^x$ 為嚴格遞增函數（圖形由左向右上升）；當 $0 < a < 1$ 時，$y = a^x$ 為嚴格遞減函數（圖形由左向右下降）。若比較多個指數函數 $y = a^x$ 的底數大小，在第一象限（$x > 0$）內底數愈大圖形愈高；在第二象限（$x < 0$）內則恰好相反，底數愈大圖形愈低。",
+    "conditions": "單調性與比大小性質皆以 $a > 0, a \\neq 1$ 為前提；所有 $y = a^x$ 圖形在 $x = 0$ 處交於 $(0, 1)$ 並在此交叉互換上下位置。",
+    "explanation": "判讀多條指數曲線底數大小的終極口訣是「切一條鉛直線 $x = 1$」：直線 $x = 1$ 與曲線 $y = a^x$ 的交點是 $(1, a)$，交點的 $y$ 坐標直接就是底數 $a$，由高到低排列馬上讀出底數大小！",
+    "example": "比較 $y = 3^x, y = 2^x, y = \\left(\\frac{1}{2}\\right)^x$：在 $x = 1$ 處函數值為 $3 > 2 > \\frac{1}{2}$；但到 $x = -1$ 處變為 $\\frac{1}{3} < \\frac{1}{2} < 2$，左右兩側上下順序完全反轉。",
+    "pitfall": "在 $x < 0$ 區域誤以為「圖形愈高代表底數愈大」！在 $y$ 軸左側時 $a^x = \\frac{1}{a^{|x|}}$，底數愈小反而倒數愈大、圖形愈高。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在坐標平面上畫出四個指數函數 $y = a^x, y = b^x, y = c^x, y = d^x$ 的圖形，若它們與鉛直線 $x = -1$ 交點的 $y$ 坐標滿足 $a^{-1} > b^{-1} > c^{-1} > d^{-1}$，則四個底數的大小關係為何？",
+      "mcqCorrect": "$d > c > b > a$",
+      "mcqDistractors": [
+        "$a > b > c > d$",
+        "$b > a > d > c$",
+        "無法判定大小關係"
+      ],
+      "clozeTemplate": "在同一坐標平面上判讀多條指數曲線 $y = a^x$ 的底數大小時，最直觀的方法是畫出鉛直線 {{blank}}，交點的 $y$ 坐標即為各底數之值。",
+      "clozeAnswer": "$x = 1$",
+      "clozeOptions": [
+        "$x = 1$",
+        "$y = 1$",
+        "$x = 0$",
+        "$x = -1$"
+      ],
+      "tfStatement": "若底數滿足 $0 < a < b$ 且實數 $x < 0$，則必有 $a^x > b^x$。",
+      "tfAnswer": true,
+      "tfReason": "正確！設 $x = -t$（$t > 0$），由 $0 < a < b$ 得 $a^t < b^t$，取倒數後不等號反向，故 $a^{-t} > b^{-t}$，即 $a^x > b^x$。"
+    }
+  },
+  {
+    "id": "CON-11A-1-U05-03",
+    "bookId": "math3a",
+    "book": "數學 3A",
+    "track": ["數A"],
+    "unitNumber": 5,
+    "unitTitle": "指數函數",
+    "section": "甲、指數函數及其圖形",
+    "curriculumCodes": ["F-11A-4"],
+    "category": "性質",
+    "name": "指數函數的對稱性與凹口向上性質",
+    "enName": "Symmetry & Upward Concavity of Exponential Functions",
+    "symbol": "\\frac{a^{x_1} + a^{x_2}}{2} > a^{\\frac{x_1+x_2}{2}}\\quad (x_1 \\neq x_2)",
+    "statement": "函數 $y = a^x$ 與 $y = \\left(\\dfrac{1}{a}\\right)^x = a^{-x}$ 的圖形對稱於 $y$ 軸。此外，對任意合法底數 $a > 0, a \\neq 1$，指數函數 $y = a^x$ 的圖形一律嚴格凹口向上（下凸）：對任意相異實數 $x_1 \\neq x_2$，兩點連線段的中點必嚴格位於曲線上方，即 $\\dfrac{a^{x_1}+a^{x_2}}{2} > a^{\\frac{x_1+x_2}{2}}$。",
+    "conditions": "凹口向上對「所有」合法底數 $a > 0, a \\neq 1$ 皆成立（不論遞增或遞減）；不等式嚴格大於的條件為 $x_1 \\neq x_2$。",
+    "explanation": "為何不等式 $\\frac{a^{x_1}+a^{x_2}}{2} > a^{\\frac{x_1+x_2}{2}}$ 永遠成立？直接看高一學過的算幾不等式：左邊是正數 $a^{x_1}$ 與 $a^{x_2}$ 的算術平均，右邊正是幾何平均 $\\sqrt{a^{x_1} \\cdot a^{x_2}} = a^{\\frac{x_1+x_2}{2}}$！",
+    "example": "設 $f(x) = \\left(\\frac{1}{2}\\right)^x$，取 $x_1 = 0, x_2 = 2$：弦中點高度 $\\frac{f(0)+f(2)}{2} = \\frac{1 + \\frac{1}{4}}{2} = \\frac{5}{8} = 0.625$，曲線上中點高度 $f(1) = \\frac{1}{2} = 0.5$，顯見 $0.625 > 0.5$，確實凹口向上。",
+    "pitfall": "學測高頻陷阱：學生常直覺把「遞減」聯想成「凹口向下」，誤判 $0 < a < 1$ 時凹口向下！其實 $y = \\left(\\frac{1}{2}\\right)^x$ 是 $y = 2^x$ 對稱於 $y$ 軸的鏡像，左右翻轉完全不會改變凹口朝上的方向。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設 $f(x) = \\left(\\dfrac{1}{3}\\right)^x$，已知相異實數 $x_1 \\neq x_2$，則下列不等式何者恆成立？",
+      "mcqCorrect": "$\\dfrac{f(x_1) + f(x_2)}{2} > f\\left(\\dfrac{x_1 + x_2}{2}\\right)$",
+      "mcqDistractors": [
+        "$\\dfrac{f(x_1) + f(x_2)}{2} < f\\left(\\dfrac{x_1 + x_2}{2}\\right)$",
+        "$\\dfrac{f(x_1) + f(x_2)}{2} = f\\left(\\dfrac{x_1 + x_2}{2}\\right)$",
+        "大小關係隨 $x_1, x_2$ 的正負而改變"
+      ],
+      "clozeTemplate": "兩指數函數 $y = a^x$ 與 $y = \\left(\\dfrac{1}{a}\\right)^x$（$a > 0, a \\neq 1$）的圖形彼此對稱於 {{blank}}。",
+      "clozeAnswer": "$y$ 軸",
+      "clozeOptions": [
+        "$y$ 軸",
+        "$x$ 軸",
+        "原點",
+        "直線 $y = x$"
+      ],
+      "tfStatement": "當 $0 < a < 1$ 時，因為指數函數 $y = a^x$ 為嚴格遞減函數，所以其圖形凹口向下。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！無論 $a > 1$ 或 $0 < a < 1$，指數函數 $y = a^x$ 的圖形一律凹口向上（由算幾不等式亦恆得 $\\frac{a^{x_1}+a^{x_2}}{2} > a^{\\frac{x_1+x_2}{2}}$）。"
+    }
+  },
+  {
+    "id": "CON-11A-1-U05-04",
+    "bookId": "math3a",
+    "book": "數學 3A",
+    "track": ["數A"],
+    "unitNumber": 5,
+    "unitTitle": "指數函數",
+    "section": "甲、指數函數及其圖形",
+    "curriculumCodes": ["F-11A-4"],
+    "category": "性質",
+    "name": "指數函數的平移、對稱與水平平移等價於鉛直伸縮",
+    "enName": "Translations, Reflections & Equivalence of Horizontal Shift and Vertical Scaling",
+    "symbol": "y = a^{x+k} = a^k \\cdot a^x,\\quad y = a^x + c \\text{（漸近線 } y = c\\text{）}",
+    "statement": "指數函數 $y = a^x$ 具備獨特的變換性質：水平平移 $y = a^{x+k}$ 可改寫為 $y = a^k \\cdot a^x$，故「水平平移」完全等價於「鉛直伸縮 $a^k$ 倍」。此外，$y = a^x + c$ 為鉛直平移，其水平漸近線變為 $y = c$、值域變為 $(c, \\infty)$；$y = -a^x$ 與原圖形對稱於 $x$ 軸；$y = -a^{-x}$ 與原圖形對稱於原點。",
+    "conditions": "水平平移與鉛直伸縮的等價性僅適用於正係數倍率（$k\\cdot a^x$ 中 $k > 0$）；若係數為負（如 $-a^x$），則必須經過對 $x$ 軸的對稱翻折。",
+    "explanation": "多項式函數做「拉高 $8$ 倍」與「向左平移」完全不同，但指數函數 $8 \\cdot 2^x = 2^3 \\cdot 2^x = 2^{x+3}$ 卻是同一件事！記住這條神祕性質，看到 $y = m \\cdot a^x$（$m > 0$）就知道它與 $y = a^x$ 形狀全等，只需左右平移即可重合。",
+    "example": "函數 $y = 8 \\cdot 2^x - 4 = 2^{x+3} - 4$ 是將 $y = 2^x$ 向左平移 $3$ 單位、再向下平移 $4$ 單位而得；其水平漸近線為 $y = -4$，與 $x$ 軸交點為 $(-1, 0)$。",
+    "pitfall": "判斷 $y = 3 \\cdot 2^x$ 能否平移重合於 $y = 2^x$ 時，學生常因 $3$ 不是 $2$ 的整數次方而誤答「不能」！事實上 $3 = 2^{\\log_2 3}$，故向左平移 $\\log_2 3$ 單位即可完全重合。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "欲將函數 $y = 3^x$ 的圖形經平移後完全重合於 $y = 9 \\cdot 3^x - 5$ 的圖形，應如何平移？",
+      "mcqCorrect": "向左平移 $2$ 單位，再向下平移 $5$ 單位",
+      "mcqDistractors": [
+        "向右平移 $2$ 單位，再向下平移 $5$ 單位",
+        "向左平移 $9$ 單位，再向下平移 $5$ 單位",
+        "無法僅靠平移重合，必須額外作鉛直伸縮"
+      ],
+      "clozeTemplate": "將指數函數 $y = a^x$ 向上平移 $c$ 單位得到 $y = a^x + c$ 後，新圖形的水平漸近線方程式為 {{blank}}。",
+      "clozeAnswer": "$y = c$",
+      "clozeOptions": [
+        "$y = c$",
+        "$y = 0$",
+        "$x = c$",
+        "$y = 1 + c$"
+      ],
+      "tfStatement": "對任意正實數 $k > 0$，函數 $y = k \\cdot 2^x$ 的圖形都可以僅透過水平平移 $y = 2^x$ 的圖形而重合。",
+      "tfAnswer": true,
+      "tfReason": "正確！任意正數 $k$ 皆可表為 $2^{\\log_2 k}$，故 $y = k \\cdot 2^x = 2^{x + \\log_2 k}$，將 $y = 2^x$ 水平平移即可完全重合。"
+    }
+  },
+  {
+    "id": "CON-11A-1-U05-05",
+    "bookId": "math3a",
+    "book": "數學 3A",
+    "track": ["數A"],
+    "unitNumber": 5,
+    "unitTitle": "指數函數",
+    "section": "乙、指數函數的應用",
+    "curriculumCodes": ["F-11A-4"],
+    "category": "方法",
+    "name": "指數方程式的解法",
+    "enName": "Solving Exponential Equations",
+    "symbol": "a^{f(x)} = a^{g(x)} \\iff f(x) = g(x),\\quad t = a^x > 0",
+    "statement": "求解指數方程式的兩大核心策略：(1) 同底一對一法：利用 $y = a^x$（$a > 0, a \\neq 1$）的嚴格單調性，將兩邊化為同底後直接令指數相等 $f(x) = g(x)$；(2) 換元法：對 $A(a^x)^2 + B(a^x) + C = 0$ 型方程式，令 $t = a^x > 0$ 化為多項式方程式解出 $t$，剔除所有 $t \\le 0$ 的無效根後再反求 $x$。",
+    "conditions": "使用同底法須確認底數 $a > 0$ 且 $a \\neq 1$；使用換元法 $t = a^x$ 務必附加限制條件 $t > 0$。",
+    "explanation": "看到 $4^x$ 與 $2^x$ 或 $9^x$ 與 $3^x$ 共存時，立刻警覺 $4^x = (2^x)^2$！設 $t = 2^x$ 把它偽裝拆穿成國中就會的一元二次方程式，唯一多出的動作就是把負的或 $0$ 的 $t$ 劃掉。",
+    "example": "解 $4^x - 2^{x+1} - 8 = 0$：化為 $(2^x)^2 - 2(2^x) - 8 = 0$，令 $t = 2^x > 0$，得 $t^2 - 2t - 8 = (t-4)(t+2) = 0$。因 $t > 0$ 故 $t = -2$ 不合，取 $2^x = 4 \\implies x = 2$。",
+    "pitfall": "兩大經典考場陷阱：(1) 忘記檢驗 $t > 0$，直接把負根算進去，錯估實根個數；(2) 若問兩根之和 $x_1 + x_2$，由韋達定理算出的是 $t_1 t_2 = a^{x_1} a^{x_2} = a^{x_1+x_2}$，絕不是直接取 $t_1 + t_2$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "指數方程式 $4^x - 10 \\cdot 2^x + 16 = 0$ 的所有實數解之和為何？",
+      "mcqCorrect": "$4$",
+      "mcqDistractors": [
+        "$10$",
+        "$16$",
+        "$5$"
+      ],
+      "clozeTemplate": "利用換元法設 $t = a^x$（$a > 0, a \\neq 1$）求解指數方程式時，解出的 $t$ 值最後必須檢驗條件 {{blank}}，否則可能多算無效解。",
+      "clozeAnswer": "$t > 0$",
+      "clozeOptions": [
+        "$t > 0$",
+        "$t \\ge 0$",
+        "$t > 1$",
+        "$t \\neq 1$"
+      ],
+      "tfStatement": "指數方程式 $4^x + 2^x - 6 = 0$ 共有兩個相異實數解。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！令 $t = 2^x > 0$ 得 $t^2 + t - 6 = (t+3)(t-2) = 0$，因 $t = -3$ 不合 $t > 0$，僅有 $2^x = 2 \\implies x = 1$ 唯一一組實數解。"
+    }
+  },
+  {
+    "id": "CON-11A-1-U05-06",
+    "bookId": "math3a",
+    "book": "數學 3A",
+    "track": ["數A"],
+    "unitNumber": 5,
+    "unitTitle": "指數函數",
+    "section": "乙、指數函數的應用",
+    "curriculumCodes": ["F-11A-4"],
+    "category": "方法",
+    "name": "指數不等式的解法",
+    "enName": "Solving Exponential Inequalities",
+    "symbol": "\\begin{cases} a > 1: & a^{f(x)} > a^{g(x)} \\iff f(x) > g(x) \\\\ 0 < a < 1: & a^{f(x)} > a^{g(x)} \\iff f(x) < g(x) \\end{cases}",
+    "statement": "解指數不等式時，先化為相同底數 $a$（$a > 0, a \\neq 1$），再依指數函數的單調性去掉底數：若 $a > 1$（嚴格遞增），則 $a^{f(x)} > a^{g(x)} \\iff f(x) > g(x)$（不等號同向）；若 $0 < a < 1$（嚴格遞減），則 $a^{f(x)} > a^{g(x)} \\iff f(x) < g(x)$（不等號必須反向）。",
+    "conditions": "去掉底數前必須確認底數落在 $(1, \\infty)$ 還是 $(0, 1)$；若底數含未知數（例如 $x^{2x-1} > x^3$），必須分類討論 $x > 1$ 與 $0 < x < 1$ 兩種情況。",
+    "explanation": "把底數想成傳送門：穿過「大於 $1$ 的底數」不等號維持原樣；穿過「介於 $0$ 和 $1$ 之間的底數」不等號就像照鏡子一樣左右翻轉！如果不放心，也可以先通通改寫成大於 $1$ 的底數（例如 $\\left(\\frac{1}{2}\\right)^x = 2^{-x}$）來降低失誤。",
+    "example": "解 $\\left(\\frac{1}{2}\\right)^{2x-1} > \\frac{1}{8}$：將右式寫作 $\\left(\\frac{1}{2}\\right)^3$。因底數 $0 < \\frac{1}{2} < 1$，去底數時不等號反向得 $2x - 1 < 3 \\implies x < 2$。",
+    "pitfall": "看到底數是分數 $\\frac{1}{2}$、$0.3$ 或 $2^{-1}$ 時，去底數忘記把不等號反向，是全單元最痛的粗心失分點！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "不等式 $\\left(\\dfrac{1}{3}\\right)^{x^2 - 2x} \\ge \\dfrac{1}{27}$ 的實數解範圍為何？",
+      "mcqCorrect": "$-1 \\le x \\le 3$",
+      "mcqDistractors": [
+        "$x \\le -1$ 或 $x \\ge 3$",
+        "$-3 \\le x \\le 1$",
+        "$x \\le -3$ 或 $x \\ge 1$"
+      ],
+      "clozeTemplate": "化為同底後求解指數不等式 $a^{f(x)} > a^{g(x)}$ 時，若底數滿足 $0 < a < 1$，則比較指數大小時不等號必須 {{blank}}。",
+      "clozeAnswer": "改變方向（改為 $f(x) < g(x)$）",
+      "clozeOptions": [
+        "改變方向（改為 $f(x) < g(x)$）",
+        "保持原方向（維持 $f(x) > g(x)$）",
+        "改為等號（$f(x) = g(x)$）",
+        "視 $f(x)$ 正負而定"
+      ],
+      "tfStatement": "若實數 $x$ 滿足 $0.5^{3x-2} < 0.5^{x+4}$，則必有 $x > 3$。",
+      "tfAnswer": true,
+      "tfReason": "正確！底數 $0.5$ 介於 $0$ 與 $1$ 之間，去底數後不等號反向得 $3x - 2 > x + 4 \\implies 2x > 6 \\implies x > 3$。"
+    }
+  },
+  {
+    "id": "CON-11A-1-U05-07",
+    "bookId": "math3a",
+    "book": "數學 3A",
+    "track": ["數A"],
+    "unitNumber": 5,
+    "unitTitle": "指數函數",
+    "section": "乙、指數函數的應用",
+    "curriculumCodes": ["F-11A-4"],
+    "category": "公式",
+    "name": "指數成長與衰退模型",
+    "enName": "Exponential Growth & Decay Models",
+    "symbol": "N(t) = N_0(1+r)^t,\\quad N(t) = N_0\\left(\\frac{1}{2}\\right)^{t/T}",
+    "statement": "若某量每經過單位時間皆按固定比例 $r$ 增減，其數量隨時間 $t$ 的變化滿足 $N(t) = N_0(1+r)^t$（$r > 0$ 為成長，$-1 < r < 0$ 為衰退）。特別地，倍增時間為 $T_d$ 的成長模型為 $N(t) = N_0 \\cdot 2^{t/T_d}$；半衰期為 $T$ 的放射性衰退模型為 $N(t) = N_0\\left(\\dfrac{1}{2}\\right)^{t/T}$。",
+    "conditions": "初始量 $N_0 > 0$、週期 $T > 0$、時間 $t \\ge 0$，且 $t$ 與 $T$（或 $r$ 所對應的計時週期）必須採用相同的時間單位。",
+    "explanation": "「線性成長」是每期固定「加」同樣的量；「指數成長／衰退」則是每期固定「乘」同樣的倍率！因此 $\\frac{t}{T}$ 的意義非常直觀——就是「經過了幾個半衰期（或倍增週期）」。",
+    "example": "某放射性同位素半衰期為 $6$ 小時，初始質量為 $80$ 公克，則經過 $18$ 小時（共 $3$ 個半衰期）後剩餘質量為 $80\\left(\\frac{1}{2}\\right)^{18/6} = 80 \\times \\frac{1}{8} = 10$ 公克。",
+    "pitfall": "兩大迷思：(1) 誤以為「經過兩個半衰期就會歸零」（其實是剩 $\\frac{1}{4}$）；(2) 將指數 $\\frac{t}{T}$ 寫顛倒成 $\\frac{T}{t}$，或沒統一時間單位（例如半衰期用小時、經過時間用天）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "某細菌群落每 $3$ 小時數量會倍增一次。若初始細菌數為 $500$ 隻，則經過 $12$ 小時後，細菌總數變為多少隻？",
+      "mcqCorrect": "$8000$ 隻",
+      "mcqDistractors": [
+        "$2000$ 隻",
+        "$4000$ 隻",
+        "$16000$ 隻"
+      ],
+      "clozeTemplate": "已知某放射性物質初始質量為 $N_0$、半衰期為 $T$，則經過時間 $t$ 後剩餘質量的衰退模型為 $N(t) =$ {{blank}}。",
+      "clozeAnswer": "$N_0\\left(\\dfrac{1}{2}\\right)^{t/T}$",
+      "clozeOptions": [
+        "$N_0\\left(\\dfrac{1}{2}\\right)^{t/T}$",
+        "$N_0\\left(\\dfrac{1}{2}\\right)^{T/t}$",
+        "$N_0\\left(1 - \\dfrac{t}{2T}\\right)$",
+        "$N_0 \\cdot 2^{t/T}$"
+      ],
+      "tfStatement": "若某放射性物質的半衰期為 $10$ 年，則經過 $20$ 年後該物質會完全衰變歸零。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！半衰期是指每過 $10$ 年剩餘原來的 $\\frac{1}{2}$，故經過 $20$ 年後剩餘量為原來的 $\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$，不會歸零。"
+    }
+  },
+  {
+    "id": "CON-11A-1-U05-08",
+    "bookId": "math3a",
+    "book": "數學 3A",
+    "track": ["數A"],
+    "unitNumber": 5,
+    "unitTitle": "指數函數",
+    "section": "乙、指數函數的應用",
+    "curriculumCodes": ["F-11A-4"],
+    "category": "公式",
+    "name": "金融複利與本利和公式",
+    "enName": "Compound Interest Formula",
+    "symbol": "S = P(1+r)^n,\\quad S = P\\left(1 + \\frac{r}{k}\\right)^{kn}",
+    "statement": "設本金為 $P$、每期利率為 $r$、共計 $n$ 期，則單利本利和為 $S = P(1 + nr)$，複利（利滾利）本利和為 $S = P(1+r)^n$。若年利率為 $r$ 且每年複利計息 $k$ 次，則存放 $n$ 年後的本利和為 $S = P\\left(1 + \\dfrac{r}{k}\\right)^{kn}$。",
+    "conditions": "本金 $P > 0$、利率 $r > 0$，且計息期利率必須與總期數對應一致（每期利率為 $\\dfrac{r}{k}$，總期數為 $kn$）。",
+    "explanation": "單利只對原本的本金算利息，屬於線性成長；複利則是把每期賺到的利息併入下一期本金繼續生息，形成指數成長。若改為每半年或每季計息，切記「年利率要除以 $k$、年數要乘以 $k$」。",
+    "example": "存入本金 $100000$ 元，年利率 $4\\%$，每半年複利計息一次（$k = 2$），存滿 $3$ 年後共計 $6$ 期、每期利率 $2\\%$，本利和為 $100000(1.02)^6 \\approx 112616$ 元。",
+    "pitfall": "最常在「每季計息／每月計息」題目翻車：把總期數乘了 $k$，卻忘記把年利率除以 $k$（誤寫成 $P(1+r)^{kn}$），或是誤將本利和當作純利息（純利息應為 $S - P$）。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "將本金 $P$ 元存入銀行，年利率為 $6\\%$，若改為每季複利計息一次（一年計息 $4$ 次），則 $5$ 年後的本利和應為下列何者？",
+      "mcqCorrect": "$P(1.015)^{20}$",
+      "mcqDistractors": [
+        "$P(1.06)^{20}$",
+        "$P(1.015)^{5}$",
+        "$P(1 + 20 \\times 0.015)$"
+      ],
+      "clozeTemplate": "本金 $P$ 元以年利率 $r$、每年複利計息 $k$ 次，存放 $n$ 年後的本利和公式為 $S =$ {{blank}}。",
+      "clozeAnswer": "$P\\left(1+\\dfrac{r}{k}\\right)^{kn}$",
+      "clozeOptions": [
+        "$P\\left(1+\\dfrac{r}{k}\\right)^{kn}$",
+        "$P(1+r)^{kn}$",
+        "$P\\left(1+\\dfrac{r}{k}\\right)^{n}$",
+        "$P(1 + knr)$"
+      ],
+      "tfStatement": "在相同的正本金、正年利率且存款期數為 $n \\ge 2$ 年的條件下，按年複利計息所得的本利和必大於單利計息所得的本利和。",
+      "tfAnswer": true,
+      "tfReason": "正確！當 $r > 0$ 且整數 $n \\ge 2$ 時，$(1+r)^n = 1 + nr + \\binom{n}{2}r^2 + \\dots > 1 + nr$，複利因利息再生利息而必然高於單利。"
+    }
+  },
+  {
+    "id": "CON-11A-1-U05-09",
+    "bookId": "math3a",
+    "book": "數學 3A",
+    "track": ["數A"],
+    "unitNumber": 5,
+    "unitTitle": "指數函數",
+    "section": "乙、指數函數的應用",
+    "curriculumCodes": ["F-11A-4"],
+    "category": "性質",
+    "name": "任意指數函數以 $10$ 為底改寫",
+    "enName": "Rewriting Exponential Functions in Base 10",
+    "symbol": "a^x = 10^{(\\log a)x} = 10^{kx}\\quad (k = \\log a)",
+    "statement": "對任意底數 $a > 0$ 且 $a \\neq 1$，因 $a = 10^{\\log a}$，故任意指數函數 $y = a^x$ 皆可統一改寫為以 $10$ 為底的標準指數形式 $y = 10^{kx}$，其中常數 $k = \\log a$；當 $a > 1$ 時 $k > 0$，當 $0 < a < 1$ 時 $k < 0$。",
+    "conditions": "底數須滿足 $a > 0$ 且 $a \\neq 1$，此處 $\\log a$ 代表以 $10$ 為底的常用對數 $\\log_{10} a$。",
+    "explanation": "不同底數的指數模型（例如 $2^x$、$1.05^x$、$0.8^x$）直接放一起不好比誰長得快，全部換成 $10^{kx}$ 這個「共同貨幣」後，只要比指數係數 $k$ 的大小，就能一眼看出成長速率並配合常用對數估算數值！",
+    "example": "已知 $\\log 2 \\approx 0.3010$，則 $y = 2^x$ 可改寫為 $y = 10^{(\\log 2)x} \\approx 10^{0.3010x}$；由此可快速估算 $2^{10} \\approx 10^{3.010} = 10^3 \\cdot 10^{0.010} \\approx 1023$（精確值為 $1024$）。",
+    "pitfall": "容易把 $a^x = 10^{kx}$ 中的 $k$ 誤寫成 $a$ 或 $\\frac{1}{\\log a}$；請隨時用 $x = 1$ 代回檢驗：$10^k = a \\iff k = \\log a$。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "已知 $\\log 5 \\approx 0.6990$，若將指數函數 $y = 5^x$ 改寫為以 $10$ 為底的形式 $y = 10^{kx}$，則常數 $k$ 最接近下列何值？",
+      "mcqCorrect": "$0.6990$",
+      "mcqDistractors": [
+        "$5$",
+        "$0.5$",
+        "$1.4306$"
+      ],
+      "clozeTemplate": "任意底數 $a$（$a > 0, a \\neq 1$）的指數函數 $y = a^x$ 皆可改寫為以 $10$ 為底的形式 $y = 10^{kx}$，其中常數 $k =$ {{blank}}。",
+      "clozeAnswer": "$\\log a$",
+      "clozeOptions": [
+        "$\\log a$",
+        "$10^a$",
+        "$\\dfrac{1}{\\log a}$",
+        "$a - 10$"
+      ],
+      "tfStatement": "若 $0 < a < 1$，將指數函數 $y = a^x$ 改寫為 $y = 10^{kx}$ 時，係數 $k$ 必為負數。",
+      "tfAnswer": true,
+      "tfReason": "正確！係數 $k = \\log a$，當 $0 < a < 1$ 時 $\\log a < \\log 1 = 0$，故 $k < 0$，正好對應遞減行為。"
+    }
+  }
+]

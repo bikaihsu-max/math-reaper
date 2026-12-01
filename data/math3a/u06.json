@@ -1,0 +1,362 @@
+[
+  {
+    "id": "CON-11A-1-U06-01",
+    "bookId": "math3a",
+    "book": "數學 3A",
+    "track": ["數A"],
+    "unitNumber": 6,
+    "unitTitle": "對數與對數律",
+    "section": "甲、對數",
+    "curriculumCodes": ["A-11A-4"],
+    "category": "定義",
+    "name": "一般底數對數的定義與指對數互換",
+    "enName": "Definition of Logarithm & Exponential-Logarithmic Conversion",
+    "symbol": "a^x = b \\iff x = \\log_a b\\quad (a > 0,\\; a \\neq 1,\\; b > 0)",
+    "statement": "設 $a > 0, a \\neq 1$ 且 $b > 0$，若實數 $x$ 滿足 $a^x = b$，則稱 $x$ 為以 $a$ 為底、$b$ 的對數，記作 $x = \\log_a b$，其中 $a$ 稱為底數、$b$ 稱為真數。當底數 $a = 10$ 時稱為常用對數，常省略底數簡記為 $\\log b$。",
+    "conditions": "指對數互換必須在底數 $a > 0, a \\neq 1$ 且真數 $b > 0$ 的合法條件下進行；等價轉換時「底數永遠還是底數」。",
+    "explanation": "把 $\\log_a b$ 翻譯成白話就是一個提問：「底數 $a$ 要幾次方才會變成 $b$？」所以對數的答案本質上就是「指數」！轉換時記住口訣：「底數不變，指數與真數互換位子」。",
+    "example": "$2^5 = 32 \\iff \\log_2 32 = 5$；$9^{\\frac{1}{2}} = 3 \\iff \\log_9 3 = \\frac{1}{2}$；$10^{-3} = 0.001 \\iff \\log 0.001 = -3$。",
+    "pitfall": "初學最常將指對數互換寫反（如把 $\\log_2 x = 3$ 錯寫成 $x^2 = 3$ 而非 $2^3 = x$），或誤以為常用對數 $\\log b$ 的省略底數是 $2$（其實是 $10$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知實數 $x$ 滿足 $\\log_4 x = -\\dfrac{3}{2}$，則 $x$ 之值為何？",
+      "mcqCorrect": "$\\dfrac{1}{8}$",
+      "mcqDistractors": [
+        "$-6$",
+        "$8$",
+        "$-\\dfrac{1}{8}$"
+      ],
+      "clozeTemplate": "在 $a > 0, a \\neq 1, b > 0$ 的前提下，指數式 $a^x = b$ 與對數式 {{blank}} 彼此等價。",
+      "clozeAnswer": "$x = \\log_a b$",
+      "clozeOptions": [
+        "$x = \\log_a b$",
+        "$a = \\log_x b$",
+        "$b = \\log_a x$",
+        "$x = \\log_b a$"
+      ],
+      "tfStatement": "對數 $\\log_a b$ 的本質，就是使等式 $a^x = b$ 成立的那個唯一實數指數 $x$。",
+      "tfAnswer": true,
+      "tfReason": "正確！由對數定義 $a^x = b \\iff x = \\log_a b$，對數值即為底數 $a$ 變成真數 $b$ 所需的指數。"
+    }
+  },
+  {
+    "id": "CON-11A-1-U06-02",
+    "bookId": "math3a",
+    "book": "數學 3A",
+    "track": ["數A"],
+    "unitNumber": 6,
+    "unitTitle": "對數與對數律",
+    "section": "甲、對數",
+    "curriculumCodes": ["A-11A-4"],
+    "category": "性質",
+    "name": "對數有意義的條件",
+    "enName": "Domain Conditions for a Logarithm to Be Defined",
+    "symbol": "\\log_a b \\text{ 有意義} \\iff a > 0,\\; a \\neq 1,\\; b > 0",
+    "statement": "對數 $\\log_a b$ 在實數系中有意義的充要條件由三個限制同時組成：(1) 底數大於零（$a > 0$）；(2) 底數不等於一（$a \\neq 1$）；(3) 真數大於零（$b > 0$）。三條件缺一不可。",
+    "conditions": "任何對數方程式、不等式或函數定義域問題，第一步都必須先列出所有出現對數的底數與真數限制條件，最後並回頭驗算。",
+    "explanation": "為何三條件缺一不可？底數 $a > 0$ 是因為指數函數 $a^x$ 的前提，而 $a^x$ 恆正自然迫使真數 $b > 0$；底數 $a \\neq 1$ 則是因為 $1^x = 1$ 對所有 $x$ 都成立，會讓 $\\log_1 1$ 有無限多解、$\\log_1 2$ 無解，徹底破壞唯一性。",
+    "example": "求使 $\\log_{x-2}(6-x)$ 有意義的實數 $x$ 範圍：須同時滿足 $x - 2 > 0$、$x - 2 \\neq 1$ 與 $6 - x > 0$，即 $x > 2$、$x \\neq 3$ 且 $x < 6$，得 $2 < x < 6$ 且 $x \\neq 3$。",
+    "pitfall": "段考經典扣分王：漏掉「底數不等於 $1$」這條條件！寫完 $a > 0$ 與 $b > 0$ 就開心交卷，卻忘了把讓底數等於 $1$ 的那個 $x$ 挖掉。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "使對數 $\\log_{x-1}(5-x)$ 有意義的整數 $x$ 共有幾個？",
+      "mcqCorrect": "$2$ 個",
+      "mcqDistractors": [
+        "$3$ 個",
+        "$4$ 個",
+        "$1$ 個"
+      ],
+      "clozeTemplate": "對數 $\\log_a b$ 有意義的充要條件為真數 $b > 0$，且底數 $a$ 必須滿足 {{blank}}。",
+      "clozeAnswer": "$a > 0$ 且 $a \\neq 1$",
+      "clozeOptions": [
+        "$a > 0$ 且 $a \\neq 1$",
+        "$a > 1$",
+        "$a \\neq 0$ 且 $a \\neq 1$",
+        "$a > 0$"
+      ],
+      "tfStatement": "因為 $1^0 = 1$，所以對數 $\\log_1 1$ 有意義且其值等於 $0$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！因 $1^x = 1$ 對任意實數 $x$ 皆成立，指數值不唯一，故對數定義嚴格排除底數 $a = 1$，$\\log_1 1$ 無意義。"
+    }
+  },
+  {
+    "id": "CON-11A-1-U06-03",
+    "bookId": "math3a",
+    "book": "數學 3A",
+    "track": ["數A"],
+    "unitNumber": 6,
+    "unitTitle": "對數與對數律",
+    "section": "甲、對數",
+    "curriculumCodes": ["A-11A-4"],
+    "category": "公式",
+    "name": "對數基本恆等式",
+    "enName": "Fundamental Logarithmic Identities",
+    "symbol": "\\log_a 1 = 0,\\quad \\log_a a = 1,\\quad \\log_a a^r = r,\\quad a^{\\log_a b} = b",
+    "statement": "設 $a > 0, a \\neq 1$、$b > 0$ 且 $r \\in \\mathbb{R}$，由對數定義可直接推得四條基本恆等式：(1) $\\log_a 1 = 0$；(2) $\\log_a a = 1$；(3) $\\log_a(a^r) = r$；(4) $a^{\\log_a b} = b$。",
+    "conditions": "所有恆等式皆須符合 $a > 0, a \\neq 1$；使用 $a^{\\log_a b} = b$ 時必須確保真數 $b > 0$，且指數底數與對數底數完全相同。",
+    "explanation": "後兩條 $\\log_a(a^r) = r$ 與 $a^{\\log_a b} = b$ 正是「指數與對數互為逆運算、碰在一起就互相抵消還原」的體現：只要底數相同，$a$ 和 $\\log_a$ 就像加密與解密一樣直接消掉！",
+    "example": "計算 $5^{\\log_5 7} + \\log_3 1 - \\log_2(2^{-4})$：依基本恆等式得 $7 + 0 - (-4) = 11$。",
+    "pitfall": "誤將 $a^{\\log_a b}$ 當成 $a \\cdot b$，或是在底數不同（如 $4^{\\log_2 5}$）時沒先把 $4$ 化為 $2^2$ 就直接消掉寫成 $5$（正確應為 $2^{2\\log_2 5} = 2^{\\log_2 25} = 25$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "計算 $3^{\\log_3 5} + \\log_7(7^4) - \\log_9 1$ 之值為何？",
+      "mcqCorrect": "$9$",
+      "mcqDistractors": [
+        "$8$",
+        "$10$",
+        "$12$"
+      ],
+      "clozeTemplate": "若 $a > 0, a \\neq 1$ 且 $b > 0$，則指數與對數互為逆運算的還原恆等式為 $a^{\\log_a b} =$ {{blank}}。",
+      "clozeAnswer": "$b$",
+      "clozeOptions": [
+        "$b$",
+        "$a$",
+        "$ab$",
+        "$\\log_a b$"
+      ],
+      "tfStatement": "對任意合法底數 $a$（$a > 0, a \\neq 1$），恆有 $\\log_a 1 = 0$ 且 $\\log_a a = 1$。",
+      "tfAnswer": true,
+      "tfReason": "正確！由 $a^0 = 1$ 與 $a^1 = a$ 依對數定義直接轉換即可得證。"
+    }
+  },
+  {
+    "id": "CON-11A-1-U06-04",
+    "bookId": "math3a",
+    "book": "數學 3A",
+    "track": ["數A"],
+    "unitNumber": 6,
+    "unitTitle": "對數與對數律",
+    "section": "乙、對數律與換底公式",
+    "curriculumCodes": ["A-11A-4"],
+    "category": "公式",
+    "name": "對數的加減運算律",
+    "enName": "Product & Quotient Rules of Logarithms",
+    "symbol": "\\log_a(xy) = \\log_a x + \\log_a y,\\quad \\log_a\\left(\\frac{x}{y}\\right) = \\log_a x - \\log_a y",
+    "statement": "設 $a > 0, a \\neq 1$ 且 $x > 0, y > 0$，則同底對數滿足積的對數律 $\\log_a(xy) = \\log_a x + \\log_a y$，以及商的對數律 $\\log_a\\left(\\dfrac{x}{y}\\right) = \\log_a x - \\log_a y$（特例 $\\log_a\\left(\\dfrac{1}{y}\\right) = -\\log_a y$）。",
+    "conditions": "必須在**同底**且 $x > 0, y > 0$ 的條件下才可拆開或合併。特別留意：當 $x < 0, y < 0$ 時 $\\log_a(xy)$ 有意義，但拆成 $\\log_a x + \\log_a y$ 會變成無意義！",
+    "explanation": "對數的本質是指數，而指數律說「同底相乘，指數相加；同底相除，指數相減」，所以對數律自然把「真數的乘除」降級成「對數的加減」——這也是歷史上發明對數簡化天文繁複乘法的核心威力！",
+    "example": "化簡 $\\log_6 4 + \\log_6 9 = \\log_6(4 \\times 9) = \\log_6 36 = 2$；$\\log_2 40 - \\log_2 5 = \\log_2\\frac{40}{5} = \\log_2 8 = 3$。",
+    "pitfall": "三大死神級錯誤公式（全錯！）：(1) $\\log_a(x+y) = \\log_a x + \\log_a y$（真數相加不能拆！）；(2) $\\log_a(xy) = (\\log_a x)(\\log_a y)$；(3) $\\frac{\\log_a x}{\\log_a y} = \\log_a(x-y)$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "化簡 $\\log_2 12 + \\log_2 6 - \\log_2 9$ 之值為何？",
+      "mcqCorrect": "$3$",
+      "mcqDistractors": [
+        "$2$",
+        "$4$",
+        "$8$"
+      ],
+      "clozeTemplate": "當 $a > 0, a \\neq 1$ 且 $x > 0, y > 0$ 時，同底對數相加可合併為真數相乘，即 $\\log_a x + \\log_a y =$ {{blank}}。",
+      "clozeAnswer": "$\\log_a(xy)$",
+      "clozeOptions": [
+        "$\\log_a(xy)$",
+        "$\\log_a(x+y)$",
+        "$\\log_a(x^y)$",
+        "$\\log_{a^2}(xy)$"
+      ],
+      "tfStatement": "對任意正實數 $x, y$，皆有 $\\log_{10}(x + y) = \\log_{10} x + \\log_{10} y$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！對數律只將真數的「乘法」轉為對數的「加法」；例如取 $x = y = 10$，左式為 $\\log 20 \\approx 1.3010$，右式為 $\\log 10 + \\log 10 = 2$，兩者不等。"
+    }
+  },
+  {
+    "id": "CON-11A-1-U06-05",
+    "bookId": "math3a",
+    "book": "數學 3A",
+    "track": ["數A"],
+    "unitNumber": 6,
+    "unitTitle": "對數與對數律",
+    "section": "乙、對數律與換底公式",
+    "curriculumCodes": ["A-11A-4"],
+    "category": "公式",
+    "name": "真數與底數次方提出律",
+    "enName": "Power Rules for Argument & Base of Logarithms",
+    "symbol": "\\log_a(b^n) = n\\log_a b,\\quad \\log_{a^m}(b^n) = \\frac{n}{m}\\log_a b",
+    "statement": "設 $a > 0, a \\neq 1$、$b > 0$，且 $m, n \\in \\mathbb{R}$、$m \\neq 0$，則真數的次方可提出至對數前成為分子係數：$\\log_a(b^n) = n\\log_a b$；底數的次方可提出成為分母係數：$\\log_{a^m}(b^n) = \\dfrac{n}{m}\\log_a b$。",
+    "conditions": "必須確認 $b > 0$ 且 $m \\neq 0$。若未知數 $x$ 僅知 $x \\neq 0$ 而未確定為正，將偶次方提出時必須加絕對值：$\\log_a(x^2) = 2\\log_a |x|$。",
+    "explanation": "超好記口訣：「真數次方搬出來放分子，底數次方搬出來放分母」！特別當底數與真數同時做相同次方（$m = n$）時，比值 $\\frac{n}{n} = 1$ 不變，即 $\\log_a b = \\log_{a^k}(b^k)$，化簡根號底數超好用！",
+    "example": "化簡 $\\log_8 16 = \\log_{2^3}(2^4) = \\frac{4}{3}\\log_2 2 = \\frac{4}{3}$；$\\log_{\\sqrt{3}} 27 = \\log_{3^{1/2}}(3^3) = \\frac{3}{1/2}\\log_3 3 = 6$。",
+    "pitfall": "兩大必考陷阱：(1) 混淆 $\\log_a(b^2) = 2\\log_a b$ 與 $(\\log_a b)^2$（後者是整個對數平方，次方絕不能搬到前面！）；(2) 解 $\\log_2(x^2) = 4$ 時直接寫成 $2\\log_2 x = 4$，把負解 $x = -4$ 憑空變不見！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "計算 $\\log_{27} 9 + \\log_4 \\sqrt{8}$ 之值為何？",
+      "mcqCorrect": "$\\dfrac{17}{12}$",
+      "mcqDistractors": [
+        "$\\dfrac{7}{6}$",
+        "$\\dfrac{11}{6}$",
+        "$\\dfrac{5}{4}$"
+      ],
+      "clozeTemplate": "設 $a > 0, a \\neq 1, b > 0$ 且 $m \\neq 0$，將底數與真數的次方提出對數外可得 $\\log_{a^m}(b^n) =$ {{blank}}。",
+      "clozeAnswer": "$\\dfrac{n}{m}\\log_a b$",
+      "clozeOptions": [
+        "$\\dfrac{n}{m}\\log_a b$",
+        "$\\dfrac{m}{n}\\log_a b$",
+        "$mn\\log_a b$",
+        "$(n-m)\\log_a b$"
+      ],
+      "tfStatement": "方程式 $\\log_2(x^2) = 4$ 與 $2\\log_2 x = 4$ 具有完全相同的實數解集合。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$\\log_2(x^2) = 4$ 化簡應為 $2\\log_2 |x| = 4$，解為 $x = \\pm 4$；而 $2\\log_2 x = 4$ 要求 $x > 0$，僅有 $x = 4$ 一解。"
+    }
+  },
+  {
+    "id": "CON-11A-1-U06-06",
+    "bookId": "math3a",
+    "book": "數學 3A",
+    "track": ["數A"],
+    "unitNumber": 6,
+    "unitTitle": "對數與對數律",
+    "section": "乙、對數律與換底公式",
+    "curriculumCodes": ["A-11A-4"],
+    "category": "公式",
+    "name": "換底公式及其推論",
+    "enName": "Change-of-Base Formula & Its Corollaries",
+    "symbol": "\\log_a b = \\frac{\\log_c b}{\\log_c a},\\quad \\log_a b \\cdot \\log_b c = \\log_a c,\\quad a^{\\log_c b} = b^{\\log_c a}",
+    "statement": "設 $a, c > 0$ 且 $a, c \\neq 1$、$b > 0$，則換底公式為 $\\log_a b = \\dfrac{\\log_c b}{\\log_c a}$。由此導出三條核心推論：(1) 倒數關係 $\\log_a b \\cdot \\log_b a = 1$（$b \\neq 1$）；(2) 連鎖律 $\\log_a b \\cdot \\log_b c = \\log_a c$；(3) 指數換底性質 $a^{\\log_c b} = b^{\\log_c a}$。",
+    "conditions": "所有出現在底數位置的數皆須大於 $0$ 且不等於 $1$，所有真數皆須大於 $0$。",
+    "explanation": "換底公式的記憶法超直觀：「原本在上面的真數 $b$ 換完還在分子，原本在下面的底數 $a$ 換完還在分母」！面對一堆不同底數的對數相乘時，全部換成常用對數（底數 $10$），分子分母立刻像骨牌一樣連鎖約分消光光！",
+    "example": "計算 $(\\log_2 3)(\\log_3 5)(\\log_5 16) = \\frac{\\log 3}{\\log 2}\\cdot\\frac{\\log 5}{\\log 3}\\cdot\\frac{\\log 16}{\\log 5} = \\log_2 16 = 4$；又 $4^{\\log_2 3} = 3^{\\log_2 4} = 3^2 = 9$。",
+    "pitfall": "兩大常犯錯誤：(1) 把分子分母寫反成 $\\frac{\\log_c a}{\\log_c b}$；(2) 把相除式 $\\frac{\\log_c b}{\\log_c a}$ 誤寫成 $\\log_c(b-a)$ 或 $\\log_c\\left(\\frac{b}{a}\\right)$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "計算 $(\\log_2 9 + \\log_4 3)(\\log_3 2 + \\log_9 4)$ 之值為何？",
+      "mcqCorrect": "$5$",
+      "mcqDistractors": [
+        "$\\dfrac{5}{2}$",
+        "$6$",
+        "$10$"
+      ],
+      "clozeTemplate": "利用換底公式可推得倒數關係：當 $a, b > 0$ 且皆不等於 $1$ 時，$\\log_a b \\cdot \\log_b a =$ {{blank}}。",
+      "clozeAnswer": "$1$",
+      "clozeOptions": [
+        "$1$",
+        "$0$",
+        "$ab$",
+        "$\\log_{ab}(ab)$"
+      ],
+      "tfStatement": "對任意正實數 $a, b$ 與合法底數 $c$（$c > 0, c \\neq 1$），恆有指數換底性質 $a^{\\log_c b} = b^{\\log_c a}$。",
+      "tfAnswer": true,
+      "tfReason": "正確！將等式兩邊同取以 $c$ 為底的對數，左式為 $(\\log_c b)(\\log_c a)$，右式為 $(\\log_c a)(\\log_c b)$，兩者相等且因對數具一對一性故原式恆成立。"
+    }
+  },
+  {
+    "id": "CON-11A-1-U06-07",
+    "bookId": "math3a",
+    "book": "數學 3A",
+    "track": ["數A"],
+    "unitNumber": 6,
+    "unitTitle": "對數與對數律",
+    "section": "丙、常用對數與科學記號",
+    "curriculumCodes": ["A-11A-4"],
+    "category": "方法",
+    "name": "常用對數首數與科學記號的位數判定",
+    "enName": "Characteristic of Common Logarithm & Digit Count Determination",
+    "symbol": "x = a \\times 10^n\\; (1 \\le a < 10) \\implies \\log x = n + \\log a\\; (0 \\le \\log a < 1)",
+    "statement": "任意正實數 $x$ 皆可唯一寫成科學記號 $x = a \\times 10^n$（$1 \\le a < 10, n \\in \\mathbb{Z}$），取常用對數得 $\\log x = n + \\beta$，其中整數 $n$ 稱為首數、$0 \\le \\beta = \\log a < 1$ 稱為尾數。若首數 $n \\ge 0$，則 $x$ 的整數部分為 $(n+1)$ 位數；若 $n < 0$，則 $x$ 自小數點後第 $|n|$ 位起開始出現不為 $0$ 的數字。",
+    "conditions": "尾數 $\\beta$ 必須嚴格滿足 $0 \\le \\beta < 1$（絕不可為負數！），因此負對數必須改寫成「更小的負整數加上正小數」才能讀出真正的首數。",
+    "explanation": "把首數 $n$ 直接連結回國中學的科學記號 $a \\times 10^n$ 就完全不用死背！例如 $3.5 \\times 10^2 = 350$ 是 $2+1=3$ 位數；$3.5 \\times 10^{-2} = 0.035$ 在小數點後第 $2$ 位出現第一個非零數字。",
+    "example": "已知 $\\log 2 \\approx 0.3010$：(1) $\\log(2^{100}) \\approx 30.10 = 30 + 0.10$，首數 $30$，故 $2^{100}$ 是 $31$ 位數；(2) $\\log(2^{-20}) \\approx -6.02 = -7 + 0.98$，首數 $-7$，故 $2^{-20}$ 在小數點後第 $7$ 位開始不為 $0$。",
+    "pitfall": "學測頭號地雷！看到 $\\log x = -4.771$ 時，千萬別把首數當成 $-4$、尾數當成 $-0.771$！尾數必須非負，應改寫為 $-5 + 0.229$，真正首數是 $-5$（小數點後第 $5$ 位不為 $0$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知 $\\log 3 \\approx 0.4771$，則 $3^{-10}$ 寫成小數時，從小數點後第幾位開始出現不為 $0$ 的數字？",
+      "mcqCorrect": "第 $5$ 位",
+      "mcqDistractors": [
+        "第 $4$ 位",
+        "第 $6$ 位",
+        "第 $3$ 位"
+      ],
+      "clozeTemplate": "將正數 $x$ 的常用對數分解為 $\\log x = n + \\beta$（其中 $n \\in \\mathbb{Z}$ 且 $0 \\le \\beta < 1$）。若 $n \\ge 0$，則 $x$ 的整數部分為 {{blank}} 位數。",
+      "clozeAnswer": "$n + 1$",
+      "clozeOptions": [
+        "$n + 1$",
+        "$n$",
+        "$n - 1$",
+        "$10^n$"
+      ],
+      "tfStatement": "若正數 $x$ 滿足 $\\log x = -3.4$，則 $\\log x$ 的首數為 $-3$、尾數為 $-0.4$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！尾數必須滿足 $0 \\le \\beta < 1$，故 $-3.4$ 應分解為 $-4 + 0.6$，首數為 $-4$、尾數為 $0.6$。"
+    }
+  },
+  {
+    "id": "CON-11A-1-U06-08",
+    "bookId": "math3a",
+    "book": "數學 3A",
+    "track": ["數A"],
+    "unitNumber": 6,
+    "unitTitle": "對數與對數律",
+    "section": "丙、常用對數與科學記號",
+    "curriculumCodes": ["A-11A-4"],
+    "category": "方法",
+    "name": "常用對數尾數與最高位數字估算",
+    "enName": "Mantissa & Leading Digit Estimation",
+    "symbol": "\\log d \\le \\beta < \\log(d+1) \\implies d \\le a < d+1",
+    "statement": "在 $\\log x = n + \\beta$（$0 \\le \\beta < 1$）中，尾數 $\\beta = \\log a$ 唯一決定科學記號係數 $a = 10^\\beta \\in [1, 10)$，亦即決定 $x$ 的有效數字序列。搭配常見近似值 $\\log 2 \\approx 0.3010$、$\\log 3 \\approx 0.4771$、$\\log 7 \\approx 0.8451$，若求得 $\\log d \\le \\beta < \\log(d+1)$（$d \\in \\{1, 2, \\dots, 9\\}$），則 $x$ 的最高位數字必為 $d$。",
+    "conditions": "必須先將負對數修正為「整數加正尾數 $0 \\le \\beta < 1$」後，才可用尾數 $\\beta$ 夾擠最高位數字；若尾數非常接近邊界，須留意四位近似值的累積誤差。",
+    "explanation": "只需背下 $\\log 2 \\approx 0.3010$、$\\log 3 \\approx 0.4771$、$\\log 7 \\approx 0.8451$ 三個數字，就能現場推完 $1$ 到 $9$ 全部常用對數：$\\log 4 = 2\\log 2 \\approx 0.6020$、$\\log 5 = 1 - \\log 2 \\approx 0.6990$、$\\log 6 = \\log 2 + \\log 3 \\approx 0.7781$、$\\log 8 = 3\\log 2 \\approx 0.9030$、$\\log 9 = 2\\log 3 \\approx 0.9542$！",
+    "example": "求 $3^{20}$ 的最高位數字：$\\log(3^{20}) = 20 \\times 0.4771 = 9.542 = 9 + 0.542$。因 $\\log 3 \\approx 0.4771 < 0.542 < 0.6020 \\approx \\log 4$，故 $3 < a < 4$，$3^{20}$ 的最高位數字為 $3$。",
+    "pitfall": "求極小正數（如 $2^{-10}$）的第一個非零數字時，若沒先將 $-3.010$ 轉成 $-4 + 0.990$，誤拿 $0.010$ 去查表就會錯答 $1$（正確尾數為 $0.990 > \\log 9$，第一個非零數字其實是 $9$：$2^{-10} = 0.0009765625$）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知 $\\log 2 \\approx 0.3010$、$\\log 3 \\approx 0.4771$，則 $5^{10}$ 展開後的最高位數字為何？",
+      "mcqCorrect": "$9$",
+      "mcqDistractors": [
+        "$5$",
+        "$7$",
+        "$8$"
+      ],
+      "clozeTemplate": "若兩正數 $x, y$ 的常用對數具有完全相同的尾數（即 $\\log x - \\log y$ 為整數），則兩數以科學記號表示時具有相同的 {{blank}}。",
+      "clozeAnswer": "有效數字序列",
+      "clozeOptions": [
+        "有效數字序列",
+        "位數長度",
+        "整數部分",
+        "科學記號的 $10$ 的次方"
+      ],
+      "tfStatement": "已知 $\\log 2 \\approx 0.3010$，則利用 $\\log 5 = 1 - \\log 2$ 可直接推得 $\\log 5 \\approx 0.6990$。",
+      "tfAnswer": true,
+      "tfReason": "正確！因為 $5 = \\frac{10}{2}$，故 $\\log 5 = \\log 10 - \\log 2 = 1 - \\log 2 \\approx 0.6990$。"
+    }
+  },
+  {
+    "id": "CON-11A-1-U06-09",
+    "bookId": "math3a",
+    "book": "數學 3A",
+    "track": ["數A"],
+    "unitNumber": 6,
+    "unitTitle": "對數與對數律",
+    "section": "丙、常用對數與科學記號",
+    "curriculumCodes": ["A-11A-4"],
+    "category": "方法",
+    "name": "對數在科學尺度的應用",
+    "enName": "Logarithmic Scales in Science (Decibels, Richter Scale & pH)",
+    "symbol": "\\text{dB} = 10\\log\\frac{I}{I_0},\\quad \\log E = 11.8 + 1.5M,\\quad \\text{pH} = -\\log[\\text{H}^+]",
+    "statement": "自然界中跨越數十個數量級的物理量常以對數尺度表示：(1) 音量分貝 $\\text{dB} = 10\\log\\left(\\dfrac{I}{I_0}\\right)$（每增 $10$ 分貝，聲音強度增為 $10$ 倍）；(2) 芮氏地震規模 $\\log E = 11.8 + 1.5M$（規模每差 $1$，釋放能量差 $10^{1.5} \\approx 31.6$ 倍，差 $2$ 則差 $1000$ 倍）；(3) 酸鹼值 $\\text{pH} = -\\log[\\text{H}^+]$（$\\text{pH}$ 每降 $1$，氫離子濃度增為 $10$ 倍）。",
+    "conditions": "在對數尺度上進行比較時，尺度數值的「差值（加減）」對應到真實物理量的「倍數比（乘除）」，務必依公式將兩式相減後再化回指數形式。",
+    "explanation": "為什麼科學家愛用對數尺度？因為從樹葉沙沙聲到噴射機起飛，聲音強度相差上兆倍，用一般數字根本寫不完；取 $\\log$ 後變成 $0$ 到 $120$ 分貝，刻度立刻變得友善好讀！",
+    "example": "比較芮氏規模 $7.0$ 與 $5.0$ 的兩次地震：兩式相減得 $\\log E_2 - \\log E_1 = 1.5(7.0 - 5.0) = 3 \\implies \\log\\frac{E_2}{E_1} = 3 \\implies \\frac{E_2}{E_1} = 10^3 = 1000$，能量相差 $1000$ 倍。",
+    "pitfall": "兩大素養題陷阱：(1) 錯把對數尺度的差值當線性倍數（如誤認 $80$ 分貝的強度是 $40$ 分貝的 $2$ 倍，其實是 $10^4 = 10000$ 倍！）；(2) 處理 $\\text{pH}$ 值時漏看負號，忘記 $\\text{pH}$ 愈小代表酸性愈強、$[\\text{H}^+]$ 愈大。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "某聲源的音量由 $50$ 分貝增加至 $70$ 分貝（分貝公式為 $\\text{dB} = 10\\log\\dfrac{I}{I_0}$），則其聲音強度 $I$ 變為原來的幾倍？",
+      "mcqCorrect": "$100$ 倍",
+      "mcqDistractors": [
+        "$20$ 倍",
+        "$2$ 倍",
+        "$1000$ 倍"
+      ],
+      "clozeTemplate": "已知水溶液酸鹼值定義為 $\\text{pH} = -\\log[\\text{H}^+]$。若甲溶液的 $\\text{pH}$ 值比乙溶液小 $2$，則甲溶液的氫離子濃度 $[\\text{H}^+]$ 為乙溶液的 {{blank}} 倍。",
+      "clozeAnswer": "$100$",
+      "clozeOptions": [
+        "$100$",
+        "$2$",
+        "$\\dfrac{1}{100}$",
+        "$20$"
+      ],
+      "tfStatement": "若兩次地震的芮氏規模相差 $2$（例如規模 $6$ 與規模 $4$），則兩者釋放的能量約相差 $2$ 倍。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！由 $\\log E = 11.8 + 1.5M$ 可知，規模差 $2$ 時 $\\log\\frac{E_2}{E_1} = 1.5 \\times 2 = 3$，能量實際相差 $10^3 = 1000$ 倍。"
+    }
+  }
+]

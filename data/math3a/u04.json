@@ -1,0 +1,282 @@
+[
+  {
+    "id": "CON-11A-1-U04-01",
+    "bookId": "math3a",
+    "book": "數學 3A",
+    "track": ["數A"],
+    "unitNumber": 4,
+    "unitTitle": "正餘弦的疊合",
+    "section": "甲、正弦與餘弦函數的疊合",
+    "curriculumCodes": ["F-11A-2", "G-11A-5"],
+    "category": "公式",
+    "name": "正餘弦疊合公式（正弦形式）",
+    "enName": "Sine Form of Linear Combination of Sine and Cosine",
+    "symbol": "a\\sin x + b\\cos x = \\sqrt{a^2+b^2}\\sin(x+\\alpha),\\quad \\cos\\alpha = \\frac{a}{\\sqrt{a^2+b^2}},\\; \\sin\\alpha = \\frac{b}{\\sqrt{a^2+b^2}}",
+    "statement": "設 $a, b$ 為不全為 $0$ 的實數，令 $r = \\sqrt{a^2+b^2}$，則同角正弦與餘弦的線性組合可疊合為單一正弦函數：$a\\sin x + b\\cos x = \\sqrt{a^2+b^2}\\sin(x+\\alpha)$，其中輔助角 $\\alpha$ 滿足 $\\cos\\alpha = \\dfrac{a}{\\sqrt{a^2+b^2}}$ 且 $\\sin\\alpha = \\dfrac{b}{\\sqrt{a^2+b^2}}$。",
+    "conditions": "$a, b$ 不全為 $0$（確保分母 $\\sqrt{a^2+b^2} > 0$），且兩項的三角角度必須完全相同（同為 $x$ 或同為 $\\omega x$）。",
+    "explanation": "提出係數平方和開根號 $r = \\sqrt{a^2+b^2}$ 後，點 $\\left(\\frac{a}{r}, \\frac{b}{r}\\right)$ 必落在單位圓上，因此一定找得到角度 $\\alpha$ 使 $\\cos\\alpha = \\frac{a}{r}$、$\\sin\\alpha = \\frac{b}{r}$，再逆用正弦和角公式 $\\sin x\\cos\\alpha + \\cos x\\sin\\alpha = \\sin(x+\\alpha)$ 即可一次合併！",
+    "example": "化簡 $\\sqrt{3}\\sin x + \\cos x$：提出 $\\sqrt{(\\sqrt{3})^2 + 1^2} = 2$，得 $2\\left(\\frac{\\sqrt{3}}{2}\\sin x + \\frac{1}{2}\\cos x\\right) = 2\\left(\\sin x\\cos\\frac{\\pi}{6} + \\cos x\\sin\\frac{\\pi}{6}\\right) = 2\\sin\\left(x + \\frac{\\pi}{6}\\right)$。",
+    "pitfall": "最常背反輔助角的三角值！請對照 $\\sin(x+\\alpha) = \\sin x\\cos\\alpha + \\cos x\\sin\\alpha$：$\\sin x$ 前面的係數 $a$ 對應 $\\cos\\alpha$，$\\cos x$ 前面的係數 $b$ 才對應 $\\sin\\alpha$，千萬別把 $a, b$ 配反。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "將 $\\sin x - \\sqrt{3}\\cos x$ 疊合為 $r\\sin(x+\\alpha)$（其中 $r > 0$ 且 $-\\pi < \\alpha \\le \\pi$）的形式，結果為何？",
+      "mcqCorrect": "$2\\sin\\left(x - \\dfrac{\\pi}{3}\\right)$",
+      "mcqDistractors": [
+        "$2\\sin\\left(x + \\dfrac{\\pi}{3}\\right)$",
+        "$2\\sin\\left(x - \\dfrac{\\pi}{6}\\right)$",
+        "$\\sqrt{2}\\sin\\left(x - \\dfrac{\\pi}{3}\\right)$"
+      ],
+      "clozeTemplate": "將 $a\\sin x + b\\cos x$ 疊合為 $\\sqrt{a^2+b^2}\\sin(x+\\alpha)$ 時，輔助角 $\\alpha$ 滿足 $\\cos\\alpha = \\dfrac{a}{\\sqrt{a^2+b^2}}$ 與 $\\sin\\alpha =$ {{blank}}。",
+      "clozeAnswer": "$\\dfrac{b}{\\sqrt{a^2+b^2}}$",
+      "clozeOptions": [
+        "$\\dfrac{b}{\\sqrt{a^2+b^2}}$",
+        "$\\dfrac{a}{\\sqrt{a^2+b^2}}$",
+        "$-\\dfrac{b}{\\sqrt{a^2+b^2}}$",
+        "$\\dfrac{b}{a}$"
+      ],
+      "tfStatement": "將 $3\\sin x + 4\\cos x$ 疊合為 $5\\sin(x+\\alpha)$ 時，輔助角 $\\alpha$ 滿足 $\\sin\\alpha = \\dfrac{3}{5}$ 且 $\\cos\\alpha = \\dfrac{4}{5}$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！由 $\\sin(x+\\alpha) = \\sin x\\cos\\alpha + \\cos x\\sin\\alpha$ 比較係數，應為 $\\cos\\alpha = \\frac{3}{5}$、$\\sin\\alpha = \\frac{4}{5}$。"
+    }
+  },
+  {
+    "id": "CON-11A-1-U04-02",
+    "bookId": "math3a",
+    "book": "數學 3A",
+    "track": ["數A"],
+    "unitNumber": 4,
+    "unitTitle": "正餘弦的疊合",
+    "section": "甲、正弦與餘弦函數的疊合",
+    "curriculumCodes": ["F-11A-2", "G-11A-5"],
+    "category": "公式",
+    "name": "正餘弦疊合的餘弦形式與輔助角象限定位",
+    "enName": "Cosine Form of Superposition & Auxiliary Angle Quadrant",
+    "symbol": "a\\sin x + b\\cos x = \\sqrt{a^2+b^2}\\cos(x-\\beta),\\quad \\cos\\beta = \\frac{b}{\\sqrt{a^2+b^2}},\\; \\sin\\beta = \\frac{a}{\\sqrt{a^2+b^2}}",
+    "statement": "設 $a, b$ 不全為 $0$，除正弦形式外亦可疊合為餘弦形式：$a\\sin x + b\\cos x = \\sqrt{a^2+b^2}\\cos(x-\\beta)$，其中 $\\cos\\beta = \\dfrac{b}{\\sqrt{a^2+b^2}}$、$\\sin\\beta = \\dfrac{a}{\\sqrt{a^2+b^2}}$。判別輔助角位置時，正弦形式 $\\sin(x+\\alpha)$ 的 $\\alpha$ 由點 $(a, b)$ 所在象限決定；餘弦形式 $\\cos(x-\\beta)$ 的 $\\beta$ 則由點 $(b, a)$ 所在象限決定。",
+    "conditions": "$a, b$ 不全為 $0$；因 $\\cos(x-\\beta) = \\cos x\\cos\\beta + \\sin x\\sin\\beta$，餘弦形式括號內為「減號」$x - \\beta$（若寫成 $\\cos(x+\\gamma)$ 則 $\\sin\\gamma = -\\frac{a}{\\sqrt{a^2+b^2}}$）。",
+    "explanation": "把 $(a, b)$ 當作平面上的一個點：畫出從原點指向 $(a, b)$ 的射線，它與正向 $x$ 軸的夾角就是正弦形式的輔助角 $\\alpha$！例如 $(-1, 1)$ 在第二象限，馬上知道 $\\alpha = \\frac{3\\pi}{4}$，完全不必死背正負號規則。",
+    "example": "將 $-\\sin x + \\cos x$ 疊合：提出 $\\sqrt{2}$。採正弦形式，點 $(a, b) = (-1, 1)$ 在第二象限，得 $\\alpha = \\frac{3\\pi}{4}$，即 $\\sqrt{2}\\sin\\left(x + \\frac{3\\pi}{4}\\right)$；改採餘弦形式，點 $(b, a) = (1, -1)$ 在第四象限，取 $\\beta = -\\frac{\\pi}{4}$，得 $\\sqrt{2}\\cos\\left(x + \\frac{\\pi}{4}\\right)$。",
+    "pitfall": "僅靠 $\\tan\\alpha = \\frac{b}{a}$ 反推輔助角是高頻失分點！因為 $\\tan$ 週期為 $\\pi$，第一、三象限的 $\\tan$ 值相同，第二、四象限也相同，務必同時檢查 $\\cos\\alpha$ 與 $\\sin\\alpha$ 的正負（即點 $(a, b)$ 的象限）。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "若將 $-3\\sin x - 4\\cos x$ 化為正弦疊合式 $5\\sin(x+\\alpha)$（$0 \\le \\alpha < 2\\pi$），則輔助角 $\\alpha$ 位於哪一象限？",
+      "mcqCorrect": "第三象限",
+      "mcqDistractors": [
+        "第一象限",
+        "第二象限",
+        "第四象限"
+      ],
+      "clozeTemplate": "將 $a\\sin x + b\\cos x$ 疊合為餘弦形式 $\\sqrt{a^2+b^2}\\cos(x-\\beta)$ 時，輔助角 $\\beta$ 須滿足 $\\cos\\beta = \\dfrac{b}{\\sqrt{a^2+b^2}}$ 與 $\\sin\\beta =$ {{blank}}。",
+      "clozeAnswer": "$\\dfrac{a}{\\sqrt{a^2+b^2}}$",
+      "clozeOptions": [
+        "$\\dfrac{a}{\\sqrt{a^2+b^2}}$",
+        "$-\\dfrac{a}{\\sqrt{a^2+b^2}}$",
+        "$\\dfrac{b}{\\sqrt{a^2+b^2}}$",
+        "$-\\dfrac{b}{\\sqrt{a^2+b^2}}$"
+      ],
+      "tfStatement": "對任意不全為 $0$ 的實數對 $(a, b)$，將 $a\\sin x + b\\cos x$ 寫成 $\\sqrt{a^2+b^2}\\sin(x+\\alpha)$ 時，標準位置角 $\\alpha$ 的終邊必通過坐標平面上的點 $(a, b)$。",
+      "tfAnswer": true,
+      "tfReason": "正確！令 $r = \\sqrt{a^2+b^2} > 0$，則 $(a, b) = (r\\cos\\alpha, r\\sin\\alpha)$，正好落在角 $\\alpha$ 的終邊上。"
+    }
+  },
+  {
+    "id": "CON-11A-1-U04-03",
+    "bookId": "math3a",
+    "book": "數學 3A",
+    "track": ["數A"],
+    "unitNumber": 4,
+    "unitTitle": "正餘弦的疊合",
+    "section": "甲、正弦與餘弦函數的疊合",
+    "curriculumCodes": ["F-11A-2"],
+    "category": "性質",
+    "name": "同頻波疊合後的振幅、週期與頻率不變性",
+    "enName": "Amplitude, Period & Frequency Invariance of Same-Frequency Waves",
+    "symbol": "a\\sin(\\omega x) + b\\cos(\\omega x) = \\sqrt{a^2+b^2}\\sin(\\omega x + \\alpha),\\quad T = \\frac{2\\pi}{|\\omega|}",
+    "statement": "兩個具有相同角頻率 $\\omega$（$\\omega \\neq 0$）的正弦波 $a\\sin(\\omega x)$ 與餘弦波 $b\\cos(\\omega x)$ 疊合後，仍為單一正弦波 $\\sqrt{a^2+b^2}\\sin(\\omega x + \\alpha)$。其新振幅為 $\\sqrt{a^2+b^2}$，最小正週期仍為 $T = \\dfrac{2\\pi}{|\\omega|}$，頻率 $f = \\dfrac{|\\omega|}{2\\pi}$ 保持不變，僅產生相位平移。",
+    "conditions": "必須滿足「同頻率」（兩項的角頻率 $\\omega$ 相同且非零）。若兩波頻率不同（例如 $\\sin x + \\cos 2x$），則無法疊合為單一正弦波。",
+    "explanation": "想像兩道節奏完全一致的聲波疊在一起：合起來的聲音「音高（頻率）」不會改變，只是「音量（振幅）」依畢氏定理合成為 $\\sqrt{a^2+b^2}$，且波形整體左右平移了一小段。",
+    "example": "函數 $y = 5\\sin(3x) - 12\\cos(3x)$ 可疊合為 $13\\sin(3x + \\alpha)$，其振幅為 $\\sqrt{5^2+(-12)^2} = 13$，最小正週期仍為 $\\dfrac{2\\pi}{3}$，與原來兩波相同。",
+    "pitfall": "兩大誤區：(1) 誤將振幅算成 $|a| + |b|$ 而非 $\\sqrt{a^2+b^2}$；(2) 看到 $a\\sin(2x) + b\\cos(3x)$ 這種不同頻率的函數，仍硬套疊合公式求振幅 $\\sqrt{a^2+b^2}$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "函數 $f(x) = 6\\sin(2x) + 8\\cos(2x)$ 的振幅與最小正週期分別為何？",
+      "mcqCorrect": "振幅 $10$、週期 $\\pi$",
+      "mcqDistractors": [
+        "振幅 $14$、週期 $\\pi$",
+        "振幅 $10$、週期 $2\\pi$",
+        "振幅 $10$、週期 $4\\pi$"
+      ],
+      "clozeTemplate": "兩個同頻率簡諧波 $a\\sin(\\omega x)$ 與 $b\\cos(\\omega x)$（$\\omega \\neq 0$）疊合後，振幅為 $\\sqrt{a^2+b^2}$，最小正週期維持為 {{blank}}。",
+      "clozeAnswer": "$\\dfrac{2\\pi}{|\\omega|}$",
+      "clozeOptions": [
+        "$\\dfrac{2\\pi}{|\\omega|}$",
+        "$\\dfrac{\\pi}{|\\omega|}$",
+        "$2\\pi|\\omega|$",
+        "$\\dfrac{2\\pi}{\\sqrt{a^2+b^2}}$"
+      ],
+      "tfStatement": "函數 $y = 3\\sin x + 4\\cos 2x$ 經疊合後可寫成振幅為 $5$ 的單一正弦函數 $5\\sin(x+\\alpha)$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！兩項角度分別為 $x$ 與 $2x$，頻率不同，無法套用正餘弦疊合公式合併為單一正弦函數。"
+    }
+  },
+  {
+    "id": "CON-11A-1-U04-04",
+    "bookId": "math3a",
+    "book": "數學 3A",
+    "track": ["數A"],
+    "unitNumber": 4,
+    "unitTitle": "正餘弦的疊合",
+    "section": "乙、利用疊合求最大最小值",
+    "curriculumCodes": ["F-11A-2"],
+    "category": "公式",
+    "name": "全域實數下 $y = a\\sin x + b\\cos x + c$ 的極值與成立條件",
+    "enName": "Global Extrema of a sin x + b cos x + c",
+    "symbol": "c - \\sqrt{a^2+b^2} \\le a\\sin x + b\\cos x + c \\le c + \\sqrt{a^2+b^2}",
+    "statement": "設 $a, b, c \\in \\mathbb{R}$ 且 $a, b$ 不全為 $0$。對全體實數 $x \\in \\mathbb{R}$，函數 $y = a\\sin x + b\\cos x + c = \\sqrt{a^2+b^2}\\sin(x+\\alpha) + c$ 的最大值為 $c + \\sqrt{a^2+b^2}$（發生於 $\\sin(x+\\alpha) = 1$），最小值為 $c - \\sqrt{a^2+b^2}$（發生於 $\\sin(x+\\alpha) = -1$）。",
+    "conditions": "自變數 $x$ 必須涵蓋至少一個完整週期（或為任意實數 $\\mathbb{R}$），保證 $x + \\alpha$ 能取到 $\\dfrac{\\pi}{2} + 2k\\pi$ 與 $\\dfrac{3\\pi}{2} + 2k\\pi$（$k \\in \\mathbb{Z}$）。",
+    "explanation": "因為 $-1 \\le \\sin(x+\\alpha) \\le 1$，乘上振幅 $\\sqrt{a^2+b^2}$ 再加上常數位移 $c$，最大值與最小值就是「中心線 $c$ 上下各加減一個振幅」！當取最大值時，恰好有 $\\sin x = \\frac{a}{\\sqrt{a^2+b^2}}$、$\\cos x = \\frac{b}{\\sqrt{a^2+b^2}}$。",
+    "example": "求 $f(x) = 3\\sin x - 4\\cos x + 2$（$x \\in \\mathbb{R}$）之極值：因 $\\sqrt{3^2+(-4)^2} = 5$，故最大值為 $2 + 5 = 7$（此時 $\\sin x = \\frac{3}{5}, \\cos x = -\\frac{4}{5}$），最小值為 $2 - 5 = -3$。",
+    "pitfall": "切忌把 $\\sin x$ 與 $\\cos x$ 分開各代 $1$ 得出「假最大值」$|a| + |b| + c$！因為 $\\sin^2 x + \\cos^2 x = 1$，兩者不可能同時等於 $1$ 或 $-1$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設 $x$ 為任意實數，則函數 $f(x) = 8\\sin x - 15\\cos x + 5$ 的最大值與最小值分別為何？",
+      "mcqCorrect": "最大值 $22$、最小值 $-12$",
+      "mcqDistractors": [
+        "最大值 $28$、最小值 $-18$",
+        "最大值 $17$、最小值 $-17$",
+        "最大值 $12$、最小值 $-2$"
+      ],
+      "clozeTemplate": "對任意實數 $x$，函數 $y = a\\sin x + b\\cos x + c$（$a, b$ 不全為 $0$）的最小值為 {{blank}}。",
+      "clozeAnswer": "$c - \\sqrt{a^2+b^2}$",
+      "clozeOptions": [
+        "$c - \\sqrt{a^2+b^2}$",
+        "$c + \\sqrt{a^2+b^2}$",
+        "$c - |a| - |b|$",
+        "$-\\sqrt{a^2+b^2}$"
+      ],
+      "tfStatement": "函數 $y = 3\\sin x + 4\\cos x$ 在全體實數 $x \\in \\mathbb{R}$ 上的最大值為 $3 \\times 1 + 4 \\times 1 = 7$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$\\sin x$ 與 $\\cos x$ 無法同時等於 $1$，疊合後為 $5\\sin(x+\\alpha)$，正確最大值為 $\\sqrt{3^2+4^2} = 5$。"
+    }
+  },
+  {
+    "id": "CON-11A-1-U04-05",
+    "bookId": "math3a",
+    "book": "數學 3A",
+    "track": ["數A"],
+    "unitNumber": 4,
+    "unitTitle": "正餘弦的疊合",
+    "section": "乙、利用疊合求最大最小值",
+    "curriculumCodes": ["F-11A-2"],
+    "category": "方法",
+    "name": "限制區間下正餘弦疊合的極值求法",
+    "enName": "Extrema of Superposition on a Restricted Interval",
+    "symbol": "x \\in [p, q] \\implies \\theta = x + \\alpha \\in [p+\\alpha, q+\\alpha]",
+    "statement": "當變數 $x$ 受限於區間 $[p, q]$ 時，求 $y = a\\sin x + b\\cos x + c$ 的極值須依三步驟：(1) 疊合為 $R\\sin(x+\\alpha) + c$；(2) 求出合成角 $\\theta = x + \\alpha$ 的範圍 $[p+\\alpha, q+\\alpha]$；(3) 在單位圓上描繪此弧段，檢查是否涵蓋最高點 $\\dfrac{\\pi}{2} + 2k\\pi$ 或最低點 $\\dfrac{3\\pi}{2} + 2k\\pi$，並搭配兩端點值決定真正極值。",
+    "conditions": "必須精準寫出輔助角 $\\alpha$（含正負號或所屬象限），且不可跳過區間檢驗直接套用全域公式 $c \\pm \\sqrt{a^2+b^2}$。",
+    "explanation": "把單位圓上的弧段想像成一段雲霄飛車軌道：$\\sin\\theta$ 就是軌道的「高度（$y$ 坐標）」。如果這段軌道有經過圓的最頂端（$\\frac{\\pi}{2}$），最高點就是 $1$；沒經過的話，最高或最低就一定落在軌道的起點或終點！",
+    "example": "求 $f(x) = \\sin x + \\sqrt{3}\\cos x$ 在 $0 \\le x \\le \\frac{\\pi}{2}$ 的極值：疊合得 $2\\sin\\left(x + \\frac{\\pi}{3}\\right)$。此時 $\\frac{\\pi}{3} \\le x + \\frac{\\pi}{3} \\le \\frac{5\\pi}{6}$，弧段涵蓋 $\\frac{\\pi}{2}$ 而不含 $\\frac{3\\pi}{2}$；故 $\\sin\\theta$ 最大值為 $1$、最小值為 $\\sin\\frac{5\\pi}{6} = \\frac{1}{2}$，得最大值 $2$、最小值 $1$。",
+    "pitfall": "學測與段考最愛挖的坑！題目給定 $0 \\le x \\le \\frac{\\pi}{2}$ 等限制條件，學生卻直接寫最大最小值為 $\\pm\\sqrt{a^2+b^2}$；另一常見失誤是只代入兩端點而忘記檢查區間內部是否通過 $\\frac{\\pi}{2}$ 或 $\\frac{3\\pi}{2}$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知 $0 \\le x \\le \\dfrac{\\pi}{3}$，則函數 $f(x) = \\sqrt{3}\\sin x + \\cos x$ 的最小值為何？",
+      "mcqCorrect": "$1$",
+      "mcqDistractors": [
+        "$-2$",
+        "$0$",
+        "$\\sqrt{3}$"
+      ],
+      "clozeTemplate": "求 $y = R\\sin(x+\\alpha)$ 在區間 $[p, q]$ 上的極值時，須先求 $\\theta = x+\\alpha$ 的範圍 $[p+\\alpha, q+\\alpha]$，再於單位圓上檢查是否包含 {{blank}} 與兩端點的值。",
+      "clozeAnswer": "$\\dfrac{\\pi}{2}$ 或 $\\dfrac{3\\pi}{2}$ 的同界角",
+      "clozeOptions": [
+        "$\\dfrac{\\pi}{2}$ 或 $\\dfrac{3\\pi}{2}$ 的同界角",
+        "$0$ 或 $\\pi$ 的同界角",
+        "$\\dfrac{\\pi}{4}$ 或 $\\dfrac{5\\pi}{4}$ 的同界角",
+        "僅需比較兩個端點即可"
+      ],
+      "tfStatement": "已知函數 $f(x) = \\sin x + \\cos x$ 限制在 $0 \\le x \\le \\dfrac{\\pi}{2}$ 上，其最小值仍為 $-\\sqrt{2}$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！疊合為 $\\sqrt{2}\\sin\\left(x+\\frac{\\pi}{4}\\right)$ 後，角度 $x+\\frac{\\pi}{4} \\in \\left[\\frac{\\pi}{4}, \\frac{3\\pi}{4}\\right]$ 未涵蓋 $\\frac{3\\pi}{2}$，最小值發生在端點為 $\\sqrt{2}\\cdot\\frac{\\sqrt{2}}{2} = 1$。"
+    }
+  },
+  {
+    "id": "CON-11A-1-U04-06",
+    "bookId": "math3a",
+    "book": "數學 3A",
+    "track": ["數A"],
+    "unitNumber": 4,
+    "unitTitle": "正餘弦的疊合",
+    "section": "乙、利用疊合求最大最小值",
+    "curriculumCodes": ["F-11A-2", "G-11A-5"],
+    "category": "方法",
+    "name": "二次三角式降次後再疊合求極值",
+    "enName": "Power Reduction Followed by Superposition for Quadratic Trigonometric Expressions",
+    "symbol": "p\\sin^2 x + q\\sin x\\cos x + r\\cos^2 x = \\frac{q}{2}\\sin 2x + \\frac{r-p}{2}\\cos 2x + \\frac{p+r}{2}",
+    "statement": "對於二次齊次三角函數 $y = p\\sin^2 x + q\\sin x\\cos x + r\\cos^2 x$，先利用二倍角（降次）公式 $\\sin^2 x = \\dfrac{1-\\cos 2x}{2}$、$\\cos^2 x = \\dfrac{1+\\cos 2x}{2}$ 與 $\\sin x\\cos x = \\dfrac{1}{2}\\sin 2x$，統一化為以 $2x$ 為角的一次線性組合 $A\\sin 2x + B\\cos 2x + C$，再施以正餘弦疊合即可求得極值與週期。",
+    "conditions": "適用對象為 $\\sin^2 x, \\sin x\\cos x, \\cos^2 x$ 的線性組合（可再加常數項）；若含限制區間 $x \\in [p, q]$，降次後務必將區間同步加倍為 $2x \\in [2p, 2q]$。",
+    "explanation": "看到 $\\sin^2 x, \\cos^2 x, \\sin x\\cos x$ 同時出現時別急著配方法！套用二倍角降次可以把「二次式」瞬間降格為「以 $2x$ 為角的一次式」，接著就是熟悉的疊合公式主場。",
+    "example": "求 $f(x) = \\sin^2 x + 6\\sin x\\cos x + 9\\cos^2 x$（$x \\in \\mathbb{R}$）之極值：降次得 $\\frac{1-\\cos 2x}{2} + 3\\sin 2x + \\frac{9(1+\\cos 2x)}{2} = 3\\sin 2x + 4\\cos 2x + 5 = 5\\sin(2x+\\alpha) + 5$，故最大值為 $10$、最小值為 $0$。",
+    "pitfall": "三大易錯處：(1) 將 $\\sin^2 x$ 與 $\\cos^2 x$ 降次公式的「加減號」記反（記住 $\\cos 2x = 1 - 2\\sin^2 x = 2\\cos^2 x - 1$）；(2) $\\sin x\\cos x$ 漏乘係數 $\\frac{1}{2}$；(3) 忘記化簡後的週期減半為 $\\pi$，或區間限制忘記把 $x$ 乘以 $2$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設 $x$ 為任意實數，則函數 $f(x) = 3\\sin^2 x + 8\\sin x\\cos x + 9\\cos^2 x$ 的最大值為何？",
+      "mcqCorrect": "$11$",
+      "mcqDistractors": [
+        "$10$",
+        "$12$",
+        "$9$"
+      ],
+      "clozeTemplate": "求二次齊次三角式 $p\\sin^2 x + q\\sin x\\cos x + r\\cos^2 x$ 的極值時，第一步是利用二倍角降次公式將各項統一改寫為以 {{blank}} 為角的正餘弦一次式。",
+      "clozeAnswer": "$2x$",
+      "clozeOptions": [
+        "$2x$",
+        "$\\dfrac{x}{2}$",
+        "$x^2$",
+        "$x + \\dfrac{\\pi}{2}$"
+      ],
+      "tfStatement": "將函數 $f(x) = \\sin^2 x + \\sqrt{3}\\sin x\\cos x$ 降次並疊合後，其最小正週期為 $\\pi$。",
+      "tfAnswer": true,
+      "tfReason": "正確！降次化簡得 $f(x) = \\frac{1-\\cos 2x}{2} + \\frac{\\sqrt{3}}{2}\\sin 2x = \\sin\\left(2x - \\frac{\\pi}{6}\\right) + \\frac{1}{2}$，角頻率為 $2$，故最小正週期為 $\\frac{2\\pi}{2} = \\pi$。"
+    }
+  },
+  {
+    "id": "CON-11A-1-U04-07",
+    "bookId": "math3a",
+    "book": "數學 3A",
+    "track": ["數A"],
+    "unitNumber": 4,
+    "unitTitle": "正餘弦的疊合",
+    "section": "乙、利用疊合求最大最小值",
+    "curriculumCodes": ["F-11A-2", "G-11A-5"],
+    "category": "方法",
+    "name": "幾何最值問題之三角參數與疊合建模",
+    "enName": "Trigonometric Parameterization & Superposition in Geometric Optimization",
+    "symbol": "L(\\theta) = a\\sin\\theta + b\\cos\\theta + k,\\quad \\theta \\in (\\theta_1, \\theta_2)",
+    "statement": "處理涉及固定斜邊直角三角形、定圓內接矩形或含固定夾角與半徑的幾何周長、距離和最值問題時，可選取適當銳角 $\\theta$ 為參數，將目標量表為 $a\\sin\\theta + b\\cos\\theta + k$，再依幾何圖形給予的角度限制區間 $(\\theta_1, \\theta_2)$ 配合正餘弦疊合求得最大或最小值。",
+    "conditions": "必須明確寫出幾何圖形存在時參數角 $\\theta$ 的開區間或閉區間範圍（例如直角三角形銳角須滿足 $0 < \\theta < \\dfrac{\\pi}{2}$），並驗證極值點是否確實落於該範圍內。",
+    "explanation": "面對圓或直角三角形裡「兩股平方和為定值」的長度關係，若用代數設 $x$ 與 $\\sqrt{R^2-x^2}$ 往往會陷入根號泥淖；改設 $R\\cos\\theta$ 與 $R\\sin\\theta$ 後根號瞬間消失，周長立刻變成疊合公式秒殺的題型！",
+    "example": "已知直角三角形的斜邊長為 $10$，設一銳角為 $\\theta$（$0 < \\theta < \\frac{\\pi}{2}$），則兩股為 $10\\sin\\theta, 10\\cos\\theta$，周長 $P(\\theta) = 10\\sin\\theta + 10\\cos\\theta + 10 = 10\\sqrt{2}\\sin\\left(\\theta + \\frac{\\pi}{4}\\right) + 10$。因 $\\theta + \\frac{\\pi}{4} \\in \\left(\\frac{\\pi}{4}, \\frac{3\\pi}{4}\\right)$ 涵蓋 $\\frac{\\pi}{2}$，故於 $\\theta = \\frac{\\pi}{4}$ 時有最大周長 $10\\sqrt{2} + 10$。",
+    "pitfall": "在幾何應用題中忘記檢查角度範圍！有時題目限制邊長比例或圖形位於扇形內（如 $0 < \\theta < \\frac{\\pi}{6}$），疊合後的 $\\frac{\\pi}{2}$ 未必落在區間內，若不檢查就會答出圖形根本畫不出來的假極值。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "在半徑為 $5$ 的圓中內接一個矩形，設矩形對角線與其中一邊的夾角為 $\\theta$（$0 < \\theta < \\dfrac{\\pi}{2}$），則此內接矩形周長的最大值為何？",
+      "mcqCorrect": "$20\\sqrt{2}$",
+      "mcqDistractors": [
+        "$10\\sqrt{2}$",
+        "$40$",
+        "$20$"
+      ],
+      "clozeTemplate": "利用三角參數 $\\theta$ 結合疊合公式求解幾何最值時，除疊合外還必須確認極值發生時的 $\\theta$ 是否落在圖形實際成立的 {{blank}} 內。",
+      "clozeAnswer": "角度限制區間",
+      "clozeOptions": [
+        "角度限制區間",
+        "任意實數集合",
+        "第二象限角",
+        "整數度數集合"
+      ],
+      "tfStatement": "在斜邊長固定為 $c$ 的所有直角三角形中，當兩股相等（即銳角為 $45^\\circ$）時，其周長達到最大值 $(\\sqrt{2}+1)c$。",
+      "tfAnswer": true,
+      "tfReason": "正確！周長 $P(\\theta) = c(\\sin\\theta+\\cos\\theta+1) = \\sqrt{2}c\\sin\\left(\\theta+\\frac{\\pi}{4}\\right)+c$，在 $\\theta \\in \\left(0, \\frac{\\pi}{2}\\right)$ 中恰好於 $\\theta = \\frac{\\pi}{4}$（即 $45^\\circ$）取得最大值 $(\\sqrt{2}+1)c$。"
+    }
+  }
+]
