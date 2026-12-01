@@ -1,13 +1,17 @@
 [
   {
-    "id": "m1-u08-01",
+    "id": "CON-10-1-U08-01",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 8,
     "unitTitle": "多項式的除法原理",
     "section": "多項式的基本概念",
-    "curriculumCodes": ["A-10-2"],
+    "curriculumCodes": [
+      "A-10-2"
+    ],
     "category": "定義",
     "name": "多項式的定義、次數與零多項式",
     "enName": "Polynomial, Degree & Zero Polynomial",
@@ -28,21 +32,30 @@
       ],
       "clozeTemplate": "多項式 $f(x) = a_n x^n + \\cdots + a_0$ 中，變數 $x$ 的所有次方必須為 {{blank}}，且 $x$ 不得出現於分母、根號或絕對值內。",
       "clozeAnswer": "非負整數（正整數或 $0$）",
-      "clozeOptions": ["非負整數（正整數或 $0$）", "任意實數", "正整數", "任意整數"],
+      "clozeOptions": [
+        "非負整數（正整數或 $0$）",
+        "任意實數",
+        "正整數",
+        "任意整數"
+      ],
       "tfStatement": "零多項式 $f(x) = 0$ 的次數等於 $0$。",
       "tfAnswer": false,
       "tfReason": "錯誤！零多項式 $f(x) = 0$「不規定其次數」；次數為 $0$ 的是「非零常數多項式（零次多項式）」。"
     }
   },
   {
-    "id": "m1-u08-02",
+    "id": "CON-10-1-U08-02",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 8,
     "unitTitle": "多項式的除法原理",
     "section": "多項式的基本概念",
-    "curriculumCodes": ["A-10-2"],
+    "curriculumCodes": [
+      "A-10-2"
+    ],
     "category": "定義",
     "name": "多項式相等與比較係數／代值法",
     "enName": "Equality of Polynomials",
@@ -63,21 +76,30 @@
       ],
       "clozeTemplate": "兩個多項式相等的定義為：它們的 {{blank}} 以及各同次項的係數都完全相等。",
       "clozeAnswer": "次數",
-      "clozeOptions": ["次數", "常數項", "圖形截距", "項數"],
+      "clozeOptions": [
+        "次數",
+        "常數項",
+        "圖形截距",
+        "項數"
+      ],
       "tfStatement": "若兩多項式 $f(x)$ 與 $g(x)$ 相等，則對於任意實數 $\\alpha$，皆滿足 $f(\\alpha) = g(\\alpha)$。",
       "tfAnswer": true,
       "tfReason": "正確！相等的兩多項式在代入任何實數時必產生相同的值，這正是代值法求未知係數的理論依據。"
     }
   },
   {
-    "id": "m1-u08-03",
+    "id": "CON-10-1-U08-03",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 8,
     "unitTitle": "多項式的除法原理",
     "section": "多項式的四則運算",
-    "curriculumCodes": ["A-10-2"],
+    "curriculumCodes": [
+      "A-10-2"
+    ],
     "category": "定理",
     "name": "多項式的除法原理",
     "enName": "Polynomial Division Algorithm",
@@ -98,21 +120,30 @@
       ],
       "clozeTemplate": "除法原理 $f(x) = g(x)q(x) + r(x)$（$g(x) \\neq 0$）中，餘式 $r(x)$ 必須滿足 $r(x) = 0$ 或 {{blank}}。",
       "clozeAnswer": "$\\deg r(x) < \\deg g(x)$",
-      "clozeOptions": ["$\\deg r(x) < \\deg g(x)$", "$\\deg r(x) \\le \\deg g(x)$", "$\\deg r(x) < \\deg q(x)$", "$\\deg r(x) < \\deg f(x)$"],
+      "clozeOptions": [
+        "$\\deg r(x) < \\deg g(x)$",
+        "$\\deg r(x) \\le \\deg g(x)$",
+        "$\\deg r(x) < \\deg q(x)$",
+        "$\\deg r(x) < \\deg f(x)$"
+      ],
       "tfStatement": "若 $f(x) = (x - 2)(x^5 + 2x - 1) + (x + 1)$，則 $f(x)$ 除以 $x - 2$ 的餘式為 $x + 1$。",
       "tfAnswer": false,
       "tfReason": "錯誤！除式 $x - 2$ 為一次式，餘式次數必須小於 $1$（常數），不能是一次式 $x + 1$；正確餘式為 $f(2) = 3$。"
     }
   },
   {
-    "id": "m1-u08-04",
+    "id": "CON-10-1-U08-04",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 8,
     "unitTitle": "多項式的除法原理",
     "section": "多項式的四則運算",
-    "curriculumCodes": ["A-10-2"],
+    "curriculumCodes": [
+      "A-10-2"
+    ],
     "category": "方法",
     "name": "綜合除法與連續綜合除法（表為 $x - a$ 之多項式）",
     "enName": "Synthetic Division & Taylor Shift",
@@ -133,21 +164,30 @@
       ],
       "clozeTemplate": "將多項式 $f(x)$ 連續除以 $(x - a)$ 作綜合除法時，第一層求出的餘數對應展開式 $c_n(x-a)^n + \\cdots + c_1(x-a) + c_0$ 中的 {{blank}}。",
       "clozeAnswer": "常數項 $c_0$",
-      "clozeOptions": ["常數項 $c_0$", "首項係數 $c_n$", "一次項係數 $c_1$", "全部係數之和"],
+      "clozeOptions": [
+        "常數項 $c_0$",
+        "首項係數 $c_n$",
+        "一次項係數 $c_1$",
+        "全部係數之和"
+      ],
       "tfStatement": "使用綜合除法計算多項式除以 $x + 3$ 時，右側乘數應填入 $3$。",
       "tfAnswer": false,
       "tfReason": "錯誤。因為 $x + 3 = x - (-3)$，對應 $x - a$ 中的 $a = -3$，故右側乘數應填入 $-3$。"
     }
   },
   {
-    "id": "m1-u08-05",
+    "id": "CON-10-1-U08-05",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 8,
     "unitTitle": "多項式的除法原理",
     "section": "餘式定理",
-    "curriculumCodes": ["A-10-2"],
+    "curriculumCodes": [
+      "A-10-2"
+    ],
     "category": "定理",
     "name": "餘式定理與除式倍數變化性質",
     "enName": "Remainder Theorem",
@@ -168,21 +208,30 @@
       ],
       "clozeTemplate": "依據餘式定理，多項式 $f(x)$ 除以一次式 $ax - b$（$a \\neq 0$）的餘式等於 {{blank}}。",
       "clozeAnswer": "$f\\left(\\dfrac{b}{a}\\right)$",
-      "clozeOptions": ["$f\\left(\\dfrac{b}{a}\\right)$", "$f\\left(-\\dfrac{b}{a}\\right)$", "$f(b)$", "$a\\cdot f(b)$"],
+      "clozeOptions": [
+        "$f\\left(\\dfrac{b}{a}\\right)$",
+        "$f\\left(-\\dfrac{b}{a}\\right)$",
+        "$f(b)$",
+        "$a\\cdot f(b)$"
+      ],
       "tfStatement": "對任意多項式 $f(x)$，$f(x)$ 除以 $x + 1$ 的餘式與 $f(x)$ 除以 $3x + 3$ 的餘式必定相同。",
       "tfAnswer": true,
       "tfReason": "正確！兩次除法的餘式均等於 $f(-1)$；只有商式會變成原來的 $\\dfrac{1}{3}$ 倍。"
     }
   },
   {
-    "id": "m1-u08-06",
+    "id": "CON-10-1-U08-06",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 8,
     "unitTitle": "多項式的除法原理",
     "section": "餘式定理",
-    "curriculumCodes": ["A-10-2"],
+    "curriculumCodes": [
+      "A-10-2"
+    ],
     "category": "方法",
     "name": "除式為二次式的餘式求法",
     "enName": "Remainder upon Quadratic Division",
@@ -203,21 +252,30 @@
       ],
       "clozeTemplate": "求 $f(x)$ 除以二次式 $(x - a)(x - b)$（$a \\neq b$）的餘式時，因除式為二次式，應將餘式假設為 {{blank}}。",
       "clozeAnswer": "$px + q$",
-      "clozeOptions": ["$px + q$", "常數 $r$", "$px^2 + qx + r$", "$f(a)f(b)$"],
+      "clozeOptions": [
+        "$px + q$",
+        "常數 $r$",
+        "$px^2 + qx + r$",
+        "$f(a)f(b)$"
+      ],
       "tfStatement": "若 $f(x)$ 除以 $x - 1$ 餘 $2$，除以 $x - 2$ 餘 $3$，則 $f(x)$ 除以 $(x - 1)(x - 2)$ 的餘式必為 $2 \\times 3 = 6$。",
       "tfAnswer": false,
       "tfReason": "錯誤！應設餘式為 $px + q$，代入得 $p+q=2$ 與 $2p+q=3$，解得餘式為 $x + 1$，絕非兩餘式相乘。"
     }
   },
   {
-    "id": "m1-u08-07",
+    "id": "CON-10-1-U08-07",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 8,
     "unitTitle": "多項式的除法原理",
     "section": "因式定理",
-    "curriculumCodes": ["A-10-2"],
+    "curriculumCodes": [
+      "A-10-2"
+    ],
     "category": "定理",
     "name": "整除、因式與因式定理",
     "enName": "Factor Theorem",
@@ -238,21 +296,30 @@
       ],
       "clozeTemplate": "依據因式定理，一次式 $ax - b$（$a \\neq 0$）是多項式 $f(x)$ 的因式之充要條件為 {{blank}}。",
       "clozeAnswer": "$f\\left(\\dfrac{b}{a}\\right) = 0$",
-      "clozeOptions": ["$f\\left(\\dfrac{b}{a}\\right) = 0$", "$f\\left(-\\dfrac{b}{a}\\right) = 0$", "$f(b) = 0$", "$f(a) = b$"],
+      "clozeOptions": [
+        "$f\\left(\\dfrac{b}{a}\\right) = 0$",
+        "$f\\left(-\\dfrac{b}{a}\\right) = 0$",
+        "$f(b) = 0$",
+        "$f(a) = b$"
+      ],
       "tfStatement": "多項式 $f(x) = x^5 + 1$ 可以被 $x + 1$ 整除。",
       "tfAnswer": true,
       "tfReason": "正確！代入 $x = -1$ 得 $f(-1) = (-1)^5 + 1 = 0$，依因式定理可知 $x + 1$ 必整除 $x^5 + 1$。"
     }
   },
   {
-    "id": "m1-u08-08",
+    "id": "CON-10-1-U08-08",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 8,
     "unitTitle": "多項式的除法原理",
     "section": "因式定理",
-    "curriculumCodes": ["A-10-2"],
+    "curriculumCodes": [
+      "A-10-2"
+    ],
     "category": "定理",
     "name": "因式定理的推廣",
     "enName": "Generalized Factor Theorem",
@@ -273,7 +340,12 @@
       ],
       "clozeTemplate": "欲由 $f(a_1) = f(a_2) = \\cdots = f(a_n) = 0$ 推得 $(x-a_1)\\cdots(x-a_n)$ 為 $f(x)$ 的因式，前提為 $a_1, \\dots, a_n$ 必須 {{blank}}。",
       "clozeAnswer": "兩兩相異（互不相同）",
-      "clozeOptions": ["兩兩相異（互不相同）", "皆為整數", "皆為正數", "依序遞增且為連續整數"],
+      "clozeOptions": [
+        "兩兩相異（互不相同）",
+        "皆為整數",
+        "皆為正數",
+        "依序遞增且為連續整數"
+      ],
       "tfStatement": "若三次多項式 $f(x)$ 滿足 $f(1) = f(2) = f(3) = 4$，則 $f(x)$ 可設為 $a(x - 1)(x - 2)(x - 3) + 4$（$a \\neq 0$）。",
       "tfAnswer": true,
       "tfReason": "正確！令 $g(x) = f(x) - 4$，則 $g(1)=g(2)=g(3)=0$，故 $g(x) = a(x-1)(x-2)(x-3)$，移項即得。"

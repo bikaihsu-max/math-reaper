@@ -1,13 +1,17 @@
 [
   {
-    "id": "m1-u07-01",
+    "id": "CON-10-1-U07-01",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 7,
     "unitTitle": "圓與直線的關係",
     "section": "圓與直線關係的判定",
-    "curriculumCodes": ["G-10-4"],
+    "curriculumCodes": [
+      "G-10-4"
+    ],
     "category": "專有名詞",
     "name": "圓與直線的三種位置關係（割線、切線、相離）",
     "enName": "Secant, Tangent & Disjoint Line",
@@ -28,21 +32,30 @@
       ],
       "clozeTemplate": "當直線 $L$ 與圓 $C$ 恰交於兩相異點時，稱兩者相割，此時直線 $L$ 稱為圓 $C$ 的 {{blank}}。",
       "clozeAnswer": "割線",
-      "clozeOptions": ["割線", "切線", "弦", "法線"],
+      "clozeOptions": [
+        "割線",
+        "切線",
+        "弦",
+        "法線"
+      ],
       "tfStatement": "過圓上某一點的直線必為此圓的切線。",
       "tfAnswer": false,
       "tfReason": "錯誤！過圓上一點的切線恰有一條，其餘無窮多條過該點的直線都會與圓交於第二點，均為割線。"
     }
   },
   {
-    "id": "m1-u07-02",
+    "id": "CON-10-1-U07-02",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 7,
     "unitTitle": "圓與直線的關係",
     "section": "圓與直線關係的判定",
-    "curriculumCodes": ["G-10-4"],
+    "curriculumCodes": [
+      "G-10-4"
+    ],
     "category": "定理",
     "name": "圓與直線關係的代數判定法",
     "enName": "Algebraic Test via Discriminant",
@@ -63,21 +76,30 @@
       ],
       "clozeTemplate": "在圓與直線的代數判定法中，若聯立消去後所得一元二次式的判別式滿足 {{blank}}，則圓與直線不相交。",
       "clozeAnswer": "$D < 0$",
-      "clozeOptions": ["$D < 0$", "$D > 0$", "$D = 0$", "$D \\le 0$"],
+      "clozeOptions": [
+        "$D < 0$",
+        "$D > 0$",
+        "$D = 0$",
+        "$D \\le 0$"
+      ],
       "tfStatement": "求參數 $k$ 使圓 $x^2 + y^2 + k = 0$ 與直線 $L$ 不相交時，只要讓聯立二次方程式的判別式 $D < 0$ 即可，不必管 $k$ 是否使圓存在。",
       "tfAnswer": false,
       "tfReason": "錯誤！題目已限定圖形為「圓」，因此除了聯立 $D < 0$ 外，還必須同時滿足 $k < 0$ 以確保 $x^2 + y^2 = -k$ 確實是一個圓。"
     }
   },
   {
-    "id": "m1-u07-03",
+    "id": "CON-10-1-U07-03",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 7,
     "unitTitle": "圓與直線的關係",
     "section": "圓與直線關係的判定",
-    "curriculumCodes": ["G-10-4"],
+    "curriculumCodes": [
+      "G-10-4"
+    ],
     "category": "定理",
     "name": "圓與直線關係的幾何判定法",
     "enName": "Geometric Test via Distance d vs r",
@@ -98,21 +120,30 @@
       ],
       "clozeTemplate": "設圓心 $M$ 到直線 $L$ 的距離為 $d$、圓半徑為 $r$，若 $L$ 與圓相割於兩相異點，必滿足 {{blank}}。",
       "clozeAnswer": "$d < r$",
-      "clozeOptions": ["$d < r$", "$d > r$", "$d = r$", "$d \\le r$"],
+      "clozeOptions": [
+        "$d < r$",
+        "$d > r$",
+        "$d = r$",
+        "$d \\le r$"
+      ],
       "tfStatement": "若直線 $L$ 與圓 $C: x^2 + y^2 = 25$ 不相交，則原點到 $L$ 的距離必大於 $5$。",
       "tfAnswer": true,
       "tfReason": "正確！此圓圓心為原點、半徑 $r = \\sqrt{25} = 5$，由幾何判定法，不相交（相離）等價於 $d > 5$。"
     }
   },
   {
-    "id": "m1-u07-04",
+    "id": "CON-10-1-U07-04",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 7,
     "unitTitle": "圓與直線的關係",
     "section": "圓與直線關係的判定",
-    "curriculumCodes": ["G-10-4"],
+    "curriculumCodes": [
+      "G-10-4"
+    ],
     "category": "公式",
     "name": "圓的弦長公式與圓外直線最值距離",
     "enName": "Chord Length & Extremal Distances to a Line",
@@ -133,21 +164,30 @@
       ],
       "clozeTemplate": "若圓半徑為 $r$、圓心到割線距離為 $d$（$d < r$），則所截弦長為 {{blank}}。",
       "clozeAnswer": "$2\\sqrt{r^2 - d^2}$",
-      "clozeOptions": ["$2\\sqrt{r^2 - d^2}$", "$\\sqrt{r^2 - d^2}$", "$2\\sqrt{r^2 + d^2}$", "$2(r - d)$"],
+      "clozeOptions": [
+        "$2\\sqrt{r^2 - d^2}$",
+        "$\\sqrt{r^2 - d^2}$",
+        "$2\\sqrt{r^2 + d^2}$",
+        "$2(r - d)$"
+      ],
       "tfStatement": "過圓內一點 $P$（非圓心 $M$）的所有弦中，長度最短的弦必垂直於線段 $\\overline{PM}$。",
       "tfAnswer": true,
       "tfReason": "正確！弦心距 $d$ 愈大弦愈短，而過 $P$ 的弦心距最大不超過 $\\overline{PM}$，等號恰在弦垂直於 $\\overline{PM}$ 時成立。"
     }
   },
   {
-    "id": "m1-u07-05",
+    "id": "CON-10-1-U07-05",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 7,
     "unitTitle": "圓與直線的關係",
     "section": "圓的切線",
-    "curriculumCodes": ["G-10-4"],
+    "curriculumCodes": [
+      "G-10-4"
+    ],
     "category": "方法",
     "name": "過圓上一點與已知斜率求切線",
     "enName": "Tangent at a Point on Circle & Given Slope",
@@ -168,21 +208,30 @@
       ],
       "clozeTemplate": "已知 $P$ 為圓 $C$（圓心 $M$）上一點，求過 $P$ 的切線 $L$ 最關鍵的幾何性質是 $\\overline{MP}$ 與 $L$ 互相 {{blank}}。",
       "clozeAnswer": "垂直",
-      "clozeOptions": ["垂直", "平行", "重合", "夾 $45^\\circ$ 角"],
+      "clozeOptions": [
+        "垂直",
+        "平行",
+        "重合",
+        "夾 $45^\\circ$ 角"
+      ],
       "tfStatement": "給定坐標平面上任意一圓，必存在斜率為 $100$ 的直線與此圓相切。",
       "tfAnswer": true,
       "tfReason": "正確！對任意固定實數斜率 $m_0$，將斜率為 $m_0$ 的直線系平移靠近圓的兩側，必恰有兩條平行直線與圓相切。"
     }
   },
   {
-    "id": "m1-u07-06",
+    "id": "CON-10-1-U07-06",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 7,
     "unitTitle": "圓與直線的關係",
     "section": "圓的切線",
-    "curriculumCodes": ["G-10-4"],
+    "curriculumCodes": [
+      "G-10-4"
+    ],
     "category": "方法",
     "name": "過圓外一點求切線（必檢驗鉛直切線）",
     "enName": "Tangents from an External Point",
@@ -203,7 +252,12 @@
       ],
       "clozeTemplate": "過圓外一點 $P(x_0, y_0)$ 向圓作切線，必有 {{blank}} 條切線；使用點斜式前須特別檢驗鉛直線 $x = x_0$。",
       "clozeAnswer": "$2$",
-      "clozeOptions": ["$2$", "$1$", "$0$", "無窮多"],
+      "clozeOptions": [
+        "$2$",
+        "$1$",
+        "$0$",
+        "無窮多"
+      ],
       "tfStatement": "過點 $(1, 3)$ 且與圓 $x^2 + y^2 = 1$ 相切的直線必有兩條。",
       "tfAnswer": true,
       "tfReason": "正確！因 $(1, 3)$ 到圓心 $(0, 0)$ 距離 $\\sqrt{10} > 1$ 在圓外，故必有兩條切線（其中一條是鉛直線 $x = 1$）。"

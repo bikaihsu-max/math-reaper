@@ -8,9 +8,11 @@ const __dirname = path.dirname(__filename);
 const DATA_ROOT = path.resolve(__dirname, '..', 'data');
 
 const BOOKS = [
-  { id: 'math1', dir: 'math1', merged: 'math1_all.json' },
-  { id: 'math_jia_1', dir: 'math_jia_1', merged: 'math_jia_1_all.json' }
+  { id: 'math1', dir: 'math1', merged: 'math1_all.json', idPrefix: 'CON-10-1' },
+  { id: 'math_jia_1', dir: 'math_jia_1', merged: 'math_jia_1_all.json', idPrefix: 'CON-12P-1' }
 ];
+
+const ID_PATTERN = /^CON-(10|11A|11B|12P|12Q)-[12]-U\d{2}-\d{2}$/;
 
 const globalSeenIds = new Set();
 let totalFormulaCount = 0;
@@ -64,6 +66,13 @@ for (const book of BOOKS) {
     for (const item of items) {
       if (globalSeenIds.has(item.id)) {
         errors.push({ id: item.id, field: 'id', reason: `Duplicate id in ${book.id}/${file}` });
+      }
+      if (!ID_PATTERN.test(item.id) || !item.id.startsWith(`${book.idPrefix}-`)) {
+        errors.push({
+          id: item.id,
+          field: 'id',
+          reason: `ID must match ${book.idPrefix}-UXX-XX (02_題庫編碼規範 v0.11)`
+        });
       }
       globalSeenIds.add(item.id);
       bookConcepts.push(item);

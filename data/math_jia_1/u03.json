@@ -1,13 +1,17 @@
 [
   {
-    "id": "mj1-u03-01",
+    "id": "CON-12P-1-U03-01",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 3,
     "unitTitle": "微分",
     "section": "導數與切線",
-    "curriculumCodes": ["F-12甲-3"],
+    "curriculumCodes": [
+      "F-12甲-3"
+    ],
     "category": "定義",
     "name": "導數的定義與切線方程式",
     "enName": "Derivative at a Point & Tangent Line",
@@ -28,21 +32,30 @@
       ],
       "clozeTemplate": "若導數 $f'(a)$ 存在，則曲線 $y = f(x)$ 以點 $(a, f(a))$ 為切點的切線方程式為 {{blank}}。",
       "clozeAnswer": "$y - f(a) = f'(a)(x - a)$",
-      "clozeOptions": ["$y - f(a) = f'(a)(x - a)$", "$y - a = f'(a)(x - f(a))$", "$y = f'(a)x + f(a)$", "$y - f(a) = f(a)(x - a)$"],
+      "clozeOptions": [
+        "$y - f(a) = f'(a)(x - a)$",
+        "$y - a = f'(a)(x - f(a))$",
+        "$y = f'(a)x + f(a)$",
+        "$y - f(a) = f(a)(x - a)$"
+      ],
       "tfStatement": "對於任意多項式函數 $f(x)$，恆有 $f'(2) = \\lim_{x \\to 2} \\dfrac{f(x) - f(2)}{x - 2}$。",
       "tfAnswer": true,
       "tfReason": "正確！多項式函數處處可微分，該差商極限必存在且定義為 $f'(2)$。"
     }
   },
   {
-    "id": "mj1-u03-02",
+    "id": "CON-12P-1-U03-02",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 3,
     "unitTitle": "微分",
     "section": "導數與切線",
-    "curriculumCodes": ["F-12甲-3"],
+    "curriculumCodes": [
+      "F-12甲-3"
+    ],
     "category": "定理",
     "name": "可微分與連續的邏輯關係",
     "enName": "Differentiability Implies Continuity",
@@ -63,21 +76,31 @@
       ],
       "clozeTemplate": "經典函數 $f(x) = |x|$ 在 $x = 0$ 處連續，但因左右差商極限分別為 $-1$ 與 $+1$ 不相等，故在 $x = 0$ 處 {{blank}}。",
       "clozeAnswer": "不可微分",
-      "clozeOptions": ["不可微分", "導數為 $0$", "導數為 $1$", "不連續"],
+      "clozeOptions": [
+        "不可微分",
+        "導數為 $0$",
+        "導數為 $1$",
+        "不連續"
+      ],
       "tfStatement": "如果函數 $f(x)$ 在 $x = a$ 處連續，則 $f(x)$ 在 $x = a$ 處一定可微分。",
       "tfAnswer": false,
       "tfReason": "錯誤！反例 $f(x) = |x|$ 在 $x = 0$ 處連續，但左斜率 $-1$ 與右斜率 $+1$ 不同，在 $x = 0$ 不可微分。"
     }
   },
   {
-    "id": "mj1-u03-03",
+    "id": "CON-12P-1-U03-03",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 3,
     "unitTitle": "微分",
     "section": "導函數與微分公式",
-    "curriculumCodes": ["F-12甲-3", "F-12甲-4"],
+    "curriculumCodes": [
+      "F-12甲-3",
+      "F-12甲-4"
+    ],
     "category": "定義",
     "name": "導函數、萊布尼茲記號與基本代數微分",
     "enName": "Derivative Function & Leibniz Notation",
@@ -98,21 +121,30 @@
       ],
       "clozeTemplate": "以微分定義求導可得，對任意 $x > 0$，函數 $f(x) = \\sqrt{x}$ 的導函數為 $f'(x) =$ {{blank}}。",
       "clozeAnswer": "$\\dfrac{1}{2\\sqrt{x}}$",
-      "clozeOptions": ["$\\dfrac{1}{2\\sqrt{x}}$", "$\\dfrac{1}{\\sqrt{x}}$", "$2\\sqrt{x}$", "$-\\dfrac{1}{2\\sqrt{x}}$"],
+      "clozeOptions": [
+        "$\\dfrac{1}{2\\sqrt{x}}$",
+        "$\\dfrac{1}{\\sqrt{x}}$",
+        "$2\\sqrt{x}$",
+        "$-\\dfrac{1}{2\\sqrt{x}}$"
+      ],
       "tfStatement": "實係數多項式函數 $f(x)$ 在無理數 $x = \\sqrt{3}$ 處是不可微分的。",
       "tfAnswer": false,
       "tfReason": "錯誤！任何實係數多項式函數在「全體實數」（包含所有無理數如 $\\sqrt{3}$）處都處處可微分。"
     }
   },
   {
-    "id": "mj1-u03-04",
+    "id": "CON-12P-1-U03-04",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 3,
     "unitTitle": "微分",
     "section": "導函數與微分公式",
-    "curriculumCodes": ["F-12甲-3"],
+    "curriculumCodes": [
+      "F-12甲-3"
+    ],
     "category": "公式",
     "name": "多項式微分公式與線性法則",
     "enName": "Power Rule & Linearity of Differentiation",
@@ -133,21 +165,30 @@
       ],
       "clozeTemplate": "依據微分基本公式，若 $n$ 為正整數，則 $(x^n)' =$ {{blank}}。",
       "clozeAnswer": "$nx^{n-1}$",
-      "clozeOptions": ["$nx^{n-1}$", "$nx^n$", "$(n-1)x^n$", "$\\dfrac{x^{n+1}}{n+1}$"],
+      "clozeOptions": [
+        "$nx^{n-1}$",
+        "$nx^n$",
+        "$(n-1)x^n$",
+        "$\\dfrac{x^{n+1}}{n+1}$"
+      ],
       "tfStatement": "常數 $\\pi^2$ 對變數 $x$ 微分的結果為 $2\\pi$。",
       "tfAnswer": false,
       "tfReason": "錯誤！$\\pi^2$ 不含變數 $x$，屬於常數函數，對 $x$ 微分結果為 $0$。"
     }
   },
   {
-    "id": "mj1-u03-05",
+    "id": "CON-12P-1-U03-05",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 3,
     "unitTitle": "微分",
     "section": "導函數與微分公式",
-    "curriculumCodes": ["F-12甲-4"],
+    "curriculumCodes": [
+      "F-12甲-4"
+    ],
     "category": "公式",
     "name": "微分乘法法則（積的微分）",
     "enName": "Product Rule",
@@ -168,21 +209,30 @@
       ],
       "clozeTemplate": "依據微分乘法法則，若 $f, g$ 皆可微，則 $(f(x)g(x))' =$ {{blank}}。",
       "clozeAnswer": "$f'(x)g(x) + f(x)g'(x)$",
-      "clozeOptions": ["$f'(x)g(x) + f(x)g'(x)$", "$f'(x)g'(x)$", "$f'(x)g(x) - f(x)g'(x)$", "$f(x)g(x)'$"],
+      "clozeOptions": [
+        "$f'(x)g(x) + f(x)g'(x)$",
+        "$f'(x)g'(x)$",
+        "$f'(x)g(x) - f(x)g'(x)$",
+        "$f(x)g(x)'$"
+      ],
       "tfStatement": "若 $f(x)$ 與 $g(x)$ 皆為可微分函數，則 $(f(x)g(x))' = f'(x)g'(x)$。",
       "tfAnswer": false,
       "tfReason": "錯誤！乘積的微分不等於微分的乘積，正確公式為 $f'(x)g(x) + f(x)g'(x)$。"
     }
   },
   {
-    "id": "mj1-u03-06",
+    "id": "CON-12P-1-U03-06",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 3,
     "unitTitle": "微分",
     "section": "導函數與微分公式",
-    "curriculumCodes": ["F-12甲-4"],
+    "curriculumCodes": [
+      "F-12甲-4"
+    ],
     "category": "公式",
     "name": "微分除法法則（商的微分）",
     "enName": "Quotient Rule",
@@ -203,21 +253,30 @@
       ],
       "clozeTemplate": "依據微分除法法則，當 $g(x) \\neq 0$ 時，$\\left(\\dfrac{f(x)}{g(x)}\\right)' = \\dfrac{\\text{?}}{(g(x))^2}$，分子應為 {{blank}}。",
       "clozeAnswer": "$f'(x)g(x) - f(x)g'(x)$",
-      "clozeOptions": ["$f'(x)g(x) - f(x)g'(x)$", "$f'(x)g(x) + f(x)g'(x)$", "$f(x)g'(x) - f'(x)g(x)$", "$f'(x) - g'(x)$"],
+      "clozeOptions": [
+        "$f'(x)g(x) - f(x)g'(x)$",
+        "$f'(x)g(x) + f(x)g'(x)$",
+        "$f(x)g'(x) - f'(x)g(x)$",
+        "$f'(x) - g'(x)$"
+      ],
       "tfStatement": "依據除法法則，$\\left(\\dfrac{f(x)}{g(x)}\\right)' = \\dfrac{f'(x)}{g'(x)}$（當 $g'(x) \\neq 0$ 時）。",
       "tfAnswer": false,
       "tfReason": "錯誤！商的微分絕非分子分母各自微分，正確應為 $\\dfrac{f'(x)g(x) - f(x)g'(x)}{(g(x))^2}$。"
     }
   },
   {
-    "id": "mj1-u03-07",
+    "id": "CON-12P-1-U03-07",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 3,
     "unitTitle": "微分",
     "section": "導函數與微分公式",
-    "curriculumCodes": ["F-12甲-4"],
+    "curriculumCodes": [
+      "F-12甲-4"
+    ],
     "category": "公式",
     "name": "連鎖律（合成函數的微分）",
     "enName": "Chain Rule",
@@ -238,21 +297,30 @@
       ],
       "clozeTemplate": "依據連鎖律，對任意可微函數 $f(x)$ 與正整數 $n$，$\\bigl((f(x))^n\\bigr)' = n(f(x))^{n-1} \\cdot$ {{blank}}。",
       "clozeAnswer": "$f'(x)$",
-      "clozeOptions": ["$f'(x)$", "$f(x)$", "$n$", "$x$"],
+      "clozeOptions": [
+        "$f'(x)$",
+        "$f(x)$",
+        "$n$",
+        "$x$"
+      ],
       "tfStatement": "函數 $f(x) = (2x - 1)^3$ 的導函數為 $f'(x) = 3(2x - 1)^2$。",
       "tfAnswer": false,
       "tfReason": "錯誤！遺漏了連鎖律乘上內層 $(2x - 1)' = 2$，正確結果應為 $6(2x - 1)^2$。"
     }
   },
   {
-    "id": "mj1-u03-08",
+    "id": "CON-12P-1-U03-08",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 3,
     "unitTitle": "微分",
     "section": "導函數與微分公式",
-    "curriculumCodes": ["F-12甲-3"],
+    "curriculumCodes": [
+      "F-12甲-3"
+    ],
     "category": "公式",
     "name": "正弦、餘弦與自然指數函數的微分",
     "enName": "Derivatives of sin, cos & e^x",
@@ -273,21 +341,30 @@
       ],
       "clozeTemplate": "自然指數函數 $f(x) = e^x$ 的導函數為 $f'(x) =$ {{blank}}。",
       "clozeAnswer": "$e^x$",
-      "clozeOptions": ["$e^x$", "$x e^{x-1}$", "$e^{x-1}$", "$1$"],
+      "clozeOptions": [
+        "$e^x$",
+        "$x e^{x-1}$",
+        "$e^{x-1}$",
+        "$1$"
+      ],
       "tfStatement": "在弧度制下，函數 $y = \\cos x$ 的二階導函數 $y''$ 等於 $-\\cos x$。",
       "tfAnswer": true,
       "tfReason": "正確！一次微分得 $y' = -\\sin x$，再微分一次得 $y'' = -(\\sin x)' = -\\cos x$。"
     }
   },
   {
-    "id": "mj1-u03-09",
+    "id": "CON-12P-1-U03-09",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 3,
     "unitTitle": "微分",
     "section": "高階導函數",
-    "curriculumCodes": ["F-12甲-4"],
+    "curriculumCodes": [
+      "F-12甲-4"
+    ],
     "category": "公式",
     "name": "高階導函數與多項式的泰勒展開式",
     "enName": "Higher-Order Derivatives & Taylor Expansion",
@@ -308,21 +385,30 @@
       ],
       "clozeTemplate": "多項式 $f(x)$ 在 $x = a$ 的泰勒展開式中，$(x - a)^k$ 項的係數為 {{blank}}。",
       "clozeAnswer": "$\\dfrac{f^{(k)}(a)}{k!}$",
-      "clozeOptions": ["$\\dfrac{f^{(k)}(a)}{k!}$", "$\\dfrac{f^{(k)}(a)}{k}$", "$f^{(k)}(a)$", "$k! \\cdot f^{(k)}(a)$"],
+      "clozeOptions": [
+        "$\\dfrac{f^{(k)}(a)}{k!}$",
+        "$\\dfrac{f^{(k)}(a)}{k}$",
+        "$f^{(k)}(a)$",
+        "$k! \\cdot f^{(k)}(a)$"
+      ],
       "tfStatement": "設 $f(x) = a_0 + a_1(x-2) + a_2(x-2)^2 + a_3(x-2)^3$，則 $f''(2)$ 的值等於 $a_2$。",
       "tfAnswer": false,
       "tfReason": "錯誤！由 $a_2 = \\dfrac{f''(2)}{2!}$ 可知 $f''(2) = 2a_2$，而非 $a_2$。"
     }
   },
   {
-    "id": "mj1-u03-10",
+    "id": "CON-12P-1-U03-10",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 3,
     "unitTitle": "微分",
     "section": "導數的應用",
-    "curriculumCodes": ["F-12甲-3"],
+    "curriculumCodes": [
+      "F-12甲-3"
+    ],
     "category": "方法",
     "name": "過圖形外一點求切線的標準解法",
     "enName": "Tangent Line from an External Point",
@@ -343,21 +429,30 @@
       ],
       "clozeTemplate": "求過曲線 $y = f(x)$ 外部一點 $P(x_0, y_0)$ 的切線時，先假設切點為 $(a, f(a))$，並列式 $\\dfrac{f(a) - y_0}{a - x_0} =$ {{blank}} 求解 $a$。",
       "clozeAnswer": "$f'(a)$",
-      "clozeOptions": ["$f'(a)$", "$f'(x_0)$", "$f(a)$", "$0$"],
+      "clozeOptions": [
+        "$f'(a)$",
+        "$f'(x_0)$",
+        "$f(a)$",
+        "$0$"
+      ],
       "tfStatement": "求過點 $P(x_0, y_0)$ 與曲線 $y = f(x)$ 相切的直線時，切線斜率必定等於 $f'(x_0)$。",
       "tfAnswer": false,
       "tfReason": "錯誤！只有當 $P$ 本身就是「切點」時斜率才是 $f'(x_0)$；若 $P$ 在曲線外（或非切點），必須另設切點 $(a, f(a))$ 求 $f'(a)$。"
     }
   },
   {
-    "id": "mj1-u03-11",
+    "id": "CON-12P-1-U03-11",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 3,
     "unitTitle": "微分",
     "section": "導數的應用",
-    "curriculumCodes": ["F-12甲-4"],
+    "curriculumCodes": [
+      "F-12甲-4"
+    ],
     "category": "公式",
     "name": "一次估計（一次近似與切線近似）",
     "enName": "Linear Approximation",
@@ -378,21 +473,31 @@
       ],
       "clozeTemplate": "若 $f(x)$ 在 $x = a$ 處可微，則當 $x$ 極接近 $a$ 時，一次估計公式為 $f(x) \\approx$ {{blank}}。",
       "clozeAnswer": "$f(a) + f'(a)(x - a)$",
-      "clozeOptions": ["$f(a) + f'(a)(x - a)$", "$f(a) + f'(a)x$", "$f'(a) + f(a)(x - a)$", "$f(a) + f''(a)(x - a)$"],
+      "clozeOptions": [
+        "$f(a) + f'(a)(x - a)$",
+        "$f(a) + f'(a)x$",
+        "$f'(a) + f(a)(x - a)$",
+        "$f(a) + f''(a)(x - a)$"
+      ],
       "tfStatement": "對於多項式函數 $f(x)$，其在 $x = 2$ 附近的一次估計為 $f(2) + f'(2)(x - 2)$。",
       "tfAnswer": true,
       "tfReason": "正確！這正是曲線在點 $(2, f(2))$ 處切線的函數表示式，即 $f(x)$ 在 $x = 2$ 的一次估計。"
     }
   },
   {
-    "id": "mj1-u03-12",
+    "id": "CON-12P-1-U03-12",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 3,
     "unitTitle": "微分",
     "section": "導數的應用",
-    "curriculumCodes": ["F-12甲-3", "F-12甲-4"],
+    "curriculumCodes": [
+      "F-12甲-3",
+      "F-12甲-4"
+    ],
     "category": "性質",
     "name": "導數在運動學的意義（速度與加速度）",
     "enName": "Velocity & Acceleration as Derivatives",
@@ -413,7 +518,12 @@
       ],
       "clozeTemplate": "質點作直線運動的位置函數為 $s(t)$，則瞬時速度為 $s'(t)$，瞬時加速度為 {{blank}}。",
       "clozeAnswer": "$s''(t)$",
-      "clozeOptions": ["$s''(t)$", "$\\dfrac{s(t)}{t}$", "$|s'(t)|$", "$s'''(t)$"],
+      "clozeOptions": [
+        "$s''(t)$",
+        "$\\dfrac{s(t)}{t}$",
+        "$|s'(t)|$",
+        "$s'''(t)$"
+      ],
       "tfStatement": "質點作直線運動時，只要在某時刻 $t_0$ 的瞬時速度 $v(t_0) = 0$，該時刻的加速度 $a(t_0)$ 也必定為 $0$。",
       "tfAnswer": false,
       "tfReason": "錯誤！例如鉛直上拋到達最高點瞬間，速度為 $0$，但重力加速度仍不為 $0$。"

@@ -1,13 +1,17 @@
 [
   {
-    "id": "m1-u04-01",
+    "id": "CON-10-1-U04-01",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 4,
     "unitTitle": "科學記號與常用對數",
     "section": "科學記號及其運算",
-    "curriculumCodes": ["N-10-1"],
+    "curriculumCodes": [
+      "N-10-1"
+    ],
     "category": "定義",
     "name": "科學記號表示法",
     "enName": "Scientific Notation",
@@ -28,21 +32,31 @@
       ],
       "clozeTemplate": "將正實數 $a$ 表為科學記號 $b \\times 10^n$（$n \\in \\mathbb{Z}$）時，係數 $b$ 必須滿足 {{blank}}。",
       "clozeAnswer": "$1 \\le b < 10$",
-      "clozeOptions": ["$1 \\le b < 10$", "$1 < b \\le 10$", "$0 < b < 10$", "$1 \\le b \\le 10$"],
+      "clozeOptions": [
+        "$1 \\le b < 10$",
+        "$1 < b \\le 10$",
+        "$0 < b < 10$",
+        "$1 \\le b \\le 10$"
+      ],
       "tfStatement": "將 $10000$ 寫成 $10 \\times 10^3$ 是正確的科學記號表示法。",
       "tfAnswer": false,
       "tfReason": "錯誤。科學記號規定 $1 \\le b < 10$，係數不得等於 $10$，正確應寫為 $1 \\times 10^4$。"
     }
   },
   {
-    "id": "m1-u04-02",
+    "id": "CON-10-1-U04-02",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 4,
     "unitTitle": "科學記號與常用對數",
     "section": "科學記號及其運算",
-    "curriculumCodes": ["N-10-1", "N-10-5"],
+    "curriculumCodes": [
+      "N-10-1",
+      "N-10-5"
+    ],
     "category": "專有名詞",
     "name": "有效數字與有效位數",
     "enName": "Significant Figures",
@@ -63,21 +77,30 @@
       ],
       "clozeTemplate": "數值 $3.2100$ 所代表的有效位數為 {{blank}} 位。",
       "clozeAnswer": "$5$",
-      "clozeOptions": ["$5$", "$3$", "$4$", "$2$"],
+      "clozeOptions": [
+        "$5$",
+        "$3$",
+        "$4$",
+        "$2$"
+      ],
       "tfStatement": "在科學計數中，$3.2100$ 的有效位數為 $5$ 位。",
       "tfAnswer": true,
       "tfReason": "正確！從第一位非零數字 $3$ 開始，小數點後刻意寫出的末尾兩個 $0$ 代表精確度，皆屬於有效數字，共 $5$ 位。"
     }
   },
   {
-    "id": "m1-u04-03",
+    "id": "CON-10-1-U04-03",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 4,
     "unitTitle": "科學記號與常用對數",
     "section": "科學記號及其運算",
-    "curriculumCodes": ["N-10-1"],
+    "curriculumCodes": [
+      "N-10-1"
+    ],
     "category": "方法",
     "name": "科學記號的四則運算",
     "enName": "Arithmetic with Scientific Notation",
@@ -98,21 +121,30 @@
       ],
       "clozeTemplate": "進行兩個科學記號的加減運算時，第一步應先將兩數化為 {{blank}}，再將係數相加減。",
       "clozeAnswer": "相同的 $10$ 的次方",
-      "clozeOptions": ["相同的 $10$ 的次方", "相同的係數", "整數形式", "對數形式"],
+      "clozeOptions": [
+        "相同的 $10$ 的次方",
+        "相同的係數",
+        "整數形式",
+        "對數形式"
+      ],
       "tfStatement": "計算 $(2 \\times 10^3) + (3 \\times 10^4)$ 時，可直接算成 $(2 + 3) \\times 10^{3+4} = 5 \\times 10^7$。",
       "tfAnswer": false,
       "tfReason": "錯誤。加減法不可把指數相加，須先對齊為 $0.2 \\times 10^4 + 3 \\times 10^4 = 3.2 \\times 10^4$。"
     }
   },
   {
-    "id": "m1-u04-04",
+    "id": "CON-10-1-U04-04",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 4,
     "unitTitle": "科學記號與常用對數",
     "section": "常用對數",
-    "curriculumCodes": ["N-10-4"],
+    "curriculumCodes": [
+      "N-10-4"
+    ],
     "category": "定義",
     "name": "常用對數的定義",
     "enName": "Common Logarithm",
@@ -133,21 +165,30 @@
       ],
       "clozeTemplate": "在常用對數 $\\log b$ 的定義中，真數 $b$ 必須滿足 {{blank}}。",
       "clozeAnswer": "$b > 0$",
-      "clozeOptions": ["$b > 0$", "$b \\ge 0$", "$b \\neq 0$", "$b \\ge 1$"],
+      "clozeOptions": [
+        "$b > 0$",
+        "$b \\ge 0$",
+        "$b \\neq 0$",
+        "$b \\ge 1$"
+      ],
       "tfStatement": "因為對數的真數必須為正數，所以常用對數 $\\log b$ 算出來的結果也一定大於 $0$。",
       "tfAnswer": false,
       "tfReason": "錯誤。當 $0 < b < 1$ 時，$\\log b < 0$（例如 $\\log 0.1 = -1$）；當 $b = 1$ 時 $\\log 1 = 0$。"
     }
   },
   {
-    "id": "m1-u04-05",
+    "id": "CON-10-1-U04-05",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 4,
     "unitTitle": "科學記號與常用對數",
     "section": "常用對數",
-    "curriculumCodes": ["N-10-4"],
+    "curriculumCodes": [
+      "N-10-4"
+    ],
     "category": "性質",
     "name": "常用對數的基本特值與指對轉換",
     "enName": "Basic Values & Exponential Conversion",
@@ -168,21 +209,30 @@
       ],
       "clozeTemplate": "依據定義，$\\log 1 = 0$、$\\log 10 = 1$，而 $\\log 0.001 =$ {{blank}}。",
       "clozeAnswer": "$-3$",
-      "clozeOptions": ["$-3$", "$-2$", "$3$", "$0.001$"],
+      "clozeOptions": [
+        "$-3$",
+        "$-2$",
+        "$3$",
+        "$0.001$"
+      ],
       "tfStatement": "因為 $10$ 是二位數，所以 $\\log 10 = 2$。",
       "tfAnswer": false,
       "tfReason": "錯誤！因為 $10 = 10^1$，所以 $\\log 10 = 1$（$\\log 100$ 才等於 $2$）。"
     }
   },
   {
-    "id": "m1-u04-06",
+    "id": "CON-10-1-U04-06",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 4,
     "unitTitle": "科學記號與常用對數",
     "section": "常用對數",
-    "curriculumCodes": ["N-10-4"],
+    "curriculumCodes": [
+      "N-10-4"
+    ],
     "category": "定理",
     "name": "以常用對數判定位數與小數首位",
     "enName": "Digit Count & Leading Decimal Place",
@@ -203,21 +253,30 @@
       ],
       "clozeTemplate": "若非負整數 $n$ 滿足 $n \\le \\log b < n + 1$，則正數 $b$ 的整數部分共有 {{blank}} 位數。",
       "clozeAnswer": "$n + 1$",
-      "clozeOptions": ["$n + 1$", "$n$", "$n - 1$", "$10n$"],
+      "clozeOptions": [
+        "$n + 1$",
+        "$n$",
+        "$n - 1$",
+        "$10n$"
+      ],
       "tfStatement": "正數 $10^{19.1}$ 的整數部分共有 $19$ 位數。",
       "tfAnswer": false,
       "tfReason": "錯誤！因為 $10^{19} < 10^{19.1} < 10^{20}$，而 $10^{19}$ 是 $1$ 後面有 $19$ 個 $0$（共 $20$ 位數），故應為 $20$ 位數。"
     }
   },
   {
-    "id": "m1-u04-07",
+    "id": "CON-10-1-U04-07",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 4,
     "unitTitle": "科學記號與常用對數",
     "section": "常用對數",
-    "curriculumCodes": ["N-10-4"],
+    "curriculumCodes": [
+      "N-10-4"
+    ],
     "category": "方法",
     "name": "以常用對數估算超大次方數",
     "enName": "Estimating Large Powers via Common Log",
@@ -238,7 +297,12 @@
       ],
       "clozeTemplate": "將 $a^n$（$a > 0$）改寫成以 $10$ 為底的次方以估計位數時，$a^n = (10^{\\log a})^n =$ {{blank}}。",
       "clozeAnswer": "$10^{n \\log a}$",
-      "clozeOptions": ["$10^{n \\log a}$", "$10^{\\log a + n}$", "$n \\cdot 10^{\\log a}$", "$10^{(\\log a)^n}$"],
+      "clozeOptions": [
+        "$10^{n \\log a}$",
+        "$10^{\\log a + n}$",
+        "$n \\cdot 10^{\\log a}$",
+        "$10^{(\\log a)^n}$"
+      ],
       "tfStatement": "將 $10^{-4.3}$ 轉為標準科學記號形式時，應改寫為 $10^{0.7} \\times 10^{-5}$。",
       "tfAnswer": true,
       "tfReason": "正確！因為 $-4.3 = -5 + 0.7$，而 $1 \\le 10^{0.7} < 10$，恰好滿足科學記號係數介於 $1$ 與 $10$ 之間的要求。"

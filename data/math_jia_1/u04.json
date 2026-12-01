@@ -1,13 +1,17 @@
 [
   {
-    "id": "mj1-u04-01",
+    "id": "CON-12P-1-U04-01",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 4,
     "unitTitle": "函數性質的判定",
     "section": "函數的遞增與遞減",
-    "curriculumCodes": ["F-12甲-4"],
+    "curriculumCodes": [
+      "F-12甲-4"
+    ],
     "category": "定義",
     "name": "遞增、嚴格遞增、遞減與嚴格遞減函數",
     "enName": "Increasing & Strictly Increasing Functions",
@@ -28,21 +32,30 @@
       ],
       "clozeTemplate": "若對區間 $I$ 中任意 $x_1 < x_2$ 恆有 $f(x_1) > f(x_2)$，則稱 $f(x)$ 在區間 $I$ 上為 {{blank}} 函數。",
       "clozeAnswer": "嚴格遞減",
-      "clozeOptions": ["嚴格遞減", "嚴格遞增", "凹口向下", "偶"],
+      "clozeOptions": [
+        "嚴格遞減",
+        "嚴格遞增",
+        "凹口向下",
+        "偶"
+      ],
       "tfStatement": "函數 $f(x) = x^3$ 因為在 $x = 0$ 處 $f'(0) = 0$，所以在實數 $\\mathbb{R}$ 上不是嚴格遞增函數。",
       "tfAnswer": false,
       "tfReason": "錯誤！孤立點 $f'(0) = 0$ 不妨礙單調性，對任意實數 $x_1 < x_2$ 恆有 $x_1^3 < x_2^3$，故 $x^3$ 在 $\\mathbb{R}$ 上是嚴格遞增函數。"
     }
   },
   {
-    "id": "mj1-u04-02",
+    "id": "CON-12P-1-U04-02",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 4,
     "unitTitle": "函數性質的判定",
     "section": "函數的遞增與遞減",
-    "curriculumCodes": ["F-12甲-4"],
+    "curriculumCodes": [
+      "F-12甲-4"
+    ],
     "category": "定理",
     "name": "函數遞增與遞減的一階導數判定法",
     "enName": "First Derivative Monotonicity Test",
@@ -63,21 +76,30 @@
       ],
       "clozeTemplate": "若連續函數 $f(x)$ 在 $(a, b)$ 內可微分且處處滿足 {{blank}}，則 $f(x)$ 在閉區間 $[a, b]$ 上為嚴格遞減函數。",
       "clozeAnswer": "$f'(x) < 0$",
-      "clozeOptions": ["$f'(x) < 0$", "$f'(x) > 0$", "$f''(x) < 0$", "$f(x) < 0$"],
+      "clozeOptions": [
+        "$f'(x) < 0$",
+        "$f'(x) > 0$",
+        "$f''(x) < 0$",
+        "$f(x) < 0$"
+      ],
       "tfStatement": "若函數 $f(x)$ 在 $[a, c]$ 與 $[c, b]$ 上皆為嚴格遞增函數，則 $f(x)$ 在合併閉區間 $[a, b]$ 上必為嚴格遞增函數。",
       "tfAnswer": true,
       "tfReason": "正確！由遞移性，對 $x_1 \\in [a, c)$ 與 $x_2 \\in (c, b]$ 必有 $f(x_1) < f(c) < f(x_2)$，故整段 $[a, b]$ 仍嚴格遞增。"
     }
   },
   {
-    "id": "mj1-u04-03",
+    "id": "CON-12P-1-U04-03",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 4,
     "unitTitle": "函數性質的判定",
     "section": "函數圖形的凹向與反曲點",
-    "curriculumCodes": ["F-12甲-4"],
+    "curriculumCodes": [
+      "F-12甲-4"
+    ],
     "category": "定理",
     "name": "函數圖形凹向的二階導數判定法",
     "enName": "Concavity Test via Second Derivative",
@@ -98,21 +120,30 @@
       ],
       "clozeTemplate": "若在開區間 $I$ 上恆有 $f''(x) < 0$，則 $y = f(x)$ 的圖形在 $I$ 上為 {{blank}}，且切線斜率隨 $x$ 增大而遞減。",
       "clozeAnswer": "凹口向下",
-      "clozeOptions": ["凹口向下", "凹口向上", "嚴格遞減", "直線"],
+      "clozeOptions": [
+        "凹口向下",
+        "凹口向上",
+        "嚴格遞減",
+        "直線"
+      ],
       "tfStatement": "曲線在某區間上「凹口向上」時，該區間上的任意割線（兩點連線段）必位於曲線圖形的上方。",
       "tfAnswer": true,
       "tfReason": "正確！凹口向上（凸函數）的幾何直觀即為任意兩點連線段恆在曲線上方，而切線恆在曲線下方。"
     }
   },
   {
-    "id": "mj1-u04-04",
+    "id": "CON-12P-1-U04-04",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 4,
     "unitTitle": "函數性質的判定",
     "section": "函數圖形的凹向與反曲點",
-    "curriculumCodes": ["F-12甲-4"],
+    "curriculumCodes": [
+      "F-12甲-4"
+    ],
     "category": "定義",
     "name": "反曲點的定義與必要條件（$f''(a) = 0$）",
     "enName": "Inflection Point & Necessary Condition",
@@ -133,21 +164,30 @@
       ],
       "clozeTemplate": "判斷點 $(a, f(a))$ 是否為連續函數 $f(x)$ 的反曲點，充要條件是曲線在 $x = a$ 左右兩側的 {{blank}} 相反。",
       "clozeAnswer": "凹向",
-      "clozeOptions": ["凹向", "正負號", "遞增與遞減", "函數值"],
+      "clozeOptions": [
+        "凹向",
+        "正負號",
+        "遞增與遞減",
+        "函數值"
+      ],
       "tfStatement": "對多項式函數 $f(x)$，若點 $(1, f(1))$ 為其圖形的反曲點，則必有 $f''(1) = 0$。",
       "tfAnswer": true,
       "tfReason": "正確！多項式函數的 $f''(x)$ 處處連續，若左右異號則依介值定理必滿足 $f''(1) = 0$。"
     }
   },
   {
-    "id": "mj1-u04-05",
+    "id": "CON-12P-1-U04-05",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 4,
     "unitTitle": "函數性質的判定",
     "section": "描繪多項式函數的圖形",
-    "curriculumCodes": ["F-12甲-4"],
+    "curriculumCodes": [
+      "F-12甲-4"
+    ],
     "category": "性質",
     "name": "三次函數的唯一反曲點與六類圖形",
     "enName": "Unique Inflection Point & Cubic Classification",
@@ -168,21 +208,30 @@
       ],
       "clozeTemplate": "任何三次函數 $f(x) = ax^3 + bx^2 + cx + d$（$a \\neq 0$）皆恰有一個反曲點，其橫坐標為 {{blank}}，且此點正是圖形的對稱中心。",
       "clozeAnswer": "$-\\dfrac{b}{3a}$",
-      "clozeOptions": ["$-\\dfrac{b}{3a}$", "$-\\dfrac{b}{2a}$", "$-\\dfrac{c}{3a}$", "$\\dfrac{b}{3a}$"],
+      "clozeOptions": [
+        "$-\\dfrac{b}{3a}$",
+        "$-\\dfrac{b}{2a}$",
+        "$-\\dfrac{c}{3a}$",
+        "$\\dfrac{b}{3a}$"
+      ],
       "tfStatement": "一個實係數三次函數的圖形可能恰好只有一個極大值，而沒有極小值。",
       "tfAnswer": false,
       "tfReason": "錯誤！三次函數的 $f'(x)$ 為二次式，若有變號實根必為兩相異實根（一極大一極小成對出現），絕不可能只出現單一個極值。"
     }
   },
   {
-    "id": "mj1-u04-06",
+    "id": "CON-12P-1-U04-06",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 4,
     "unitTitle": "函數性質的判定",
     "section": "多項式函數的極值",
-    "curriculumCodes": ["F-12甲-4"],
+    "curriculumCodes": [
+      "F-12甲-4"
+    ],
     "category": "定義",
     "name": "極大值、極小值與最大值、最小值的區別",
     "enName": "Local Extrema vs Global Extrema",
@@ -203,21 +252,30 @@
       ],
       "clozeTemplate": "討論多項式函數的極值時，若題目未特別提及區間 $I$，預設是指在 {{blank}} 上討論。",
       "clozeAnswer": "全體實數 $\\mathbb{R}$",
-      "clozeOptions": ["全體實數 $\\mathbb{R}$", "閉區間 $[0, 1]$", "正實數 $(0, \\infty)$", "開區間 $(-1, 1)$"],
+      "clozeOptions": [
+        "全體實數 $\\mathbb{R}$",
+        "閉區間 $[0, 1]$",
+        "正實數 $(0, \\infty)$",
+        "開區間 $(-1, 1)$"
+      ],
       "tfStatement": "若函數 $f(x)$ 在區間 $I$ 上有最大值 $M$，則 $M$ 必定是 $f(x)$ 在區間 $I$ 上的一個極大值。",
       "tfAnswer": true,
       "tfReason": "正確！既然 $M$ 大於等於區間 $I$ 上所有點的函數值，自然也大於等於其附近所有點的值，故必為極大值。"
     }
   },
   {
-    "id": "mj1-u04-07",
+    "id": "CON-12P-1-U04-07",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 4,
     "unitTitle": "函數性質的判定",
     "section": "多項式函數的極值",
-    "curriculumCodes": ["F-12甲-4"],
+    "curriculumCodes": [
+      "F-12甲-4"
+    ],
     "category": "定理",
     "name": "多項式極值可能發生的點（費馬定理與候選點）",
     "enName": "Critical Points for Polynomials",
@@ -238,21 +296,30 @@
       ],
       "clozeTemplate": "將多項式函數 $f(x)$ 限制在閉區間 $[a, b]$ 上討論時，其極值只可能發生在滿足 $f'(x) = 0$ 的點，以及閉區間的 {{blank}}。",
       "clozeAnswer": "端點 $a$ 與 $b$",
-      "clozeOptions": ["端點 $a$ 與 $b$", "中點 $\\dfrac{a+b}{2}$", "反曲點", "$y$ 截距"],
+      "clozeOptions": [
+        "端點 $a$ 與 $b$",
+        "中點 $\\dfrac{a+b}{2}$",
+        "反曲點",
+        "$y$ 截距"
+      ],
       "tfStatement": "對於多項式函數 $f(x)$，只要 $f'(3) = 0$，就可以斷定 $f(x)$ 在 $x = 3$ 處有極大值或極小值。",
       "tfAnswer": false,
       "tfReason": "錯誤！$f'(3) = 0$ 只是候選點（必要條件），例如 $f(x) = (x - 3)^3$ 滿足 $f'(3) = 0$ 卻無極值。"
     }
   },
   {
-    "id": "mj1-u04-08",
+    "id": "CON-12P-1-U04-08",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 4,
     "unitTitle": "函數性質的判定",
     "section": "多項式函數的極值",
-    "curriculumCodes": ["F-12甲-4"],
+    "curriculumCodes": [
+      "F-12甲-4"
+    ],
     "category": "定理",
     "name": "極值的一階檢定法",
     "enName": "First Derivative Test for Extrema",
@@ -273,21 +340,30 @@
       ],
       "clozeTemplate": "依據極值的一階檢定法，當 $f'(c) = 0$ 且 $f'(x)$ 在 $x = c$ 處由左至右由「正變負」時，$f(c)$ 為 {{blank}}。",
       "clozeAnswer": "極大值",
-      "clozeOptions": ["極大值", "極小值", "反曲點", "非極值"],
+      "clozeOptions": [
+        "極大值",
+        "極小值",
+        "反曲點",
+        "非極值"
+      ],
       "tfStatement": "若多項式 $f(x)$ 滿足 $f'(c) = 0$，且在 $x = c$ 左右兩側 $f'(x)$ 皆大於 $0$，則 $f(c)$ 既非極大值也非極小值。",
       "tfAnswer": true,
       "tfReason": "正確！左右兩側皆遞增表示曲線在 $x = c$ 附近一路上升，沒有形成局部最高或最低點。"
     }
   },
   {
-    "id": "mj1-u04-09",
+    "id": "CON-12P-1-U04-09",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 4,
     "unitTitle": "函數性質的判定",
     "section": "多項式函數的極值",
-    "curriculumCodes": ["F-12甲-4"],
+    "curriculumCodes": [
+      "F-12甲-4"
+    ],
     "category": "定理",
     "name": "閉區間最值存在性與最佳化流程",
     "enName": "Extreme Value Theorem on Closed Intervals",
@@ -308,21 +384,30 @@
       ],
       "clozeTemplate": "欲求多項式函數 $f(x)$ 在閉區間 $[a, b]$ 上的最大值與最小值，只須比較 $(a, b)$ 內所有滿足 $f'(c) = 0$ 之點與 {{blank}} 的函數值即可。",
       "clozeAnswer": "兩端點 $a, b$",
-      "clozeOptions": ["兩端點 $a, b$", "反曲點", "原點 $0$", "$x$ 截距"],
+      "clozeOptions": [
+        "兩端點 $a, b$",
+        "反曲點",
+        "原點 $0$",
+        "$x$ 截距"
+      ],
       "tfStatement": "任意多項式函數 $f(x)$ 限制在閉區間 $[5, 7]$ 上，必定既有最大值也有最小值。",
       "tfAnswer": true,
       "tfReason": "正確！多項式函數在閉區間上處處連續，依極值存在定理必定同時達到最大值與最小值。"
     }
   },
   {
-    "id": "mj1-u04-10",
+    "id": "CON-12P-1-U04-10",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 4,
     "unitTitle": "函數性質的判定",
     "section": "多項式函數的極值",
-    "curriculumCodes": ["F-12甲-4"],
+    "curriculumCodes": [
+      "F-12甲-4"
+    ],
     "category": "定理",
     "name": "極值的二階檢定法與失效情形",
     "enName": "Second Derivative Test for Extrema",
@@ -343,7 +428,12 @@
       ],
       "clozeTemplate": "依據極值的二階檢定法，當 $f'(c) = 0$ 且滿足 {{blank}} 時，$f(c)$ 必為極大值。",
       "clozeAnswer": "$f''(c) < 0$",
-      "clozeOptions": ["$f''(c) < 0$", "$f''(c) > 0$", "$f''(c) = 0$", "$f(c) > 0$"],
+      "clozeOptions": [
+        "$f''(c) < 0$",
+        "$f''(c) > 0$",
+        "$f''(c) = 0$",
+        "$f(c) > 0$"
+      ],
       "tfStatement": "若多項式函數 $f(x)$ 滿足 $f'(4) = 0$ 且 $f''(4) < 0$，則 $f(x)$ 在 $x = 4$ 處有極大值。",
       "tfAnswer": true,
       "tfReason": "正確！在 $x = 4$ 處有水平切線且曲線凹口向下，形成局部最高點，故為極大值。"

@@ -1,13 +1,17 @@
 [
   {
-    "id": "mj1-u01-01",
+    "id": "CON-12P-1-U01-01",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 1,
     "unitTitle": "數列的極限與無窮等比級數",
     "section": "無窮數列的極限",
-    "curriculumCodes": ["N-12甲-1"],
+    "curriculumCodes": [
+      "N-12甲-1"
+    ],
     "category": "定義",
     "name": "無窮數列的極限、收斂與發散",
     "enName": "Limit, Convergence & Divergence of a Sequence",
@@ -28,21 +32,30 @@
       ],
       "clozeTemplate": "公差不為 $0$ 的無窮等差數列必為 {{blank}} 數列；而常數數列 $\\langle c \\rangle$ 恆為收斂數列且極限為 $c$。",
       "clozeAnswer": "發散",
-      "clozeOptions": ["發散", "收斂", "等比", "有限"],
+      "clozeOptions": [
+        "發散",
+        "收斂",
+        "等比",
+        "有限"
+      ],
       "tfStatement": "無窮數列 $\\langle -1 \\rangle$ 是一個發散數列。",
       "tfAnswer": false,
       "tfReason": "錯誤！$\\langle -1 \\rangle$ 是每一項都等於 $-1$ 的常數數列，它是收斂數列且極限為 $-1$（發散的是 $\\langle (-1)^n \\rangle$）。"
     }
   },
   {
-    "id": "mj1-u01-02",
+    "id": "CON-12P-1-U01-02",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 1,
     "unitTitle": "數列的極限與無窮等比級數",
     "section": "無窮數列的極限",
-    "curriculumCodes": ["N-12甲-1"],
+    "curriculumCodes": [
+      "N-12甲-1"
+    ],
     "category": "定理",
     "name": "無窮等比數列 $\\langle r^n \\rangle$ 的收斂條件",
     "enName": "Convergence of Geometric Sequence r^n",
@@ -63,21 +76,30 @@
       ],
       "clozeTemplate": "當 $r = 1$ 時，無窮數列 $\\langle r^n \\rangle$ 為收斂數列，其極限值等於 {{blank}}。",
       "clozeAnswer": "$1$",
-      "clozeOptions": ["$1$", "$0$", "不存在", "$\\infty$"],
+      "clozeOptions": [
+        "$1$",
+        "$0$",
+        "不存在",
+        "$\\infty$"
+      ],
       "tfStatement": "因為公比不在 $(-1, 1)$ 內，所以無窮數列 $\\langle 1^n \\rangle$ 是發散數列。",
       "tfAnswer": false,
       "tfReason": "錯誤！$\\langle 1^n \\rangle = 1, 1, 1, \\dots$ 收斂於 $1$；不包含 $r = 1$ 的是「無窮等比級數」，不是「數列」。"
     }
   },
   {
-    "id": "mj1-u01-03",
+    "id": "CON-12P-1-U01-03",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 1,
     "unitTitle": "數列的極限與無窮等比級數",
     "section": "數列極限的運算性質",
-    "curriculumCodes": ["N-12甲-1"],
+    "curriculumCodes": [
+      "N-12甲-1"
+    ],
     "category": "定理",
     "name": "數列極限的四則運算性質與使用禁忌",
     "enName": "Limit Laws for Sequences",
@@ -98,21 +120,30 @@
       ],
       "clozeTemplate": "數列極限除法性質 $\\lim_{n\\to\\infty}\\dfrac{a_n}{b_n} = \\dfrac{a}{b}$ 除了要求兩數列皆收斂外，還須滿足所有 $b_n \\neq 0$ 且 {{blank}}。",
       "clozeAnswer": "$b \\neq 0$",
-      "clozeOptions": ["$b \\neq 0$", "$a \\neq 0$", "$b > 0$", "$a_n \\neq 0$"],
+      "clozeOptions": [
+        "$b \\neq 0$",
+        "$a \\neq 0$",
+        "$b > 0$",
+        "$a_n \\neq 0$"
+      ],
       "tfStatement": "若數列 $\\langle a_n \\rangle$ 與 $\\langle b_n \\rangle$ 皆為發散數列，則數列 $\\langle a_n - b_n \\rangle$ 必定也發散。",
       "tfAnswer": false,
       "tfReason": "錯誤！例如 $a_n = n + 1$ 與 $b_n = n$ 皆發散，但 $a_n - b_n = 1$ 為收斂數列，極限為 $1$。"
     }
   },
   {
-    "id": "mj1-u01-04",
+    "id": "CON-12P-1-U01-04",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 1,
     "unitTitle": "數列的極限與無窮等比級數",
     "section": "數列極限的運算性質",
-    "curriculumCodes": ["N-12甲-1"],
+    "curriculumCodes": [
+      "N-12甲-1"
+    ],
     "category": "方法",
     "name": "分式型與指數型數列極限求法",
     "enName": "Limits of Rational & Exponential Sequences",
@@ -133,21 +164,30 @@
       ],
       "clozeTemplate": "求多項式分式型數列 $\\dfrac{f(n)}{g(n)}$ 在 $n \\to \\infty$ 的極限時，當「分子次數等於分母次數」，其極限等於 {{blank}}。",
       "clozeAnswer": "分子與分母最高次項係數之比",
-      "clozeOptions": ["分子與分母最高次項係數之比", "$0$", "$1$", "分子與分母常數項之比"],
+      "clozeOptions": [
+        "分子與分母最高次項係數之比",
+        "$0$",
+        "$1$",
+        "分子與分母常數項之比"
+      ],
       "tfStatement": "對於多項式分式型數列，只要分子次數小於分母次數，當 $n \\to \\infty$ 時其極限必為 $0$。",
       "tfAnswer": true,
       "tfReason": "正確！分子分母同除以分母最高次方項後，分子趨近 $0$ 而分母趨近非零常數，故極限恆為 $0$。"
     }
   },
   {
-    "id": "mj1-u01-05",
+    "id": "CON-12P-1-U01-05",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 1,
     "unitTitle": "數列的極限與無窮等比級數",
     "section": "無窮等比級數與循環小數",
-    "curriculumCodes": ["N-12甲-2"],
+    "curriculumCodes": [
+      "N-12甲-2"
+    ],
     "category": "公式",
     "name": "$\\Sigma$（Sigma）連加符號與線性運算性質",
     "enName": "Sigma Notation & Linearity",
@@ -168,21 +208,30 @@
       ],
       "clozeTemplate": "若 $c$ 為與指標 $k$ 無關的常數，則連加和 $\\sum_{k=1}^{n} c$ 等於 {{blank}}。",
       "clozeAnswer": "$nc$",
-      "clozeOptions": ["$nc$", "$c$", "$c^n$", "$n + c$"],
+      "clozeOptions": [
+        "$nc$",
+        "$c$",
+        "$c^n$",
+        "$n + c$"
+      ],
       "tfStatement": "對任意兩數列 $\\langle a_k \\rangle$ 與 $\\langle b_k \\rangle$，恆有 $\\sum_{k=1}^{n} (a_k b_k) = \\left(\\sum_{k=1}^{n} a_k\\right)\\left(\\sum_{k=1}^{n} b_k\\right)$。",
       "tfAnswer": false,
       "tfReason": "錯誤！$\\sum$ 僅對加減與常數倍具有線性性，對乘法完全不成立（例如 $n=2$ 時 $a_1b_1 + a_2b_2 \\neq (a_1+a_2)(b_1+b_2)$）。"
     }
   },
   {
-    "id": "mj1-u01-06",
+    "id": "CON-12P-1-U01-06",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 1,
     "unitTitle": "數列的極限與無窮等比級數",
     "section": "無窮等比級數與循環小數",
-    "curriculumCodes": ["N-12甲-2"],
+    "curriculumCodes": [
+      "N-12甲-2"
+    ],
     "category": "定義",
     "name": "無窮級數的收斂、發散與前 $n$ 項和",
     "enName": "Convergence of an Infinite Series",
@@ -203,21 +252,30 @@
       ],
       "clozeTemplate": "若無窮級數 $\\sum_{n=1}^{\\infty} a_n$ 為收斂級數，則其前 $n$ 項和數列 $\\langle S_n \\rangle$ 必收斂，且一般項必滿足 $\\lim_{n\\to\\infty} a_n =$ {{blank}}。",
       "clozeAnswer": "$0$",
-      "clozeOptions": ["$0$", "$1$", "$S$", "無限制"],
+      "clozeOptions": [
+        "$0$",
+        "$1$",
+        "$S$",
+        "無限制"
+      ],
       "tfStatement": "若無窮級數 $\\sum_{n=1}^{\\infty} a_n$ 的前 $n$ 項和 $S_n$ 形成發散數列，則此無窮級數為發散級數。",
       "tfAnswer": true,
       "tfReason": "正確！無窮級數的收斂與發散完全是由其部分和數列 $\\langle S_n \\rangle$ 的收斂與發散所定義的。"
     }
   },
   {
-    "id": "mj1-u01-07",
+    "id": "CON-12P-1-U01-07",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 1,
     "unitTitle": "數列的極限與無窮等比級數",
     "section": "無窮等比級數與循環小數",
-    "curriculumCodes": ["N-12甲-2"],
+    "curriculumCodes": [
+      "N-12甲-2"
+    ],
     "category": "定理",
     "name": "無窮等比級數的收斂條件與求和公式",
     "enName": "Sum of an Infinite Geometric Series",
@@ -238,21 +296,30 @@
       ],
       "clozeTemplate": "當首項 $a \\neq 0$ 且公比滿足 $-1 < r < 1$ 時，無窮等比級數 $a + ar + ar^2 + \\cdots$ 收斂，其和為 {{blank}}。",
       "clozeAnswer": "$\\dfrac{a}{1 - r}$",
-      "clozeOptions": ["$\\dfrac{a}{1 - r}$", "$\\dfrac{a}{r - 1}$", "$\\dfrac{a}{1 + r}$", "$\\dfrac{1}{1 - r}$"],
+      "clozeOptions": [
+        "$\\dfrac{a}{1 - r}$",
+        "$\\dfrac{a}{r - 1}$",
+        "$\\dfrac{a}{1 + r}$",
+        "$\\dfrac{1}{1 - r}$"
+      ],
       "tfStatement": "無窮等比級數 $1 + (-1) + 1 + (-1) + \\cdots$ 的和等於 $\\dfrac{1}{1 - (-1)} = \\dfrac{1}{2}$。",
       "tfAnswer": false,
       "tfReason": "錯誤！公比 $r = -1$ 不滿足 $-1 < r < 1$，其前 $n$ 項和在 $1$ 與 $0$ 間震盪，為發散級數，和不存在。"
     }
   },
   {
-    "id": "mj1-u01-08",
+    "id": "CON-12P-1-U01-08",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 1,
     "unitTitle": "數列的極限與無窮等比級數",
     "section": "無窮等比級數與循環小數",
-    "curriculumCodes": ["N-12甲-2"],
+    "curriculumCodes": [
+      "N-12甲-2"
+    ],
     "category": "方法",
     "name": "循環小數與幾何碎形的無窮等比求和法",
     "enName": "Repeating Decimals & Fractal Series",
@@ -273,21 +340,30 @@
       ],
       "clozeTemplate": "計算多層相似碎形的無窮總面積時，各層總面積數列的公比應為「單一圖形面積比」乘以 {{blank}}。",
       "clozeAnswer": "每層新增圖形個數的倍率",
-      "clozeOptions": ["每層新增圖形個數的倍率", "邊長比", "層數 $n$", "角度比"],
+      "clozeOptions": [
+        "每層新增圖形個數的倍率",
+        "邊長比",
+        "層數 $n$",
+        "角度比"
+      ],
       "tfStatement": "將循環小數 $0.1\\overline{23}$ 寫成無窮等比級數時，循環部分的公比為 $\\dfrac{1}{100}$。",
       "tfAnswer": true,
       "tfReason": "正確！循環節「$23$」長度為 $2$ 位，每往後一段縮小為 $10^{-2} = \\dfrac{1}{100}$。"
     }
   },
   {
-    "id": "mj1-u01-09",
+    "id": "CON-12P-1-U01-09",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 1,
     "unitTitle": "數列的極限與無窮等比級數",
     "section": "夾擠定理",
-    "curriculumCodes": ["N-12甲-1"],
+    "curriculumCodes": [
+      "N-12甲-1"
+    ],
     "category": "定理",
     "name": "數列的夾擠定理",
     "enName": "Squeeze Theorem for Sequences",
@@ -308,21 +384,30 @@
       ],
       "clozeTemplate": "利用 $-1 \\le \\sin n \\le 1$ 配合夾擠定理，可得極限 $\\lim_{n \\to \\infty} \\dfrac{\\sin n}{n} =$ {{blank}}。",
       "clozeAnswer": "$0$",
-      "clozeOptions": ["$0$", "$1$", "$-1$", "不存在"],
+      "clozeOptions": [
+        "$0$",
+        "$1$",
+        "$-1$",
+        "不存在"
+      ],
       "tfStatement": "無窮數列 $\\left\\langle \\dfrac{(-1)^n}{n^2} \\right\\rangle$ 雖正負交錯，但由夾擠定理可知其極限為 $0$。",
       "tfAnswer": true,
       "tfReason": "正確！由 $-\\dfrac{1}{n^2} \\le \\dfrac{(-1)^n}{n^2} \\le \\dfrac{1}{n^2}$ 且左右兩側皆趨近 $0$，夾擠即得極限為 $0$。"
     }
   },
   {
-    "id": "mj1-u01-10",
+    "id": "CON-12P-1-U01-10",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 1,
     "unitTitle": "數列的極限與無窮等比級數",
     "section": "夾擠定理",
-    "curriculumCodes": ["N-12甲-1"],
+    "curriculumCodes": [
+      "N-12甲-1"
+    ],
     "category": "定義",
     "name": "歐拉數 $e$、自然指數與自然對數",
     "enName": "Euler's Number e & Natural Logarithm",
@@ -343,7 +428,12 @@
       ],
       "clozeTemplate": "由連續複利引入的歐拉數 $e$ 定義為極限 $\\lim_{n \\to \\infty} \\left(1 + \\dfrac{1}{n}\\right)^n$；而以 $e$ 為底的自然對數 $\\log_e x$ 記作 {{blank}}。",
       "clozeAnswer": "$\\ln x$",
-      "clozeOptions": ["$\\ln x$", "$\\log x$", "$e^x$", "$\\exp x$"],
+      "clozeOptions": [
+        "$\\ln x$",
+        "$\\log x$",
+        "$e^x$",
+        "$\\exp x$"
+      ],
       "tfStatement": "因為 $\\lim_{n\\to\\infty}\\left(1 + \\dfrac{1}{n}\\right) = 1$，所以 $\\lim_{n\\to\\infty}\\left(1 + \\dfrac{1}{n}\\right)^n = 1$。",
       "tfAnswer": false,
       "tfReason": "錯誤！這是 $1^\\infty$ 不定型，底數雖趨近 $1$ 但指數同步趨近無窮大，真實極限為歐拉數 $e \\approx 2.71828$。"

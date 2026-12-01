@@ -1,13 +1,18 @@
 [
   {
-    "id": "mj1-u06-01",
+    "id": "CON-12P-1-U06-01",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 6,
     "unitTitle": "積分的應用",
     "section": "曲線間的面積",
-    "curriculumCodes": ["F-12甲-6", "F-12甲-7"],
+    "curriculumCodes": [
+      "F-12甲-6",
+      "F-12甲-7"
+    ],
     "category": "公式",
     "name": "兩曲線間的面積公式",
     "enName": "Area Between Two Curves",
@@ -28,21 +33,30 @@
       ],
       "clozeTemplate": "計算兩連續曲線 $y = f(x)$ 與 $y = g(x)$ 在 $[a, b]$ 上（$f(x) \\ge g(x)$）所圍面積時，即使兩曲線都位於 $x$ 軸下方，面積公式 {{blank}} $\\int_a^b (f(x) - g(x))\\,dx$。",
       "clozeAnswer": "依然直接等於",
-      "clozeOptions": ["依然直接等於", "必須多加一個負號才等於", "必須先加絕對值各自積分", "不適用"],
+      "clozeOptions": [
+        "依然直接等於",
+        "必須多加一個負號才等於",
+        "必須先加絕對值各自積分",
+        "不適用"
+      ],
       "tfStatement": "使用兩曲線間面積公式 $\\int_{a}^{b} (f(x) - g(x))\\,dx$（$f(x) \\ge g(x)$）時，必須額外要求 $f(x)$ 與 $g(x)$ 皆位於 $x$ 軸上方才成立。",
       "tfAnswer": false,
       "tfReason": "錯誤！只要滿足 $f(x) \\ge g(x)$（上減下），不論曲線在 $x$ 軸上方、下方或跨越 $x$ 軸，公式皆完全成立。"
     }
   },
   {
-    "id": "mj1-u06-02",
+    "id": "CON-12P-1-U06-02",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 6,
     "unitTitle": "積分的應用",
     "section": "曲線間的面積",
-    "curriculumCodes": ["F-12甲-7"],
+    "curriculumCodes": [
+      "F-12甲-7"
+    ],
     "category": "方法",
     "name": "多交點兩曲線所圍面積的分段求法",
     "enName": "Piecewise Area for Intersecting Curves",
@@ -63,21 +77,30 @@
       ],
       "clozeTemplate": "若兩曲線 $f(x)$ 與 $g(x)$ 在區間內有多個交點導致上下位置互換，求所圍總面積第一步應先解 {{blank}} 找出全部交點以分段。",
       "clozeAnswer": "$f(x) = g(x)$",
-      "clozeOptions": ["$f(x) = g(x)$", "$f'(x) = g'(x)$", "$f(x) + g(x) = 0$", "$f(x) = 0$"],
+      "clozeOptions": [
+        "$f(x) = g(x)$",
+        "$f'(x) = g'(x)$",
+        "$f(x) + g(x) = 0$",
+        "$f(x) = 0$"
+      ],
       "tfStatement": "求兩曲線 $f(x)$ 與 $g(x)$ 在 $[a, b]$ 上圍成的所有封閉區域總面積，一律等於 $\\left|\\int_{a}^{b} (f(x) - g(x))\\,dx\\right|$。",
       "tfAnswer": false,
       "tfReason": "錯誤！若兩曲線在 $(a, b)$ 內交叉導致上下互換，直接積分會正負抵消；正確應分段取「上減下」，即 $\\int_a^b |f(x) - g(x)|\\,dx$。"
     }
   },
   {
-    "id": "mj1-u06-03",
+    "id": "CON-12P-1-U06-03",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 6,
     "unitTitle": "積分的應用",
     "section": "立體的體積",
-    "curriculumCodes": ["F-12甲-7"],
+    "curriculumCodes": [
+      "F-12甲-7"
+    ],
     "category": "公式",
     "name": "切片積分法（一般立體體積公式）",
     "enName": "Volume by Slicing (Cross-Sectional Area)",
@@ -98,21 +121,30 @@
       ],
       "clozeTemplate": "依據切片積分法，若立體在 $x \\in [a, b]$ 處垂直 $x$ 軸的截面面積為連續函數 $A(x)$，則立體體積為 $V =$ {{blank}}。",
       "clozeAnswer": "$\\int_{a}^{b} A(x)\\,dx$",
-      "clozeOptions": ["$\\int_{a}^{b} A(x)\\,dx$", "$\\pi \\int_{a}^{b} (A(x))^2\\,dx$", "$\\int_{a}^{b} (A(x))^2\\,dx$", "$2\\pi \\int_{a}^{b} A(x)\\,dx$"],
+      "clozeOptions": [
+        "$\\int_{a}^{b} A(x)\\,dx$",
+        "$\\pi \\int_{a}^{b} (A(x))^2\\,dx$",
+        "$\\int_{a}^{b} (A(x))^2\\,dx$",
+        "$2\\pi \\int_{a}^{b} A(x)\\,dx$"
+      ],
       "tfStatement": "底面邊長為 $a$、高為 $h$ 的直四角錐體積，透過切片積分法可證明為 $\\dfrac{1}{3}a^2 h$。",
       "tfAnswer": true,
       "tfReason": "正確！截面面積 $A(x) = \\dfrac{a^2}{h^2}x^2$，從 $0$ 積到 $h$ 恰得 $\\dfrac{a^2}{h^2}\\cdot\\dfrac{h^3}{3} = \\dfrac{1}{3}a^2 h$。"
     }
   },
   {
-    "id": "mj1-u06-04",
+    "id": "CON-12P-1-U06-04",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 6,
     "unitTitle": "積分的應用",
     "section": "立體的體積",
-    "curriculumCodes": ["F-12甲-7"],
+    "curriculumCodes": [
+      "F-12甲-7"
+    ],
     "category": "公式",
     "name": "旋轉體體積公式（圓盤法）與球、圓錐體積",
     "enName": "Volume of Revolution (Disk Method)",
@@ -133,21 +165,30 @@
       ],
       "clozeTemplate": "將上半圓 $y = \\sqrt{r^2 - x^2}$（$-r \\le x \\le r$）繞 $x$ 軸旋轉一圈，利用圓盤法積分可得半徑 $r$ 的球體體積公式為 {{blank}}。",
       "clozeAnswer": "$\\dfrac{4}{3}\\pi r^3$",
-      "clozeOptions": ["$\\dfrac{4}{3}\\pi r^3$", "$\\dfrac{2}{3}\\pi r^3$", "$4\\pi r^2$", "$\\dfrac{1}{3}\\pi r^3$"],
+      "clozeOptions": [
+        "$\\dfrac{4}{3}\\pi r^3$",
+        "$\\dfrac{2}{3}\\pi r^3$",
+        "$4\\pi r^2$",
+        "$\\dfrac{1}{3}\\pi r^3$"
+      ],
       "tfStatement": "若在 $[0, 1]$ 上 $g(x) \\ge 0$，則由 $y = g(x)$ 與 $x$ 軸在 $[0, 1]$ 間圍成的區域繞 $x$ 軸旋轉體積為 $\\int_{0}^{1} \\pi (g(x))^2\\,dx$。",
       "tfAnswer": true,
       "tfReason": "正確！該區域直接貼合旋轉軸（$x$ 軸），截面積為 $\\pi (g(x))^2$，直接適用圓盤法公式。"
     }
   },
   {
-    "id": "mj1-u06-05",
+    "id": "CON-12P-1-U06-05",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 6,
     "unitTitle": "積分的應用",
     "section": "立體的體積",
-    "curriculumCodes": ["F-12甲-7"],
+    "curriculumCodes": [
+      "F-12甲-7"
+    ],
     "category": "公式",
     "name": "中空旋轉體體積公式（墊圈法）",
     "enName": "Washer Method for Hollow Solids of Revolution",
@@ -168,21 +209,30 @@
       ],
       "clozeTemplate": "計算中空旋轉體體積（墊圈法）時，垂直 $x$ 軸的圓環截面積為外圓面積減內圓面積，即 $\\pi\\bigl($ {{blank}} $\\bigr)$。",
       "clozeAnswer": "$(f(x))^2 - (g(x))^2$",
-      "clozeOptions": ["$(f(x))^2 - (g(x))^2$", "$(f(x) - g(x))^2$", "$f(x) - g(x)$", "$(f(x))^2 + (g(x))^2$"],
+      "clozeOptions": [
+        "$(f(x))^2 - (g(x))^2$",
+        "$(f(x) - g(x))^2$",
+        "$f(x) - g(x)$",
+        "$(f(x))^2 + (g(x))^2$"
+      ],
       "tfStatement": "設在 $[0, 1]$ 上 $f(x) \\ge g(x) \\ge 0$，將兩曲線所圍區域繞 $x$ 軸旋轉所得旋轉體體積為 $\\int_{0}^{1} \\pi (f(x) - g(x))^2\\,dx$。",
       "tfAnswer": false,
       "tfReason": "錯誤！這是經典大陷阱：圓環面積是外圓減內圓 $\\pi((f(x))^2 - (g(x))^2)$，絕不等於 $\\pi(f(x) - g(x))^2$！"
     }
   },
   {
-    "id": "mj1-u06-06",
+    "id": "CON-12P-1-U06-06",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 6,
     "unitTitle": "積分的應用",
     "section": "曲線間的面積",
-    "curriculumCodes": ["F-12甲-7"],
+    "curriculumCodes": [
+      "F-12甲-7"
+    ],
     "category": "專有名詞",
     "name": "羅倫茲曲線與吉尼係數",
     "enName": "Lorenz Curve & Gini Coefficient",
@@ -203,7 +253,12 @@
       ],
       "clozeTemplate": "羅倫茲曲線 $y = f(x)$ 與完全均等線 $y = x$ 在 $[0, 1]$ 間所圍面積的兩倍定義為吉尼係數，公式為 $G =$ {{blank}}。",
       "clozeAnswer": "$2\\int_{0}^{1} (x - f(x))\\,dx$",
-      "clozeOptions": ["$2\\int_{0}^{1} (x - f(x))\\,dx$", "$\\int_{0}^{1} (x - f(x))\\,dx$", "$2\\int_{0}^{1} f(x)\\,dx$", "$\\int_{0}^{1} (1 - f(x))\\,dx$"],
+      "clozeOptions": [
+        "$2\\int_{0}^{1} (x - f(x))\\,dx$",
+        "$\\int_{0}^{1} (x - f(x))\\,dx$",
+        "$2\\int_{0}^{1} f(x)\\,dx$",
+        "$\\int_{0}^{1} (1 - f(x))\\,dx$"
+      ],
       "tfStatement": "吉尼係數愈接近 $0$，代表該社會的所得分配愈平均。",
       "tfAnswer": true,
       "tfReason": "正確！當 $f(x) = x$（完全均等）時，兩線間面積為 $0$，吉尼係數 $G = 0$；差距愈大則 $G$ 愈接近 $1$。"

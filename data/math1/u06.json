@@ -1,13 +1,17 @@
 [
   {
-    "id": "m1-u06-01",
+    "id": "CON-10-1-U06-01",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 6,
     "unitTitle": "圓方程式",
     "section": "圓的標準式",
-    "curriculumCodes": ["G-10-3"],
+    "curriculumCodes": [
+      "G-10-3"
+    ],
     "category": "定義",
     "name": "圓的定義與標準式",
     "enName": "Standard Equation of a Circle",
@@ -28,21 +32,30 @@
       ],
       "clozeTemplate": "以 $M(h, k)$ 為圓心、$r$（$r > 0$）為半徑的圓，其標準式為 $(x - h)^2 + (y - k)^2 =$ {{blank}}。",
       "clozeAnswer": "$r^2$",
-      "clozeOptions": ["$r^2$", "$r$", "$2r$", "$\\sqrt{r}$"],
+      "clozeOptions": [
+        "$r^2$",
+        "$r$",
+        "$2r$",
+        "$\\sqrt{r}$"
+      ],
       "tfStatement": "圓方程式 $x^2 + y^2 = 2$ 所圍成的圓面積等於 $2\\pi$。",
       "tfAnswer": true,
       "tfReason": "正確！等號右側即為 $r^2 = 2$（半徑 $r = \\sqrt{2}$），故圓面積 $\\pi r^2 = 2\\pi$。"
     }
   },
   {
-    "id": "m1-u06-02",
+    "id": "CON-10-1-U06-02",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 6,
     "unitTitle": "圓方程式",
     "section": "圓的標準式",
-    "curriculumCodes": ["G-10-3"],
+    "curriculumCodes": [
+      "G-10-3"
+    ],
     "category": "方法",
     "name": "由直徑兩端點或三點求圓方程式",
     "enName": "Circle from Diameter Endpoints or Three Points",
@@ -63,21 +76,30 @@
       ],
       "clozeTemplate": "已知不共線三點求外接圓的圓心時，在幾何上應求任意兩弦的 {{blank}} 之交點。",
       "clozeAnswer": "中垂線",
-      "clozeOptions": ["中垂線", "中線", "角平分線", "高"],
+      "clozeOptions": [
+        "中垂線",
+        "中線",
+        "角平分線",
+        "高"
+      ],
       "tfStatement": "坐標平面上任意三個相異點，必定恰能決定一個圓。",
       "tfAnswer": false,
       "tfReason": "錯誤。必須附加前提「三點不共線」；若三點共線則無法形成任何圓。"
     }
   },
   {
-    "id": "m1-u06-03",
+    "id": "CON-10-1-U06-03",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 6,
     "unitTitle": "圓方程式",
     "section": "圓的一般式",
-    "curriculumCodes": ["G-10-3"],
+    "curriculumCodes": [
+      "G-10-3"
+    ],
     "category": "定理",
     "name": "圓的一般式與圖形判別式",
     "enName": "General Form & Discriminant of a Circle",
@@ -98,21 +120,30 @@
       ],
       "clozeTemplate": "欲使方程式 $x^2 + y^2 + dx + ey + f = 0$ 的圖形確實為一個圓，係數必須滿足 {{blank}}。",
       "clozeAnswer": "$d^2 + e^2 - 4f > 0$",
-      "clozeOptions": ["$d^2 + e^2 - 4f > 0$", "$d^2 + e^2 - 4f \\ge 0$", "$d^2 + e^2 - f > 0$", "$f < 0$"],
+      "clozeOptions": [
+        "$d^2 + e^2 - 4f > 0$",
+        "$d^2 + e^2 - 4f \\ge 0$",
+        "$d^2 + e^2 - f > 0$",
+        "$f < 0$"
+      ],
       "tfStatement": "方程式 $x^2 + y^2 + 5 = 0$ 的圖形是一個以原點為圓心、半徑為 $\\sqrt{5}$ 的圓。",
       "tfAnswer": false,
       "tfReason": "錯誤！移項得 $x^2 + y^2 = -5$（$D = -20 < 0$），因實數平方和恆非負，故無實數解、沒有圖形。"
     }
   },
   {
-    "id": "m1-u06-04",
+    "id": "CON-10-1-U06-04",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 6,
     "unitTitle": "圓方程式",
     "section": "圓的一般式",
-    "curriculumCodes": ["G-10-3"],
+    "curriculumCodes": [
+      "G-10-3"
+    ],
     "category": "專有名詞",
     "name": "阿波羅尼斯圓",
     "enName": "Circle of Apollonius",
@@ -133,21 +164,30 @@
       ],
       "clozeTemplate": "平面上動點 $P$ 滿足 $\\overline{PA} = k\\overline{PB}$ 形成阿波羅尼斯圓的必要條件為 $k > 0$ 且 {{blank}}。",
       "clozeAnswer": "$k \\neq 1$",
-      "clozeOptions": ["$k \\neq 1$", "$k > 1$", "$k$ 為整數", "$k = 1$"],
+      "clozeOptions": [
+        "$k \\neq 1$",
+        "$k > 1$",
+        "$k$ 為整數",
+        "$k = 1$"
+      ],
       "tfStatement": "平面上到兩相異定點 $A, B$ 距離比為 $1 : 1$ 的所有點所成的圖形，稱為阿波羅尼斯圓。",
       "tfAnswer": false,
       "tfReason": "錯誤。當比值 $k = 1$（即 $\\overline{PA} = \\overline{PB}$）時，軌跡是線段 $\\overline{AB}$ 的中垂線，並非圓。"
     }
   },
   {
-    "id": "m1-u06-05",
+    "id": "CON-10-1-U06-05",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 6,
     "unitTitle": "圓方程式",
     "section": "點與圓的關係",
-    "curriculumCodes": ["G-10-3"],
+    "curriculumCodes": [
+      "G-10-3"
+    ],
     "category": "性質",
     "name": "點與圓的位置關係及最值距離",
     "enName": "Point-Circle Position & Extremal Distances",
@@ -168,21 +208,30 @@
       ],
       "clozeTemplate": "不在圓上的點 $P$ 到圓 $C$（圓心 $M$、半徑 $r$）上各點之最短距離通式為 {{blank}}。",
       "clozeAnswer": "$|\\overline{PM} - r|$",
-      "clozeOptions": ["$|\\overline{PM} - r|$", "$\\overline{PM} + r$", "$\\sqrt{\\overline{PM}^2 - r^2}$", "$2r - \\overline{PM}$"],
+      "clozeOptions": [
+        "$|\\overline{PM} - r|$",
+        "$\\overline{PM} + r$",
+        "$\\sqrt{\\overline{PM}^2 - r^2}$",
+        "$2r - \\overline{PM}$"
+      ],
       "tfStatement": "原點 $(0, 0)$ 位於圓 $(x - 1)^2 + (y - 2)^2 = 2$ 的內部。",
       "tfAnswer": false,
       "tfReason": "錯誤。原點到圓心 $(1, 2)$ 的距離為 $\\sqrt{1^2 + 2^2} = \\sqrt{5} > \\sqrt{2} = r$，故原點在圓的外部。"
     }
   },
   {
-    "id": "m1-u06-06",
+    "id": "CON-10-1-U06-06",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 6,
     "unitTitle": "圓方程式",
     "section": "點與圓的關係",
-    "curriculumCodes": ["G-10-3"],
+    "curriculumCodes": [
+      "G-10-3"
+    ],
     "category": "專有名詞",
     "name": "莫爾圓（圓心在 $x$ 軸上的圓）",
     "enName": "Mohr's Circle",
@@ -203,7 +252,12 @@
       ],
       "clozeTemplate": "圓心位於 $x$ 軸上的圓稱為莫爾圓，其標準式可寫為 {{blank}}（$r > 0$）。",
       "clozeAnswer": "$(x - h)^2 + y^2 = r^2$",
-      "clozeOptions": ["$(x - h)^2 + y^2 = r^2$", "$x^2 + (y - k)^2 = r^2$", "$x^2 + y^2 = h^2$", "$(x - h)^2 + (y - h)^2 = r^2$"],
+      "clozeOptions": [
+        "$(x - h)^2 + y^2 = r^2$",
+        "$x^2 + (y - k)^2 = r^2$",
+        "$x^2 + y^2 = h^2$",
+        "$(x - h)^2 + (y - h)^2 = r^2$"
+      ],
       "tfStatement": "方程式 $x^2 + y^2 - 6x + 5 = 0$ 的圓心在 $x$ 軸上，且半徑為 $2$。",
       "tfAnswer": true,
       "tfReason": "正確！配方得 $(x - 3)^2 + y^2 = 4$，圓心為 $(3, 0)$ 位於 $x$ 軸上，半徑 $r = \\sqrt{4} = 2$。"

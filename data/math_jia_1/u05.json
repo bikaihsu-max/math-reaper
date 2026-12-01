@@ -1,13 +1,17 @@
 [
   {
-    "id": "mj1-u05-01",
+    "id": "CON-12P-1-U05-01",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 5,
     "unitTitle": "積分",
     "section": "函數圖形下的面積",
-    "curriculumCodes": ["F-12甲-5"],
+    "curriculumCodes": [
+      "F-12甲-5"
+    ],
     "category": "定義",
     "name": "上和、下和與黎曼和",
     "enName": "Upper Sum, Lower Sum & Riemann Sum",
@@ -28,21 +32,31 @@
       ],
       "clozeTemplate": "將區間 $[a, b]$ 平分 $n$ 等分，每小段寬度 $\\Delta x = \\dfrac{b-a}{n}$，在各子區間任取 $t_i$ 所形成的總和 $\\sum_{i=1}^{n} f(t_i)\\Delta x$ 稱為 {{blank}}。",
       "clozeAnswer": "黎曼和",
-      "clozeOptions": ["黎曼和", "泰勒展開式", "算術平均數", "無窮等比級數"],
+      "clozeOptions": [
+        "黎曼和",
+        "泰勒展開式",
+        "算術平均數",
+        "無窮等比級數"
+      ],
       "tfStatement": "當 $f(x)$ 在閉區間 $[a, b]$ 上連續且嚴格遞減時，上和 $U_n$ 對應於每一子區間取左端點的黎曼和。",
       "tfAnswer": true,
       "tfReason": "正確！嚴格遞減函數在子區間 $[x_{i-1}, x_i]$ 上的最大值發生於左端點 $x_{i-1}$，故上和等於左端點黎曼和。"
     }
   },
   {
-    "id": "mj1-u05-02",
+    "id": "CON-12P-1-U05-02",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 5,
     "unitTitle": "積分",
     "section": "定積分",
-    "curriculumCodes": ["F-12甲-5", "F-12甲-6"],
+    "curriculumCodes": [
+      "F-12甲-5",
+      "F-12甲-6"
+    ],
     "category": "定義",
     "name": "定積分的黎曼和定義",
     "enName": "Definite Integral via Riemann Sum",
@@ -63,21 +77,30 @@
       ],
       "clozeTemplate": "定積分 $\\int_{a}^{b} f(x)\\,dx$ 僅要求 $f(x)$ 在 $[a, b]$ 上連續而不再限制 $f(x) \\ge 0$，因此定積分的值 {{blank}} 是負數。",
       "clozeAnswer": "可以",
-      "clozeOptions": ["可以", "絕不可能", "只有在 $a > b$ 時才可能", "恆為"],
+      "clozeOptions": [
+        "可以",
+        "絕不可能",
+        "只有在 $a > b$ 時才可能",
+        "恆為"
+      ],
       "tfStatement": "連續函數 $f(x)$ 在 $[a, b]$（$a < b$）上的定積分 $\\int_{a}^{b} f(x)\\,dx$ 必定大於或等於 $0$。",
       "tfAnswer": false,
       "tfReason": "錯誤！定積分代表「有號面積」，若函數值在 $x$ 軸下方（$f(x) < 0$），其定積分即為負數。"
     }
   },
   {
-    "id": "mj1-u05-03",
+    "id": "CON-12P-1-U05-03",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 5,
     "unitTitle": "積分",
     "section": "多項式函數的反導函數",
-    "curriculumCodes": ["F-12甲-6"],
+    "curriculumCodes": [
+      "F-12甲-6"
+    ],
     "category": "定義",
     "name": "反導函數、反導函數原理與不定積分",
     "enName": "Antiderivative & Indefinite Integral",
@@ -98,21 +121,30 @@
       ],
       "clozeTemplate": "若 $F(x)$ 與 $G(x)$ 皆為 $f(x)$ 的反導函數，依據反導函數原理，必存在常數 $C$ 使得 $G(x) =$ {{blank}}。",
       "clozeAnswer": "$F(x) + C$",
-      "clozeOptions": ["$F(x) + C$", "$C \\cdot F(x)$", "$F(x)$", "$F'(x) + C$"],
+      "clozeOptions": [
+        "$F(x) + C$",
+        "$C \\cdot F(x)$",
+        "$F(x)$",
+        "$F'(x) + C$"
+      ],
       "tfStatement": "若兩多項式 $F(x)$ 與 $G(x)$ 滿足 $F'(x) = G'(x)$，則 $F(x)$ 與 $G(x)$ 必為同一個多項式。",
       "tfAnswer": false,
       "tfReason": "錯誤！它們的導數相同僅能推出 $G(x) = F(x) + C$（例如 $x^2 + 1$ 與 $x^2 + 5$ 導數皆為 $2x$）。"
     }
   },
   {
-    "id": "mj1-u05-04",
+    "id": "CON-12P-1-U05-04",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 5,
     "unitTitle": "積分",
     "section": "多項式函數的反導函數",
-    "curriculumCodes": ["F-12甲-6"],
+    "curriculumCodes": [
+      "F-12甲-6"
+    ],
     "category": "公式",
     "name": "多項式函數的不定積分公式",
     "enName": "Power Rule for Polynomial Integration",
@@ -133,21 +165,30 @@
       ],
       "clozeTemplate": "對於非負整數 $n$，多項式單項的不定積分公式為 $\\int x^n\\,dx =$ {{blank}} $+ C$。",
       "clozeAnswer": "$\\dfrac{x^{n+1}}{n+1}$",
-      "clozeOptions": ["$\\dfrac{x^{n+1}}{n+1}$", "$nx^{n-1}$", "$\\dfrac{x^{n+1}}{n}$", "$(n+1)x^{n+1}$"],
+      "clozeOptions": [
+        "$\\dfrac{x^{n+1}}{n+1}$",
+        "$nx^{n-1}$",
+        "$\\dfrac{x^{n+1}}{n}$",
+        "$(n+1)x^{n+1}$"
+      ],
       "tfStatement": "常數函數 $f(x) = 5$ 的所有反導函數為 $5x + C$（$C$ 為任意常數）。",
       "tfAnswer": true,
       "tfReason": "正確！將 $5x + C$ 微分得 $(5x + C)' = 5$，故其不定積分為 $5x + C$。"
     }
   },
   {
-    "id": "mj1-u05-05",
+    "id": "CON-12P-1-U05-05",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 5,
     "unitTitle": "積分",
     "section": "微積分基本定理",
-    "curriculumCodes": ["F-12甲-6"],
+    "curriculumCodes": [
+      "F-12甲-6"
+    ],
     "category": "定理",
     "name": "微積分基本定理（牛頓—萊布尼茲公式）",
     "enName": "Fundamental Theorem of Calculus (FTC)",
@@ -168,21 +209,30 @@
       ],
       "clozeTemplate": "依據微積分基本定理，若 $f(x)$ 在 $[a, b]$ 連續且 $F(x)$ 為其一個反導函數，則 $\\int_{a}^{b} f(x)\\,dx =$ {{blank}}。",
       "clozeAnswer": "$F(b) - F(a)$",
-      "clozeOptions": ["$F(b) - F(a)$", "$F(a) - F(b)$", "$f(b) - f(a)$", "$F'(b) - F'(a)$"],
+      "clozeOptions": [
+        "$F(b) - F(a)$",
+        "$F(a) - F(b)$",
+        "$f(b) - f(a)$",
+        "$F'(b) - F'(a)$"
+      ],
       "tfStatement": "計算定積分 $\\int_{a}^{b} f(x)\\,dx$ 時，若選取不同的反導函數 $F(x)$ 與 $F(x) + 10$，算出的定積分值會相差 $10$。",
       "tfAnswer": false,
       "tfReason": "錯誤！$(F(b) + 10) - (F(a) + 10) = F(b) - F(a)$，常數項在相減時會完全抵消，結果完全相同。"
     }
   },
   {
-    "id": "mj1-u05-06",
+    "id": "CON-12P-1-U05-06",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 5,
     "unitTitle": "積分",
     "section": "微積分基本定理",
-    "curriculumCodes": ["F-12甲-6"],
+    "curriculumCodes": [
+      "F-12甲-6"
+    ],
     "category": "性質",
     "name": "定積分的運算性質與上下限相等規定",
     "enName": "Properties of Definite Integrals",
@@ -203,21 +253,30 @@
       ],
       "clozeTemplate": "依據定積分的區間可拆性，對連續函數 $f(x)$ 與 $a \\le c \\le b$，恆有 $\\int_{a}^{c} f(x)\\,dx + \\int_{c}^{b} f(x)\\,dx =$ {{blank}}。",
       "clozeAnswer": "$\\int_{a}^{b} f(x)\\,dx$",
-      "clozeOptions": ["$\\int_{a}^{b} f(x)\\,dx$", "$\\int_{c}^{b} f(x)\\,dx$", "$0$", "$\\int_{a}^{b} 2f(x)\\,dx$"],
+      "clozeOptions": [
+        "$\\int_{a}^{b} f(x)\\,dx$",
+        "$\\int_{c}^{b} f(x)\\,dx$",
+        "$0$",
+        "$\\int_{a}^{b} 2f(x)\\,dx$"
+      ],
       "tfStatement": "對於連續函數 $f(x)$ 與 $g(x)$，恆有 $\\int_{a}^{b} f(x)g(x)\\,dx = \\left(\\int_{a}^{b} f(x)\\,dx\\right)\\left(\\int_{a}^{b} g(x)\\,dx\\right)$。",
       "tfAnswer": false,
       "tfReason": "錯誤！定積分只對加減與常數倍具線性性，對函數乘積不可拆開相乘。"
     }
   },
   {
-    "id": "mj1-u05-07",
+    "id": "CON-12P-1-U05-07",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 5,
     "unitTitle": "積分",
     "section": "微積分基本定理",
-    "curriculumCodes": ["F-12甲-6"],
+    "curriculumCodes": [
+      "F-12甲-6"
+    ],
     "category": "定理",
     "name": "變上限定積分的微分與積分方程式解法",
     "enName": "Differentiation of an Integral with Variable Upper Limit",
@@ -238,21 +297,30 @@
       ],
       "clozeTemplate": "設 $f(t)$ 為連續函數、$a$ 為常數，則將變上限定積分 $\\int_{a}^{x} f(t)\\,dt$ 對 $x$ 微分的結果等於 {{blank}}。",
       "clozeAnswer": "$f(x)$",
-      "clozeOptions": ["$f(x)$", "$f(x) - f(a)$", "$f'(x)$", "$f(a)$"],
+      "clozeOptions": [
+        "$f(x)$",
+        "$f(x) - f(a)$",
+        "$f'(x)$",
+        "$f(a)$"
+      ],
       "tfStatement": "計算 $\\dfrac{d}{dx} \\int_{2}^{x} (t^2 + 3t + 1)\\,dt$ 時，不必先算積分，直接可得結果為 $x^2 + 3x + 1$。",
       "tfAnswer": true,
       "tfReason": "正確！由變上限定積分的微分性質，對 $x$ 微分直接將被積函數變數 $t$ 換成 $x$ 即可。"
     }
   },
   {
-    "id": "mj1-u05-08",
+    "id": "CON-12P-1-U05-08",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 5,
     "unitTitle": "積分",
     "section": "定積分與面積",
-    "curriculumCodes": ["F-12甲-6"],
+    "curriculumCodes": [
+      "F-12甲-6"
+    ],
     "category": "性質",
     "name": "定積分的有號面積與絕對值積分比較",
     "enName": "Signed Area vs Total Area",
@@ -273,21 +341,30 @@
       ],
       "clozeTemplate": "若曲線 $y = f(x)$ 在 $[a, b]$ 上跨越 $x$ 軸且上下兩側封閉區域面積相等，則整體定積分 $\\int_{a}^{b} f(x)\\,dx =$ {{blank}}。",
       "clozeAnswer": "$0$",
-      "clozeOptions": ["$0$", "兩倍上方面積", "總面積", "無法判斷"],
+      "clozeOptions": [
+        "$0$",
+        "兩倍上方面積",
+        "總面積",
+        "無法判斷"
+      ],
       "tfStatement": "若函數 $f(x)$ 在 $[1, 4]$ 位於 $x$ 軸上方面積為 $7$、在 $[4, 6]$ 位於 $x$ 軸下方面積為 $2$，則 $\\left|\\int_{1}^{6} f(x)\\,dx\\right| = 9$。",
       "tfAnswer": false,
       "tfReason": "錯誤！先積分再取絕對值是 $|7 - 2| = 5$；等於總面積 $7 + 2 = 9$ 的是「先取絕對值再積分」$\\int_{1}^{6} |f(x)|\\,dx$。"
     }
   },
   {
-    "id": "mj1-u05-09",
+    "id": "CON-12P-1-U05-09",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 5,
     "unitTitle": "積分",
     "section": "定積分與面積",
-    "curriculumCodes": ["F-12甲-7"],
+    "curriculumCodes": [
+      "F-12甲-7"
+    ],
     "category": "方法",
     "name": "同心圓環積分與半圓幾何求定積分法",
     "enName": "Geometric Evaluation of Semicircle Integrals",
@@ -308,21 +385,31 @@
       ],
       "clozeTemplate": "將半徑為 $r$ 的圓分割成無數同心圓環，由周長 $2\\pi x$ 積分推導圓面積的積分式為 $\\int_{0}^{r}$ {{blank}} $\\,dx = \\pi r^2$。",
       "clozeAnswer": "$2\\pi x$",
-      "clozeOptions": ["$2\\pi x$", "$\\pi x^2$", "$\\pi x$", "$2\\pi r$"],
+      "clozeOptions": [
+        "$2\\pi x$",
+        "$\\pi x^2$",
+        "$\\pi x$",
+        "$2\\pi r$"
+      ],
       "tfStatement": "定積分 $\\int_{-r}^{r} \\sqrt{r^2 - x^2}\\,dx$（$r > 0$）的值等於半徑為 $r$ 的半圓面積 $\\dfrac{1}{2}\\pi r^2$。",
       "tfAnswer": true,
       "tfReason": "正確！$y = \\sqrt{r^2 - x^2}$ 在 $[-r, r]$ 上正好描繪出上半圓弧，故該定積分即為上半圓面積 $\\dfrac{1}{2}\\pi r^2$。"
     }
   },
   {
-    "id": "mj1-u05-10",
+    "id": "CON-12P-1-U05-10",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 5,
     "unitTitle": "積分",
     "section": "連續函數值的平均",
-    "curriculumCodes": ["F-12甲-6", "F-12甲-7"],
+    "curriculumCodes": [
+      "F-12甲-6",
+      "F-12甲-7"
+    ],
     "category": "定義",
     "name": "連續函數值的平均、位移與總變化量",
     "enName": "Average Value of a Continuous Function & Displacement",
@@ -343,7 +430,12 @@
       ],
       "clozeTemplate": "連續函數 $f(x)$ 在閉區間 $[a, b]$ 內函數值的平均定義為 {{blank}} $\\cdot \\int_{a}^{b} f(x)\\,dx$。",
       "clozeAnswer": "$\\dfrac{1}{b - a}$",
-      "clozeOptions": ["$\\dfrac{1}{b - a}$", "$\\dfrac{1}{b + a}$", "$b - a$", "$\\dfrac{1}{2}$"],
+      "clozeOptions": [
+        "$\\dfrac{1}{b - a}$",
+        "$\\dfrac{1}{b + a}$",
+        "$b - a$",
+        "$\\dfrac{1}{2}$"
+      ],
       "tfStatement": "若 $f(x)$ 在 $[a, b]$ 上連續，則在 $[a, b]$ 上至少存在一個實數 $c$，使 $f(c)$ 恰好等於 $f(x)$ 在 $[a, b]$ 上的函數值平均。",
       "tfAnswer": true,
       "tfReason": "正確！函數值平均 $h$ 必介於 $[a, b]$ 上的最小值 $m$ 與最大值 $M$ 之間，由介值定理保證至少有一 $c \\in [a, b]$ 使 $f(c) = h$。"

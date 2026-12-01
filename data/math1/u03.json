@@ -1,13 +1,17 @@
 [
   {
-    "id": "m1-u03-01",
+    "id": "CON-10-1-U03-01",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 3,
     "unitTitle": "指數",
     "section": "正整數指數與指數律",
-    "curriculumCodes": ["N-10-3"],
+    "curriculumCodes": [
+      "N-10-3"
+    ],
     "category": "定義",
     "name": "正整數指數（底數與指數）",
     "enName": "Positive Integer Exponent",
@@ -28,21 +32,30 @@
       ],
       "clozeTemplate": "在記號 $a^n$（$n$ 為正整數）中，$a$ 稱為 {{blank}}，$n$ 稱為指數。",
       "clozeAnswer": "底數",
-      "clozeOptions": ["底數", "係數", "真數", "常數"],
+      "clozeOptions": [
+        "底數",
+        "係數",
+        "真數",
+        "常數"
+      ],
       "tfStatement": "當 $n$ 為正整數時，$0^n$ 沒有意義。",
       "tfAnswer": false,
       "tfReason": "錯誤。當 $n$ 為「正整數」時，$0^n = 0 \\times \\cdots \\times 0 = 0$ 是有定義的；無定義的是 $0^0$ 與 $0^{-n}$。"
     }
   },
   {
-    "id": "m1-u03-02",
+    "id": "CON-10-1-U03-02",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 3,
     "unitTitle": "指數",
     "section": "正整數指數與指數律",
-    "curriculumCodes": ["N-10-3"],
+    "curriculumCodes": [
+      "N-10-3"
+    ],
     "category": "公式",
     "name": "正整數指數律",
     "enName": "Laws of Positive Integer Exponents",
@@ -63,21 +76,30 @@
       ],
       "clozeTemplate": "若 $a, b$ 為實數且 $m, n$ 為正整數，則 $a^n b^n =$ {{blank}}。",
       "clozeAnswer": "$(ab)^n$",
-      "clozeOptions": ["$(ab)^n$", "$(ab)^{2n}$", "$a^n + b^n$", "$(a+b)^n$"],
+      "clozeOptions": [
+        "$(ab)^n$",
+        "$(ab)^{2n}$",
+        "$a^n + b^n$",
+        "$(a+b)^n$"
+      ],
       "tfStatement": "對所有正整數 $m, n$，$(2^3)^2$ 與 $2^{(3^2)}$ 的值相等。",
       "tfAnswer": false,
       "tfReason": "錯誤。$(2^3)^2 = 2^{3 \\times 2} = 2^6 = 64$，而 $2^{(3^2)} = 2^9 = 512$，兩者不相等。"
     }
   },
   {
-    "id": "m1-u03-03",
+    "id": "CON-10-1-U03-03",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 3,
     "unitTitle": "指數",
     "section": "整數指數與指數律",
-    "curriculumCodes": ["N-10-3"],
+    "curriculumCodes": [
+      "N-10-3"
+    ],
     "category": "定義",
     "name": "零指數與負整數指數",
     "enName": "Zero and Negative Integer Exponents",
@@ -98,21 +120,30 @@
       ],
       "clozeTemplate": "當 $a \\neq 0$ 且 $n$ 為正整數時，負整數指數定義為 $a^{-n} =$ {{blank}}。",
       "clozeAnswer": "$\\dfrac{1}{a^n}$",
-      "clozeOptions": ["$\\dfrac{1}{a^n}$", "$-a^n$", "$\\sqrt[n]{a}$", "$-\\dfrac{1}{a^n}$"],
+      "clozeOptions": [
+        "$\\dfrac{1}{a^n}$",
+        "$-a^n$",
+        "$\\sqrt[n]{a}$",
+        "$-\\dfrac{1}{a^n}$"
+      ],
       "tfStatement": "對任意實數 $a$，恆有 $a^0 = 1$ 成立。",
       "tfAnswer": false,
       "tfReason": "錯誤！必須排除 $a = 0$，因為 $0^0$ 在高中數學中沒有定義。"
     }
   },
   {
-    "id": "m1-u03-04",
+    "id": "CON-10-1-U03-04",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 3,
     "unitTitle": "指數",
     "section": "整數指數與指數律",
-    "curriculumCodes": ["N-10-3"],
+    "curriculumCodes": [
+      "N-10-3"
+    ],
     "category": "公式",
     "name": "整數指數律與同底相除",
     "enName": "Laws of Integer Exponents",
@@ -133,21 +164,30 @@
       ],
       "clozeTemplate": "將指數律推廣至「任意整數指數」時，底數 $a, b$ 的限制條件須改為 {{blank}}。",
       "clozeAnswer": "$a \\neq 0$ 且 $b \\neq 0$",
-      "clozeOptions": ["$a \\neq 0$ 且 $b \\neq 0$", "$a, b$ 為任意實數", "$a > 1$ 且 $b > 1$", "$a, b$ 為正整數"],
+      "clozeOptions": [
+        "$a \\neq 0$ 且 $b \\neq 0$",
+        "$a, b$ 為任意實數",
+        "$a > 1$ 且 $b > 1$",
+        "$a, b$ 為正整數"
+      ],
       "tfStatement": "當 $a \\neq 0$ 時，對於任意整數 $m, n$，恆有 $\\dfrac{a^m}{a^n} = a^{m-n}$。",
       "tfAnswer": true,
       "tfReason": "正確！只要底數 $a \\neq 0$，不論 $m, n$ 是正整數、$0$ 或負整數，同底相除皆等於指數相減。"
     }
   },
   {
-    "id": "m1-u03-05",
+    "id": "CON-10-1-U03-05",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 3,
     "unitTitle": "指數",
     "section": "有理數指數與指數律",
-    "curriculumCodes": ["N-10-3"],
+    "curriculumCodes": [
+      "N-10-3"
+    ],
     "category": "定義",
     "name": "正 $n$ 次方根與有理數指數",
     "enName": "Principal nth Root & Rational Exponent",
@@ -168,21 +208,30 @@
       ],
       "clozeTemplate": "在有理數指數的定義 $a^{\\frac{m}{n}} = \\sqrt[n]{a^m}$（$m \\in \\mathbb{Z}, n \\in \\mathbb{N}$）中，底數 $a$ 必須滿足 {{blank}}。",
       "clozeAnswer": "$a > 0$",
-      "clozeOptions": ["$a > 0$", "$a \\neq 0$", "$a \\ge 0$", "$a$ 為任意實數"],
+      "clozeOptions": [
+        "$a > 0$",
+        "$a \\neq 0$",
+        "$a \\ge 0$",
+        "$a$ 為任意實數"
+      ],
       "tfStatement": "化簡 $2^{\\frac{1}{3}}$ 的結果等於 $\\dfrac{1}{2^3} = \\dfrac{1}{8}$。",
       "tfAnswer": false,
       "tfReason": "錯誤！分數指數 $\\dfrac{1}{3}$ 代表開立方根，即 $2^{\\frac{1}{3}} = \\sqrt[3]{2}$；倒數 $\\dfrac{1}{2^3}$ 對應的是負指數 $2^{-3}$。"
     }
   },
   {
-    "id": "m1-u03-06",
+    "id": "CON-10-1-U03-06",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 3,
     "unitTitle": "指數",
     "section": "有理數指數與指數律",
-    "curriculumCodes": ["N-10-3"],
+    "curriculumCodes": [
+      "N-10-3"
+    ],
     "category": "公式",
     "name": "有理數指數律",
     "enName": "Laws of Rational Exponents",
@@ -203,21 +252,30 @@
       ],
       "clozeTemplate": "若正數 $x$ 滿足 $x^{\\frac{3}{4}} = 27$，將等號兩邊同取 $\\dfrac{4}{3}$ 次方，可得 $x =$ {{blank}}。",
       "clozeAnswer": "$81$",
-      "clozeOptions": ["$81$", "$36$", "$9$", "$243$"],
+      "clozeOptions": [
+        "$81$",
+        "$36$",
+        "$9$",
+        "$243$"
+      ],
       "tfStatement": "當 $a > 0$ 時，恆有 $\\sqrt[5]{a^3} = \\left(\\sqrt[5]{a}\\right)^3 = a^{\\frac{3}{5}}$。",
       "tfAnswer": true,
       "tfReason": "正確！只要底數 $a > 0$，先乘方再開方與先開方再乘方完全等價，皆等於 $a^{\\frac{3}{5}}$。"
     }
   },
   {
-    "id": "m1-u03-07",
+    "id": "CON-10-1-U03-07",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 3,
     "unitTitle": "指數",
     "section": "實數指數與指數律",
-    "curriculumCodes": ["N-10-3"],
+    "curriculumCodes": [
+      "N-10-3"
+    ],
     "category": "定理",
     "name": "實數指數與實數指數律",
     "enName": "Real Exponents & Laws",
@@ -238,21 +296,30 @@
       ],
       "clozeTemplate": "計算 $\\left(2^{\\sqrt{3}}\\right)^{\\sqrt{12}}$ 的精確值為 {{blank}}。",
       "clozeAnswer": "$64$",
-      "clozeOptions": ["$64$", "$12$", "$32$", "$16$"],
+      "clozeOptions": [
+        "$64$",
+        "$12$",
+        "$32$",
+        "$16$"
+      ],
       "tfStatement": "因為 $\\sqrt{2}$ 是無理數，所以 $3^{\\sqrt{2}}$ 無法適用指數律 $(a^r)^s = a^{rs}$。",
       "tfAnswer": false,
       "tfReason": "錯誤。只要底數為正實數，三大指數律對「任意實數指數」（包含無理數）皆完全適用。"
     }
   },
   {
-    "id": "m1-u03-08",
+    "id": "CON-10-1-U03-08",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 3,
     "unitTitle": "指數",
     "section": "有理數指數與指數律",
-    "curriculumCodes": ["N-10-3"],
+    "curriculumCodes": [
+      "N-10-3"
+    ],
     "category": "方法",
     "name": "互倒數指數的乘法公式求值法",
     "enName": "Reciprocal Exponential Identities",
@@ -273,7 +340,12 @@
       ],
       "clozeTemplate": "對於正數 $a$，展開 $\\left(a^{\\frac{1}{2}} + a^{-\\frac{1}{2}}\\right)^2$ 可得 $a + a^{-1} +$ {{blank}}。",
       "clozeAnswer": "$2$",
-      "clozeOptions": ["$2$", "$1$", "$2a$", "$0$"],
+      "clozeOptions": [
+        "$2$",
+        "$1$",
+        "$2a$",
+        "$0$"
+      ],
       "tfStatement": "已知 $a > 0$ 且 $a + a^{-1} = 6$，則 $a^{\\frac{1}{2}} - a^{-\\frac{1}{2}}$ 必定等於 $+2$。",
       "tfAnswer": false,
       "tfReason": "錯誤。$(a^{\\frac{1}{2}} - a^{-\\frac{1}{2}})^2 = 6 - 2 = 4$，但因為未限定 $a \\ge 1$，故 $a^{\\frac{1}{2}} - a^{-\\frac{1}{2}}$ 應為 $\\pm 2$。"

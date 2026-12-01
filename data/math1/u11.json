@@ -1,13 +1,17 @@
 [
   {
-    "id": "m1-u11-01",
+    "id": "CON-10-1-U11-01",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 11,
     "unitTitle": "多項式不等式",
     "section": "多項式函數的圖形",
-    "curriculumCodes": ["F-10-3"],
+    "curriculumCodes": [
+      "F-10-3"
+    ],
     "category": "性質",
     "name": "多項式函數圖形的三大基本性質",
     "enName": "Key Properties of Polynomial Graphs",
@@ -28,21 +32,30 @@
       ],
       "clozeTemplate": "多項式函數 $f(x) = a_n x^n + \\cdots + a_0$（$n \\ge 1$）中，決定圖形「最右方上升或下降」的關鍵是 {{blank}} 的正負。",
       "clozeAnswer": "領導係數 $a_n$",
-      "clozeOptions": ["領導係數 $a_n$", "常數項 $a_0$", "次數 $n$", "係數總和"],
+      "clozeOptions": [
+        "領導係數 $a_n$",
+        "常數項 $a_0$",
+        "次數 $n$",
+        "係數總和"
+      ],
       "tfStatement": "解不等式 $f(x) > 0$ 在幾何上等價於尋找函數 $y = f(x)$ 的圖形嚴格位於 $x$ 軸上方的所有 $x$ 值範圍。",
       "tfAnswer": true,
       "tfReason": "正確！圖形在 $x$ 軸上方代表縱坐標 $y = f(x) > 0$，在 $x$ 軸下方代表 $f(x) < 0$，交於 $x$ 軸則為 $f(x) = 0$。"
     }
   },
   {
-    "id": "m1-u11-02",
+    "id": "CON-10-1-U11-02",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 11,
     "unitTitle": "多項式不等式",
     "section": "多項式不等式",
-    "curriculumCodes": ["F-10-3"],
+    "curriculumCodes": [
+      "F-10-3"
+    ],
     "category": "定理",
     "name": "一元二次不等式的分類解法",
     "enName": "Solving Quadratic Inequalities",
@@ -63,21 +76,30 @@
       ],
       "clozeTemplate": "當 $a > 0$ 且判別式 $D = 0$（即 $a(x - \\alpha)^2$）時，不等式 $a(x - \\alpha)^2 \\le 0$ 的解為 {{blank}}。",
       "clozeAnswer": "$x = \\alpha$（唯一實數解）",
-      "clozeOptions": ["$x = \\alpha$（唯一實數解）", "無實數解", "所有實數", "$x \\neq \\alpha$"],
+      "clozeOptions": [
+        "$x = \\alpha$（唯一實數解）",
+        "無實數解",
+        "所有實數",
+        "$x \\neq \\alpha$"
+      ],
       "tfStatement": "不等式 $5(x + 4)^2 > 0$ 的解為所有實數。",
       "tfAnswer": false,
       "tfReason": "錯誤！當 $x = -4$ 時左式等於 $0$，並不嚴格大於 $0$，因此正解須排除 $-4$（即 $x \\neq -4$）。"
     }
   },
   {
-    "id": "m1-u11-03",
+    "id": "CON-10-1-U11-03",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 11,
     "unitTitle": "多項式不等式",
     "section": "多項式不等式",
-    "curriculumCodes": ["F-10-3"],
+    "curriculumCodes": [
+      "F-10-3"
+    ],
     "category": "方法",
     "name": "高次不等式的正負區間圖與「奇變偶不變」原則",
     "enName": "Sign Chart Method (Odd-Cross / Even-Touch)",
@@ -98,21 +120,30 @@
       ],
       "clozeTemplate": "繪製高次不等式正負區間圖（已將領導係數化正）時，由最右段「$+$」往左經過因式 $(x - r)^k$ 的根 $r$，當 $k$ 為偶數時，左右兩區間的正負號 {{blank}}。",
       "clozeAnswer": "維持同號（不變號）",
-      "clozeOptions": ["維持同號（不變號）", "相反（變號）", "必同時為正", "必同時為負"],
+      "clozeOptions": [
+        "維持同號（不變號）",
+        "相反（變號）",
+        "必同時為正",
+        "必同時為負"
+      ],
       "tfStatement": "不等式 $(x - 1)(x - 2) \\le 0$ 與 $(1 - x)(x - 2) \\ge 0$ 具有完全相同的解。",
       "tfAnswer": true,
       "tfReason": "正確！因為 $(1 - x) = -(x - 1)$，將前式兩邊同乘 $-1$ 並把 $\\le$ 反轉為 $\\ge$ 即得後式，兩者完全等價。"
     }
   },
   {
-    "id": "m1-u11-04",
+    "id": "CON-10-1-U11-04",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 11,
     "unitTitle": "多項式不等式",
     "section": "多項式不等式",
-    "curriculumCodes": ["F-10-3"],
+    "curriculumCodes": [
+      "F-10-3"
+    ],
     "category": "性質",
     "name": "恆正因式的剔除原則",
     "enName": "Eliminating Strictly Positive Factors",
@@ -133,21 +164,30 @@
       ],
       "clozeTemplate": "高次不等式中，一個無法再分解的二次因式 $ax^2 + bx + c$ 可直接剔除且不改變不等號方向的條件是 $a > 0$ 且判別式 {{blank}}。",
       "clozeAnswer": "$D < 0$",
-      "clozeOptions": ["$D < 0$", "$D \\le 0$", "$D = 0$", "$D > 0$"],
+      "clozeOptions": [
+        "$D < 0$",
+        "$D \\le 0$",
+        "$D = 0$",
+        "$D > 0$"
+      ],
       "tfStatement": "不等式 $(x - 1)(x - 2) \\le 0$ 與 $(x^2 + x + 1)(x - 1)(x - 2) \\le 0$ 有完全相同的解。",
       "tfAnswer": true,
       "tfReason": "正確！因為 $x^2 + x + 1$ 的 $a = 1 > 0$ 且 $D = 1^2 - 4(1)(1) = -3 < 0$ 恆正，乘上恆正因式不影響解集。"
     }
   },
   {
-    "id": "m1-u11-05",
+    "id": "CON-10-1-U11-05",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 11,
     "unitTitle": "多項式不等式",
     "section": "多項式不等式",
-    "curriculumCodes": ["F-10-3"],
+    "curriculumCodes": [
+      "F-10-3"
+    ],
     "category": "性質",
     "name": "偶次重根的等號陷阱（孤立解與排除點）",
     "enName": "Even-Multiplicity Root Edge Cases",
@@ -168,21 +208,30 @@
       ],
       "clozeTemplate": "解嚴格不等式 $(x - 1)^2(x - 3) < 0$ 時，除了 $x < 3$ 之外，必須特別排除偶次重根 {{blank}}。",
       "clozeAnswer": "$x = 1$",
-      "clozeOptions": ["$x = 1$", "$x = 3$", "$x = 0$", "不須排除任何點"],
+      "clozeOptions": [
+        "$x = 1$",
+        "$x = 3$",
+        "$x = 0$",
+        "不須排除任何點"
+      ],
       "tfStatement": "不等式 $(x - 1)^2(x - 3) < 0$ 的解集合就是所有滿足 $x < 3$ 的實數。",
       "tfAnswer": false,
       "tfReason": "錯誤！當 $x = 1$ 時原式等於 $0$，不滿足嚴格小於 $0$，故必須扣除 $x = 1$，正解為 $(-\\infty, 1) \\cup (1, 3)$。"
     }
   },
   {
-    "id": "m1-u11-06",
+    "id": "CON-10-1-U11-06",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 11,
     "unitTitle": "多項式不等式",
     "section": "多項式不等式",
-    "curriculumCodes": ["F-10-3"],
+    "curriculumCodes": [
+      "F-10-3"
+    ],
     "category": "方法",
     "name": "含公因式不等式不可直接消去（移項提公因式法）",
     "enName": "Never Cancel Variable Factors in Inequalities",
@@ -203,7 +252,12 @@
       ],
       "clozeTemplate": "不等式兩邊含有未知數的公因式 $C(x)$ 時不可直接約去，正確步驟是先 {{blank}} 再提出公因式分解。",
       "clozeAnswer": "移項使等號一側為 $0$",
-      "clozeOptions": ["移項使等號一側為 $0$", "兩邊平方", "兩邊取對數", "直接同除以 $C(x)$"],
+      "clozeOptions": [
+        "移項使等號一側為 $0$",
+        "兩邊平方",
+        "兩邊取對數",
+        "直接同除以 $C(x)$"
+      ],
       "tfStatement": "解不等式 $x(x - 2) \\le 3(x - 2)$ 時，只要補上 $x = 2$，就可以直接把兩邊的 $(x - 2)$ 消去變成 $x \\le 3$。",
       "tfAnswer": false,
       "tfReason": "錯誤！因為當 $x < 2$ 時 $(x - 2) < 0$，消去負數會改變不等號方向；移項得 $(x - 3)(x - 2) \\le 0$，正解應為 $2 \\le x \\le 3$。"

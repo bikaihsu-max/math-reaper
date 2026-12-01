@@ -18,13 +18,36 @@ const DEFAULT_STORE: StudyStore = {
   totalQuizCorrect: 0
 };
 
+// 向下相容遷移：將舊版小寫 ID 自動轉為 02_題庫編碼規範 v0.11 之 CON 大寫編碼
+function migrateLegacyRecordId(id: string): string {
+  const m1 = /^m1-u(\d{2})-(\d{2})$/i.exec(id);
+  if (m1) return `CON-10-1-U${m1[1]}-${m1[2]}`;
+  const mj1 = /^mj1-u(\d{2})-(\d{2})$/i.exec(id);
+  if (mj1) return `CON-12P-1-U${mj1[1]}-${mj1[2]}`;
+  return id;
+}
+
+function migrateRecordsMap(
+  rawRecords?: Record<string, ConceptUserRecord>
+): Record<string, ConceptUserRecord> {
+  if (!rawRecords) return {};
+  const next: Record<string, ConceptUserRecord> = {};
+  for (const [key, value] of Object.entries(rawRecords)) {
+    const normalizedKey = migrateLegacyRecordId(key);
+    if (!next[normalizedKey] || key === normalizedKey) {
+      next[normalizedKey] = value;
+    }
+  }
+  return next;
+}
+
 function loadStore(): StudyStore {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_STORE;
     const parsed = JSON.parse(raw) as Partial<StudyStore>;
     return {
-      records: parsed.records ?? {},
+      records: migrateRecordsMap(parsed.records),
       theme: parsed.theme === 'light' ? 'light' : 'dark',
       totalQuizAnswered: parsed.totalQuizAnswered ?? 0,
       totalQuizCorrect: parsed.totalQuizCorrect ?? 0
@@ -168,15 +191,16 @@ export function useStudyProgress() {
       if (!payload || typeof payload.records !== 'object' || payload.records === null) {
         return { ok: false, message: '備份檔格式不正確（找不到 records 欄位）。' };
       }
+      const migrated = migrateRecordsMap(payload.records);
       setStore((prev) => ({
-        records: payload.records ?? {},
+        records: migrated,
         theme: payload.theme === 'light' || payload.theme === 'dark' ? payload.theme : prev.theme,
         totalQuizAnswered: typeof payload.totalQuizAnswered === 'number' ? payload.totalQuizAnswered : 0,
         totalQuizCorrect: typeof payload.totalQuizCorrect === 'number' ? payload.totalQuizCorrect : 0
       }));
       return {
         ok: true,
-        message: `成功還原 ${Object.keys(payload.records).length} 筆學習進度與筆記！`
+        message: `成功還原 ${Object.keys(migrated).length} 筆學習進度與筆記！`
       };
     } catch {
       return { ok: false, message: '無法解析 JSON 檔案，請確認是否為本 App 匯出的備份檔。' };

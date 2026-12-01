@@ -1,13 +1,17 @@
 [
   {
-    "id": "m1-u09-01",
+    "id": "CON-10-1-U09-01",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 9,
     "unitTitle": "一次與二次函數",
     "section": "函數的概念",
-    "curriculumCodes": ["F-10-1"],
+    "curriculumCodes": [
+      "F-10-1"
+    ],
     "category": "定義",
     "name": "函數的定義與圖形",
     "enName": "Definition & Graph of a Function",
@@ -28,21 +32,30 @@
       ],
       "clozeTemplate": "若每給定一個自變數 $x$ 的值，應變數 $y$ 的值都能 {{blank}}，則稱 $y$ 是 $x$ 的函數。",
       "clozeAnswer": "唯一確定",
-      "clozeOptions": ["唯一確定", "嚴格遞增", "大於零", "互不重複"],
+      "clozeOptions": [
+        "唯一確定",
+        "嚴格遞增",
+        "大於零",
+        "互不重複"
+      ],
       "tfStatement": "坐標平面上，任意一條鉛直線與一個函數 $y = f(x)$ 的圖形，至多只能有一個交點。",
       "tfAnswer": true,
       "tfReason": "正確！若某鉛直線 $x = c$ 與圖形交於兩點，代表同一個 $x = c$ 對應兩個不同 $y$ 值，違反函數唯一性。"
     }
   },
   {
-    "id": "m1-u09-02",
+    "id": "CON-10-1-U09-02",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 9,
     "unitTitle": "一次與二次函數",
     "section": "一次函數",
-    "curriculumCodes": ["F-10-1"],
+    "curriculumCodes": [
+      "F-10-1"
+    ],
     "category": "定義",
     "name": "一次函數的圖形與變化率",
     "enName": "Linear Function & Rate of Change",
@@ -63,21 +76,30 @@
       ],
       "clozeTemplate": "對於一次函數 $f(x) = ax + b$（$a \\neq 0$），任意兩點的函數值差滿足 $f(x_2) - f(x_1) =$ {{blank}}。",
       "clozeAnswer": "$a(x_2 - x_1)$",
-      "clozeOptions": ["$a(x_2 - x_1)$", "$b(x_2 - x_1)$", "$a(x_2 + x_1)$", "$(a+b)(x_2 - x_1)$"],
+      "clozeOptions": [
+        "$a(x_2 - x_1)$",
+        "$b(x_2 - x_1)$",
+        "$a(x_2 + x_1)$",
+        "$(a+b)(x_2 - x_1)$"
+      ],
       "tfStatement": "一次函數 $y = 2x + 3$ 的圖形是一條斜率為 $3$ 的直線。",
       "tfAnswer": false,
       "tfReason": "錯誤。在 $y = ax + b$ 中，$x$ 項係數 $2$ 才是斜率，常數項 $3$ 是 $y$ 截距。"
     }
   },
   {
-    "id": "m1-u09-03",
+    "id": "CON-10-1-U09-03",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 9,
     "unitTitle": "一次與二次函數",
     "section": "一次函數",
-    "curriculumCodes": ["F-10-1"],
+    "curriculumCodes": [
+      "F-10-1"
+    ],
     "category": "定理",
     "name": "一次函數的分點公式（線性內插原理）",
     "enName": "Section Formula for Linear Functions",
@@ -98,21 +120,31 @@
       ],
       "clozeTemplate": "科學查表常用的「線性內插法」，背後的數學原理即是一次函數的 {{blank}}。",
       "clozeAnswer": "分點公式",
-      "clozeOptions": ["分點公式", "餘式定理", "算幾不等式", "判別式"],
+      "clozeOptions": [
+        "分點公式",
+        "餘式定理",
+        "算幾不等式",
+        "判別式"
+      ],
       "tfStatement": "若 $f(x)$ 為一次函數，則對任意實數 $x_1, x_2$ 必有 $f\\left(\\dfrac{x_1+x_2}{2}\\right) = \\dfrac{f(x_1)+f(x_2)}{2}$。",
       "tfAnswer": true,
       "tfReason": "正確！取分點比例 $m = n = 1$（中點），一次函數中點的函數值恰等於兩端函數值的平均。"
     }
   },
   {
-    "id": "m1-u09-04",
+    "id": "CON-10-1-U09-04",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 9,
     "unitTitle": "一次與二次函數",
     "section": "二次函數",
-    "curriculumCodes": ["F-10-1", "G-10-1"],
+    "curriculumCodes": [
+      "F-10-1",
+      "G-10-1"
+    ],
     "category": "性質",
     "name": "二次函數 $y = ax^2$ 的圖形與對稱性",
     "enName": "Parabola y = ax^2 & Symmetry",
@@ -133,21 +165,30 @@
       ],
       "clozeTemplate": "拋物線 $y = ax^2$（$a \\neq 0$）中，當 $|a|$ 的值愈大時，拋物線的開口愈 {{blank}}。",
       "clozeAnswer": "小（窄）",
-      "clozeOptions": ["小（窄）", "大（寬）", "偏右", "偏上"],
+      "clozeOptions": [
+        "小（窄）",
+        "大（寬）",
+        "偏右",
+        "偏上"
+      ],
       "tfStatement": "將拋物線 $y = 2x^2$ 與 $y = -2x^2$ 繪於同一坐標平面，兩圖形對稱於 $x$ 軸。",
       "tfAnswer": true,
       "tfReason": "正確！點 $(\\alpha, 2\\alpha^2)$ 對於 $x$ 軸的對稱點恰為 $(\\alpha, -2\\alpha^2)$，故兩拋物線對稱於 $x$ 軸。"
     }
   },
   {
-    "id": "m1-u09-05",
+    "id": "CON-10-1-U09-05",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 9,
     "unitTitle": "一次與二次函數",
     "section": "二次函數",
-    "curriculumCodes": ["F-10-1"],
+    "curriculumCodes": [
+      "F-10-1"
+    ],
     "category": "公式",
     "name": "二次函數的配方法、頂點與平移",
     "enName": "Completing the Square, Vertex & Translation",
@@ -168,21 +209,30 @@
       ],
       "clozeTemplate": "二次函數 $y = ax^2 + bx + c$（$a \\neq 0$）的對稱軸為直線 {{blank}}。",
       "clozeAnswer": "$x = -\\dfrac{b}{2a}$",
-      "clozeOptions": ["$x = -\\dfrac{b}{2a}$", "$x = \\dfrac{b}{2a}$", "$x = -\\dfrac{b}{3a}$", "$y = -\\dfrac{b}{2a}$"],
+      "clozeOptions": [
+        "$x = -\\dfrac{b}{2a}$",
+        "$x = \\dfrac{b}{2a}$",
+        "$x = -\\dfrac{b}{3a}$",
+        "$y = -\\dfrac{b}{2a}$"
+      ],
       "tfStatement": "將拋物線 $y = 2x^2$ 往左平移 $1$ 單位，可得拋物線 $y = 2(x + 1)^2$。",
       "tfAnswer": true,
       "tfReason": "正確！向左平移 $1$ 單位是將 $x$ 替換為 $x - (-1) = x + 1$，故得 $y = 2(x + 1)^2$。"
     }
   },
   {
-    "id": "m1-u09-06",
+    "id": "CON-10-1-U09-06",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 9,
     "unitTitle": "一次與二次函數",
     "section": "二次函數",
-    "curriculumCodes": ["F-10-1"],
+    "curriculumCodes": [
+      "F-10-1"
+    ],
     "category": "方法",
     "name": "閉區間上二次函數的最大值與最小值",
     "enName": "Extrema of Quadratic Functions on Closed Intervals",
@@ -203,21 +253,30 @@
       ],
       "clozeTemplate": "求二次函數 $f(x) = a(x - h)^2 + k$ 在閉區間 $[p, q]$ 的極值時，第一步必須先檢驗 {{blank}} 是否落在區間 $[p, q]$ 內。",
       "clozeAnswer": "頂點橫坐標 $h$",
-      "clozeOptions": ["頂點橫坐標 $h$", "常數項 $k$", "判別式 $D$", "原點 $0$"],
+      "clozeOptions": [
+        "頂點橫坐標 $h$",
+        "常數項 $k$",
+        "判別式 $D$",
+        "原點 $0$"
+      ],
       "tfStatement": "在 $2 \\le x \\le 4$ 的範圍內，函數 $f(x) = -(x - 1)^2 + 5$ 的最大值為 $f(2)$。",
       "tfAnswer": true,
       "tfReason": "正確！頂點 $x = 1$ 不在 $[2, 4]$ 內，且開口向下使圖形在 $x \\ge 1$ 嚴格遞減，故最大值落在左端點 $x = 2$。"
     }
   },
   {
-    "id": "m1-u09-07",
+    "id": "CON-10-1-U09-07",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 9,
     "unitTitle": "一次與二次函數",
     "section": "二次函數",
-    "curriculumCodes": ["F-10-1"],
+    "curriculumCodes": [
+      "F-10-1"
+    ],
     "category": "定理",
     "name": "二次函數與坐標軸的交點分類",
     "enName": "Intercepts & Discriminant Classification",
@@ -238,21 +297,30 @@
       ],
       "clozeTemplate": "二次函數 $y = ax^2 + bx + c$（$a \\neq 0$）的圖形與 $x$ 軸相切（恰交於一點）的充要條件為判別式 {{blank}}。",
       "clozeAnswer": "$D = b^2 - 4ac = 0$",
-      "clozeOptions": ["$D = b^2 - 4ac = 0$", "$D > 0$", "$D < 0$", "$c = 0$"],
+      "clozeOptions": [
+        "$D = b^2 - 4ac = 0$",
+        "$D > 0$",
+        "$D < 0$",
+        "$c = 0$"
+      ],
       "tfStatement": "任何二次函數的圖形與 $y$ 軸一定恰有一個交點，但與 $x$ 軸不一定有交點。",
       "tfAnswer": true,
       "tfReason": "正確！令 $x = 0$ 必得唯一交點 $(0, c)$；而當 $D < 0$ 時，拋物線完全在 $x$ 軸上方或下方，與 $x$ 軸沒有交點。"
     }
   },
   {
-    "id": "m1-u09-08",
+    "id": "CON-10-1-U09-08",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 9,
     "unitTitle": "一次與二次函數",
     "section": "二次函數",
-    "curriculumCodes": ["F-10-1"],
+    "curriculumCodes": [
+      "F-10-1"
+    ],
     "category": "定理",
     "name": "二次函數恆正與恆負的充要條件",
     "enName": "Always Positive / Negative Quadratics",
@@ -273,7 +341,12 @@
       ],
       "clozeTemplate": "欲使二次函數 $ax^2 + bx + c \\ge 0$ 對任意實數 $x$ 恆成立，須滿足 $a > 0$ 且判別式 {{blank}}。",
       "clozeAnswer": "$D \\le 0$",
-      "clozeOptions": ["$D \\le 0$", "$D < 0$", "$D \\ge 0$", "$D > 0$"],
+      "clozeOptions": [
+        "$D \\le 0$",
+        "$D < 0$",
+        "$D \\ge 0$",
+        "$D > 0$"
+      ],
       "tfStatement": "若對所有實數 $x$，不等式 $kx^2 + 2kx + 3 > 0$ 恆成立，則 $k$ 的範圍為 $0 < k < 3$。",
       "tfAnswer": false,
       "tfReason": "錯誤！題目沒有說它是「二次函數」，當 $k = 0$ 時原式變成 $3 > 0$ 亦恆成立，故完整解應包含 $k = 0$，即 $0 \\le k < 3$。"

@@ -1,13 +1,18 @@
 [
   {
-    "id": "m1-u10-01",
+    "id": "CON-10-1-U10-01",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 10,
     "unitTitle": "三次函數的圖形特徵",
     "section": "三次函數的圖形",
-    "curriculumCodes": ["F-10-2", "G-10-1"],
+    "curriculumCodes": [
+      "F-10-2",
+      "G-10-1"
+    ],
     "category": "定義",
     "name": "點對稱圖形、對稱中心與原點對稱條件",
     "enName": "Point Symmetry & Odd Function Condition",
@@ -28,21 +33,30 @@
       ],
       "clozeTemplate": "函數 $y = f(x)$ 的圖形對稱於「原點 $(0, 0)$」的充要條件為對所有 $x$ 恆滿足 {{blank}}。",
       "clozeAnswer": "$f(-x) = -f(x)$",
-      "clozeOptions": ["$f(-x) = -f(x)$", "$f(-x) = f(x)$", "$f(x) = -f(x)$", "$f(0) = 0$"],
+      "clozeOptions": [
+        "$f(-x) = -f(x)$",
+        "$f(-x) = f(x)$",
+        "$f(x) = -f(x)$",
+        "$f(0) = 0$"
+      ],
       "tfStatement": "因為任何三次函數都是點對稱圖形，所以 $f(x) = 2(x - 4)^3 + 3(x - 4) + 5$ 必滿足 $f(-x) = -f(x)$。",
       "tfAnswer": false,
       "tfReason": "錯誤！$f(-x) = -f(x)$ 只適用於對稱中心在原點 $(0, 0)$ 的函數；此函數對稱中心為 $(4, 5)$。"
     }
   },
   {
-    "id": "m1-u10-02",
+    "id": "CON-10-1-U10-02",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 10,
     "unitTitle": "三次函數的圖形特徵",
     "section": "三次函數的圖形",
-    "curriculumCodes": ["F-10-2"],
+    "curriculumCodes": [
+      "F-10-2"
+    ],
     "category": "性質",
     "name": "三次函數 $y = ax^3 + px$ 的圖形分類",
     "enName": "Graph Types of y = ax^3 + px",
@@ -63,21 +77,30 @@
       ],
       "clozeTemplate": "三次函數 $y = ax^3 + px$（$a \\neq 0$）的圖形會出現波峰與波谷（轉折）的充要條件為 {{blank}}。",
       "clozeAnswer": "$a, p$ 異號（$ap < 0$）",
-      "clozeOptions": ["$a, p$ 異號（$ap < 0$）", "$a, p$ 同號（$ap > 0$）", "$p = 0$", "$a > 0$"],
+      "clozeOptions": [
+        "$a, p$ 異號（$ap < 0$）",
+        "$a, p$ 同號（$ap > 0$）",
+        "$p = 0$",
+        "$a > 0$"
+      ],
       "tfStatement": "函數 $y = x^3 + 2x$ 與 $y = x^3 - 2x$ 因為三次項係數皆為 $1$，所以兩者圖形可以經由平移完全重合。",
       "tfAnswer": false,
       "tfReason": "錯誤！前者 $p = 2$（單調遞增無轉折），後者 $p = -2$（有波峰與波谷），形狀完全不同，無法平移重合。"
     }
   },
   {
-    "id": "m1-u10-03",
+    "id": "CON-10-1-U10-03",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 10,
     "unitTitle": "三次函數的圖形特徵",
     "section": "三次函數的圖形",
-    "curriculumCodes": ["F-10-2"],
+    "curriculumCodes": [
+      "F-10-2"
+    ],
     "category": "定理",
     "name": "三次函數標準式、對稱中心與無極值性",
     "enName": "Cubic Standard Form & Center of Symmetry",
@@ -98,21 +121,30 @@
       ],
       "clozeTemplate": "一般三次函數 $f(x) = ax^3 + bx^2 + cx + d$（$a \\neq 0$）之對稱中心坐標為 $(h, k)$，其中 $h =$ {{blank}}。",
       "clozeAnswer": "$-\\dfrac{b}{3a}$",
-      "clozeOptions": ["$-\\dfrac{b}{3a}$", "$-\\dfrac{b}{2a}$", "$\\dfrac{b}{3a}$", "$-\\dfrac{c}{3a}$"],
+      "clozeOptions": [
+        "$-\\dfrac{b}{3a}$",
+        "$-\\dfrac{b}{2a}$",
+        "$\\dfrac{b}{3a}$",
+        "$-\\dfrac{c}{3a}$"
+      ],
       "tfStatement": "三次函數 $f(x) = 2(x - 4)^3 + 3(x - 4) + 5$ 的最大值等於 $5$。",
       "tfAnswer": false,
       "tfReason": "錯誤！$(4, 5)$ 只是三次函數的對稱中心；任何三次函數在全體實數上皆既無最高點也無最低點，沒有最大值與最小值。"
     }
   },
   {
-    "id": "m1-u10-04",
+    "id": "CON-10-1-U10-04",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 10,
     "unitTitle": "三次函數的圖形特徵",
     "section": "三次函數的圖形",
-    "curriculumCodes": ["F-10-2"],
+    "curriculumCodes": [
+      "F-10-2"
+    ],
     "category": "性質",
     "name": "三次函數對稱中心的中點性質",
     "enName": "Midpoint Property of Cubic Symmetry Center",
@@ -133,21 +165,30 @@
       ],
       "clozeTemplate": "若三次函數 $f(x)$ 的對稱中心為 $(h, k)$，則對任意實數 $t$ 恆滿足 $f(h + t) + f(h - t) =$ {{blank}}。",
       "clozeAnswer": "$2k$",
-      "clozeOptions": ["$2k$", "$0$", "$k$", "$2h$"],
+      "clozeOptions": [
+        "$2k$",
+        "$0$",
+        "$k$",
+        "$2h$"
+      ],
       "tfStatement": "若三次函數 $y = f(x)$ 的圖形以 $(h, k)$ 為對稱中心，則對所有 $t$ 必有 $f(h + t) = f(h - t)$。",
       "tfAnswer": false,
       "tfReason": "錯誤！$f(h + t) = f(h - t)$ 是以 $x = h$ 為對稱軸的線對稱（如二次函數）；三次函數是點對稱，應滿足 $f(h + t) + f(h - t) = 2k$。"
     }
   },
   {
-    "id": "m1-u10-05",
+    "id": "CON-10-1-U10-05",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 10,
     "unitTitle": "三次函數的圖形特徵",
     "section": "廣域特徵與局部特徵",
-    "curriculumCodes": ["F-10-2"],
+    "curriculumCodes": [
+      "F-10-2"
+    ],
     "category": "定理",
     "name": "三次函數的廣域特徵（大域特徵）",
     "enName": "Global Behavior of Cubic Functions",
@@ -168,21 +209,30 @@
       ],
       "clozeTemplate": "三次函數 $y = ax^3 + bx^2 + cx + d$（$a \\neq 0$）的廣域（大域）特徵由最高次項決定，近似於曲線 {{blank}}。",
       "clozeAnswer": "$y = ax^3$",
-      "clozeOptions": ["$y = ax^3$", "$y = cx + d$", "$y = ax^3 + bx^2$", "$y = bx^2$"],
+      "clozeOptions": [
+        "$y = ax^3$",
+        "$y = cx + d$",
+        "$y = ax^3 + bx^2$",
+        "$y = bx^2$"
+      ],
       "tfStatement": "當 $|x|$ 很大時，$y = x^3 - 1000x^2$ 的廣域特徵主要由係數較大的 $-1000x^2$ 決定。",
       "tfAnswer": false,
       "tfReason": "錯誤！不論低次項係數多大，當 $|x|$ 足夠大時，最高次項 $x^3$ 終究會主導整體趨勢，故廣域仍近似於 $y = x^3$。"
     }
   },
   {
-    "id": "m1-u10-06",
+    "id": "CON-10-1-U10-06",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 10,
     "unitTitle": "三次函數的圖形特徵",
     "section": "廣域特徵與局部特徵",
-    "curriculumCodes": ["F-10-2"],
+    "curriculumCodes": [
+      "F-10-2"
+    ],
     "category": "定理",
     "name": "三次函數的局部特徵（一次近似直線）",
     "enName": "Local Linear Approximation",
@@ -203,7 +253,12 @@
       ],
       "clozeTemplate": "將 $f(x)$ 表為 $a(x - h)^3 + b(x - h)^2 + c(x - h) + d$ 後，函數圖形在 $x = h$ 附近局部近似於直線 {{blank}}。",
       "clozeAnswer": "$y = c(x - h) + d$",
-      "clozeOptions": ["$y = c(x - h) + d$", "$y = cx + d$", "$y = a(x - h) + d$", "$y = b(x - h) + c$"],
+      "clozeOptions": [
+        "$y = c(x - h) + d$",
+        "$y = cx + d$",
+        "$y = a(x - h) + d$",
+        "$y = b(x - h) + c$"
+      ],
       "tfStatement": "局部觀察 $y = 2(x - 4)^3 + 3(x - 4) + 5$ 在 $x = 4$ 附近的圖形，會近似於直線 $y = 3(x - 4) + 5$。",
       "tfAnswer": true,
       "tfReason": "正確！當 $x$ 非常接近 $4$ 時，$(x - 4)^3$ 極小可忽略，局部近似即為一次項與常數項組成的直線 $y = 3(x - 4) + 5$。"

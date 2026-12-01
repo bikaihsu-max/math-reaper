@@ -1,13 +1,17 @@
 [
   {
-    "id": "mj1-u02-01",
+    "id": "CON-12P-1-U02-01",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 2,
     "unitTitle": "函數與函數的極限",
     "section": "函數的概念",
-    "curriculumCodes": ["F-12甲-1"],
+    "curriculumCodes": [
+      "F-12甲-1"
+    ],
     "category": "定義",
     "name": "函數的定義域、對應域與值域",
     "enName": "Domain, Codomain & Range",
@@ -28,21 +32,30 @@
       ],
       "clozeTemplate": "在函數 $f: A \\to B$ 中，所有函數值構成的集合 $\\{f(x) \\mid x \\in A\\}$ 稱為 {{blank}}，它必為對應域 $B$ 的子集合。",
       "clozeAnswer": "值域",
-      "clozeOptions": ["值域", "定義域", "核空間", "截距"],
+      "clozeOptions": [
+        "值域",
+        "定義域",
+        "核空間",
+        "截距"
+      ],
       "tfStatement": "函數的值域必定等於其對應域。",
       "tfAnswer": false,
       "tfReason": "錯誤。值域只是實際被對應到的元素所成集合，僅保證是對應域的子集合，未必涵蓋整個對應域。"
     }
   },
   {
-    "id": "mj1-u02-02",
+    "id": "CON-12P-1-U02-02",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 2,
     "unitTitle": "函數與函數的極限",
     "section": "函數的概念",
-    "curriculumCodes": ["F-12甲-2"],
+    "curriculumCodes": [
+      "F-12甲-2"
+    ],
     "category": "專有名詞",
     "name": "高斯符號與高斯函數",
     "enName": "Floor Function (Gaussian Bracket)",
@@ -63,21 +76,30 @@
       ],
       "clozeTemplate": "若 $k$ 為整數，則高斯方程式 $[x] = k$ 等價於不等式 {{blank}}。",
       "clozeAnswer": "$k \\le x < k + 1$",
-      "clozeOptions": ["$k \\le x < k + 1$", "$k < x \\le k + 1$", "$k - 1 < x \\le k$", "$k \\le x \\le k + 1$"],
+      "clozeOptions": [
+        "$k \\le x < k + 1$",
+        "$k < x \\le k + 1$",
+        "$k - 1 < x \\le k$",
+        "$k \\le x \\le k + 1$"
+      ],
       "tfStatement": "高斯函數值 $[-2.5]$ 等於 $-2$。",
       "tfAnswer": false,
       "tfReason": "錯誤！因為 $-2 > -2.5$，不符合「不大於 $-2.5$」的定義，正確應為 $[-2.5] = -3$。"
     }
   },
   {
-    "id": "mj1-u02-03",
+    "id": "CON-12P-1-U02-03",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 2,
     "unitTitle": "函數與函數的極限",
     "section": "函數的概念",
-    "curriculumCodes": ["F-12甲-1"],
+    "curriculumCodes": [
+      "F-12甲-1"
+    ],
     "category": "定義",
     "name": "奇函數與偶函數",
     "enName": "Odd & Even Functions",
@@ -98,21 +120,30 @@
       ],
       "clozeTemplate": "若函數 $f(x)$ 為奇函數且在 $x = 0$ 處有定義，則其圖形對稱於原點，且必滿足 $f(0) =$ {{blank}}。",
       "clozeAnswer": "$0$",
-      "clozeOptions": ["$0$", "$1$", "$-1$", "任意常數"],
+      "clozeOptions": [
+        "$0$",
+        "$1$",
+        "$-1$",
+        "任意常數"
+      ],
       "tfStatement": "如果實函數 $f(x)$ 滿足 $f(-x) = f(x)$ 對所有 $x$ 成立，則其圖形對稱於 $y$ 軸。",
       "tfAnswer": true,
       "tfReason": "正確！點 $(x, f(x))$ 與 $(-x, f(-x)) = (-x, f(x))$ 恰好對稱於 $y$ 軸，此即偶函數的幾何特徵。"
     }
   },
   {
-    "id": "mj1-u02-04",
+    "id": "CON-12P-1-U02-04",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 2,
     "unitTitle": "函數與函數的極限",
     "section": "函數的運算",
-    "curriculumCodes": ["F-12甲-1"],
+    "curriculumCodes": [
+      "F-12甲-1"
+    ],
     "category": "定義",
     "name": "函數的四則運算與定義域限制",
     "enName": "Arithmetic Operations on Functions",
@@ -133,21 +164,30 @@
       ],
       "clozeTemplate": "若 $A$ 為 $f$ 與 $g$ 定義域的交集，則商函數 $\\dfrac{f}{g}$ 的定義域為 $A$ 扣除所有滿足 {{blank}} 的 $x$。",
       "clozeAnswer": "$g(x) = 0$",
-      "clozeOptions": ["$g(x) = 0$", "$f(x) = 0$", "$g(x) < 0$", "$f(x) = g(x)$"],
+      "clozeOptions": [
+        "$g(x) = 0$",
+        "$f(x) = 0$",
+        "$g(x) < 0$",
+        "$f(x) = g(x)$"
+      ],
       "tfStatement": "兩函數 $f + g$ 的定義域為 $f$ 的定義域與 $g$ 的定義域之聯集。",
       "tfAnswer": false,
       "tfReason": "錯誤。必須 $f(x)$ 與 $g(x)$ 同時有定義才能相加，因此定義域為兩者定義域的「交集」而非聯集。"
     }
   },
   {
-    "id": "mj1-u02-05",
+    "id": "CON-12P-1-U02-05",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 2,
     "unitTitle": "函數與函數的極限",
     "section": "函數的運算",
-    "curriculumCodes": ["F-12甲-1"],
+    "curriculumCodes": [
+      "F-12甲-1"
+    ],
     "category": "定義",
     "name": "合成函數",
     "enName": "Composite Function",
@@ -168,21 +208,30 @@
       ],
       "clozeTemplate": "計算合成函數 $(g \\circ f)(x) = g(f(x))$ 時，自變數 $x$ 應先套用函數 {{blank}}，再將結果代入另一函數。",
       "clozeAnswer": "$f$",
-      "clozeOptions": ["$f$", "$g$", "兩者順序無所謂", "次數較高者"],
+      "clozeOptions": [
+        "$f$",
+        "$g$",
+        "兩者順序無所謂",
+        "次數較高者"
+      ],
       "tfStatement": "若函數 $f(x) = x^2 + 3$、$g(x) = x^3 + 2$，則 $(g \\circ f)(x)$ 為五次多項式函數。",
       "tfAnswer": false,
       "tfReason": "錯誤！$(g \\circ f)(x) = (x^2 + 3)^3 + 2$ 的最高次項為 $(x^2)^3 = x^6$，是六次多項式而非五次。"
     }
   },
   {
-    "id": "mj1-u02-06",
+    "id": "CON-12P-1-U02-06",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 2,
     "unitTitle": "函數與函數的極限",
     "section": "函數的運算",
-    "curriculumCodes": ["F-12甲-1"],
+    "curriculumCodes": [
+      "F-12甲-1"
+    ],
     "category": "定義",
     "name": "反函數的定義與圖形對稱性",
     "enName": "Inverse Function & Reflection Across y = x",
@@ -203,21 +252,30 @@
       ],
       "clozeTemplate": "若 $f: A \\to B$ 與 $g: B \\to A$ 互為反函數，則點 $(\\alpha, \\beta)$ 在 $y = f(x)$ 圖形上，若且唯若點 {{blank}} 在 $y = g(x)$ 圖形上。",
       "clozeAnswer": "$(\\beta, \\alpha)$",
-      "clozeOptions": ["$(\\beta, \\alpha)$", "$(-\\alpha, -\\beta)$", "$(\\alpha, -\\beta)$", "$(\\frac{1}{\\alpha}, \\frac{1}{\\beta})$"],
+      "clozeOptions": [
+        "$(\\beta, \\alpha)$",
+        "$(-\\alpha, -\\beta)$",
+        "$(\\alpha, -\\beta)$",
+        "$(\\frac{1}{\\alpha}, \\frac{1}{\\beta})$"
+      ],
       "tfStatement": "函數 $f(x) = x + 1$（$x \\in \\mathbb{R}$）的反函數為 $g(x) = x - 1$（$x \\in \\mathbb{R}$）。",
       "tfAnswer": true,
       "tfReason": "正確！檢驗兩方向合成皆得 $g(f(x)) = (x+1)-1 = x$ 且 $f(g(x)) = (x-1)+1 = x$。"
     }
   },
   {
-    "id": "mj1-u02-07",
+    "id": "CON-12P-1-U02-07",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 2,
     "unitTitle": "函數與函數的極限",
     "section": "函數的極限",
-    "curriculumCodes": ["F-12甲-2"],
+    "curriculumCodes": [
+      "F-12甲-2"
+    ],
     "category": "定義",
     "name": "函數極限的定義與三大核心觀念",
     "enName": "Limit of a Function",
@@ -238,21 +296,30 @@
       ],
       "clozeTemplate": "計算 $\\lim_{x \\to 1} \\dfrac{x^2 - 1}{x - 1}$ 時，因極限過程中滿足 $x \\neq 1$，可先約分再取極限得 {{blank}}。",
       "clozeAnswer": "$2$",
-      "clozeOptions": ["$2$", "不存在", "$0$", "$1$"],
+      "clozeOptions": [
+        "$2$",
+        "不存在",
+        "$0$",
+        "$1$"
+      ],
       "tfStatement": "因為分母代入 $x = 1$ 等於 $0$，所以極限 $\\lim_{x \\to 1} \\dfrac{x^2 - 1}{x - 1}$ 不存在。",
       "tfAnswer": false,
       "tfReason": "錯誤！極限過程限定 $x \\neq 1$，可約分得 $x + 1$，故 $\\lim_{x \\to 1} \\dfrac{x^2-1}{x-1} = \\lim_{x \\to 1}(x+1) = 2$。"
     }
   },
   {
-    "id": "mj1-u02-08",
+    "id": "CON-12P-1-U02-08",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 2,
     "unitTitle": "函數與函數的極限",
     "section": "函數的極限",
-    "curriculumCodes": ["F-12甲-2"],
+    "curriculumCodes": [
+      "F-12甲-2"
+    ],
     "category": "定理",
     "name": "左右極限與極限存在充要條件",
     "enName": "One-Sided Limits Theorem",
@@ -273,21 +340,30 @@
       ],
       "clozeTemplate": "極限 $\\lim_{x \\to a} f(x) = L$ 成立的充要條件為：左極限與右極限 {{blank}}。",
       "clozeAnswer": "皆存在且都等於 $L$",
-      "clozeOptions": ["皆存在且都等於 $L$", "至少有一個等於 $L$", "皆存在即可，不須相等", "皆等於 $f(a)$"],
+      "clozeOptions": [
+        "皆存在且都等於 $L$",
+        "至少有一個等於 $L$",
+        "皆存在即可，不須相等",
+        "皆等於 $f(a)$"
+      ],
       "tfStatement": "若函數 $f(x)$ 在 $x = a$ 的左極限與右極限都存在，則 $\\lim_{x \\to a} f(x)$ 必定存在。",
       "tfAnswer": false,
       "tfReason": "錯誤！還必須要求「左極限等於右極限」；若左極限與右極限都存在但不相等（如 $[x]$ 在整數點），極限仍不存在。"
     }
   },
   {
-    "id": "mj1-u02-09",
+    "id": "CON-12P-1-U02-09",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 2,
     "unitTitle": "函數與函數的極限",
     "section": "極限的性質",
-    "curriculumCodes": ["F-12甲-2"],
+    "curriculumCodes": [
+      "F-12甲-2"
+    ],
     "category": "定理",
     "name": "函數極限的四則運算性質",
     "enName": "Limit Laws",
@@ -308,21 +384,30 @@
       ],
       "clozeTemplate": "欲將商的極限拆成 $\\lim_{x\\to a}\\dfrac{f(x)}{g(x)} = \\dfrac{\\lim f(x)}{\\lim g(x)}$，除了分子分母極限皆須存在外，還必須滿足 {{blank}}。",
       "clozeAnswer": "$\\lim_{x\\to a} g(x) \\neq 0$",
-      "clozeOptions": ["$\\lim_{x\\to a} g(x) \\neq 0$", "$\\lim_{x\\to a} f(x) \\neq 0$", "$g(a) > 0$", "$\\lim f(x) = \\lim g(x)$"],
+      "clozeOptions": [
+        "$\\lim_{x\\to a} g(x) \\neq 0$",
+        "$\\lim_{x\\to a} f(x) \\neq 0$",
+        "$g(a) > 0$",
+        "$\\lim f(x) = \\lim g(x)$"
+      ],
       "tfStatement": "若 $\\lim_{x \\to a} f(x)$ 與 $\\lim_{x \\to a} g(x)$ 都不存在，則 $\\lim_{x \\to a} [f(x) + g(x)]$ 必不存在。",
       "tfAnswer": false,
       "tfReason": "錯誤！例如 $f(x) = \\dfrac{1}{x}$、$g(x) = -\\dfrac{1}{x}$，兩者在 $x \\to 0$ 極限皆不存在，但 $f(x) + g(x) = 0$，極限為 $0$ 存在。"
     }
   },
   {
-    "id": "mj1-u02-10",
+    "id": "CON-12P-1-U02-10",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 2,
     "unitTitle": "函數與函數的極限",
     "section": "極限的性質",
-    "curriculumCodes": ["F-12甲-2"],
+    "curriculumCodes": [
+      "F-12甲-2"
+    ],
     "category": "定理",
     "name": "多項式、有理函數極限與分母為零必要條件",
     "enName": "Limits of Rational Functions & Zero Denominator Criterion",
@@ -343,21 +428,30 @@
       ],
       "clozeTemplate": "若 $\\lim_{x \\to a} \\dfrac{f(x)}{g(x)}$ 存在且分母滿足 $\\lim_{x \\to a} g(x) = 0$，則分子必滿足 {{blank}}。",
       "clozeAnswer": "$\\lim_{x \\to a} f(x) = 0$",
-      "clozeOptions": ["$\\lim_{x \\to a} f(x) = 0$", "$\\lim_{x \\to a} f(x) \\neq 0$", "$\\lim_{x \\to a} f(x) = 1$", "$f(x) = g(x)$"],
+      "clozeOptions": [
+        "$\\lim_{x \\to a} f(x) = 0$",
+        "$\\lim_{x \\to a} f(x) \\neq 0$",
+        "$\\lim_{x \\to a} f(x) = 1$",
+        "$f(x) = g(x)$"
+      ],
       "tfStatement": "若多項式函數 $f(x)$ 滿足 $f(1) = 3$，則必有 $\\lim_{x \\to 1} f(x) = 3$。",
       "tfAnswer": true,
       "tfReason": "正確！因為前提明確為「多項式函數」，所有多項式函數處處連續，極限恆等於函數值。"
     }
   },
   {
-    "id": "mj1-u02-11",
+    "id": "CON-12P-1-U02-11",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 2,
     "unitTitle": "函數與函數的極限",
     "section": "極限的性質",
-    "curriculumCodes": ["F-12甲-2"],
+    "curriculumCodes": [
+      "F-12甲-2"
+    ],
     "category": "定理",
     "name": "函數的夾擠定理",
     "enName": "Squeeze Theorem for Functions",
@@ -378,21 +472,30 @@
       ],
       "clozeTemplate": "使用函數夾擠定理求 $\\lim_{x \\to a} f(x)$，除在 $a$ 附近（$x \\neq a$）滿足 $h(x) \\le f(x) \\le g(x)$ 外，還必須確認 $\\lim_{x \\to a} h(x)$ 與 $\\lim_{x \\to a} g(x)$ {{blank}}。",
       "clozeAnswer": "皆存在且相等",
-      "clozeOptions": ["皆存在且相等", "皆為 $0$", "皆為常數函數", "大於 $0$"],
+      "clozeOptions": [
+        "皆存在且相等",
+        "皆為 $0$",
+        "皆為常數函數",
+        "大於 $0$"
+      ],
       "tfStatement": "即使 $\\lim_{x \\to 0} \\sin\\dfrac{1}{x}$ 不存在，利用夾擠定理仍可求得 $\\lim_{x \\to 0} x\\sin\\dfrac{1}{x} = 0$。",
       "tfAnswer": true,
       "tfReason": "正確！這正是夾擠定理的威力：雖然其中一個因子震盪無極限，但乘上趨近 $0$ 的 $x$ 後被 $-|x|$ 與 $|x|$ 夾死在 $0$。"
     }
   },
   {
-    "id": "mj1-u02-12",
+    "id": "CON-12P-1-U02-12",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 2,
     "unitTitle": "函數與函數的極限",
     "section": "連續函數",
-    "curriculumCodes": ["F-12甲-2"],
+    "curriculumCodes": [
+      "F-12甲-2"
+    ],
     "category": "定義",
     "name": "單點連續與連續函數",
     "enName": "Continuity at a Point & Continuous Function",
@@ -413,21 +516,30 @@
       ],
       "clozeTemplate": "分段定義函數在分界點 $x = a$ 處連續的充要條件為：左極限、右極限與 {{blank}} 三者皆存在且相等。",
       "clozeAnswer": "函數值 $f(a)$",
-      "clozeOptions": ["函數值 $f(a)$", "導數 $f'(a)$", "$0$", "$a$"],
+      "clozeOptions": [
+        "函數值 $f(a)$",
+        "導數 $f'(a)$",
+        "$0$",
+        "$a$"
+      ],
       "tfStatement": "若函數 $f(x)$ 在 $x = a$ 處的函數值 $f(a)$ 存在，且極限 $\\lim_{x \\to a} f(x)$ 也存在，則 $f(x)$ 在 $x = a$ 必定連續。",
       "tfAnswer": false,
       "tfReason": "錯誤！還必須滿足第三條關鍵條件：極限值必須「等於」函數值 $f(a)$（例如某點被刻意重新定義為另一數值時即不連續）。"
     }
   },
   {
-    "id": "mj1-u02-13",
+    "id": "CON-12P-1-U02-13",
     "bookId": "math_jia_1",
     "book": "選修數學甲（上）",
-    "track": ["選修數甲"],
+    "track": [
+      "選修數甲"
+    ],
     "unitNumber": 2,
     "unitTitle": "函數與函數的極限",
     "section": "連續函數",
-    "curriculumCodes": ["F-12甲-2"],
+    "curriculumCodes": [
+      "F-12甲-2"
+    ],
     "category": "定理",
     "name": "介值定理（中間值定理）",
     "enName": "Intermediate Value Theorem (IVT)",
@@ -448,7 +560,12 @@
       ],
       "clozeTemplate": "套用介值定理判斷方程式在區間 $(a, b)$ 有實根前，首要確認的前提是函數 $f(x)$ 在閉區間 $[a, b]$ 上 {{blank}}。",
       "clozeAnswer": "連續",
-      "clozeOptions": ["連續", "可微分", "嚴格遞增", "為偶函數"],
+      "clozeOptions": [
+        "連續",
+        "可微分",
+        "嚴格遞增",
+        "為偶函數"
+      ],
       "tfStatement": "對函數 $f(x) = \\dfrac{1}{x}$，因為 $f(-1) = -1 < 0 < 1 = f(1)$，依據介值定理必存在 $c \\in (-1, 1)$ 使得 $f(c) = 0$。",
       "tfAnswer": false,
       "tfReason": "錯誤！$f(x) = \\dfrac{1}{x}$ 在 $x = 0 \\in [-1, 1]$ 處無定義而不連續，違反介值定理前提，且 $\\dfrac{1}{x} = 0$ 根本無實數解。"

@@ -1,13 +1,17 @@
 [
   {
-    "id": "m1-u05-01",
+    "id": "CON-10-1-U05-01",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 5,
     "unitTitle": "直線方程式",
     "section": "直線的斜率",
-    "curriculumCodes": ["G-10-2"],
+    "curriculumCodes": [
+      "G-10-2"
+    ],
     "category": "定義",
     "name": "直線的斜率定義與公式",
     "enName": "Slope of a Line",
@@ -28,21 +32,30 @@
       ],
       "clozeTemplate": "通過相異兩點 $(x_1, y_1)$ 與 $(x_2, y_2)$ 的直線，當滿足 {{blank}} 時，其斜率公式為 $m = \\dfrac{y_2 - y_1}{x_2 - x_1}$。",
       "clozeAnswer": "$x_1 \\neq x_2$",
-      "clozeOptions": ["$x_1 \\neq x_2$", "$y_1 \\neq y_2$", "$x_1 \\neq y_1$", "$x_2 > x_1$"],
+      "clozeOptions": [
+        "$x_1 \\neq x_2$",
+        "$y_1 \\neq y_2$",
+        "$x_1 \\neq y_1$",
+        "$x_2 > x_1$"
+      ],
       "tfStatement": "鉛直線 $x = 3$ 的斜率等於 $0$。",
       "tfAnswer": false,
       "tfReason": "錯誤！鉛直線的 $x$ 變化量為 $0$（分母為 $0$），故「沒有斜率」；斜率為 $0$ 的是水平線 $y = c$。"
     }
   },
   {
-    "id": "m1-u05-02",
+    "id": "CON-10-1-U05-02",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 5,
     "unitTitle": "直線方程式",
     "section": "直線的斜率",
-    "curriculumCodes": ["G-10-2"],
+    "curriculumCodes": [
+      "G-10-2"
+    ],
     "category": "性質",
     "name": "斜率的正負與傾斜程度",
     "enName": "Sign & Steepness of Slope",
@@ -63,21 +76,30 @@
       ],
       "clozeTemplate": "坐標平面上非鉛直線的傾斜程度愈大，代表其斜率的 {{blank}} 愈大。",
       "clozeAnswer": "絕對值 $|m|$",
-      "clozeOptions": ["絕對值 $|m|$", "數值 $m$", "倒數 $\\dfrac{1}{m}$", "相反數 $-m$"],
+      "clozeOptions": [
+        "絕對值 $|m|$",
+        "數值 $m$",
+        "倒數 $\\dfrac{1}{m}$",
+        "相反數 $-m$"
+      ],
       "tfStatement": "兩條由左往右皆下降的直線中，較陡峭的那一條斜率數值較大。",
       "tfAnswer": false,
       "tfReason": "錯誤。下降直線斜率為負，較陡峭代表 $|m|$ 較大，因此負數數值反而較小（例如 $-5 < -1$）。"
     }
   },
   {
-    "id": "m1-u05-03",
+    "id": "CON-10-1-U05-03",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 5,
     "unitTitle": "直線方程式",
     "section": "直線方程式",
-    "curriculumCodes": ["G-10-2"],
+    "curriculumCodes": [
+      "G-10-2"
+    ],
     "category": "公式",
     "name": "點斜式與斜截式",
     "enName": "Point-Slope & Slope-Intercept Forms",
@@ -98,21 +120,30 @@
       ],
       "clozeTemplate": "通過點 $(x_0, y_0)$ 且斜率為 $m$ 的直線，其點斜式方程式為 {{blank}}。",
       "clozeAnswer": "$y - y_0 = m(x - x_0)$",
-      "clozeOptions": ["$y - y_0 = m(x - x_0)$", "$x - x_0 = m(y - y_0)$", "$y + y_0 = m(x + x_0)$", "$y = mx + y_0$"],
+      "clozeOptions": [
+        "$y - y_0 = m(x - x_0)$",
+        "$x - x_0 = m(y - y_0)$",
+        "$y + y_0 = m(x + x_0)$",
+        "$y = mx + y_0$"
+      ],
       "tfStatement": "凡是通過定點 $(2, 5)$ 的所有直線，皆可表成 $y - 5 = m(x - 2)$（$m$ 為實數）。",
       "tfAnswer": false,
       "tfReason": "錯誤！因為鉛直線 $x = 2$ 沒有斜率，無法寫成點斜式 $y - 5 = m(x - 2)$。"
     }
   },
   {
-    "id": "m1-u05-04",
+    "id": "CON-10-1-U05-04",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 5,
     "unitTitle": "直線方程式",
     "section": "直線方程式",
-    "curriculumCodes": ["G-10-2"],
+    "curriculumCodes": [
+      "G-10-2"
+    ],
     "category": "定義",
     "name": "$x$ 截距與 $y$ 截距",
     "enName": "x-Intercept & y-Intercept",
@@ -133,21 +164,30 @@
       ],
       "clozeTemplate": "直線 $3x + 2y + 6 = 0$ 的 $x$ 截距為 $-2$，其 $y$ 截距為 {{blank}}。",
       "clozeAnswer": "$-3$",
-      "clozeOptions": ["$-3$", "$3$", "$-6$", "$6$"],
+      "clozeOptions": [
+        "$-3$",
+        "$3$",
+        "$-6$",
+        "$6$"
+      ],
       "tfStatement": "若直線 $L$ 通過點 $(0, -2)$，則 $L$ 的 $y$ 截距為 $2$。",
       "tfAnswer": false,
       "tfReason": "錯誤！截距不是距離而是坐標值，且須先確認 $L$ 非 $y$ 軸；即使非鉛直線，其 $y$ 截距也應為 $-2$ 而非 $2$。"
     }
   },
   {
-    "id": "m1-u05-05",
+    "id": "CON-10-1-U05-05",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 5,
     "unitTitle": "直線方程式",
     "section": "直線方程式",
-    "curriculumCodes": ["G-10-2"],
+    "curriculumCodes": [
+      "G-10-2"
+    ],
     "category": "性質",
     "name": "直線的一般式與斜率判別",
     "enName": "General Form of a Line",
@@ -168,21 +208,30 @@
       ],
       "clozeTemplate": "一般式 $ax + by + c = 0$（$a, b$ 不全為 $0$）中，當 $b \\neq 0$ 時，此直線的斜率為 {{blank}}。",
       "clozeAnswer": "$-\\dfrac{a}{b}$",
-      "clozeOptions": ["$-\\dfrac{a}{b}$", "$\\dfrac{a}{b}$", "$-\\dfrac{b}{a}$", "$-\\dfrac{c}{b}$"],
+      "clozeOptions": [
+        "$-\\dfrac{a}{b}$",
+        "$\\dfrac{a}{b}$",
+        "$-\\dfrac{b}{a}$",
+        "$-\\dfrac{c}{b}$"
+      ],
       "tfStatement": "方程式 $ax + by + c = 0$ 在 $a, b$ 均為 $0$ 時，仍代表一條直線。",
       "tfAnswer": false,
       "tfReason": "錯誤。若 $a = b = 0$，當 $c = 0$ 時表整個平面，當 $c \\neq 0$ 時無圖形，皆非直線；必須要求 $a, b$ 不全為 $0$。"
     }
   },
   {
-    "id": "m1-u05-06",
+    "id": "CON-10-1-U05-06",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 5,
     "unitTitle": "直線方程式",
     "section": "直線的平移",
-    "curriculumCodes": ["G-10-2"],
+    "curriculumCodes": [
+      "G-10-2"
+    ],
     "category": "公式",
     "name": "直線的平移公式",
     "enName": "Translation of a Line",
@@ -203,21 +252,30 @@
       ],
       "clozeTemplate": "將直線 $ax + by + c = 0$ 往右平移 $h$ 單位（$h > 0$），應將原方程式中的 $x$ 替換為 {{blank}}。",
       "clozeAnswer": "$x - h$",
-      "clozeOptions": ["$x - h$", "$x + h$", "$hx$", "$x - \\dfrac{h}{a}$"],
+      "clozeOptions": [
+        "$x - h$",
+        "$x + h$",
+        "$hx$",
+        "$x - \\dfrac{h}{a}$"
+      ],
       "tfStatement": "將直線 $y = 2x + 1$ 往右平移 $3$ 單位後，所得新直線為 $y = 2x + 4$。",
       "tfAnswer": false,
       "tfReason": "錯誤。往右平移 $3$ 單位須將 $x$ 替換為 $x - 3$，得 $y = 2(x - 3) + 1 = 2x - 5$。"
     }
   },
   {
-    "id": "m1-u05-07",
+    "id": "CON-10-1-U05-07",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 5,
     "unitTitle": "直線方程式",
     "section": "直線的平行與垂直",
-    "curriculumCodes": ["G-10-2"],
+    "curriculumCodes": [
+      "G-10-2"
+    ],
     "category": "定理",
     "name": "兩直線平行的斜率判定",
     "enName": "Slope Condition for Parallel Lines",
@@ -238,21 +296,30 @@
       ],
       "clozeTemplate": "已知兩非鉛直線斜率相等（$m_1 = m_2$），則兩直線的關係可能是平行，也可能是 {{blank}}。",
       "clozeAnswer": "重合",
-      "clozeOptions": ["重合", "垂直", "恰交於一點", "歪斜"],
+      "clozeOptions": [
+        "重合",
+        "垂直",
+        "恰交於一點",
+        "歪斜"
+      ],
       "tfStatement": "任一個矩形的四個邊中，至少會有兩個邊所在的直線斜率相等。",
       "tfAnswer": true,
       "tfReason": "正確！矩形有兩組平行對邊，即使其中一組恰為無斜率的鉛直線，另一組必為水平線（斜率皆為 $0$），故恆至少兩邊斜率相等。"
     }
   },
   {
-    "id": "m1-u05-08",
+    "id": "CON-10-1-U05-08",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 5,
     "unitTitle": "直線方程式",
     "section": "直線的平行與垂直",
-    "curriculumCodes": ["G-10-2"],
+    "curriculumCodes": [
+      "G-10-2"
+    ],
     "category": "定理",
     "name": "兩直線垂直的斜率判定",
     "enName": "Slope Condition for Perpendicular Lines",
@@ -273,21 +340,30 @@
       ],
       "clozeTemplate": "兩條非鉛直線的斜率分別為 $m_1, m_2$，若兩直線互相垂直，則必滿足 {{blank}}。",
       "clozeAnswer": "$m_1 m_2 = -1$",
-      "clozeOptions": ["$m_1 m_2 = -1$", "$m_1 m_2 = 1$", "$m_1 + m_2 = 0$", "$m_1 = -m_2$"],
+      "clozeOptions": [
+        "$m_1 m_2 = -1$",
+        "$m_1 m_2 = 1$",
+        "$m_1 + m_2 = 0$",
+        "$m_1 = -m_2$"
+      ],
       "tfStatement": "坐標平面上任意兩條互相垂直的直線，其斜率乘積必等於 $-1$。",
       "tfAnswer": false,
       "tfReason": "錯誤！水平線（斜率 $0$）與鉛直線（無斜率）互相垂直，但無法適用 $m_1 m_2 = -1$。"
     }
   },
   {
-    "id": "m1-u05-09",
+    "id": "CON-10-1-U05-09",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 5,
     "unitTitle": "直線方程式",
     "section": "直線的平行與垂直",
-    "curriculumCodes": ["G-10-2"],
+    "curriculumCodes": [
+      "G-10-2"
+    ],
     "category": "公式",
     "name": "平面中點坐標公式與中垂線",
     "enName": "Midpoint Formula & Perpendicular Bisector",
@@ -320,14 +396,19 @@
     }
   },
   {
-    "id": "m1-u05-10",
+    "id": "CON-10-1-U05-10",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 5,
     "unitTitle": "直線方程式",
     "section": "直線的平行與垂直",
-    "curriculumCodes": ["G-10-1", "G-10-2"],
+    "curriculumCodes": [
+      "G-10-1",
+      "G-10-2"
+    ],
     "category": "定義",
     "name": "軸對稱與特殊對稱軸坐標公式",
     "enName": "Axial Symmetry & Coordinate Reflections",
@@ -348,21 +429,30 @@
       ],
       "clozeTemplate": "坐標平面上點 $(x, y)$ 對於 $x$ 軸的對稱點坐標為 {{blank}}。",
       "clozeAnswer": "$(x, -y)$",
-      "clozeOptions": ["$(x, -y)$", "$(-x, y)$", "$(-x, -y)$", "$(y, x)$"],
+      "clozeOptions": [
+        "$(x, -y)$",
+        "$(-x, y)$",
+        "$(-x, -y)$",
+        "$(y, x)$"
+      ],
       "tfStatement": "若 $B$ 是點 $A$ 對於直線 $L$ 的對稱點，則直線 $L$ 必為線段 $\\overline{AB}$ 的中垂線。",
       "tfAnswer": true,
       "tfReason": "正確！軸對稱的定義即為 $L$ 垂直平分 $\\overline{AB}$（特別當 $A$ 在 $L$ 上時對稱點為自己）。"
     }
   },
   {
-    "id": "m1-u05-11",
+    "id": "CON-10-1-U05-11",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 5,
     "unitTitle": "直線方程式",
     "section": "點到直線的距離",
-    "curriculumCodes": ["G-10-2"],
+    "curriculumCodes": [
+      "G-10-2"
+    ],
     "category": "公式",
     "name": "點到直線的距離公式",
     "enName": "Distance from a Point to a Line",
@@ -383,21 +473,30 @@
       ],
       "clozeTemplate": "點 $P(x_0, y_0)$ 到直線 $ax + by + c = 0$ 的距離公式為 $\\dfrac{|ax_0 + by_0 + c|}{\\text{?}}$，分母應為 {{blank}}。",
       "clozeAnswer": "$\\sqrt{a^2 + b^2}$",
-      "clozeOptions": ["$\\sqrt{a^2 + b^2}$", "$a^2 + b^2$", "$\\sqrt{x_0^2 + y_0^2}$", "$|a| + |b|$"],
+      "clozeOptions": [
+        "$\\sqrt{a^2 + b^2}$",
+        "$a^2 + b^2$",
+        "$\\sqrt{x_0^2 + y_0^2}$",
+        "$|a| + |b|$"
+      ],
       "tfStatement": "點到直線的距離公式 $\\dfrac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}$ 不適用於鉛直線與水平線。",
       "tfAnswer": false,
       "tfReason": "錯誤！對鉛直線 $x - c = 0$（$a=1, b=0$）代入得 $|x_0 - c|$，對水平線亦完全適用。"
     }
   },
   {
-    "id": "m1-u05-12",
+    "id": "CON-10-1-U05-12",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 5,
     "unitTitle": "直線方程式",
     "section": "點到直線的距離",
-    "curriculumCodes": ["G-10-2"],
+    "curriculumCodes": [
+      "G-10-2"
+    ],
     "category": "公式",
     "name": "兩平行直線的距離公式",
     "enName": "Distance Between Parallel Lines",
@@ -418,21 +517,30 @@
       ],
       "clozeTemplate": "使用兩平行直線距離公式 $\\dfrac{|c_1 - c_2|}{\\sqrt{a^2 + b^2}}$ 前，必須先確認兩直線的 {{blank}} 完全相同。",
       "clozeAnswer": "$x, y$ 項係數",
-      "clozeOptions": ["$x, y$ 項係數", "常數項", "$x$ 截距", "斜率符號而已"],
+      "clozeOptions": [
+        "$x, y$ 項係數",
+        "常數項",
+        "$x$ 截距",
+        "斜率符號而已"
+      ],
       "tfStatement": "在平面上，與直線 $x + 2y - 5 = 0$ 平行且距離為 $5$ 的直線恰有兩條。",
       "tfAnswer": true,
       "tfReason": "正確！設平行線為 $x + 2y + c = 0$，解 $|c + 5| = 5\\sqrt{5}$ 得兩組常數項，幾何上即原直線兩側各一條。"
     }
   },
   {
-    "id": "m1-u05-13",
+    "id": "CON-10-1-U05-13",
     "bookId": "math1",
     "book": "數學 1",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 5,
     "unitTitle": "直線方程式",
     "section": "二元一次不等式",
-    "curriculumCodes": ["G-10-2"],
+    "curriculumCodes": [
+      "G-10-2"
+    ],
     "category": "方法",
     "name": "二元一次不等式、半平面與同異側判定",
     "enName": "Linear Inequalities & Half-Planes",
@@ -453,7 +561,12 @@
       ],
       "clozeTemplate": "聯立二元一次不等式的圖形解中，若邊界直線 $L_1$ 為實線、$L_2$ 為虛線，則兩直線的交點 {{blank}} 此聯立不等式的解。",
       "clozeAnswer": "不屬於",
-      "clozeOptions": ["不屬於", "屬於", "視象限而定", "恆為原點"],
+      "clozeOptions": [
+        "不屬於",
+        "屬於",
+        "視象限而定",
+        "恆為原點"
+      ],
       "tfStatement": "若直線 $L: ax + by + c = 0$ 通過原點，仍可直接把原點 $(0, 0)$ 當作測試點來判斷 $ax + by + c > 0$ 的解半平面。",
       "tfAnswer": false,
       "tfReason": "錯誤。原點在直線上時，代入得 $0$ 無法判別正負側，必須改取不在直線上的點（如 $(1, 0)$ 或 $(0, 1)$）。"
