@@ -1,0 +1,310 @@
+[
+  {
+    "id": "CON-12P-2-U01-01",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "甲、離散型隨機變數",
+    "curriculumCodes": [
+      "D-12甲-1"
+    ],
+    "category": "定義",
+    "name": "隨機變數與離散型機率分布",
+    "enName": "Random Variable & Discrete Probability Distribution",
+    "symbol": "0 \\le P(X=x_i) \\le 1,\\quad \\sum_{i} P(X=x_i) = 1",
+    "statement": "設隨機試驗的樣本空間為 $S$，若將每一個樣本點 $\\omega \\in S$ 唯一對應至一個實數 $X(\\omega)$，則稱函數 $X$ 為隨機變數。若 $X$ 所有可能的取值為有限個或可數無窮多個離散實數 $x_1, x_2, \\dots$，則稱 $X$ 為離散型隨機變數；將每個取值 $x_i$ 與其發生機率 $p_i = P(X=x_i)$ 對應而成的關係稱為機率分布，且必滿足非負性 $0 \\le p_i \\le 1$ 與歸一性 $\\sum_i p_i = 1$。",
+    "conditions": "隨機變數 $X$ 本質上是定義域為樣本空間 $S$、對應域為實數 $\\mathbb{R}$ 的「函數」；離散型機率分布的所有可能取值對應機率總和必須嚴格等於 $1$，且每一項皆不可為負或大於 $1$。",
+    "explanation": "隨機變數把抽象的試驗結果（如「正、反、正」）翻譯成可運算的數值（如正面次數 $2$）；檢驗一張表是否為合法機率分布，牢記口訣「個個介於 $0$ 到 $1$，全部加起來等於 $1$」。",
+    "example": "設離散型隨機變數 $X$ 的可能取值為 $1, 2, 3, 4$，且 $P(X=k) = \\dfrac{k}{c}$。由機率總和為 $1$ 得 $\\dfrac{1+2+3+4}{c} = 1 \\implies c = 10$，故 $P(X \\ge 3) = \\dfrac{3+4}{10} = \\dfrac{7}{10}$。",
+    "pitfall": "兩大常踩雷：(1) 誤把隨機變數 $X$ 當成未知常數或機率值；(2) 解出未知參數後只檢查總和為 $1$，卻忘記驗算每一項機率 $p_i$ 是否都滿足 $0 \\le p_i \\le 1$（含二次式的分布常藏有負機率增根！）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知離散型隨機變數 $X$ 的可能取值僅為 $1, 2, 3$，其機率滿足 $P(X=k) = \\dfrac{2k-1}{m}$（$k=1,2,3$），則常數 $m$ 之值為何？",
+      "mcqCorrect": "$9$",
+      "mcqDistractors": [
+        "$6$",
+        "$12$",
+        "$3$"
+      ],
+      "clozeTemplate": "一個合法的離散型機率分布除了每一取值機率皆滿足 $0 \\le P(X=x_i) \\le 1$ 外，所有可能取值的機率總和必等於 {{blank}}。",
+      "clozeAnswer": "$1$",
+      "clozeOptions": [
+        "$1$",
+        "$0$",
+        "$n$",
+        "期望值 $\\mu$"
+      ],
+      "tfStatement": "若函數 $p(k)$ 對 $k = 1, 2, 3$ 分別取值 $-0.2, 0.5, 0.7$，因三數總和為 $1$，故 $p(k)$ 可作為離散型隨機變數的機率分布。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！雖然總和為 $1$，但 $p(1) = -0.2 < 0$ 違反了每一項機率必須滿足 $0 \\le P(X=x_i) \\le 1$ 的非負性條件。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U01-02",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "乙、隨機變數的期望值、變異數與標準差",
+    "curriculumCodes": [
+      "D-12甲-1"
+    ],
+    "category": "公式",
+    "name": "離散型隨機變數的期望值",
+    "enName": "Expected Value of a Discrete Random Variable",
+    "symbol": "E(X) = \\mu = \\sum_{i} x_i P(X=x_i)",
+    "statement": "設離散型隨機變數 $X$ 的所有可能取值為 $x_1, x_2, \\dots, x_n$，對應機率為 $p_i = P(X=x_i)$，則 $X$ 的期望值（亦稱數學期望值或平均數）定義為 $E(X) = \\mu = \\sum_{i=1}^{n} x_i p_i$。若對函數 $g(X)$ 取期望值，則滿足 $E[g(X)] = \\sum_{i=1}^{n} g(x_i) p_i$。",
+    "conditions": "期望值是以機率為權重的「加權平均」，其值**不一定**屬於隨機變數 $X$ 的可能取值集合（例如擲公正骰子點數期望值為 $3.5$，但不可能擲出 $3.5$ 點）。",
+    "explanation": "期望值代表「在相同條件下將試驗重複進行非常多次時，每次所得數值的長期平均值」，也是機率分布長條圖的物理「重心（支點）」位置。",
+    "example": "抽獎箱內有 $5$ 張籤，獎金分別為 $100$ 元 $1$ 張、$40$ 元 $1$ 張、$0$ 元 $3$ 張。抽一張的獎金 $X$ 之期望值為 $E(X) = 100 \\cdot \\dfrac{1}{5} + 40 \\cdot \\dfrac{1}{5} + 0 \\cdot \\dfrac{3}{5} = 20 + 8 + 0 = 28$ 元。",
+    "pitfall": "計算收益期望值時，切記釐清題目問的是「獎金期望值」還是「扣除報名費後的淨收益期望值」；另外，別把機率不相等的取值直接算算術平均 $\\dfrac{x_1+x_2+\\cdots+x_n}{n}$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設離散型隨機變數 $X$ 的機率分布為 $P(X=0) = 0.2$、$P(X=2) = 0.5$、$P(X=5) = 0.3$，則期望值 $E(X)$ 為何？",
+      "mcqCorrect": "$2.5$",
+      "mcqDistractors": [
+        "$2.33$",
+        "$2$",
+        "$3$"
+      ],
+      "clozeTemplate": "若離散型隨機變數 $X$ 的取值與機率分別為 $x_i$ 與 $p_i$，則函數 $X^2$ 的期望值計算公式為 $E(X^2) = $ {{blank}}。",
+      "clozeAnswer": "$\\sum_i x_i^2 p_i$",
+      "clozeOptions": [
+        "$\\sum_i x_i^2 p_i$",
+        "$\\left(\\sum_i x_i p_i\\right)^2$",
+        "$\\sum_i x_i p_i^2$",
+        "$\\sum_i x_i^2 p_i^2$"
+      ],
+      "tfStatement": "離散型隨機變數 $X$ 的期望值 $E(X)$ 代表長期重複試驗的加權平均中心，且其值不一定必須是 $X$ 的可能取值之一。",
+      "tfAnswer": true,
+      "tfReason": "正確！期望值反映機率分布的重心與長期平均，未必落於可能取值集合內（例如擲公正骰子點數期望值為 $3.5$）。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U01-03",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "乙、隨機變數的期望值、變異數與標準差",
+    "curriculumCodes": [
+      "D-12甲-1"
+    ],
+    "category": "公式",
+    "name": "隨機變數的變異數與標準差",
+    "enName": "Variance & Standard Deviation of a Random Variable",
+    "symbol": "\\text{Var}(X) = E[(X-\\mu)^2] = E(X^2) - [E(X)]^2,\\quad \\sigma(X) = \\sqrt{\\text{Var}(X)}",
+    "statement": "設隨機變數 $X$ 的期望值為 $\\mu = E(X)$，則 $X$ 的變異數定義為離均差平方的期望值：$\\text{Var}(X) = \\sigma^2(X) = E[(X-\\mu)^2] = \\sum_{i} (x_i - \\mu)^2 p_i$。展開化簡可得速算公式 $\\text{Var}(X) = E(X^2) - [E(X)]^2$；將變異數開非負平方根即得標準差 $\\sigma(X) = \\sqrt{\\text{Var}(X)}$。",
+    "conditions": "必滿足 $\\text{Var}(X) \\ge 0$ 與 $\\sigma(X) \\ge 0$；等號成立（變異數為 $0$）的充要條件是 $X$ 以機率 $1$ 恆取某一固定常數（完全無離散變動）。",
+    "explanation": "速算口訣「**平方的期望減期望的平方**」，當 $\\mu$ 是分數或小數時特別省事，能避開繁瑣的離均差平方！標準差的單位與原變數 $X$ 相同，能直接刻畫數值偏離平均的分散幅度。",
+    "example": "設 $X$ 取值 $0, 1, 2$ 的機率分別為 $\\dfrac{1}{4}, \\dfrac{1}{2}, \\dfrac{1}{4}$。算得 $E(X) = 0\\cdot\\dfrac{1}{4} + 1\\cdot\\dfrac{1}{2} + 2\\cdot\\dfrac{1}{4} = 1$，$E(X^2) = 0^2\\cdot\\dfrac{1}{4} + 1^2\\cdot\\dfrac{1}{2} + 2^2\\cdot\\dfrac{1}{4} = \\dfrac{3}{2}$，故 $\\text{Var}(X) = \\dfrac{3}{2} - 1^2 = \\dfrac{1}{2}$，標準差 $\\sigma(X) = \\dfrac{\\sqrt{2}}{2}$。",
+    "pitfall": "兩大計算致命傷：(1) 算 $E(X^2) = \\sum x_i^2 p_i$ 時誤把「機率 $p_i$ 也平方」；(2) 把速算公式背反成 $[E(X)]^2 - E(X^2)$（因為 $\\text{Var}(X) \\ge 0$ 恆保證 $E(X^2) \\ge [E(X)]^2$，算成負數立刻就能察覺出錯！）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知某隨機變數 $X$ 滿足 $E(X) = 3$ 且 $E(X^2) = 13$，則 $X$ 的標準差 $\\sigma(X)$ 為何？",
+      "mcqCorrect": "$2$",
+      "mcqDistractors": [
+        "$4$",
+        "$\\sqrt{10}$",
+        "$\\sqrt{22}$"
+      ],
+      "clozeTemplate": "利用變異數速算公式 $\\text{Var}(X) = E(X^2) - [E(X)]^2$ 與非負性 $\\text{Var}(X) \\ge 0$，對任意隨機變數 $X$ 恆滿足 $E(X^2)$ {{blank}} $[E(X)]^2$。",
+      "clozeAnswer": "$\\ge$",
+      "clozeOptions": [
+        "$\\ge$",
+        "$\\le$",
+        "$=$",
+        "$>$"
+      ],
+      "tfStatement": "若某離散型隨機變數 $X$ 的變異數 $\\text{Var}(X) = 0$，則 $X$ 的所有可能取值必都等於 $0$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$\\text{Var}(X) = 0$ 只代表 $X$ 以機率 $1$ 恆取某個固定常數 $c$（例如 $P(X=5)=1$ 時 $\\text{Var}(X)=0$），該常數不一定是 $0$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U01-04",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "乙、隨機變數的期望值、變異數與標準差",
+    "curriculumCodes": [
+      "D-12甲-1"
+    ],
+    "category": "性質",
+    "name": "隨機變數線性變換的期望值、變異數與標準差",
+    "enName": "Expectation, Variance & SD under Linear Transformation",
+    "symbol": "E(aX+b)=aE(X)+b,\\; \\text{Var}(aX+b)=a^2\\text{Var}(X),\\; \\sigma(aX+b)=|a|\\sigma(X)",
+    "statement": "設 $X$ 為隨機變數，對任意實數常數 $a, b$，線性變換後的新隨機變數 $Y = aX + b$ 滿足：(1) $E(aX+b) = aE(X) + b$；(2) $\\text{Var}(aX+b) = a^2\\text{Var}(X)$；(3) $\\sigma(aX+b) = |a|\\sigma(X)$。",
+    "conditions": "適用於任意實數 $a, b$（包含 $a < 0$ 或 $a = 0$）。特別地，當 $a = 0$ 時可得常數的性質：$E(b) = b$、$\\text{Var}(b) = 0$、$\\sigma(b) = 0$。",
+    "explanation": "幾何直覺超好記：加上常數 $b$ 相當於把整個分布「整體平移」，中心跟著移 $b$，但離散程度完全不變！乘以係數 $a$ 則是「伸縮（含負號翻轉）」，標準差縮放 $|a|$ 倍，變異數因含平方而縮放 $a^2$ 倍。",
+    "example": "設 $E(X) = 6$、$\\sigma(X) = 2$，令 $Y = -3X + 10$。則 $E(Y) = -3(6) + 10 = -8$，$\\sigma(Y) = |-3| \\cdot 2 = 6$，$\\text{Var}(Y) = (-3)^2 \\cdot 2^2 = 36$。",
+    "pitfall": "學測與分科測驗頭號殺手：(1) 看到 $Y = -3X + 10$ 就把標準差寫成 $-3\\sigma(X) = -6$，忘記標準差恆非負、當 $a < 0$ 時必須取**絕對值 $|a|$**；(2) 算變異數時誤把平移常數 $+b$ 也加進來，或忘記將係數 $a$ 平方！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知隨機變數 $X$ 的期望值 $E(X) = 5$、變異數 $\\text{Var}(X) = 4$，令 $Y = -2X + 7$，則 $(E(Y),\\, \\sigma(Y))$ 為何？",
+      "mcqCorrect": "$(-3,\\, 4)$",
+      "mcqDistractors": [
+        "$(-3,\\, -4)$",
+        "$(-3,\\, 16)$",
+        "$(-3,\\, 11)$"
+      ],
+      "clozeTemplate": "對任意實數常數 $a, b$，隨機變數線性變換後的標準差公式為 $\\sigma(aX + b) =$ {{blank}} $\\sigma(X)$。",
+      "clozeAnswer": "$|a|$",
+      "clozeOptions": [
+        "$|a|$",
+        "$a$",
+        "$a^2$",
+        "$|a|+b$"
+      ],
+      "tfStatement": "若隨機變數 $Y = -5X + 12$，且 $X$ 的標準差為 $3$，則 $Y$ 的標準差為 $-15$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！標準差恆非負，公式為 $\\sigma(aX+b) = |a|\\sigma(X)$，故 $\\sigma(Y) = |-5| \\times 3 = 15$，不可能是負數。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U01-05",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "乙、隨機變數的期望值、變異數與標準差",
+    "curriculumCodes": [
+      "D-12甲-1"
+    ],
+    "category": "性質",
+    "name": "隨機變數和差的期望值與獨立和差變異數",
+    "enName": "Expectation & Variance of Sums and Differences",
+    "symbol": "E(X \\pm Y) = E(X) \\pm E(Y);\\quad X,Y\\text{ 獨立} \\implies \\text{Var}(X \\pm Y) = \\text{Var}(X) + \\text{Var}(Y)",
+    "statement": "對同一樣本空間上的任意兩隨機變數 $X, Y$，期望值恆具可加性：$E(X \\pm Y) = E(X) \\pm E(Y)$（推廣至有限多個亦成立）。若 $X$ 與 $Y$ 進一步**相互獨立**，則不論相加或相減，其變異數皆為兩者變異數之和：$\\text{Var}(X + Y) = \\text{Var}(X - Y) = \\text{Var}(X) + \\text{Var}(Y)$。",
+    "conditions": "期望值的加減公式**不需要 $X, Y$ 相互獨立**即恆成立；但變異數之和公式 $\\text{Var}(X \\pm Y) = \\text{Var}(X) + \\text{Var}(Y)$ 必須以 $X, Y$ 相互獨立（或無相關）為前提！",
+    "explanation": "為什麼兩個獨立變數「相減」$X - Y$ 的變異數依然是「相加」？因為 $\\text{Var}(X - Y) = \\text{Var}(X + (-1)Y) = \\text{Var}(X) + (-1)^2\\text{Var}(Y) = \\text{Var}(X) + \\text{Var}(Y)$！兩個彼此獨立亂跳的量相減，不確定度只會互相疊加，絕不會互相抵消。",
+    "example": "設獨立隨機變數 $X, Y$ 滿足 $E(X)=10, \\text{Var}(X)=9$ 與 $E(Y)=4, \\text{Var}(Y)=16$。則 $E(X - Y) = 10 - 4 = 6$，$\\text{Var}(X - Y) = 9 + 16 = 25$，故 $\\sigma(X - Y) = 5$。",
+    "pitfall": "三大高頻陷阱：(1) 把獨立相減變異數誤寫成 $\\text{Var}(X) - \\text{Var}(Y)$（甚至算出負數！）；(2) 把「同一個變數乘 $2$」$\\text{Var}(2X) = 4\\text{Var}(X)$ 與「兩個獨立同分布變數相加」$\\text{Var}(X_1 + X_2) = 2\\text{Var}(X)$ 混淆；(3) 誤以為不獨立就不能拆解 $E(X \\pm Y)$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設隨機變數 $X$ 與 $Y$ 相互獨立，且 $\\text{Var}(X) = 4$、$\\text{Var}(Y) = 3$，則 $\\text{Var}(2X - Y)$ 之值為何？",
+      "mcqCorrect": "$19$",
+      "mcqDistractors": [
+        "$13$",
+        "$5$",
+        "$11$"
+      ],
+      "clozeTemplate": "對任意兩隨機變數 $X, Y$，公式 $E(X + Y) = E(X) + E(Y)$ {{blank}} 兩者相互獨立即恆成立。",
+      "clozeAnswer": "不需要",
+      "clozeOptions": [
+        "不需要",
+        "必須先確定",
+        "僅在離散均勻時需要",
+        "僅在變異數相等時需要"
+      ],
+      "tfStatement": "即使兩離散型隨機變數 $X$ 與 $Y$ 彼此並不獨立，恆有 $E(X - Y) = E(X) - E(Y)$ 成立。",
+      "tfAnswer": true,
+      "tfReason": "正確！期望值的線性可加性 $E(X \\pm Y) = E(X) \\pm E(Y)$ 對同一樣本空間上任意兩隨機變數皆恆成立，不需獨立條件。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U01-06",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "乙、隨機變數的期望值、變異數與標準差",
+    "curriculumCodes": [
+      "D-12甲-1"
+    ],
+    "category": "定義",
+    "name": "兩離散型隨機變數獨立的充要條件",
+    "enName": "Independence of Two Discrete Random Variables",
+    "symbol": "P(X=x,\\; Y=y) = P(X=x)P(Y=y)\\quad \\forall x, y",
+    "statement": "設 $X, Y$ 為定義在同一樣本空間上的兩個離散型隨機變數。若對於 $X$ 與 $Y$ 的**所有**可能取值配對 $(x, y)$，聯合機率皆等於邊際機率之積，即 $P(X=x,\\, Y=y) = P(X=x)P(Y=y)$，則稱 $X$ 與 $Y$ 相互獨立。若 $X, Y$ 相互獨立，必可推得乘積期望值公式 $E(XY) = E(X)E(Y)$。",
+    "conditions": "必須對「每一組」配對 $(x_i, y_j)$ 都成立才能判定獨立，只要找到任一組配對使 $P(X=x, Y=y) \\neq P(X=x)P(Y=y)$ 即不獨立。此外，$E(XY) = E(X)E(Y)$ 僅為獨立的必要條件，而非充分條件！",
+    "explanation": "檢驗聯合機率表是否獨立，最快的方法就是觀察各列的機率比例是否完全一致（也就是得知 $X$ 的取值完全不會改變 $Y$ 的條件分布）。",
+    "example": "設 $(X, Y)$ 僅等機率取 $(-1, 1), (0, 0), (1, 1)$ 三點（各機率 $\\dfrac{1}{3}$）。算得 $E(X) = 0$、$E(Y) = \\dfrac{2}{3}$、$E(XY) = \\dfrac{-1+0+1}{3} = 0 = E(X)E(Y)$；但 $P(X=0, Y=1) = 0 \\neq \\dfrac{1}{3}\\cdot\\dfrac{2}{3}$，故 $X, Y$ 並不獨立（實際上滿足 $Y = X^2$）。",
+    "pitfall": "兩大經典邏輯誤區：(1) 看到聯合表中僅有一格滿足 $P(X=x, Y=y) = P(X=x)P(Y=y)$ 就急著判獨立；(2) 算出 $E(XY) = E(X)E(Y)$ 就以為能反推 $X, Y$ 獨立（切記：獨立 $\\implies E(XY)=E(X)E(Y)$，反之未必！）。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "已知 $X, Y$ 為兩離散型隨機變數，下列哪一個條件能**確保** $X$ 與 $Y$ 相互獨立？",
+      "mcqCorrect": "對所有可能的取值 $x, y$，皆滿足 $P(X=x,\\, Y=y) = P(X=x)P(Y=y)$",
+      "mcqDistractors": [
+        "$E(XY) = E(X)E(Y)$",
+        "$E(X+Y) = E(X) + E(Y)$",
+        "存在至少一組取值 $(x_0, y_0)$ 滿足 $P(X=x_0,\\, Y=y_0) = P(X=x_0)P(Y=y_0)$"
+      ],
+      "clozeTemplate": "若兩離散型隨機變數 $X, Y$ 相互獨立，則必滿足 $E(XY) =$ {{blank}}，但反之未必成立。",
+      "clozeAnswer": "$E(X)E(Y)$",
+      "clozeOptions": [
+        "$E(X)E(Y)$",
+        "$E(X)+E(Y)$",
+        "$0$",
+        "$1$"
+      ],
+      "tfStatement": "只要兩離散型隨機變數 $X, Y$ 滿足 $E(XY) = E(X)E(Y)$，即可斷定 $X$ 與 $Y$ 相互獨立。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$E(XY) = E(X)E(Y)$ 僅為獨立的必要條件而非充分條件；例如 $(X, Y)$ 等機率取 $(-1,1), (0,0), (1,1)$ 時 $E(XY) = E(X)E(Y) = 0$，但 $Y = X^2$ 顯然不獨立。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U01-07",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "乙、隨機變數的期望值、變異數與標準差",
+    "curriculumCodes": [
+      "D-12甲-1"
+    ],
+    "category": "性質",
+    "name": "隨機變數的標準化",
+    "enName": "Standardization of a Random Variable",
+    "symbol": "Z = \\frac{X - \\mu}{\\sigma} \\implies E(Z) = 0,\\; \\text{Var}(Z) = 1,\\; \\sigma(Z) = 1",
+    "statement": "設隨機變數 $X$ 的期望值為 $\\mu = E(X)$、標準差為 $\\sigma = \\sigma(X) > 0$，則稱經由線性變換 $Z = \\dfrac{X - \\mu}{\\sigma}$ 所得的新隨機變數 $Z$ 為 $X$ 的標準化隨機變數。由線性變換性質必恆滿足 $E(Z) = 0$、$\\text{Var}(Z) = 1$ 且 $\\sigma(Z) = 1$。",
+    "conditions": "必須要求 $\\sigma > 0$（即 $X$ 非固定常數），否則分母為 $0$ 無法進行標準化。標準化本質上是特殊的正斜率線性變換 $Z = \\dfrac{1}{\\sigma}X - \\dfrac{\\mu}{\\sigma}$。",
+    "explanation": "「先減平均（中心歸零），再除標準差（尺度歸一）」，因此 $Z$ 的數值表示「偏離平均幾個標準差」，去掉了原始單位，最適合用來跨科目或跨量尺比較相對表現！",
+    "example": "某班數學段考成績 $X$ 的平均 $\\mu = 72$、標準差 $\\sigma = 8$，英文成績 $Y$ 的平均 $78$、標準差 $10$。小華數學 $84$ 分（$Z_X = \\dfrac{84-72}{8} = 1.5$）、英文 $90$ 分（$Z_Y = \\dfrac{90-78}{10} = 1.2$），故以相對位置而言數學表現較佳。",
+    "pitfall": "兩大常見錯誤：(1) 分子寫反成 $\\dfrac{\\mu - X}{\\sigma}$，導致高於平均反而變成負值；(2) 誤以為標準化後的 $Z$ 會自動變成常態分布——大錯特錯！標準化只是平移與縮放，不會改變原本分布的形狀！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "設隨機變數 $X$ 的期望值為 $\\mu = 50$、變異數為 $16$，將其標準化為 $Z = \\dfrac{X - 50}{k}$ 使得 $E(Z) = 0$ 且 $\\text{Var}(Z) = 1$（$k > 0$），則 $k$ 之值為何？",
+      "mcqCorrect": "$4$",
+      "mcqDistractors": [
+        "$16$",
+        "$8$",
+        "$50$"
+      ],
+      "clozeTemplate": "將期望值為 $\\mu$、標準差為 $\\sigma > 0$ 的隨機變數 $X$ 進行標準化，得 $Z = \\dfrac{X - \\mu}{\\sigma}$，則必滿足 $E(Z) = 0$ 且 $\\sigma(Z) =$ {{blank}}。",
+      "clozeAnswer": "$1$",
+      "clozeOptions": [
+        "$1$",
+        "$0$",
+        "$\\sigma$",
+        "$\\dfrac{1}{\\sigma}$"
+      ],
+      "tfStatement": "將任意一個離散型隨機變數 $X$（$\\sigma > 0$）做標準化 $Z = \\dfrac{X - \\mu}{\\sigma}$ 後，必有 $E(Z^2) = 1$。",
+      "tfAnswer": true,
+      "tfReason": "正確！因 $\\text{Var}(Z) = E(Z^2) - [E(Z)]^2$，代入 $\\text{Var}(Z) = 1$ 與 $E(Z) = 0$，立即得 $E(Z^2) = 1 + 0^2 = 1$。"
+    }
+  }
+]

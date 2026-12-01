@@ -14,7 +14,8 @@ const BOOKS = [
   { id: 'math3b', dir: 'math3b', merged: 'math3b_all.json', idPrefix: 'CON-11B-1' },
   { id: 'math4a', dir: 'math4a', merged: 'math4a_all.json', idPrefix: 'CON-11A-2' },
   { id: 'math4b', dir: 'math4b', merged: 'math4b_all.json', idPrefix: 'CON-11B-2' },
-  { id: 'math_jia_1', dir: 'math_jia_1', merged: 'math_jia_1_all.json', idPrefix: 'CON-12P-1' }
+  { id: 'math_jia_1', dir: 'math_jia_1', merged: 'math_jia_1_all.json', idPrefix: 'CON-12P-1' },
+  { id: 'math_jia_2', dir: 'math_jia_2', merged: 'math_jia_2_all.json', idPrefix: 'CON-12P-2' }
 ];
 
 const ID_PATTERN = /^CON-(10|11A|11B|12P|12Q)-[12]-U\d{2}-\d{2}$/;

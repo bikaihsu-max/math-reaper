@@ -8,7 +8,7 @@ export type QuizMode = 'mixed' | 'mcq' | 'cloze' | 'tf';
 
 export type TabId = 'units' | 'list' | 'quiz' | 'flashcard';
 
-export type ReadyBookId = 'math1' | 'math2' | 'math3a' | 'math3b' | 'math4a' | 'math4b' | 'math_jia_1';
+export type ReadyBookId = 'math1' | 'math2' | 'math3a' | 'math3b' | 'math4a' | 'math4b' | 'math_jia_1' | 'math_jia_2';
 
 export interface BookExamPreset {
   label: string;

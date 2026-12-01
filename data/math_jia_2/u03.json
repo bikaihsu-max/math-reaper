@@ -1,0 +1,489 @@
+[
+  {
+    "id": "CON-12P-2-U03-01",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與多項式方程式",
+    "section": "甲、複數",
+    "curriculumCodes": [
+      "N-12甲-3",
+      "A-12甲-1"
+    ],
+    "category": "定義",
+    "name": "虛數單位 $i$、複數標準式、相等條件與不可比大小",
+    "enName": "Imaginary Unit, Standard Form & Equality of Complex Numbers",
+    "symbol": "z = a + bi \\quad (a, b \\in \\mathbb{R},\\; i^2 = -1)",
+    "statement": "定義虛數單位 $i$ 滿足 $i^2 = -1$。凡可表為 $z = a + bi$（其中 $a, b \\in \\mathbb{R}$）之數稱為複數，稱 $a$ 為實部（記作 $\\operatorname{Re}(z) = a$），稱 $b$ 為虛部（記作 $\\operatorname{Im}(z) = b$，**不含 $i$**）。當 $b = 0$ 時為實數；$b \\neq 0$ 時為虛數；$a = 0$ 且 $b \\neq 0$ 時為純虛數。若 $a, b, c, d \\in \\mathbb{R}$，則 $a + bi = c + di \\iff a = c$ 且 $b = d$。",
+    "conditions": "兩複數相等「實部對實部、虛部對虛部」的必要前提是 $a, b, c, d$ **皆為實數**；此外，複數系無法定義相容於四則運算的大小順序，唯有實數才能比較大小。",
+    "explanation": "只要題目寫出 $z_1 > z_2$ 或 $z > 0$ 這類不等式，其實已經偷偷告訴你兩邊「一定都是實數」，也就是虛部必須先設為 $0$！",
+    "example": "設 $x, y \\in \\mathbb{R}$ 且 $(2x - y) + (x + 3y)i = 5 + 6i$。由複數相等得 $2x - y = 5$ 且 $x + 3y = 6$，聯立解得 $x = 3,\\; y = 1$。另複數 $z = 4 - 7i$ 的實部為 $4$，虛部為 $-7$（非 $-7i$）。",
+    "pitfall": "兩大經典失分點：(1) 問 $3 - 5i$ 的虛部時誤填 $-5i$（正確為實數 $-5$）；(2) 看到 $3i$ 與 $2i$ 以為 $3i > 2i$，忘記虛數之間根本不能比大小！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "複數 $z = 3 - 5i$ 的虛部 $\\operatorname{Im}(z)$ 為下列何者？",
+      "mcqCorrect": "$-5$",
+      "mcqDistractors": [
+        "$-5i$",
+        "$5$",
+        "$3$"
+      ],
+      "clozeTemplate": "若實數 $a, b$ 滿足 $(a - 2) + (b + 3)i > 0$，因唯有實數可比較大小，故必有 $b = -3$ 且 $a$ 滿足 {{blank}}。",
+      "clozeAnswer": "$a > 2$",
+      "clozeOptions": [
+        "$a > 2$",
+        "$a \\ge 2$",
+        "$a = 2$",
+        "$a < 2$"
+      ],
+      "tfStatement": "複數 $2 + 3i$ 的虛部為 $3i$，且因為 $3 > 2$，所以 $3i > 2i$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！虛部是不含 $i$ 的實數 $3$；而且虛數之間不可比較大小，寫出 $3i > 2i$ 違反複數性質。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U03-02",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與多項式方程式",
+    "section": "甲、複數",
+    "curriculumCodes": [
+      "N-12甲-3",
+      "A-12甲-1"
+    ],
+    "category": "公式",
+    "name": "複數四則運算、$i$ 的四週期循環與負數開方陷阱",
+    "enName": "Complex Arithmetic, Cyclic Powers of i & Square Roots of Negatives",
+    "symbol": "i^{4k+r} = i^r,\\quad \\sqrt{-a}\\sqrt{-b} = -\\sqrt{ab} \\quad (a, b > 0)",
+    "statement": "複數加減與乘法按實部、虛部合併並以 $i^2 = -1$ 化簡；除法 $\\dfrac{a+bi}{c+di}$（$c+di \\neq 0$）則分子分母同乘共軛複數 $c - di$ 以實數化分母。虛數單位次方以 $4$ 為週期循環：$i^1 = i,\\; i^2 = -1,\\; i^3 = -i,\\; i^4 = 1$，且任意連續四次方之和 $i^n + i^{n+1} + i^{n+2} + i^{n+3} = 0$。對 $a > 0$ 規定 $\\sqrt{-a} = \\sqrt{a}\\,i$，故當 $a > 0$ 且 $b > 0$ 時，恆有 $\\sqrt{-a}\\sqrt{-b} = -\\sqrt{ab}$。",
+    "conditions": "處理負數開平方相乘或相除時，**必須先將所有根號內的負號提出化為 $\\sqrt{a}\\,i$**，再進行運算，絕不可直接套用正實數的 $\\sqrt{x}\\sqrt{y} = \\sqrt{xy}$。",
+    "explanation": "把 $i$ 當作會「四步一輪迴」的旋轉指針：次方除以 $4$ 看餘數即可秒算；遇到根號裡有負號，養成反射動作「先提 $i$ 再相乘」，就永遠不會中正負號陷阱！",
+    "example": "(1) $\\dfrac{3 + i}{1 - 2i} = \\dfrac{(3 + i)(1 + 2i)}{(1 - 2i)(1 + 2i)} = \\dfrac{3 + 7i + 2i^2}{1 + 4} = \\dfrac{1}{5} + \\dfrac{7}{5}i$；(2) $\\sqrt{-4}\\sqrt{-9} = (2i)(3i) = 6i^2 = -6$；(3) $i^{2026} = i^{4 \\times 506 + 2} = i^2 = -1$。",
+    "pitfall": "死神級陷阱：把 $\\sqrt{-4}\\sqrt{-9}$ 直接乘進根號裡寫成 $\\sqrt{(-4)(-9)} = \\sqrt{36} = 6$，差了一個致命負號！此外，分母實數化時分母 $(c+di)(c-di) = c^2 + d^2$，切勿誤寫成 $c^2 - d^2$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "計算 $\\sqrt{-3}\\cdot\\sqrt{-12} + i^{25}$ 的值為何？",
+      "mcqCorrect": "$-6 + i$",
+      "mcqDistractors": [
+        "$6 + i$",
+        "$-6 - i$",
+        "$6 - i$"
+      ],
+      "clozeTemplate": "當 $a > 0$ 且 $b > 0$ 時，先將負數開方化為 $\\sqrt{a}\\,i$ 與 $\\sqrt{b}\\,i$ 後相乘，可得 $\\sqrt{-a}\\sqrt{-b} =$ {{blank}}。",
+      "clozeAnswer": "$-\\sqrt{ab}$",
+      "clozeOptions": [
+        "$-\\sqrt{ab}$",
+        "$\\sqrt{ab}$",
+        "$\\sqrt{ab}\\,i$",
+        "$-\\sqrt{ab}\\,i$"
+      ],
+      "tfStatement": "對任意實數 $x, y$，等式 $\\sqrt{x}\\cdot\\sqrt{y} = \\sqrt{xy}$ 在複數系中皆恆成立。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！當 $x < 0$ 且 $y < 0$ 時不成立；例如 $\\sqrt{-1}\\cdot\\sqrt{-1} = i^2 = -1$，但 $\\sqrt{(-1)(-1)} = \\sqrt{1} = 1$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U03-03",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與多項式方程式",
+    "section": "甲、複數",
+    "curriculumCodes": [
+      "N-12甲-3",
+      "A-12甲-1"
+    ],
+    "category": "性質",
+    "name": "共軛複數的定義與運算性質",
+    "enName": "Definition & Properties of Complex Conjugates",
+    "symbol": "\\overline{a + bi} = a - bi,\\quad \\overline{z_1 z_2} = \\overline{z_1}\\,\\overline{z_2}",
+    "statement": "設複數 $z = a + bi$（$a, b \\in \\mathbb{R}$），稱 $\\bar{z} = a - bi$ 為 $z$ 的共軛複數。恆有以下核心性質：(1) $\\overline{\\bar{z}} = z$；(2) $z + \\bar{z} = 2a = 2\\operatorname{Re}(z)$，$z - \\bar{z} = 2bi = 2\\operatorname{Im}(z)\\,i$，$z\\bar{z} = a^2 + b^2 \\ge 0$；(3) $\\bar{z} = z \\iff z \\in \\mathbb{R}$，且 $\\bar{z} = -z \\iff \\operatorname{Re}(z) = 0$；(4) 共軛運算可貫穿加減乘除與整數次方：$\\overline{z_1 \\pm z_2} = \\overline{z_1} \\pm \\overline{z_2}$、$\\overline{z_1 z_2} = \\overline{z_1}\\,\\overline{z_2}$、$\\overline{\\left(\\dfrac{z_1}{z_2}\\right)} = \\dfrac{\\overline{z_1}}{\\overline{z_2}}$（$z_2 \\neq 0$）、$\\overline{z^n} = (\\bar{z})^n$。",
+    "conditions": "取共軛貫穿算式時，實數係數取共軛不變，但若式子中出現虛數常數（例如 $i$），該常數也必須一併取共軛（$i$ 變為 $-i$）；又 $\\bar{z} = -z$ 包含 $z = 0$，不可漏掉 $0$。",
+    "explanation": "「加起來只剩實部、乘起來變平方和、橫槓可以一路切進加減乘除次方裡！」其中 $\\bar{z} = z \\iff z \\in \\mathbb{R}$ 是證明某複雜複數表達式為實數的超級武器。",
+    "example": "設 $z = 2 - 3i$，求 $\\overline{z^2 + 4z - 5}$。因係數皆為實數，可直接將共軛貫穿得 $(\\bar{z})^2 + 4\\bar{z} - 5$，代入 $\\bar{z} = 2 + 3i$ 得 $(4 + 12i - 9) + (8 + 12i) - 5 = -2 + 24i$。",
+    "pitfall": "兩大高頻陷阱：(1) 化簡 $\\overline{iz}$ 時忘記 $i$ 也要取共軛，誤寫成 $i\\bar{z}$（正確應為 $\\bar{i}\\,\\bar{z} = -i\\bar{z}$）；(2) 誤以為 $\\bar{z} = -z$ 等價於「$z$ 為純虛數」，忘記 $z = 0$ 也滿足 $\\bar{0} = -0$ 卻是實數！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設 $z$ 為複數，下列哪一個敘述**必定正確**？",
+      "mcqCorrect": "若 $\\bar{z} = z$，則 $z$ 必為實數",
+      "mcqDistractors": [
+        "若 $\\bar{z} = -z$，則 $z$ 必為純虛數",
+        "對任意複數 $z$，恆有 $\\overline{iz} = i\\bar{z}$",
+        "對任意複數 $z$，恆有 $z + \\bar{z} = 2\\operatorname{Im}(z)$"
+      ],
+      "clozeTemplate": "設複數 $z = a + bi$（$a, b \\in \\mathbb{R}$），則 $z\\bar{z} =$ {{blank}}，此值恆為非負實數。",
+      "clozeAnswer": "$a^2 + b^2$",
+      "clozeOptions": [
+        "$a^2 + b^2$",
+        "$a^2 - b^2$",
+        "$2a$",
+        "$2bi$"
+      ],
+      "tfStatement": "對任意複數 $z_1, z_2$，等式 $\\overline{z_1 z_2} = \\overline{z_1}\\,\\overline{z_2}$ 恆成立，且當 $z_2 \\neq 0$ 時亦有 $\\overline{\\left(\\dfrac{z_1}{z_2}\\right)} = \\dfrac{\\overline{z_1}}{\\overline{z_2}}$。",
+      "tfAnswer": true,
+      "tfReason": "正確！共軛運算對複數的加、減、乘、除（分母非零）與整數次方皆具有貫穿（保運算）性質。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U03-04",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與多項式方程式",
+    "section": "乙、二次方程式的根",
+    "curriculumCodes": [
+      "A-12甲-1"
+    ],
+    "category": "公式",
+    "name": "一元二次方程式公式解與判別式適用範圍",
+    "enName": "Quadratic Formula & Domain of the Discriminant",
+    "symbol": "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a},\\quad \\Delta = b^2 - 4ac",
+    "statement": "一元二次方程式 $ax^2 + bx + c = 0$（$a \\neq 0$）以配方法可得公式解 $x = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$。當**係數 $a, b, c$ 皆為實數**時，由判別式 $\\Delta = b^2 - 4ac$ 可完全決定根的性質：(1) $\\Delta > 0$ 時有兩相異實根；(2) $\\Delta = 0$ 時有兩相等實根（重根）；(3) $\\Delta < 0$ 時有兩共軛虛根。",
+    "conditions": "以 $\\Delta > 0,\\; \\Delta = 0,\\; \\Delta < 0$ 判定實根或共軛虛根的結論，**嚴格限定於實係數方程式**！若是複係數二次方程式，即使 $\\Delta > 0$ 仍可能毫無實根，且兩虛根也不保證共軛。",
+    "explanation": "公式解背後是配方法，對複係數也照樣能用（只是 $\\sqrt{\\Delta}$ 代表求複數平方根）；但「$\\Delta > 0 \\implies$ 兩相異實根」的前提是 $-b$ 與 $2a$ 都得是實數，只要係數藏了 $i$，判別式就立刻失靈！",
+    "example": "(1) 實係數方程 $x^2 - 2x + 5 = 0$ 的 $\\Delta = (-2)^2 - 4(1)(5) = -16 < 0$，得兩共軛虛根 $x = \\dfrac{2 \\pm 4i}{2} = 1 \\pm 2i$；(2) 複係數反例 $x^2 - 2ix - 2 = 0$ 的 $\\Delta = (-2i)^2 - 4(1)(-2) = 4 > 0$，但根為 $x = \\dfrac{2i \\pm 2}{2} = \\pm 1 + i$，竟全為非共軛虛根！",
+    "pitfall": "段考與分科測驗頭號概念殺手：沒看清楚題目有沒有寫「實係數」，看到 $b^2 - 4ac > 0$ 就反射性斷言「有兩相異實根」，直接踩中複係數反例（如 $x^2 - 2ix - 2 = 0$）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於複係數一元二次方程式 $x^2 - 2ix - 2 = 0$，下列敘述何者正確？",
+      "mcqCorrect": "雖然判別式 $\\Delta = 4 > 0$，但此方程式沒有任何實根",
+      "mcqDistractors": [
+        "因為判別式 $\\Delta = 4 > 0$，故此方程式必有兩相異實根",
+        "此方程式有兩共軛虛根 $1 + i$ 與 $1 - i$",
+        "此方程式有重根 $i$"
+      ],
+      "clozeTemplate": "利用判別式 $\\Delta = b^2 - 4ac$ 的正負來判定 $ax^2 + bx + c = 0$（$a \\neq 0$）是否有實根或共軛虛根時，必須先確認係數 $a, b, c$ 皆為 {{blank}}。",
+      "clozeAnswer": "實數",
+      "clozeOptions": [
+        "實數",
+        "整數",
+        "有理數",
+        "非零複數"
+      ],
+      "tfStatement": "若一元二次方程式 $ax^2 + bx + c = 0$（$a \\neq 0$）的判別式 $b^2 - 4ac > 0$，則此方程式必有兩個相異實根。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！必須加上「$a, b, c$ 皆為實數」的前提才成立；例如 $x^2 - 2ix - 2 = 0$ 的 $\\Delta = 4 > 0$，但兩根為 $1 + i$ 與 $-1 + i$，皆非實數。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U03-05",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與多項式方程式",
+    "section": "乙、二次方程式的根",
+    "curriculumCodes": [
+      "A-12甲-1"
+    ],
+    "category": "公式",
+    "name": "一元二次與三次方程式的根與係數關係（韋達定理）",
+    "enName": "Vieta's Formulas for Quadratic & Cubic Equations",
+    "symbol": "\\alpha + \\beta = -\\frac{b}{a},\\quad \\alpha\\beta = \\frac{c}{a}",
+    "statement": "設二次方程式 $ax^2 + bx + c = 0$（$a \\neq 0$）之兩根為 $\\alpha, \\beta$，則 $\\alpha + \\beta = -\\dfrac{b}{a}$ 且 $\\alpha\\beta = \\dfrac{c}{a}$。設三次方程式 $ax^3 + bx^2 + cx + d = 0$（$a \\neq 0$）之三根為 $\\alpha, \\beta, \\gamma$，則 $\\alpha + \\beta + \\gamma = -\\dfrac{b}{a}$、$\\alpha\\beta + \\beta\\gamma + \\gamma\\alpha = \\dfrac{c}{a}$、$\\alpha\\beta\\gamma = -\\dfrac{d}{a}$。",
+    "conditions": "只要領導係數 $a \\neq 0$，本定理對**實係數與複係數方程式皆恆成立**，且無論根為實根、虛根或含重根皆完全適用。",
+    "explanation": "正負號依「一次和為負、兩兩積和為正、三根積為負」交錯排列；只要遇到求對稱式（如 $\\alpha^2 + \\beta^2 + \\gamma^2$ 或倒數和），根本不必真的把根解出來，直接套韋達定理秒殺！",
+    "example": "設三次方程式 $2x^3 - 4x^2 + 3x + 6 = 0$ 之三根為 $\\alpha, \\beta, \\gamma$，則 $\\alpha + \\beta + \\gamma = 2$、$\\alpha\\beta + \\beta\\gamma + \\gamma\\alpha = \\dfrac{3}{2}$、$\\alpha\\beta\\gamma = -3$。故 $\\alpha^2 + \\beta^2 + \\gamma^2 = 2^2 - 2\\left(\\dfrac{3}{2}\\right) = 1$，且 $\\dfrac{1}{\\alpha} + \\dfrac{1}{\\beta} + \\dfrac{1}{\\gamma} = \\dfrac{3/2}{-3} = -\\dfrac{1}{2}$。",
+    "pitfall": "兩大高頻失誤：(1) 方程式**缺項**（如 $x^3 - 5x + 4 = 0$ 缺 $x^2$ 項）時忘記補係數 $0$，把 $-5$ 誤當成 $b$；(2) 三根乘積漏掉負號，誤記成 $+\\dfrac{d}{a}$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設三次方程式 $x^3 - 5x + 4 = 0$ 的三個根為 $\\alpha, \\beta, \\gamma$，則 $(\\alpha + \\beta + \\gamma) + \\alpha\\beta\\gamma$ 之值為何？",
+      "mcqCorrect": "$-4$",
+      "mcqDistractors": [
+        "$1$",
+        "$4$",
+        "$-9$"
+      ],
+      "clozeTemplate": "設三次方程式 $ax^3 + bx^2 + cx + d = 0$（$a \\neq 0$）的三根為 $\\alpha, \\beta, \\gamma$，則三根乘積 $\\alpha\\beta\\gamma =$ {{blank}}。",
+      "clozeAnswer": "$-\\dfrac{d}{a}$",
+      "clozeOptions": [
+        "$-\\dfrac{d}{a}$",
+        "$\\dfrac{d}{a}$",
+        "$-\\dfrac{c}{a}$",
+        "$\\dfrac{b}{a}$"
+      ],
+      "tfStatement": "根與係數關係（韋達定理）對於複係數多項式方程式同樣成立，且方程式有虛根或重根時依然適用。",
+      "tfAnswer": true,
+      "tfReason": "正確！韋達定理由 $a(x-\\alpha)(x-\\beta)\\cdots$ 展開比較係數而得，在複數系中恆成立，不要求係數或根為實數。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U03-06",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與多項式方程式",
+    "section": "丙、n 次方程式的根",
+    "curriculumCodes": [
+      "A-12甲-1"
+    ],
+    "category": "定理",
+    "name": "代數基本定理與 $n$ 次複係數方程式根的個數",
+    "enName": "Fundamental Theorem of Algebra",
+    "symbol": "f(x) = a_n(x - \\alpha_1)(x - \\alpha_2)\\cdots(x - \\alpha_n)",
+    "statement": "代數基本定理指出：任一個次數 $n \\ge 1$ 的複係數多項式方程式 $f(x) = 0$，在複數系中至少有一個複數根。配合因式定理反覆分解，可得推論：任一 $n$ 次複係數多項式 $f(x) = a_n x^n + \\cdots + a_0$（$a_n \\neq 0$）必可唯一分解為 $f(x) = a_n(x - \\alpha_1)(x - \\alpha_2)\\cdots(x - \\alpha_n)$，亦即 $f(x) = 0$ 在複數系中**恰有 $n$ 個複數根**（重根依重數計次）。",
+    "conditions": "必須滿足次數 $n \\ge 1$（非零常數方程如 $5 = 0$ 無根）；此外，「恰有 $n$ 個根」是指在複數系 $\\mathbb{C}$ 中且計入重根次數，既不保證皆為實根，也不保證兩兩相異。",
+    "explanation": "實數系會發生 $x^2 + 1 = 0$ 無解的窘境，但只要把舞臺擴大到複數系，所有 $n$ 次多項式都能拆得乾乾淨淨，剛好 $n$ 個一次因式、一個不少！",
+    "example": "四次方程式 $x^4 - 1 = 0$ 可分解為 $(x - 1)(x + 1)(x - i)(x + i) = 0$，恰有 $4$ 個複數根 $1, -1, i, -i$；而 $(x - 2)^3(x + 1) = 0$ 計入重數同樣恰有 $4$ 個根（$2$ 為三重根、$-1$ 為單根），但相異根僅 $2$ 個。",
+    "pitfall": "三大觀念混淆：(1) 把「至少有一個複數根」誤記成「至少有一個實根」；(2) 把「恰有 $n$ 個根（計重數）」誤讀成「恰有 $n$ 個相異根」；(3) 以為複係數方程的虛根也一定成對出現。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "根據代數基本定理與其推論，關於 $n$ 次複係數多項式方程式 $f(x) = 0$（$n \\ge 1$），下列敘述何者**恆成立**？",
+      "mcqCorrect": "在複數系中，若將重根依重數計次，則恰有 $n$ 個複數根",
+      "mcqDistractors": [
+        "至少必有一個實數根",
+        "在複數系中恰有 $n$ 個相異的複數根",
+        "所有虛根必定成共軛對出現"
+      ],
+      "clozeTemplate": "依據代數基本定理與因式定理，任意 $n \\ge 1$ 次複係數多項式在複數系中皆可完全分解為領導係數乘上 $n$ 個 {{blank}} 之積。",
+      "clozeAnswer": "一次因式",
+      "clozeOptions": [
+        "一次因式",
+        "實係數一次因式",
+        "有理係數因式",
+        "不可約二次因式"
+      ],
+      "tfStatement": "任一個 $4$ 次複係數多項式方程式，在複數系中若將重根依重數計次，則恰有 $4$ 個複數根。",
+      "tfAnswer": true,
+      "tfReason": "正確！由代數基本定理與因式定理推論，任一 $n \\ge 1$ 次複係數多項式皆可分解為 $n$ 個一次因式之積，計重數恰有 $n$ 個複數根。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U03-07",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與多項式方程式",
+    "section": "丙、n 次方程式的根",
+    "curriculumCodes": [
+      "A-12甲-1"
+    ],
+    "category": "定理",
+    "name": "實係數方程式的虛根成對定理",
+    "enName": "Complex Conjugate Root Theorem",
+    "symbol": "f(z) = 0 \\implies f(\\bar{z}) = 0 \\quad (f \\text{ 為實係數多項式})",
+    "statement": "設 $f(x) = a_n x^n + \\cdots + a_1 x + a_0$ 為**實係數**多項式。若複數 $z = a + bi$（$a, b \\in \\mathbb{R},\\; b \\neq 0$）為 $f(x) = 0$ 的根，則其共軛複數 $\\bar{z} = a - bi$ 亦必為 $f(x) = 0$ 的根，且兩者重數相同。重要推論：(1) 實係數多項式方程式的虛根必成對（偶數個）出現；(2) **奇數次實係數多項式方程式至少必有一個實數根**。",
+    "conditions": "核心防雷前提：**所有係數必須全為實數**！證明關鍵是對 $f(z) = 0$ 兩邊取共軛時，唯有實數係數滿足 $\\overline{a_k} = a_k$，才能推出 $f(\\bar{z}) = \\overline{f(z)} = 0$；若含複係數則完全不保證成對！",
+    "explanation": "奇數次實係數方程就像參加雙人舞會的奇數個人——虛根一定要成雙成對跳雙人舞，所以怎麼配對都至少會剩下 $1$ 個落單的「實根」！",
+    "example": "已知實係數三次方程式 $x^3 + ax^2 + bx - 10 = 0$ 有一根為 $1 + 2i$。由實係數知另一根為 $1 - 2i$；設第三根為 $r$，由三根積 $(1 + 2i)(1 - 2i)r = 10 \\implies 5r = 10 \\implies r = 2$。展開 $\\big((x - 1)^2 + 4\\big)(x - 2) = x^3 - 4x^2 + 9x - 10$，故 $a = -4,\\; b = 9$。",
+    "pitfall": "看到題目給一個虛根 $1 + 2i$，沒檢查前面寫的是「實係數」還是「複係數」就直接認定 $1 - 2i$ 也是根！例如 $(x - 1 - 2i)(x - 3) = 0$ 是複係數方程，另一根為 $3$ 而非 $1 - 2i$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設 $f(x)$ 為實係數五次多項式，則方程式 $f(x) = 0$ 的實根個數（若重根依重數計次）**不可能**為下列何者？",
+      "mcqCorrect": "$2$",
+      "mcqDistractors": [
+        "$1$",
+        "$3$",
+        "$5$"
+      ],
+      "clozeTemplate": "因實係數多項式方程式的虛根必成共軛對出現，故任一個 {{blank}} 次實係數多項式方程式至少必有一個實數根。",
+      "clozeAnswer": "奇數",
+      "clozeOptions": [
+        "奇數",
+        "偶數",
+        "質數",
+        "正整數"
+      ],
+      "tfStatement": "任一個五次實係數多項式方程式至少必有一個實數根。",
+      "tfAnswer": true,
+      "tfReason": "正確！五次實係數方程式計重數共有 $5$ 個複數根，由於虛根必成共軛對（偶數個）出現，扣除虛根後至少會剩下 $1$ 個實根。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U03-08",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與多項式方程式",
+    "section": "丙、n 次方程式的根",
+    "curriculumCodes": [
+      "A-12甲-1"
+    ],
+    "category": "定理",
+    "name": "整係數一次因式檢驗法（牛頓有理根定理）",
+    "enName": "Rational Root Theorem",
+    "symbol": "f\\left(\\frac{q}{p}\\right) = 0 \\implies p \\mid a_n \\;\\text{ 且 }\\; q \\mid a_0 \\quad (\\gcd(p, q) = 1)",
+    "statement": "設 $f(x) = a_n x^n + a_{n-1} x^{n-1} + \\cdots + a_1 x + a_0$ 為**整係數**多項式（$a_n \\neq 0,\\; a_0 \\neq 0$）。若既約分數 $\\dfrac{q}{p}$（$p, q \\in \\mathbb{Z},\\; p > 0,\\; \\gcd(p, q) = 1$）為 $f(x) = 0$ 之有理根（等價於 $px - q$ 為 $f(x)$ 之整係數一次因式），則必滿足 $p \\mid a_n$（分母整除領導係數）且 $q \\mid a_0$（分子整除常數項）。特別地，若 $a_n = 1$，則任何有理根必為 $a_0$ 的整數因數。",
+    "conditions": "須先確保所有係數皆為**整數**且分數 $\\dfrac{q}{p}$ 已約成**最簡分數**；本定理僅為「必要條件」，用來列出所有可能的有理根候選人，仍須代入或以綜合除法逐一檢驗是否真為根。",
+    "explanation": "記憶口訣：「**尾（常數項）在分子，頭（領導係數）在分母**」！從 $px - q$ 看最直覺：領頭係數 $p$ 配領頭 $a_n$，尾端常數 $q$ 配尾端 $a_0$，解 $px - q = 0$ 自然是 $x = \\dfrac{q}{p}$！",
+    "example": "求 $f(x) = 2x^3 - 3x^2 - 8x - 3 = 0$ 的有理根。因 $p \\mid 2$ 得 $p \\in \\{1, 2\\}$，$q \\mid (-3)$ 得 $q \\in \\{\\pm 1, \\pm 3\\}$，候選有理根為 $\\pm 1, \\pm 3, \\pm\\dfrac{1}{2}, \\pm\\dfrac{3}{2}$。代入檢驗得 $f\\left(-\\dfrac{1}{2}\\right) = 0$，分解得 $(2x + 1)(x - 3)(x + 1) = 0$，故有理根為 $-\\dfrac{1}{2}, -1, 3$。",
+    "pitfall": "兩大經典失誤：(1) 分子分母顛倒，誤把領導係數因數放分子、常數項因數放分母；(2) 漏掉負號候選人，或誤以為符合 $p \\mid a_n$ 且 $q \\mid a_0$ 的每個分數就一定都是根！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設整係數多項式 $f(x) = 3x^3 + ax^2 + bx - 4$，下列哪一個數**不可能**是方程式 $f(x) = 0$ 的有理根？",
+      "mcqCorrect": "$\\dfrac{3}{2}$",
+      "mcqDistractors": [
+        "$-\\dfrac{4}{3}$",
+        "$2$",
+        "$-\\dfrac{1}{3}$"
+      ],
+      "clozeTemplate": "若既約分數 $\\dfrac{q}{p}$ 為整係數多項式 $f(x) = a_n x^n + \\cdots + a_0$（$a_n a_0 \\neq 0$）之有理根，則必滿足 $p \\mid a_n$ 且 {{blank}}。",
+      "clozeAnswer": "$q \\mid a_0$",
+      "clozeOptions": [
+        "$q \\mid a_0$",
+        "$q \\mid a_n$",
+        "$p \\mid a_0$",
+        "$a_0 \\mid q$"
+      ],
+      "tfStatement": "若正整數 $p$ 與整數 $q$ 互質且滿足 $p \\mid a_n$、$q \\mid a_0$，則 $\\dfrac{q}{p}$ 必定是整係數方程式 $a_n x^n + \\cdots + a_0 = 0$ 的根。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！整係數一次因式檢驗法僅為「必要條件」，僅能縮小可能的有理根名單，候選值仍須代入檢驗是否使 $f\\left(\\dfrac{q}{p}\\right) = 0$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U03-09",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與多項式方程式",
+    "section": "丙、n 次方程式的根",
+    "curriculumCodes": [
+      "A-12甲-1"
+    ],
+    "category": "性質",
+    "name": "有理係數方程式的無理根成對定理對照",
+    "enName": "Irrational Conjugate Root Theorem",
+    "symbol": "f(p + q\\sqrt{d}) = 0 \\implies f(p - q\\sqrt{d}) = 0 \\quad (f \\text{ 為有理係數},\\; \\sqrt{d} \\notin \\mathbb{Q})",
+    "statement": "設 $f(x)$ 為**有理係數**多項式，且 $p, q, d \\in \\mathbb{Q}$、$d > 0$、$\\sqrt{d}$ 為無理數。若 $p + q\\sqrt{d}$ 為方程式 $f(x) = 0$ 之根，則其共軛無理數 $p - q\\sqrt{d}$ 亦必為 $f(x) = 0$ 之根，且兩者重數相同。",
+    "conditions": "務必精準區分兩大成對定理的前提：(1) 虛根成對（$a \\pm bi$）需要「**實係數**」；(2) 二次無理根成對（$p \\pm q\\sqrt{d}$）需要更嚴格的「**有理係數**」！若僅為實係數（含無理數係數），則無理根不保證成對。",
+    "explanation": "多項式係數的「視力」決定它能不能分辨兩個根：實係數看不出 $+i$ 與 $-i$ 的差別，所以虛根成對；有理係數看不出 $+\\sqrt{d}$ 與 $-\\sqrt{d}$ 的差別，所以二次無理根成對；但無理係數（如含 $\\sqrt{2}$）一眼就認得 $\\sqrt{2}$，自然不必成對！",
+    "example": "(1) 有理係數三次多項式 $f(x) = x^3 + ax^2 + bx + c$ 滿足 $f(1 + \\sqrt{3}) = 0$ 且 $f(2) = 0$，因有理係數故 $1 - \\sqrt{3}$ 亦為根，得 $f(x) = (x - 2)\\big((x - 1)^2 - 3\\big) = x^3 - 4x^2 + 2x + 4$；(2) 反例：$x^2 - (1 + \\sqrt{2})x + \\sqrt{2} = (x - \\sqrt{2})(x - 1) = 0$ 為實係數方程，有根 $\\sqrt{2}$，但 $-\\sqrt{2}$ 非其根。",
+    "pitfall": "學測與分科測驗最愛混考的文字陷阱：題幹只寫「設 $f(x)$ 為**實係數**多項式，且 $1 + \\sqrt{2}$ 為 $f(x) = 0$ 之一根」，選項誘騙你選「$1 - \\sqrt{2}$ 亦必為根」——千萬別上當！必須看到「有理係數」（或整係數）才成立！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "已知多項式方程式 $f(x) = 0$ 有一根為 $2 + \\sqrt{5}$，在下列哪一個條件下，我們可以**確定** $2 - \\sqrt{5}$ 必為 $f(x) = 0$ 的另一根？",
+      "mcqCorrect": "$f(x)$ 為有理係數多項式",
+      "mcqDistractors": [
+        "$f(x)$ 為實係數多項式",
+        "$f(x)$ 為複係數多項式",
+        "$f(x)$ 為奇數次實係數多項式"
+      ],
+      "clozeTemplate": "虛根成對定理要求多項式為實係數，而二次無理根 $p \\pm q\\sqrt{d}$（$p, q \\in \\mathbb{Q},\\; \\sqrt{d} \\notin \\mathbb{Q}$）成對出現則要求多項式必須為 {{blank}} 係數。",
+      "clozeAnswer": "有理",
+      "clozeOptions": [
+        "有理",
+        "實數",
+        "複數",
+        "無理"
+      ],
+      "tfStatement": "若實係數多項式方程式 $f(x) = 0$ 有一根為 $1 + \\sqrt{2}$，則 $1 - \\sqrt{2}$ 必定也是 $f(x) = 0$ 的根。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！二次無理根成對需要更嚴格的「有理係數」前提；例如 $f(x) = x - (1 + \\sqrt{2}) = 0$ 為實係數方程，但 $1 - \\sqrt{2}$ 並非其根。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U03-10",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與多項式方程式",
+    "section": "丁、勘根定理",
+    "curriculumCodes": [
+      "A-12甲-1"
+    ],
+    "category": "定理",
+    "name": "勘根定理與實根個數判定",
+    "enName": "Location of Roots Theorem (Bolzano's Theorem)",
+    "symbol": "f(a)f(b) < 0 \\implies \\exists\\, c \\in (a, b) \\text{ 使 } f(c) = 0",
+    "statement": "設 $f(x)$ 為實係數多項式（更一般地，在閉區間 $[a, b]$ 上連續的實函數）。若兩端點函數值異號，即 $f(a)f(b) < 0$，則方程式 $f(x) = 0$ 在開區間 $(a, b)$ 內**至少有一個實根**；若將重根依重數計次，則 $(a, b)$ 內必有**奇數個**實根。反之，若 $f(a)f(b) > 0$（同號），僅能確定 $(a, b)$ 內有**偶數個（含 $0$ 個）**實根（計重數）。",
+    "conditions": "函數在 $[a, b]$ 上須連續（實係數多項式恆連續）；勘根定理只能用來偵測實根，且對偶數重根（曲線觸及 $x$ 軸後反彈不變號）無法靠端點異號察覺。",
+    "explanation": "把 $x$ 軸當作一條河：如果 $x = a$ 時你在河北岸、$x = b$ 時你在河南岸，連續走路絕不會瞬移，途中必定至少過河一次（且過河次數為奇數）；但如果兩端都在北岸，你可能是沒過河，也可能是過去又回來（偶數次）！",
+    "example": "判別 $f(x) = x^3 - 3x + 1 = 0$ 的實根區間。計算得 $f(-2) = -1 < 0$、$f(-1) = 3 > 0$、$f(0) = 1 > 0$、$f(1) = -1 < 0$、$f(2) = 3 > 0$。因 $(-2, -1)$、$(0, 1)$、$(1, 2)$ 兩端皆異號，故各至少有一實根；又次數為 $3$，因此恰有這 $3$ 個相異實根。",
+    "pitfall": "全國高中最經典邏輯錯誤：看到 $f(a)f(b) > 0$ 就斷言「區間 $(a, b)$ 內沒有實根」！只要曲線先穿下去再穿回來（兩個根）或切到 $x$ 軸反彈（二重根），端點都會呈現同號！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設 $f(x)$ 為實係數多項式，已知 $f(1) = 2$ 且 $f(3) = 5$，則下列敘述何者**必定正確**？",
+      "mcqCorrect": "若重根依重數計次，$f(x) = 0$ 在開區間 $(1, 3)$ 內有偶數個（含 $0$ 個）實根",
+      "mcqDistractors": [
+        "$f(x) = 0$ 在開區間 $(1, 3)$ 內一定沒有實根",
+        "$f(x) = 0$ 在開區間 $(1, 3)$ 內至少有兩個相異實根",
+        "$f(x) = 0$ 在開區間 $(1, 3)$ 內不可能有重根"
+      ],
+      "clozeTemplate": "對實係數多項式 $f(x)$，若 $f(a)f(b) < 0$，則方程式 $f(x) = 0$ 在開區間 $(a, b)$ 內（計入重根次數）必有 {{blank}} 個實根。",
+      "clozeAnswer": "奇數",
+      "clozeOptions": [
+        "奇數",
+        "偶數",
+        "恰好一",
+        "至少兩"
+      ],
+      "tfStatement": "若實係數多項式 $f(x)$ 滿足 $f(0) = 1$ 且 $f(2) = 3$，因兩端點同號，故方程式 $f(x) = 0$ 在開區間 $(0, 2)$ 內必無實根。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！端點同號僅表有偶數個（含 $0$ 個）實根，不能斷言無實根；例如 $f(x) = 3x^2 - 5x + 1$ 滿足 $f(0) = 1,\\; f(2) = 3$，但 $f(1) = -1 < 0$，顯然在 $(0, 2)$ 內有兩個實根。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U03-11",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與多項式方程式",
+    "section": "戊、牛頓法",
+    "curriculumCodes": [
+      "A-12甲-1"
+    ],
+    "category": "方法",
+    "name": "牛頓求根法（切線逼近法）",
+    "enName": "Newton's Method (Newton-Raphson Method)",
+    "symbol": "x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}",
+    "statement": "欲求可微函數方程式 $f(x) = 0$ 的實根近似值，先選取接近根的初值 $x_0$，過圖形點 $(x_n, f(x_n))$ 作切線 $y - f(x_n) = f'(x_n)(x - x_n)$，令 $y = 0$ 求得切線與 $x$ 軸之交點作為下一個更精準的估計值：$x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$。反覆迭代即可快速逼近實根。",
+    "conditions": "每次迭代皆須滿足 **$f'(x_n) \\neq 0$**（避免切線水平無法交 $x$ 軸）；初值 $x_0$ 宜先用勘根定理鎖定小區間後就近選取，若初值過遠或靠近極值點，數列可能發散、震盪或跳向其他根。",
+    "explanation": "勘根定理的十分逼近法像「慢慢縮小包圍網」，牛頓法則像「沿著切線滑梯直衝 $x$ 軸」——只要起點夠近，每迭代一次有效位數幾乎翻倍！",
+    "example": "用牛頓法求 $\\sqrt{2}$（解 $f(x) = x^2 - 2 = 0$ 之正根），取初值 $x_0 = 1$。因 $f'(x) = 2x$，得 $x_1 = 1 - \\dfrac{1^2 - 2}{2(1)} = \\dfrac{3}{2} = 1.5$；再迭代得 $x_2 = \\dfrac{3}{2} - \\dfrac{(3/2)^2 - 2}{2(3/2)} = \\dfrac{17}{12} \\approx 1.4167$，已相當逼近 $\\sqrt{2} \\approx 1.4142$。",
+    "pitfall": "兩大常見錯誤：(1) 迭代公式把減號誤記成加號，或把 $\\dfrac{f(x_n)}{f'(x_n)}$ 倒寫成 $\\dfrac{f'(x_n)}{f(x_n)}$；(2) 以為任意挑一個初值 $x_0$ 都必能收斂至目標根，忽略 $f'(x_n) = 0$ 時公式失效。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "利用牛頓法求解方程式 $f(x) = x^3 - 2 = 0$，若取初值 $x_0 = 1$，則第一次迭代所得近似值 $x_1$ 為何？",
+      "mcqCorrect": "$\\dfrac{4}{3}$",
+      "mcqDistractors": [
+        "$\\dfrac{2}{3}$",
+        "$4$",
+        "$\\dfrac{5}{3}$"
+      ],
+      "clozeTemplate": "牛頓求根法以點 $(x_n, f(x_n))$ 的切線與 $x$ 軸交點作為下一次近似根，當 $f'(x_n) \\neq 0$ 時，其迭代公式為 $x_{n+1} =$ {{blank}}。",
+      "clozeAnswer": "$x_n - \\dfrac{f(x_n)}{f'(x_n)}$",
+      "clozeOptions": [
+        "$x_n - \\dfrac{f(x_n)}{f'(x_n)}$",
+        "$x_n + \\dfrac{f(x_n)}{f'(x_n)}$",
+        "$x_n - \\dfrac{f'(x_n)}{f(x_n)}$",
+        "$\\dfrac{f(x_n)}{f'(x_n)}$"
+      ],
+      "tfStatement": "使用牛頓法求實根時，若在某次迭代點 $x_n$ 處恰有 $f'(x_n) = 0$，則因該處切線呈水平而無法決定唯一交點，迭代公式將會失效。",
+      "tfAnswer": true,
+      "tfReason": "正確！當 $f'(x_n) = 0$ 時，公式分母為 $0$ 無意義，幾何上代表該處切線與 $x$ 軸平行（或重合），無法求得下一個近似交點。"
+    }
+  }
+]

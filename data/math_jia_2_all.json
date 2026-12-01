@@ -1,0 +1,2999 @@
+[
+  {
+    "id": "CON-12P-2-U01-01",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "甲、離散型隨機變數",
+    "curriculumCodes": [
+      "D-12甲-1"
+    ],
+    "category": "定義",
+    "name": "隨機變數與離散型機率分布",
+    "enName": "Random Variable & Discrete Probability Distribution",
+    "symbol": "0 \\le P(X=x_i) \\le 1,\\quad \\sum_{i} P(X=x_i) = 1",
+    "statement": "設隨機試驗的樣本空間為 $S$，若將每一個樣本點 $\\omega \\in S$ 唯一對應至一個實數 $X(\\omega)$，則稱函數 $X$ 為隨機變數。若 $X$ 所有可能的取值為有限個或可數無窮多個離散實數 $x_1, x_2, \\dots$，則稱 $X$ 為離散型隨機變數；將每個取值 $x_i$ 與其發生機率 $p_i = P(X=x_i)$ 對應而成的關係稱為機率分布，且必滿足非負性 $0 \\le p_i \\le 1$ 與歸一性 $\\sum_i p_i = 1$。",
+    "conditions": "隨機變數 $X$ 本質上是定義域為樣本空間 $S$、對應域為實數 $\\mathbb{R}$ 的「函數」；離散型機率分布的所有可能取值對應機率總和必須嚴格等於 $1$，且每一項皆不可為負或大於 $1$。",
+    "explanation": "隨機變數把抽象的試驗結果（如「正、反、正」）翻譯成可運算的數值（如正面次數 $2$）；檢驗一張表是否為合法機率分布，牢記口訣「個個介於 $0$ 到 $1$，全部加起來等於 $1$」。",
+    "example": "設離散型隨機變數 $X$ 的可能取值為 $1, 2, 3, 4$，且 $P(X=k) = \\dfrac{k}{c}$。由機率總和為 $1$ 得 $\\dfrac{1+2+3+4}{c} = 1 \\implies c = 10$，故 $P(X \\ge 3) = \\dfrac{3+4}{10} = \\dfrac{7}{10}$。",
+    "pitfall": "兩大常踩雷：(1) 誤把隨機變數 $X$ 當成未知常數或機率值；(2) 解出未知參數後只檢查總和為 $1$，卻忘記驗算每一項機率 $p_i$ 是否都滿足 $0 \\le p_i \\le 1$（含二次式的分布常藏有負機率增根！）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知離散型隨機變數 $X$ 的可能取值僅為 $1, 2, 3$，其機率滿足 $P(X=k) = \\dfrac{2k-1}{m}$（$k=1,2,3$），則常數 $m$ 之值為何？",
+      "mcqCorrect": "$9$",
+      "mcqDistractors": [
+        "$6$",
+        "$12$",
+        "$3$"
+      ],
+      "clozeTemplate": "一個合法的離散型機率分布除了每一取值機率皆滿足 $0 \\le P(X=x_i) \\le 1$ 外，所有可能取值的機率總和必等於 {{blank}}。",
+      "clozeAnswer": "$1$",
+      "clozeOptions": [
+        "$1$",
+        "$0$",
+        "$n$",
+        "期望值 $\\mu$"
+      ],
+      "tfStatement": "若函數 $p(k)$ 對 $k = 1, 2, 3$ 分別取值 $-0.2, 0.5, 0.7$，因三數總和為 $1$，故 $p(k)$ 可作為離散型隨機變數的機率分布。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！雖然總和為 $1$，但 $p(1) = -0.2 < 0$ 違反了每一項機率必須滿足 $0 \\le P(X=x_i) \\le 1$ 的非負性條件。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U01-02",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "乙、隨機變數的期望值、變異數與標準差",
+    "curriculumCodes": [
+      "D-12甲-1"
+    ],
+    "category": "公式",
+    "name": "離散型隨機變數的期望值",
+    "enName": "Expected Value of a Discrete Random Variable",
+    "symbol": "E(X) = \\mu = \\sum_{i} x_i P(X=x_i)",
+    "statement": "設離散型隨機變數 $X$ 的所有可能取值為 $x_1, x_2, \\dots, x_n$，對應機率為 $p_i = P(X=x_i)$，則 $X$ 的期望值（亦稱數學期望值或平均數）定義為 $E(X) = \\mu = \\sum_{i=1}^{n} x_i p_i$。若對函數 $g(X)$ 取期望值，則滿足 $E[g(X)] = \\sum_{i=1}^{n} g(x_i) p_i$。",
+    "conditions": "期望值是以機率為權重的「加權平均」，其值**不一定**屬於隨機變數 $X$ 的可能取值集合（例如擲公正骰子點數期望值為 $3.5$，但不可能擲出 $3.5$ 點）。",
+    "explanation": "期望值代表「在相同條件下將試驗重複進行非常多次時，每次所得數值的長期平均值」，也是機率分布長條圖的物理「重心（支點）」位置。",
+    "example": "抽獎箱內有 $5$ 張籤，獎金分別為 $100$ 元 $1$ 張、$40$ 元 $1$ 張、$0$ 元 $3$ 張。抽一張的獎金 $X$ 之期望值為 $E(X) = 100 \\cdot \\dfrac{1}{5} + 40 \\cdot \\dfrac{1}{5} + 0 \\cdot \\dfrac{3}{5} = 20 + 8 + 0 = 28$ 元。",
+    "pitfall": "計算收益期望值時，切記釐清題目問的是「獎金期望值」還是「扣除報名費後的淨收益期望值」；另外，別把機率不相等的取值直接算算術平均 $\\dfrac{x_1+x_2+\\cdots+x_n}{n}$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設離散型隨機變數 $X$ 的機率分布為 $P(X=0) = 0.2$、$P(X=2) = 0.5$、$P(X=5) = 0.3$，則期望值 $E(X)$ 為何？",
+      "mcqCorrect": "$2.5$",
+      "mcqDistractors": [
+        "$2.33$",
+        "$2$",
+        "$3$"
+      ],
+      "clozeTemplate": "若離散型隨機變數 $X$ 的取值與機率分別為 $x_i$ 與 $p_i$，則函數 $X^2$ 的期望值計算公式為 $E(X^2) = $ {{blank}}。",
+      "clozeAnswer": "$\\sum_i x_i^2 p_i$",
+      "clozeOptions": [
+        "$\\sum_i x_i^2 p_i$",
+        "$\\left(\\sum_i x_i p_i\\right)^2$",
+        "$\\sum_i x_i p_i^2$",
+        "$\\sum_i x_i^2 p_i^2$"
+      ],
+      "tfStatement": "離散型隨機變數 $X$ 的期望值 $E(X)$ 代表長期重複試驗的加權平均中心，且其值不一定必須是 $X$ 的可能取值之一。",
+      "tfAnswer": true,
+      "tfReason": "正確！期望值反映機率分布的重心與長期平均，未必落於可能取值集合內（例如擲公正骰子點數期望值為 $3.5$）。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U01-03",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "乙、隨機變數的期望值、變異數與標準差",
+    "curriculumCodes": [
+      "D-12甲-1"
+    ],
+    "category": "公式",
+    "name": "隨機變數的變異數與標準差",
+    "enName": "Variance & Standard Deviation of a Random Variable",
+    "symbol": "\\text{Var}(X) = E[(X-\\mu)^2] = E(X^2) - [E(X)]^2,\\quad \\sigma(X) = \\sqrt{\\text{Var}(X)}",
+    "statement": "設隨機變數 $X$ 的期望值為 $\\mu = E(X)$，則 $X$ 的變異數定義為離均差平方的期望值：$\\text{Var}(X) = \\sigma^2(X) = E[(X-\\mu)^2] = \\sum_{i} (x_i - \\mu)^2 p_i$。展開化簡可得速算公式 $\\text{Var}(X) = E(X^2) - [E(X)]^2$；將變異數開非負平方根即得標準差 $\\sigma(X) = \\sqrt{\\text{Var}(X)}$。",
+    "conditions": "必滿足 $\\text{Var}(X) \\ge 0$ 與 $\\sigma(X) \\ge 0$；等號成立（變異數為 $0$）的充要條件是 $X$ 以機率 $1$ 恆取某一固定常數（完全無離散變動）。",
+    "explanation": "速算口訣「**平方的期望減期望的平方**」，當 $\\mu$ 是分數或小數時特別省事，能避開繁瑣的離均差平方！標準差的單位與原變數 $X$ 相同，能直接刻畫數值偏離平均的分散幅度。",
+    "example": "設 $X$ 取值 $0, 1, 2$ 的機率分別為 $\\dfrac{1}{4}, \\dfrac{1}{2}, \\dfrac{1}{4}$。算得 $E(X) = 0\\cdot\\dfrac{1}{4} + 1\\cdot\\dfrac{1}{2} + 2\\cdot\\dfrac{1}{4} = 1$，$E(X^2) = 0^2\\cdot\\dfrac{1}{4} + 1^2\\cdot\\dfrac{1}{2} + 2^2\\cdot\\dfrac{1}{4} = \\dfrac{3}{2}$，故 $\\text{Var}(X) = \\dfrac{3}{2} - 1^2 = \\dfrac{1}{2}$，標準差 $\\sigma(X) = \\dfrac{\\sqrt{2}}{2}$。",
+    "pitfall": "兩大計算致命傷：(1) 算 $E(X^2) = \\sum x_i^2 p_i$ 時誤把「機率 $p_i$ 也平方」；(2) 把速算公式背反成 $[E(X)]^2 - E(X^2)$（因為 $\\text{Var}(X) \\ge 0$ 恆保證 $E(X^2) \\ge [E(X)]^2$，算成負數立刻就能察覺出錯！）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知某隨機變數 $X$ 滿足 $E(X) = 3$ 且 $E(X^2) = 13$，則 $X$ 的標準差 $\\sigma(X)$ 為何？",
+      "mcqCorrect": "$2$",
+      "mcqDistractors": [
+        "$4$",
+        "$\\sqrt{10}$",
+        "$\\sqrt{22}$"
+      ],
+      "clozeTemplate": "利用變異數速算公式 $\\text{Var}(X) = E(X^2) - [E(X)]^2$ 與非負性 $\\text{Var}(X) \\ge 0$，對任意隨機變數 $X$ 恆滿足 $E(X^2)$ {{blank}} $[E(X)]^2$。",
+      "clozeAnswer": "$\\ge$",
+      "clozeOptions": [
+        "$\\ge$",
+        "$\\le$",
+        "$=$",
+        "$>$"
+      ],
+      "tfStatement": "若某離散型隨機變數 $X$ 的變異數 $\\text{Var}(X) = 0$，則 $X$ 的所有可能取值必都等於 $0$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$\\text{Var}(X) = 0$ 只代表 $X$ 以機率 $1$ 恆取某個固定常數 $c$（例如 $P(X=5)=1$ 時 $\\text{Var}(X)=0$），該常數不一定是 $0$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U01-04",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "乙、隨機變數的期望值、變異數與標準差",
+    "curriculumCodes": [
+      "D-12甲-1"
+    ],
+    "category": "性質",
+    "name": "隨機變數線性變換的期望值、變異數與標準差",
+    "enName": "Expectation, Variance & SD under Linear Transformation",
+    "symbol": "E(aX+b)=aE(X)+b,\\; \\text{Var}(aX+b)=a^2\\text{Var}(X),\\; \\sigma(aX+b)=|a|\\sigma(X)",
+    "statement": "設 $X$ 為隨機變數，對任意實數常數 $a, b$，線性變換後的新隨機變數 $Y = aX + b$ 滿足：(1) $E(aX+b) = aE(X) + b$；(2) $\\text{Var}(aX+b) = a^2\\text{Var}(X)$；(3) $\\sigma(aX+b) = |a|\\sigma(X)$。",
+    "conditions": "適用於任意實數 $a, b$（包含 $a < 0$ 或 $a = 0$）。特別地，當 $a = 0$ 時可得常數的性質：$E(b) = b$、$\\text{Var}(b) = 0$、$\\sigma(b) = 0$。",
+    "explanation": "幾何直覺超好記：加上常數 $b$ 相當於把整個分布「整體平移」，中心跟著移 $b$，但離散程度完全不變！乘以係數 $a$ 則是「伸縮（含負號翻轉）」，標準差縮放 $|a|$ 倍，變異數因含平方而縮放 $a^2$ 倍。",
+    "example": "設 $E(X) = 6$、$\\sigma(X) = 2$，令 $Y = -3X + 10$。則 $E(Y) = -3(6) + 10 = -8$，$\\sigma(Y) = |-3| \\cdot 2 = 6$，$\\text{Var}(Y) = (-3)^2 \\cdot 2^2 = 36$。",
+    "pitfall": "學測與分科測驗頭號殺手：(1) 看到 $Y = -3X + 10$ 就把標準差寫成 $-3\\sigma(X) = -6$，忘記標準差恆非負、當 $a < 0$ 時必須取**絕對值 $|a|$**；(2) 算變異數時誤把平移常數 $+b$ 也加進來，或忘記將係數 $a$ 平方！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知隨機變數 $X$ 的期望值 $E(X) = 5$、變異數 $\\text{Var}(X) = 4$，令 $Y = -2X + 7$，則 $(E(Y),\\, \\sigma(Y))$ 為何？",
+      "mcqCorrect": "$(-3,\\, 4)$",
+      "mcqDistractors": [
+        "$(-3,\\, -4)$",
+        "$(-3,\\, 16)$",
+        "$(-3,\\, 11)$"
+      ],
+      "clozeTemplate": "對任意實數常數 $a, b$，隨機變數線性變換後的標準差公式為 $\\sigma(aX + b) =$ {{blank}} $\\sigma(X)$。",
+      "clozeAnswer": "$|a|$",
+      "clozeOptions": [
+        "$|a|$",
+        "$a$",
+        "$a^2$",
+        "$|a|+b$"
+      ],
+      "tfStatement": "若隨機變數 $Y = -5X + 12$，且 $X$ 的標準差為 $3$，則 $Y$ 的標準差為 $-15$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！標準差恆非負，公式為 $\\sigma(aX+b) = |a|\\sigma(X)$，故 $\\sigma(Y) = |-5| \\times 3 = 15$，不可能是負數。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U01-05",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "乙、隨機變數的期望值、變異數與標準差",
+    "curriculumCodes": [
+      "D-12甲-1"
+    ],
+    "category": "性質",
+    "name": "隨機變數和差的期望值與獨立和差變異數",
+    "enName": "Expectation & Variance of Sums and Differences",
+    "symbol": "E(X \\pm Y) = E(X) \\pm E(Y);\\quad X,Y\\text{ 獨立} \\implies \\text{Var}(X \\pm Y) = \\text{Var}(X) + \\text{Var}(Y)",
+    "statement": "對同一樣本空間上的任意兩隨機變數 $X, Y$，期望值恆具可加性：$E(X \\pm Y) = E(X) \\pm E(Y)$（推廣至有限多個亦成立）。若 $X$ 與 $Y$ 進一步**相互獨立**，則不論相加或相減，其變異數皆為兩者變異數之和：$\\text{Var}(X + Y) = \\text{Var}(X - Y) = \\text{Var}(X) + \\text{Var}(Y)$。",
+    "conditions": "期望值的加減公式**不需要 $X, Y$ 相互獨立**即恆成立；但變異數之和公式 $\\text{Var}(X \\pm Y) = \\text{Var}(X) + \\text{Var}(Y)$ 必須以 $X, Y$ 相互獨立（或無相關）為前提！",
+    "explanation": "為什麼兩個獨立變數「相減」$X - Y$ 的變異數依然是「相加」？因為 $\\text{Var}(X - Y) = \\text{Var}(X + (-1)Y) = \\text{Var}(X) + (-1)^2\\text{Var}(Y) = \\text{Var}(X) + \\text{Var}(Y)$！兩個彼此獨立亂跳的量相減，不確定度只會互相疊加，絕不會互相抵消。",
+    "example": "設獨立隨機變數 $X, Y$ 滿足 $E(X)=10, \\text{Var}(X)=9$ 與 $E(Y)=4, \\text{Var}(Y)=16$。則 $E(X - Y) = 10 - 4 = 6$，$\\text{Var}(X - Y) = 9 + 16 = 25$，故 $\\sigma(X - Y) = 5$。",
+    "pitfall": "三大高頻陷阱：(1) 把獨立相減變異數誤寫成 $\\text{Var}(X) - \\text{Var}(Y)$（甚至算出負數！）；(2) 把「同一個變數乘 $2$」$\\text{Var}(2X) = 4\\text{Var}(X)$ 與「兩個獨立同分布變數相加」$\\text{Var}(X_1 + X_2) = 2\\text{Var}(X)$ 混淆；(3) 誤以為不獨立就不能拆解 $E(X \\pm Y)$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設隨機變數 $X$ 與 $Y$ 相互獨立，且 $\\text{Var}(X) = 4$、$\\text{Var}(Y) = 3$，則 $\\text{Var}(2X - Y)$ 之值為何？",
+      "mcqCorrect": "$19$",
+      "mcqDistractors": [
+        "$13$",
+        "$5$",
+        "$11$"
+      ],
+      "clozeTemplate": "對任意兩隨機變數 $X, Y$，公式 $E(X + Y) = E(X) + E(Y)$ {{blank}} 兩者相互獨立即恆成立。",
+      "clozeAnswer": "不需要",
+      "clozeOptions": [
+        "不需要",
+        "必須先確定",
+        "僅在離散均勻時需要",
+        "僅在變異數相等時需要"
+      ],
+      "tfStatement": "即使兩離散型隨機變數 $X$ 與 $Y$ 彼此並不獨立，恆有 $E(X - Y) = E(X) - E(Y)$ 成立。",
+      "tfAnswer": true,
+      "tfReason": "正確！期望值的線性可加性 $E(X \\pm Y) = E(X) \\pm E(Y)$ 對同一樣本空間上任意兩隨機變數皆恆成立，不需獨立條件。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U01-06",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "乙、隨機變數的期望值、變異數與標準差",
+    "curriculumCodes": [
+      "D-12甲-1"
+    ],
+    "category": "定義",
+    "name": "兩離散型隨機變數獨立的充要條件",
+    "enName": "Independence of Two Discrete Random Variables",
+    "symbol": "P(X=x,\\; Y=y) = P(X=x)P(Y=y)\\quad \\forall x, y",
+    "statement": "設 $X, Y$ 為定義在同一樣本空間上的兩個離散型隨機變數。若對於 $X$ 與 $Y$ 的**所有**可能取值配對 $(x, y)$，聯合機率皆等於邊際機率之積，即 $P(X=x,\\, Y=y) = P(X=x)P(Y=y)$，則稱 $X$ 與 $Y$ 相互獨立。若 $X, Y$ 相互獨立，必可推得乘積期望值公式 $E(XY) = E(X)E(Y)$。",
+    "conditions": "必須對「每一組」配對 $(x_i, y_j)$ 都成立才能判定獨立，只要找到任一組配對使 $P(X=x, Y=y) \\neq P(X=x)P(Y=y)$ 即不獨立。此外，$E(XY) = E(X)E(Y)$ 僅為獨立的必要條件，而非充分條件！",
+    "explanation": "檢驗聯合機率表是否獨立，最快的方法就是觀察各列的機率比例是否完全一致（也就是得知 $X$ 的取值完全不會改變 $Y$ 的條件分布）。",
+    "example": "設 $(X, Y)$ 僅等機率取 $(-1, 1), (0, 0), (1, 1)$ 三點（各機率 $\\dfrac{1}{3}$）。算得 $E(X) = 0$、$E(Y) = \\dfrac{2}{3}$、$E(XY) = \\dfrac{-1+0+1}{3} = 0 = E(X)E(Y)$；但 $P(X=0, Y=1) = 0 \\neq \\dfrac{1}{3}\\cdot\\dfrac{2}{3}$，故 $X, Y$ 並不獨立（實際上滿足 $Y = X^2$）。",
+    "pitfall": "兩大經典邏輯誤區：(1) 看到聯合表中僅有一格滿足 $P(X=x, Y=y) = P(X=x)P(Y=y)$ 就急著判獨立；(2) 算出 $E(XY) = E(X)E(Y)$ 就以為能反推 $X, Y$ 獨立（切記：獨立 $\\implies E(XY)=E(X)E(Y)$，反之未必！）。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "已知 $X, Y$ 為兩離散型隨機變數，下列哪一個條件能**確保** $X$ 與 $Y$ 相互獨立？",
+      "mcqCorrect": "對所有可能的取值 $x, y$，皆滿足 $P(X=x,\\, Y=y) = P(X=x)P(Y=y)$",
+      "mcqDistractors": [
+        "$E(XY) = E(X)E(Y)$",
+        "$E(X+Y) = E(X) + E(Y)$",
+        "存在至少一組取值 $(x_0, y_0)$ 滿足 $P(X=x_0,\\, Y=y_0) = P(X=x_0)P(Y=y_0)$"
+      ],
+      "clozeTemplate": "若兩離散型隨機變數 $X, Y$ 相互獨立，則必滿足 $E(XY) =$ {{blank}}，但反之未必成立。",
+      "clozeAnswer": "$E(X)E(Y)$",
+      "clozeOptions": [
+        "$E(X)E(Y)$",
+        "$E(X)+E(Y)$",
+        "$0$",
+        "$1$"
+      ],
+      "tfStatement": "只要兩離散型隨機變數 $X, Y$ 滿足 $E(XY) = E(X)E(Y)$，即可斷定 $X$ 與 $Y$ 相互獨立。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$E(XY) = E(X)E(Y)$ 僅為獨立的必要條件而非充分條件；例如 $(X, Y)$ 等機率取 $(-1,1), (0,0), (1,1)$ 時 $E(XY) = E(X)E(Y) = 0$，但 $Y = X^2$ 顯然不獨立。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U01-07",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "離散型隨機變數",
+    "section": "乙、隨機變數的期望值、變異數與標準差",
+    "curriculumCodes": [
+      "D-12甲-1"
+    ],
+    "category": "性質",
+    "name": "隨機變數的標準化",
+    "enName": "Standardization of a Random Variable",
+    "symbol": "Z = \\frac{X - \\mu}{\\sigma} \\implies E(Z) = 0,\\; \\text{Var}(Z) = 1,\\; \\sigma(Z) = 1",
+    "statement": "設隨機變數 $X$ 的期望值為 $\\mu = E(X)$、標準差為 $\\sigma = \\sigma(X) > 0$，則稱經由線性變換 $Z = \\dfrac{X - \\mu}{\\sigma}$ 所得的新隨機變數 $Z$ 為 $X$ 的標準化隨機變數。由線性變換性質必恆滿足 $E(Z) = 0$、$\\text{Var}(Z) = 1$ 且 $\\sigma(Z) = 1$。",
+    "conditions": "必須要求 $\\sigma > 0$（即 $X$ 非固定常數），否則分母為 $0$ 無法進行標準化。標準化本質上是特殊的正斜率線性變換 $Z = \\dfrac{1}{\\sigma}X - \\dfrac{\\mu}{\\sigma}$。",
+    "explanation": "「先減平均（中心歸零），再除標準差（尺度歸一）」，因此 $Z$ 的數值表示「偏離平均幾個標準差」，去掉了原始單位，最適合用來跨科目或跨量尺比較相對表現！",
+    "example": "某班數學段考成績 $X$ 的平均 $\\mu = 72$、標準差 $\\sigma = 8$，英文成績 $Y$ 的平均 $78$、標準差 $10$。小華數學 $84$ 分（$Z_X = \\dfrac{84-72}{8} = 1.5$）、英文 $90$ 分（$Z_Y = \\dfrac{90-78}{10} = 1.2$），故以相對位置而言數學表現較佳。",
+    "pitfall": "兩大常見錯誤：(1) 分子寫反成 $\\dfrac{\\mu - X}{\\sigma}$，導致高於平均反而變成負值；(2) 誤以為標準化後的 $Z$ 會自動變成常態分布——大錯特錯！標準化只是平移與縮放，不會改變原本分布的形狀！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "設隨機變數 $X$ 的期望值為 $\\mu = 50$、變異數為 $16$，將其標準化為 $Z = \\dfrac{X - 50}{k}$ 使得 $E(Z) = 0$ 且 $\\text{Var}(Z) = 1$（$k > 0$），則 $k$ 之值為何？",
+      "mcqCorrect": "$4$",
+      "mcqDistractors": [
+        "$16$",
+        "$8$",
+        "$50$"
+      ],
+      "clozeTemplate": "將期望值為 $\\mu$、標準差為 $\\sigma > 0$ 的隨機變數 $X$ 進行標準化，得 $Z = \\dfrac{X - \\mu}{\\sigma}$，則必滿足 $E(Z) = 0$ 且 $\\sigma(Z) =$ {{blank}}。",
+      "clozeAnswer": "$1$",
+      "clozeOptions": [
+        "$1$",
+        "$0$",
+        "$\\sigma$",
+        "$\\dfrac{1}{\\sigma}$"
+      ],
+      "tfStatement": "將任意一個離散型隨機變數 $X$（$\\sigma > 0$）做標準化 $Z = \\dfrac{X - \\mu}{\\sigma}$ 後，必有 $E(Z^2) = 1$。",
+      "tfAnswer": true,
+      "tfReason": "正確！因 $\\text{Var}(Z) = E(Z^2) - [E(Z)]^2$，代入 $\\text{Var}(Z) = 1$ 與 $E(Z) = 0$，立即得 $E(Z^2) = 1 + 0^2 = 1$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U02-01",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "二項分布與幾何分布",
+    "section": "甲、二項分布",
+    "curriculumCodes": [
+      "D-12甲-1"
+    ],
+    "category": "定義",
+    "name": "伯努力試驗與重複獨立試驗",
+    "enName": "Bernoulli Trial & Repeated Independent Trials",
+    "symbol": "P(X=1)=p,\\; P(X=0)=1-p \\implies E(X)=p,\\; \\text{Var}(X)=p(1-p)",
+    "statement": "僅有「成功」與「失敗」兩種互斥結果的單次隨機試驗稱為伯努力試驗（Bernoulli trial），若每次成功機率為 $p$（$0 < p < 1$），失敗機率為 $q = 1-p$，且將此試驗在相同條件下重複進行、每次結果互不影響，即稱重複獨立伯努力試驗。定義單次試驗成功與否的指標隨機變數 $X \\in \\{0, 1\\}$，則 $E(X) = p$ 且 $\\text{Var}(X) = p(1-p)$。",
+    "conditions": "構成重複獨立伯努力試驗須同時滿足三大要件：(1) 每次試驗結果恰分為兩類（成功／失敗）；(2) 每次成功的機率 $p$ 恆為定值；(3) 各次試驗彼此相互獨立。",
+    "explanation": "伯努力試驗是二項分布與幾何分布的共同積木！單次變異數超好推：因 $X \\in \\{0, 1\\}$ 必滿足 $X^2 = X$，故 $E(X^2) = E(X) = p$，立即得 $\\text{Var}(X) = p - p^2 = p(1-p)$。",
+    "example": "擲一枚公正骰子，定義「出現 $5$ 點或 $6$ 點」為成功，則 $p = \\dfrac{2}{6} = \\dfrac{1}{3}$。令單次成功次數為 $X$，得 $E(X) = \\dfrac{1}{3}$，$\\text{Var}(X) = \\dfrac{1}{3}\\cdot\\dfrac{2}{3} = \\dfrac{2}{9}$。",
+    "pitfall": "只要能把多種結果明確歸類成「想要的事件（成功）」與「其餘事件（失敗）」，且每次機率不變又獨立，就是伯努力試驗；但若採「取後不放回」抽球，因每次成功機率隨抽樣改變而不獨立，就不屬於重複獨立伯努力試驗！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設隨機變數 $X$ 服從成功機率為 $p = 0.4$ 的單次伯努力試驗（成功記 $1$、失敗記 $0$），則其變異數 $\\text{Var}(X)$ 為何？",
+      "mcqCorrect": "$0.24$",
+      "mcqDistractors": [
+        "$0.4$",
+        "$0.16$",
+        "$0.6$"
+      ],
+      "clozeTemplate": "單次伯努力隨機變數 $X \\in \\{0, 1\\}$ 之成功機率為 $p$，其變異數 $\\text{Var}(X) = p(1-p)$ 在 $p =$ {{blank}} 時達到最大值 $\\dfrac{1}{4}$。",
+      "clozeAnswer": "$\\dfrac{1}{2}$",
+      "clozeOptions": [
+        "$\\dfrac{1}{2}$",
+        "$1$",
+        "$0$",
+        "$\\dfrac{1}{4}$"
+      ],
+      "tfStatement": "從裝有 $4$ 紅球、$6$ 白球的袋中每次抽一球、抽後「不放回」地連抽 $3$ 次，這 $3$ 次抽球可視為重複獨立的伯努力試驗。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！取後不放回會導致各次抽到紅球的條件機率隨先前結果改變，試驗之間不相互獨立，故非重複獨立伯努力試驗。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U02-02",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "二項分布與幾何分布",
+    "section": "甲、二項分布",
+    "curriculumCodes": [
+      "D-12甲-2",
+      "D-12甲-1"
+    ],
+    "category": "公式",
+    "name": "二項分布 $B(n, p)$ 的機率公式",
+    "enName": "Binomial Distribution Probability Formula",
+    "symbol": "P(X=k) = C_k^n p^k (1-p)^{n-k},\\quad k = 0, 1, 2, \\dots, n",
+    "statement": "進行 $n$ 次重複獨立伯努力試驗，每次成功機率為 $p$，令隨機變數 $X$ 表示總共成功的次數，則稱 $X$ 服從參數為 $(n, p)$ 的二項分布，記作 $X \\sim B(n, p)$。其機率質量函數為 $P(X=k) = C_k^n p^k (1-p)^{n-k}$（$k = 0, 1, \\dots, n$），其中組合數 $C_k^n = \\dfrac{n!}{k!(n-k)!}$ 代表 $k$ 次成功出現在 $n$ 次試驗中的位置選法數。",
+    "conditions": "試驗總次數 $n$ 必須是「事前固定」的正整數，且成功次數 $k$ 的取值範圍為從 $0$ 到 $n$ 共 $n+1$ 個整數（切勿漏掉 $k = 0$）。由二項式定理 $\\sum_{k=0}^{n} C_k^n p^k (1-p)^{n-k} = [p + (1-p)]^n = 1^n = 1$，保證總機率恆為 $1$。",
+    "explanation": "之所以叫「二項分布」，是因為把二項式 $[p + (1-p)]^n$ 展開後的每一項 $C_k^n p^k (1-p)^{n-k}$，恰好就是成功 $k$ 次的機率！公式結構很好記：「選位置 $C_k^n$ $\\times$ 成功 $k$ 次 $p^k$ $\\times$ 失敗 $n-k$ 次 $(1-p)^{n-k}$」。",
+    "example": "投籃命中率固定為 $\\dfrac{2}{3}$，各球相互獨立，連投 $4$ 球恰中 $3$ 球的機率為 $P(X=3) = C_3^4 \\left(\\dfrac{2}{3}\\right)^3 \\left(\\dfrac{1}{3}\\right)^1 = 4 \\cdot \\dfrac{8}{27} \\cdot \\dfrac{1}{3} = \\dfrac{32}{81}$。",
+    "pitfall": "兩大高頻失分點：(1) 算 $P(X=k)$ 時忘記乘前面安排順序的組合數 $C_k^n$（那樣只算出「單一特定順序」的機率！）；(2) 問「至少成功 $1$ 次」$P(X \\ge 1)$ 時，硬加 $k=1 \\sim n$ 既慢又易算錯，直接用反面 $1 - P(X=0) = 1 - (1-p)^n$ 最快最準！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設隨機變數 $X \\sim B\\left(5, \\dfrac{1}{3}\\right)$，則 $P(X = 2)$ 之值為何？",
+      "mcqCorrect": "$\\dfrac{80}{243}$",
+      "mcqDistractors": [
+        "$\\dfrac{8}{243}$",
+        "$\\dfrac{40}{243}$",
+        "$\\dfrac{160}{243}$"
+      ],
+      "clozeTemplate": "若 $X \\sim B(n, p)$，則「至少成功 $1$ 次」的機率 $P(X \\ge 1)$ 利用反面事件可簡寫為 {{blank}}。",
+      "clozeAnswer": "$1 - (1-p)^n$",
+      "clozeOptions": [
+        "$1 - (1-p)^n$",
+        "$1 - p^n$",
+        "$np(1-p)^{n-1}$",
+        "$(1-p)^n$"
+      ],
+      "tfStatement": "若 $X \\sim B(n, p)$，則將所有 $P(X=k)$ 從 $k=0$ 加到 $k=n$ 的總和等於 $[p + (1-p)]^n = 1$。",
+      "tfAnswer": true,
+      "tfReason": "正確！二項分布的機率總和正是二項式定理展開 $[p + (1-p)]^n = \\sum_{k=0}^{n} C_k^n p^k (1-p)^{n-k} = 1$ 的直接展現。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U02-03",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "二項分布與幾何分布",
+    "section": "乙、二項分布的性質",
+    "curriculumCodes": [
+      "D-12甲-2"
+    ],
+    "category": "公式",
+    "name": "二項分布的期望值、變異數與標準差",
+    "enName": "Expectation, Variance & SD of a Binomial Distribution",
+    "symbol": "E(X) = np,\\quad \\text{Var}(X) = np(1-p),\\quad \\sigma(X) = \\sqrt{np(1-p)}",
+    "statement": "若離散型隨機變數 $X \\sim B(n, p)$，則其期望值為 $E(X) = np$，變異數為 $\\text{Var}(X) = np(1-p)$，標準差為 $\\sigma(X) = \\sqrt{np(1-p)}$。",
+    "conditions": "上述變異數公式**僅適用於各次試驗相互獨立且成功機率固定**的二項分布（如「取後放回」抽樣）；若為「取後不放回」抽樣，雖然期望值仍為 $np$，但各次試驗不獨立，變異數小於 $np(1-p)$，切不可直接套用二項分布變異數公式！",
+    "explanation": "把總成功次數拆成 $n$ 個獨立伯努力變數之和 $X = X_1 + X_2 + \\cdots + X_n$，由期望值與獨立變異數的可加性立刻秒推：$E(X) = n \\cdot p = np$，$\\text{Var}(X) = n \\cdot p(1-p) = np(1-p)$，不必硬算繁雜級數！",
+    "example": "一份選擇題測驗共 $20$ 題，每題 $4$ 選 $1$，全憑亂猜則答對題數 $X \\sim B\\left(20, \\dfrac{1}{4}\\right)$。得 $E(X) = 20 \\cdot \\dfrac{1}{4} = 5$ 題，$\\text{Var}(X) = 20 \\cdot \\dfrac{1}{4} \\cdot \\dfrac{3}{4} = \\dfrac{15}{4}$，標準差 $\\sigma(X) = \\dfrac{\\sqrt{15}}{2}$ 題。若每答對一題得 $5$ 分（$Y = 5X$），則得分期望值 $E(Y) = 25$ 分，標準差 $\\sigma(Y) = \\dfrac{5\\sqrt{15}}{2}$ 分。",
+    "pitfall": "兩大常見陷阱：(1) 題目已知 $E(X)$ 與 $\\text{Var}(X)$ 要反推 $n, p$ 時，直接兩式相除 $\\dfrac{\\text{Var}(X)}{E(X)} = 1 - p$ 最快；(2) 把「取後不放回」抽球情境誤套 $\\text{Var}(X) = np(1-p)$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設隨機變數 $X \\sim B(n, p)$，已知 $E(X) = 12$ 且 $\\text{Var}(X) = 9$，則試驗次數 $n$ 之值為何？",
+      "mcqCorrect": "$48$",
+      "mcqDistractors": [
+        "$16$",
+        "$36$",
+        "$64$"
+      ],
+      "clozeTemplate": "若 $X \\sim B(n, p)$ 且已知 $E(X)$ 與 $\\text{Var}(X)$，則失敗機率 $1 - p$ 可直接由比值 {{blank}} 求得。",
+      "clozeAnswer": "$\\dfrac{\\text{Var}(X)}{E(X)}$",
+      "clozeOptions": [
+        "$\\dfrac{\\text{Var}(X)}{E(X)}$",
+        "$\\dfrac{E(X)}{\\text{Var}(X)}$",
+        "$\\dfrac{\\sigma(X)}{E(X)}$",
+        "$E(X) - \\text{Var}(X)$"
+      ],
+      "tfStatement": "從 $5$ 紅球、$5$ 白球中「取後不放回」連抽 $4$ 球，紅球數 $X$ 的期望值與變異數皆可直接套用二項分布公式 $E(X) = 4(0.5) = 2$ 與 $\\text{Var}(X) = 4(0.5)(0.5) = 1$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！取後不放回各次試驗並不獨立，雖然 $E(X) = 2$ 仍成立，但變異數不可直接套用二項分布公式 $np(1-p)$（實際變異數為 $\\dfrac{2}{3} < 1$）。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U02-04",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "二項分布與幾何分布",
+    "section": "乙、二項分布的性質",
+    "curriculumCodes": [
+      "D-12甲-2"
+    ],
+    "category": "性質",
+    "name": "二項分布的機率眾數與對稱性",
+    "enName": "Mode & Symmetry of a Binomial Distribution",
+    "symbol": "\\frac{P(X=k)}{P(X=k-1)} = \\frac{(n-k+1)p}{k(1-p)} \\ge 1 \\iff k \\le (n+1)p",
+    "statement": "對二項分布 $X \\sim B(n, p)$，比較相鄰兩項機率比值 $\\dfrac{P(X=k)}{P(X=k-1)} = \\dfrac{(n-k+1)p}{k(1-p)}$ 可知：當 $k < (n+1)p$ 時機率嚴格遞增，當 $k > (n+1)p$ 時嚴格遞減。因此機率最大值（眾數，即最可能成功次數）$k$ 必滿足 $(n+1)p - 1 \\le k \\le (n+1)p$。特別地，當 $p = \\dfrac{1}{2}$ 時，滿足 $P(X=k) = P(X=n-k)$，分布圖形左右完全對稱。",
+    "conditions": "須依 $(n+1)p$ 是否為整數分兩種情形判讀：(1) 若 $(n+1)p$ 非整數，則唯一眾數為小於 $(n+1)p$ 的最大整數 $\\lfloor (n+1)p \\rfloor$；(2) 若 $(n+1)p$ 恰好是整數，則會出現**雙眾數** $k = (n+1)p - 1$ 與 $k = (n+1)p$，兩者機率相等且同為最大！",
+    "explanation": "推導簡潔有力：解 $\\dfrac{(n-k+1)p}{k(1-p)} \\ge 1 \\iff (n-k+1)p \\ge k - kp \\iff (n+1)p \\ge k$！因此只要計算 $(n+1)p$，一秒就能定位機率最高峰，不必逐項硬算比大小。",
+    "example": "設 $X \\sim B\\left(11, \\dfrac{1}{3}\\right)$，計算 $(n+1)p = 12 \\cdot \\dfrac{1}{3} = 4$（恰為整數），故 $P(X=3) = P(X=4)$ 同為最大機率，最可能成功次數有 $3$ 次與 $4$ 次兩個！若改為 $Y \\sim B\\left(10, \\dfrac{1}{3}\\right)$，則 $(n+1)p = \\dfrac{11}{3} = 3\\dfrac{2}{3}$，唯一眾數為 $k = 3$。",
+    "pitfall": "兩大扣分雷區：(1) 把眾數判別式 $(n+1)p$ 誤背成期望值 $np$（如 $n=9, p=0.3$ 時 $np=2.7$，但 $(n+1)p=3$ 為整數，其實有雙眾數 $2$ 與 $3$！）；(2) 遇到 $(n+1)p$ 是整數時只答了一個眾數，漏掉相鄰等高的另一個！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "設隨機變數 $X \\sim B\\left(14,\\, \\dfrac{2}{5}\\right)$，則使 $P(X = k)$ 達到最大值的整數 $k$ 為何？",
+      "mcqCorrect": "$k = 5$ 與 $k = 6$",
+      "mcqDistractors": [
+        "僅 $k = 6$",
+        "僅 $k = 5$",
+        "$k = 6$ 與 $k = 7$"
+      ],
+      "clozeTemplate": "對二項分布 $X \\sim B(n, p)$，當 $(n+1)p$ 恰好為整數 $m$ 時，其機率最大值會同時出現在 $k = m$ 與 $k =$ {{blank}} 兩處。",
+      "clozeAnswer": "$m - 1$",
+      "clozeOptions": [
+        "$m - 1$",
+        "$m + 1$",
+        "$n - m$",
+        "$m - 2$"
+      ],
+      "tfStatement": "當成功機率 $p = \\dfrac{1}{2}$ 時，二項分布 $B\\left(n, \\dfrac{1}{2}\\right)$ 必滿足對稱性 $P(X = k) = P(X = n - k)$。",
+      "tfAnswer": true,
+      "tfReason": "正確！當 $p = \\dfrac{1}{2}$ 時，$P(X=k) = C_k^n \\left(\\dfrac{1}{2}\\right)^n = C_{n-k}^n \\left(\\dfrac{1}{2}\\right)^n = P(X=n-k)$，分布圖形左右完全對稱。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U02-05",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "二項分布與幾何分布",
+    "section": "丙、幾何分布",
+    "curriculumCodes": [
+      "D-12甲-2",
+      "D-12甲-1"
+    ],
+    "category": "定義",
+    "name": "幾何分布 $\\text{Geom}(p)$ 的機率公式",
+    "enName": "Geometric Distribution Probability Formula",
+    "symbol": "P(X=k) = (1-p)^{k-1}p,\\quad k = 1, 2, 3, \\dots",
+    "statement": "重複進行獨立的伯努力試驗（每次成功機率為 $p$，$0 < p \\le 1$），**直到第一次成功為止**所需的總試驗次數記為隨機變數 $X$，則稱 $X$ 服從參數為 $p$ 的幾何分布，記作 $X \\sim \\text{Geom}(p)$。其機率質量函數為 $P(X=k) = (1-p)^{k-1}p$（$k = 1, 2, 3, \\dots$），意即前 $k-1$ 次皆失敗且第 $k$ 次才首次成功。",
+    "conditions": "與二項分布最大差異：幾何分布的試驗次數沒有上限，$X$ 的可能取值為**可數無窮多個正整數** $1, 2, 3, \\dots$（不含 $0$！）；其機率構成首項為 $p$、公比為 $1-p$ 的無窮等比數列，總和為 $\\sum_{k=1}^{\\infty} (1-p)^{k-1}p = \\dfrac{p}{1-(1-p)} = 1$。",
+    "explanation": "之所以叫「幾何分布」，是因為機率序列 $p, (1-p)p, (1-p)^2 p, \\dots$ 正是一個等比數列（geometric sequence）！因為「前 $k-1$ 次全失敗、最後一次成功」的順序唯一鎖定，公式前面**沒有組合數**。",
+    "example": "某轉蛋機每次抽出稀有卡的機率固定為 $0.2$，各次獨立。恰在第 $3$ 抽首次抽中稀有卡的機率為 $P(X=3) = (0.8)^2(0.2) = 0.64 \\times 0.2 = 0.128$。",
+    "pitfall": "三大常踩陷阱：(1) 受二項分布慣性影響，誤在幾何分布公式前面多乘組合數 $C_1^k$，或把次方寫成 $(1-p)^k p$；(2) 把 $X$ 的最小取值誤當成 $0$（總試驗次數至少為 $1$）；(3) 誤以為 $p$ 很小時最容易在第 $\\frac{1}{p}$ 次成功——其實幾何分布嚴格遞減，最可能發生的單一取值永遠是 $k = 1$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "連續擲一枚公正骰子，直到第一次出現 $6$ 點即停止，則「恰在第 $4$ 次停止」的機率為何？",
+      "mcqCorrect": "$\\dfrac{125}{1296}$",
+      "mcqDistractors": [
+        "$\\dfrac{500}{1296}$",
+        "$\\dfrac{625}{1296}$",
+        "$\\dfrac{25}{216}$"
+      ],
+      "clozeTemplate": "若 $X \\sim \\text{Geom}(p)$（$0 < p < 1$），則所有可能取值的機率 $P(X=1), P(X=2), \\dots$ 構成一個公比為 {{blank}} 的無窮等比數列。",
+      "clozeAnswer": "$1 - p$",
+      "clozeOptions": [
+        "$1 - p$",
+        "$p$",
+        "$\\dfrac{1}{p}$",
+        "$1 + p$"
+      ],
+      "tfStatement": "若 $X \\sim \\text{Geom}(p)$ 且 $0 < p < 1$，不論 $p$ 有多小，機率最大的單一取值永遠是 $k = 1$。",
+      "tfAnswer": true,
+      "tfReason": "正確！因 $0 < 1 - p < 1$，故 $P(X=k) = (1-p)^{k-1}p$ 隨 $k$ 增加而嚴格遞減，最大值恆發生在 $k = 1$（機率為 $p$）。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U02-06",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "二項分布與幾何分布",
+    "section": "丁、幾何分布的性質",
+    "curriculumCodes": [
+      "D-12甲-2"
+    ],
+    "category": "公式",
+    "name": "幾何分布的期望值、變異數與標準差",
+    "enName": "Expectation, Variance & SD of a Geometric Distribution",
+    "symbol": "E(X) = \\frac{1}{p},\\quad \\text{Var}(X) = \\frac{1-p}{p^2},\\quad \\sigma(X) = \\frac{\\sqrt{1-p}}{p}",
+    "statement": "若離散型隨機變數 $X$ 服從參數為 $p$（$0 < p \\le 1$）的幾何分布，則直到第一次成功所需試驗次數的期望值為 $E(X) = \\dfrac{1}{p}$，變異數為 $\\text{Var}(X) = \\dfrac{1-p}{p^2}$，標準差為 $\\sigma(X) = \\dfrac{\\sqrt{1-p}}{p}$。",
+    "conditions": "參數須滿足 $0 < p \\le 1$。當 $p = 1$（必成功）時，$X$ 恆等於 $1$，公式給出 $E(X) = 1$ 且 $\\text{Var}(X) = 0$，完全吻合。",
+    "explanation": "期望值 $E(X) = \\dfrac{1}{p}$ 非常直觀：擲公正骰子出現 $6$ 點的機率是 $\\dfrac{1}{6}$，平均要擲 $6$ 次才會首次出現！記憶變異數口訣：「分母是 $p^2$，分子是失敗機率 $1-p$」，當 $p$ 很小時 $\\sigma(X) \\approx \\dfrac{1}{p}$，等待次數的波動幅度與平均值幾乎一樣大。",
+    "example": "某射箭選手每次命中紅心的機率為 $0.25$，各箭獨立。直到首次命中紅心所需的箭數 $X \\sim \\text{Geom}(0.25)$，其期望值 $E(X) = \\dfrac{1}{0.25} = 4$ 箭，變異數 $\\text{Var}(X) = \\dfrac{0.75}{0.25^2} = 12$，標準差 $\\sigma(X) = 2\\sqrt{3}$ 箭。",
+    "pitfall": "兩大易錯陷阱：(1) 算幾何分布變異數時漏掉分母平方（誤寫成 $\\dfrac{1-p}{p}$）或把分子分母對調；(2) 若題目問的是「首次成功之前的**失敗次數** $Y = X - 1$」，須套線性變換：$E(Y) = \\dfrac{1}{p} - 1 = \\dfrac{1-p}{p}$，但變異數不變 $\\text{Var}(Y) = \\dfrac{1-p}{p^2}$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設隨機變數 $X \\sim \\text{Geom}\\left(\\dfrac{1}{5}\\right)$，則其期望值 $E(X)$ 與變異數 $\\text{Var}(X)$ 分別為何？",
+      "mcqCorrect": "$E(X) = 5,\\; \\text{Var}(X) = 20$",
+      "mcqDistractors": [
+        "$E(X) = 5,\\; \\text{Var}(X) = 4$",
+        "$E(X) = \\dfrac{1}{5},\\; \\text{Var}(X) = \\dfrac{4}{25}$",
+        "$E(X) = 4,\\; \\text{Var}(X) = 20$"
+      ],
+      "clozeTemplate": "若 $X \\sim \\text{Geom}(p)$ 代表直到首次成功所需的總試驗次數，則首次成功前「失敗次數」$Y = X - 1$ 的變異數 $\\text{Var}(Y) =$ {{blank}}。",
+      "clozeAnswer": "$\\dfrac{1-p}{p^2}$",
+      "clozeOptions": [
+        "$\\dfrac{1-p}{p^2}$",
+        "$\\dfrac{1-p}{p^2} - 1$",
+        "$\\dfrac{1}{p^2}$",
+        "$\\dfrac{1-p}{p}$"
+      ],
+      "tfStatement": "已知某獨立重複試驗的單次成功機率為 $p = 0.1$，則 $X \\sim \\text{Geom}(0.1)$ 的標準差 $\\sigma(X) = \\sqrt{90} \\approx 9.49$，幾乎與期望值 $10$ 相當。",
+      "tfAnswer": true,
+      "tfReason": "正確！$E(X) = \\dfrac{1}{0.1} = 10$，而 $\\text{Var}(X) = \\dfrac{0.9}{0.01} = 90$，故 $\\sigma(X) = \\sqrt{90} \\approx 9.49$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U02-07",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "二項分布與幾何分布",
+    "section": "丁、幾何分布的性質",
+    "curriculumCodes": [
+      "D-12甲-2"
+    ],
+    "category": "性質",
+    "name": "幾何分布的尾端機率與無記憶性",
+    "enName": "Tail Probability & Memoryless Property of Geometric Distribution",
+    "symbol": "P(X > m) = (1-p)^m,\\quad P(X > m+n \\mid X > m) = P(X > n)",
+    "statement": "設 $X \\sim \\text{Geom}(p)$，對任意正整數 $m, n$：(1) 尾端機率 $P(X > m) = (1-p)^m$（意即前 $m$ 次皆失敗），進而 $P(X \\le m) = 1 - (1-p)^m$；(2) 無記憶性：$P(X > m + n \\mid X > m) = P(X > n)$，表示已知前 $m$ 次皆失敗的條件下，還需再失敗超過 $n$ 次的機率，與全新開始完全相同。",
+    "conditions": "務必辨別嚴格不等號與等號的差異：$P(X > m) = (1-p)^m$，但 $P(X \\ge m) = P(X > m-1) = (1-p)^{m-1}$！此外，幾何分布是**離散型隨機變數中唯一具備無記憶性**的分布。",
+    "explanation": "這是破解「賭徒謬誤（Gambler's Fallacy）」的數學利器！在獨立試驗中，已經連輸 $50$ 次並不會讓第 $51$ 次「累積運氣變得更容易中」；系統完全沒有記憶，從此刻起算還需嘗試幾次的分布與一開始一模一樣。",
+    "example": "每次抽中頭獎機率為 $0.1$（無保底機制）。已知前 $5$ 抽都未中，求總共「超過 $8$ 抽」才中（即還需再失敗至少 $3$ 抽）的條件機率：由無記憶性得 $P(X > 8 \\mid X > 5) = P(X > 3) = (0.9)^3 = 0.729$。",
+    "pitfall": "兩大常見失誤：(1) 把 $P(X \\ge m)$ 誤代成 $(1-p)^m$（記住「超過 $m$ 次 $\\iff$ 前 $m$ 次全失敗」，所以嚴格大於 $m$ 才是 $m$ 次方）；(2) 誤把總次數的條件期望值 $E(X \\mid X > m)$ 寫成 $\\dfrac{1}{p}$ 而忘記把前面已失敗的 $m$ 次加回來（正確為 $m + \\dfrac{1}{p}$）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設 $X \\sim \\text{Geom}(0.2)$，則條件機率 $P(X > 7 \\mid X > 4)$ 之值為何？",
+      "mcqCorrect": "$0.512$",
+      "mcqDistractors": [
+        "$0.4096$",
+        "$0.64$",
+        "$0.2097$"
+      ],
+      "clozeTemplate": "若 $X \\sim \\text{Geom}(p)$，則事件「至少需要 $m$ 次才首次成功」的機率 $P(X \\ge m)$ 等於 {{blank}}。",
+      "clozeAnswer": "$(1-p)^{m-1}$",
+      "clozeOptions": [
+        "$(1-p)^{m-1}$",
+        "$(1-p)^m$",
+        "$1 - (1-p)^m$",
+        "$(1-p)^{m-1}p$"
+      ],
+      "tfStatement": "設某獨立隨機抽卡系統（無保底機制）單次中獎機率固定為 $p$，若已連續 $10$ 次未中，則「從第 $11$ 次起算直到首次中獎」還需再抽的次數期望值會小於 $\\dfrac{1}{p}$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！依幾何分布的無記憶性，過去 $10$ 次失敗完全不影響未來，從第 $11$ 次重新起算還需再抽的期望次數依然是 $\\dfrac{1}{p}$（總次數條件期望值則為 $10 + \\dfrac{1}{p}$）。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U02-08",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "二項分布與幾何分布",
+    "section": "戊、合理性的檢定",
+    "curriculumCodes": [
+      "D-12甲-2"
+    ],
+    "category": "定義",
+    "name": "假設檢定、極端事件機率與顯著水準 $\\alpha$",
+    "enName": "Hypothesis Testing, Tail Probability & Significance Level",
+    "symbol": "P(\\text{觀測結果或更極端} \\mid p = p_0) < \\alpha \\implies \\text{拒絕原假設}",
+    "statement": "為檢驗某項宣稱機率 $p = p_0$（原假設／虛無假設）是否合理，先「假設此宣稱 $p = p_0$ 為真」，據此計算試驗中出現「該觀測結果**或比觀測結果更極端**」的機率。預先約定一個小機率門檻作為顯著水準 $\\alpha$（常用 $\\alpha = 0.05$ 或 $0.01$）：若該極端事件機率小於 $\\alpha$，代表在原宣稱下過於罕見，遂認定原宣稱不合理而加以拒絕；否則稱「沒有足夠證據推翻原宣稱」。",
+    "conditions": "假設檢定猶如「機率版的反證法」：當極端事件機率 $\\ge \\alpha$ 時，僅能結論為「不拒絕（沒有充分證據否定）原宣稱」，絕不可說「證明原宣稱一定正確」；且顯著水準 $\\alpha$ 應於檢定前事先設定。",
+    "explanation": "例如有人宣稱硬幣公正（$p_0 = 0.5$），結果丟 $6$ 次全正面，其機率僅 $\\left(\\dfrac{1}{2}\\right)^6 = \\dfrac{1}{64} \\approx 0.0156 < 0.05$！若硬幣真的公正這件事太罕見，我們因此認定「硬幣公正」的宣稱不合理而拒絕之。",
+    "example": "某工廠宣稱產品不良率為 $p_0 = 0.1$，設顯著水準 $\\alpha = 0.05$。若在 $p_0 = 0.1$ 假設下，算出出現本次觀測或更極端情況的機率為 $0.032$；因 $0.032 < 0.05$，我們拒絕原宣稱，認定實際不良率與宣稱不符。",
+    "pitfall": "兩大觀念迷思：(1) 把算出的極端事件機率 $0.032$ 誤解成「原宣稱有 $3.2\\%$ 的機率是對的」——錯！它是在「假設原宣稱為真」的條件下，觀測到如此極端數據的條件機率；(2) 當極端機率 $\\ge \\alpha$ 時，誤下結論說「證明宣稱絕對正確」！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在顯著水準 $\\alpha = 0.05$ 的合理性檢定中，若在假設原宣稱 $p = p_0$ 為真的前提下，算出「觀測結果或更極端事件」的機率為 $0.082$，則應作出何種結論？",
+      "mcqCorrect": "因 $0.082 \\ge 0.05$，沒有足夠證據拒絕原宣稱",
+      "mcqDistractors": [
+        "因 $0.082 \\ge 0.05$，證明原宣稱 $p = p_0$ 絕對正確",
+        "因 $0.082 < 0.1$，應拒絕原宣稱",
+        "原宣稱有 $8.2\\%$ 的機率是正確的"
+      ],
+      "clozeTemplate": "假設檢定中預先設定的小機率門檻 $\\alpha$（例如 $0.05$ 或 $0.01$），在統計學上稱為 {{blank}}。",
+      "clozeAnswer": "顯著水準",
+      "clozeOptions": [
+        "顯著水準",
+        "信賴水準",
+        "標準差",
+        "期望值"
+      ],
+      "tfStatement": "在合理性檢定中，當計算出的極端事件機率小於顯著水準 $\\alpha$ 時，表示在原假設下此觀測過於罕見，因此應拒絕原假設。",
+      "tfAnswer": true,
+      "tfReason": "正確！極端事件機率小於 $\\alpha$ 代表在原宣稱下屬罕見小機率事件，故有顯著證據認定原宣稱不合理而拒絕之。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U02-09",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "二項分布與幾何分布",
+    "section": "戊、合理性的檢定",
+    "curriculumCodes": [
+      "D-12甲-2"
+    ],
+    "category": "方法",
+    "name": "利用二項分布與幾何分布執行單尾與雙尾檢定",
+    "enName": "One-Tailed & Two-Tailed Tests via Binomial & Geometric Distributions",
+    "symbol": "\\text{右尾：}P(X \\ge k_0);\\; \\text{左尾：}P(X \\le k_0);\\; \\text{雙尾：}P(|X-\\mu| \\ge |k_0-\\mu|)",
+    "statement": "執行機率宣稱 $p = p_0$ 的檢定時，依問題檢驗方向分為單尾與雙尾：(1) **單尾檢定**：若懷疑真實機率偏大（或偏小），只計算偏向該側的累積尾端機率 $P(X \\ge k_0)$（或 $P(X \\le k_0)$）並與 $\\alpha$ 比較；(2) **雙尾檢定**：若檢驗「是否與 $p_0$ 不同」（雙向偏離皆算極端），則須同時計入左右兩側與觀測值同等或更極端的總機率（對稱時即 $2P(X \\ge k_0)$，一般為 $P(|X-\\mu| \\ge |k_0-\\mu|)$）再與 $\\alpha$ 比較。在幾何分布檢定中，若懷疑實際成功率低於 $p_0$ 且觀測到第 $m$ 次才首次成功，則計算尾端機率 $P(X \\ge m) = (1-p_0)^{m-1}$ 與 $\\alpha$ 比較。",
+    "conditions": "無論單尾或雙尾、二項分布或幾何分布，都必須計算「**觀測值以及所有比觀測更極端的值**」的累積尾端機率，絕不可只拿單點機率 $P(X = k_0)$ 與 $\\alpha$ 比較！",
+    "explanation": "為什麼絕不能只算單點 $P(X = k_0)$？試想丟公正硬幣 $1000$ 次，連最完美的 $500$ 次正面，其單點機率 $P(X=500)$ 也僅約 $0.025 < 0.05$！只看單點會連最正常的結果都誤判為作弊，因此必須累計整條更極端的尾巴。",
+    "example": "廠商宣稱中獎率為 $p_0 = 0.5$，取 $\\alpha = 0.05$。(1) 單尾檢定「中獎率是否偏低」：連抽 $5$ 次皆未中（$X = 0$），因 $P(X \\le 0) = \\left(\\dfrac{1}{2}\\right)^5 = \\dfrac{1}{32} \\approx 0.03125 < 0.05$，拒絕宣稱；(2) 若改做雙尾檢定「是否與 $0.5$ 不同」，雙尾機率為 $P(X=0) + P(X=5) = \\dfrac{2}{32} = 0.0625 \\ge 0.05$，反而不拒絕宣稱！",
+    "pitfall": "考試三大殺手：(1) 只算單點 $P(X = k_0)$ 而忘了把更極端的尾巴加起來；(2) 沒看清題意是「是否偏高／偏低」（單尾）還是「是否公正／不同」（雙尾），導致漏乘或誤乘 $2$；(3) 幾何分布檢定時把「前 $m$ 次皆未中」$P(X > m) = (1-p_0)^m$ 與「第 $m$ 次才首次中」$P(X \\ge m) = (1-p_0)^{m-1}$ 的次方搞混！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "某遊戲宣稱抽中大獎機率為 $p_0 = 0.2$，玩家懷疑實際機率「低於 $0.2$」，於是測試直到首次中獎，結果前 $10$ 抽皆未中，到第 $11$ 抽才首次中獎（$X = 11$）。以幾何分布進行單尾檢定時，應計算下列哪一個機率與顯著水準 $\\alpha$ 比較？",
+      "mcqCorrect": "$P(X \\ge 11) = (0.8)^{10}$",
+      "mcqDistractors": [
+        "$P(X = 11) = (0.8)^{10}(0.2)$",
+        "$P(X > 11) = (0.8)^{11}$",
+        "$P(X \\le 11) = 1 - (0.8)^{11}$"
+      ],
+      "clozeTemplate": "利用二項分布對宣稱 $p_0 = \\dfrac{1}{2}$ 的硬幣進行「是否公正」的雙尾檢定，若擲 $6$ 次出現 $5$ 次正面，則應計算累積雙尾機率 $P(X \\ge 5) +$ {{blank}} 再與 $\\alpha$ 比較。",
+      "clozeAnswer": "$P(X \\le 1)$",
+      "clozeOptions": [
+        "$P(X \\le 1)$",
+        "$P(X = 1)$",
+        "$P(X \\le 2)$",
+        "$P(X = 0)$"
+      ],
+      "tfStatement": "在二項分布的合理性檢定中，只需要計算單點機率 $P(X = k_0)$，只要 $P(X = k_0) < \\alpha$ 即可拒絕原假設。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！檢定必須計算「觀測值及比觀測更極端」的累積尾端機率（如 $P(X \\ge k_0)$），否則試驗次數 $n$ 很大時連最接近期望值的單點機率都會小於 $\\alpha$！"
+    }
+  },
+  {
+    "id": "CON-12P-2-U03-01",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與多項式方程式",
+    "section": "甲、複數",
+    "curriculumCodes": [
+      "N-12甲-3",
+      "A-12甲-1"
+    ],
+    "category": "定義",
+    "name": "虛數單位 $i$、複數標準式、相等條件與不可比大小",
+    "enName": "Imaginary Unit, Standard Form & Equality of Complex Numbers",
+    "symbol": "z = a + bi \\quad (a, b \\in \\mathbb{R},\\; i^2 = -1)",
+    "statement": "定義虛數單位 $i$ 滿足 $i^2 = -1$。凡可表為 $z = a + bi$（其中 $a, b \\in \\mathbb{R}$）之數稱為複數，稱 $a$ 為實部（記作 $\\operatorname{Re}(z) = a$），稱 $b$ 為虛部（記作 $\\operatorname{Im}(z) = b$，**不含 $i$**）。當 $b = 0$ 時為實數；$b \\neq 0$ 時為虛數；$a = 0$ 且 $b \\neq 0$ 時為純虛數。若 $a, b, c, d \\in \\mathbb{R}$，則 $a + bi = c + di \\iff a = c$ 且 $b = d$。",
+    "conditions": "兩複數相等「實部對實部、虛部對虛部」的必要前提是 $a, b, c, d$ **皆為實數**；此外，複數系無法定義相容於四則運算的大小順序，唯有實數才能比較大小。",
+    "explanation": "只要題目寫出 $z_1 > z_2$ 或 $z > 0$ 這類不等式，其實已經偷偷告訴你兩邊「一定都是實數」，也就是虛部必須先設為 $0$！",
+    "example": "設 $x, y \\in \\mathbb{R}$ 且 $(2x - y) + (x + 3y)i = 5 + 6i$。由複數相等得 $2x - y = 5$ 且 $x + 3y = 6$，聯立解得 $x = 3,\\; y = 1$。另複數 $z = 4 - 7i$ 的實部為 $4$，虛部為 $-7$（非 $-7i$）。",
+    "pitfall": "兩大經典失分點：(1) 問 $3 - 5i$ 的虛部時誤填 $-5i$（正確為實數 $-5$）；(2) 看到 $3i$ 與 $2i$ 以為 $3i > 2i$，忘記虛數之間根本不能比大小！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "複數 $z = 3 - 5i$ 的虛部 $\\operatorname{Im}(z)$ 為下列何者？",
+      "mcqCorrect": "$-5$",
+      "mcqDistractors": [
+        "$-5i$",
+        "$5$",
+        "$3$"
+      ],
+      "clozeTemplate": "若實數 $a, b$ 滿足 $(a - 2) + (b + 3)i > 0$，因唯有實數可比較大小，故必有 $b = -3$ 且 $a$ 滿足 {{blank}}。",
+      "clozeAnswer": "$a > 2$",
+      "clozeOptions": [
+        "$a > 2$",
+        "$a \\ge 2$",
+        "$a = 2$",
+        "$a < 2$"
+      ],
+      "tfStatement": "複數 $2 + 3i$ 的虛部為 $3i$，且因為 $3 > 2$，所以 $3i > 2i$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！虛部是不含 $i$ 的實數 $3$；而且虛數之間不可比較大小，寫出 $3i > 2i$ 違反複數性質。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U03-02",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與多項式方程式",
+    "section": "甲、複數",
+    "curriculumCodes": [
+      "N-12甲-3",
+      "A-12甲-1"
+    ],
+    "category": "公式",
+    "name": "複數四則運算、$i$ 的四週期循環與負數開方陷阱",
+    "enName": "Complex Arithmetic, Cyclic Powers of i & Square Roots of Negatives",
+    "symbol": "i^{4k+r} = i^r,\\quad \\sqrt{-a}\\sqrt{-b} = -\\sqrt{ab} \\quad (a, b > 0)",
+    "statement": "複數加減與乘法按實部、虛部合併並以 $i^2 = -1$ 化簡；除法 $\\dfrac{a+bi}{c+di}$（$c+di \\neq 0$）則分子分母同乘共軛複數 $c - di$ 以實數化分母。虛數單位次方以 $4$ 為週期循環：$i^1 = i,\\; i^2 = -1,\\; i^3 = -i,\\; i^4 = 1$，且任意連續四次方之和 $i^n + i^{n+1} + i^{n+2} + i^{n+3} = 0$。對 $a > 0$ 規定 $\\sqrt{-a} = \\sqrt{a}\\,i$，故當 $a > 0$ 且 $b > 0$ 時，恆有 $\\sqrt{-a}\\sqrt{-b} = -\\sqrt{ab}$。",
+    "conditions": "處理負數開平方相乘或相除時，**必須先將所有根號內的負號提出化為 $\\sqrt{a}\\,i$**，再進行運算，絕不可直接套用正實數的 $\\sqrt{x}\\sqrt{y} = \\sqrt{xy}$。",
+    "explanation": "把 $i$ 當作會「四步一輪迴」的旋轉指針：次方除以 $4$ 看餘數即可秒算；遇到根號裡有負號，養成反射動作「先提 $i$ 再相乘」，就永遠不會中正負號陷阱！",
+    "example": "(1) $\\dfrac{3 + i}{1 - 2i} = \\dfrac{(3 + i)(1 + 2i)}{(1 - 2i)(1 + 2i)} = \\dfrac{3 + 7i + 2i^2}{1 + 4} = \\dfrac{1}{5} + \\dfrac{7}{5}i$；(2) $\\sqrt{-4}\\sqrt{-9} = (2i)(3i) = 6i^2 = -6$；(3) $i^{2026} = i^{4 \\times 506 + 2} = i^2 = -1$。",
+    "pitfall": "死神級陷阱：把 $\\sqrt{-4}\\sqrt{-9}$ 直接乘進根號裡寫成 $\\sqrt{(-4)(-9)} = \\sqrt{36} = 6$，差了一個致命負號！此外，分母實數化時分母 $(c+di)(c-di) = c^2 + d^2$，切勿誤寫成 $c^2 - d^2$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "計算 $\\sqrt{-3}\\cdot\\sqrt{-12} + i^{25}$ 的值為何？",
+      "mcqCorrect": "$-6 + i$",
+      "mcqDistractors": [
+        "$6 + i$",
+        "$-6 - i$",
+        "$6 - i$"
+      ],
+      "clozeTemplate": "當 $a > 0$ 且 $b > 0$ 時，先將負數開方化為 $\\sqrt{a}\\,i$ 與 $\\sqrt{b}\\,i$ 後相乘，可得 $\\sqrt{-a}\\sqrt{-b} =$ {{blank}}。",
+      "clozeAnswer": "$-\\sqrt{ab}$",
+      "clozeOptions": [
+        "$-\\sqrt{ab}$",
+        "$\\sqrt{ab}$",
+        "$\\sqrt{ab}\\,i$",
+        "$-\\sqrt{ab}\\,i$"
+      ],
+      "tfStatement": "對任意實數 $x, y$，等式 $\\sqrt{x}\\cdot\\sqrt{y} = \\sqrt{xy}$ 在複數系中皆恆成立。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！當 $x < 0$ 且 $y < 0$ 時不成立；例如 $\\sqrt{-1}\\cdot\\sqrt{-1} = i^2 = -1$，但 $\\sqrt{(-1)(-1)} = \\sqrt{1} = 1$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U03-03",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與多項式方程式",
+    "section": "甲、複數",
+    "curriculumCodes": [
+      "N-12甲-3",
+      "A-12甲-1"
+    ],
+    "category": "性質",
+    "name": "共軛複數的定義與運算性質",
+    "enName": "Definition & Properties of Complex Conjugates",
+    "symbol": "\\overline{a + bi} = a - bi,\\quad \\overline{z_1 z_2} = \\overline{z_1}\\,\\overline{z_2}",
+    "statement": "設複數 $z = a + bi$（$a, b \\in \\mathbb{R}$），稱 $\\bar{z} = a - bi$ 為 $z$ 的共軛複數。恆有以下核心性質：(1) $\\overline{\\bar{z}} = z$；(2) $z + \\bar{z} = 2a = 2\\operatorname{Re}(z)$，$z - \\bar{z} = 2bi = 2\\operatorname{Im}(z)\\,i$，$z\\bar{z} = a^2 + b^2 \\ge 0$；(3) $\\bar{z} = z \\iff z \\in \\mathbb{R}$，且 $\\bar{z} = -z \\iff \\operatorname{Re}(z) = 0$；(4) 共軛運算可貫穿加減乘除與整數次方：$\\overline{z_1 \\pm z_2} = \\overline{z_1} \\pm \\overline{z_2}$、$\\overline{z_1 z_2} = \\overline{z_1}\\,\\overline{z_2}$、$\\overline{\\left(\\dfrac{z_1}{z_2}\\right)} = \\dfrac{\\overline{z_1}}{\\overline{z_2}}$（$z_2 \\neq 0$）、$\\overline{z^n} = (\\bar{z})^n$。",
+    "conditions": "取共軛貫穿算式時，實數係數取共軛不變，但若式子中出現虛數常數（例如 $i$），該常數也必須一併取共軛（$i$ 變為 $-i$）；又 $\\bar{z} = -z$ 包含 $z = 0$，不可漏掉 $0$。",
+    "explanation": "「加起來只剩實部、乘起來變平方和、橫槓可以一路切進加減乘除次方裡！」其中 $\\bar{z} = z \\iff z \\in \\mathbb{R}$ 是證明某複雜複數表達式為實數的超級武器。",
+    "example": "設 $z = 2 - 3i$，求 $\\overline{z^2 + 4z - 5}$。因係數皆為實數，可直接將共軛貫穿得 $(\\bar{z})^2 + 4\\bar{z} - 5$，代入 $\\bar{z} = 2 + 3i$ 得 $(4 + 12i - 9) + (8 + 12i) - 5 = -2 + 24i$。",
+    "pitfall": "兩大高頻陷阱：(1) 化簡 $\\overline{iz}$ 時忘記 $i$ 也要取共軛，誤寫成 $i\\bar{z}$（正確應為 $\\bar{i}\\,\\bar{z} = -i\\bar{z}$）；(2) 誤以為 $\\bar{z} = -z$ 等價於「$z$ 為純虛數」，忘記 $z = 0$ 也滿足 $\\bar{0} = -0$ 卻是實數！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設 $z$ 為複數，下列哪一個敘述**必定正確**？",
+      "mcqCorrect": "若 $\\bar{z} = z$，則 $z$ 必為實數",
+      "mcqDistractors": [
+        "若 $\\bar{z} = -z$，則 $z$ 必為純虛數",
+        "對任意複數 $z$，恆有 $\\overline{iz} = i\\bar{z}$",
+        "對任意複數 $z$，恆有 $z + \\bar{z} = 2\\operatorname{Im}(z)$"
+      ],
+      "clozeTemplate": "設複數 $z = a + bi$（$a, b \\in \\mathbb{R}$），則 $z\\bar{z} =$ {{blank}}，此值恆為非負實數。",
+      "clozeAnswer": "$a^2 + b^2$",
+      "clozeOptions": [
+        "$a^2 + b^2$",
+        "$a^2 - b^2$",
+        "$2a$",
+        "$2bi$"
+      ],
+      "tfStatement": "對任意複數 $z_1, z_2$，等式 $\\overline{z_1 z_2} = \\overline{z_1}\\,\\overline{z_2}$ 恆成立，且當 $z_2 \\neq 0$ 時亦有 $\\overline{\\left(\\dfrac{z_1}{z_2}\\right)} = \\dfrac{\\overline{z_1}}{\\overline{z_2}}$。",
+      "tfAnswer": true,
+      "tfReason": "正確！共軛運算對複數的加、減、乘、除（分母非零）與整數次方皆具有貫穿（保運算）性質。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U03-04",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與多項式方程式",
+    "section": "乙、二次方程式的根",
+    "curriculumCodes": [
+      "A-12甲-1"
+    ],
+    "category": "公式",
+    "name": "一元二次方程式公式解與判別式適用範圍",
+    "enName": "Quadratic Formula & Domain of the Discriminant",
+    "symbol": "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a},\\quad \\Delta = b^2 - 4ac",
+    "statement": "一元二次方程式 $ax^2 + bx + c = 0$（$a \\neq 0$）以配方法可得公式解 $x = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$。當**係數 $a, b, c$ 皆為實數**時，由判別式 $\\Delta = b^2 - 4ac$ 可完全決定根的性質：(1) $\\Delta > 0$ 時有兩相異實根；(2) $\\Delta = 0$ 時有兩相等實根（重根）；(3) $\\Delta < 0$ 時有兩共軛虛根。",
+    "conditions": "以 $\\Delta > 0,\\; \\Delta = 0,\\; \\Delta < 0$ 判定實根或共軛虛根的結論，**嚴格限定於實係數方程式**！若是複係數二次方程式，即使 $\\Delta > 0$ 仍可能毫無實根，且兩虛根也不保證共軛。",
+    "explanation": "公式解背後是配方法，對複係數也照樣能用（只是 $\\sqrt{\\Delta}$ 代表求複數平方根）；但「$\\Delta > 0 \\implies$ 兩相異實根」的前提是 $-b$ 與 $2a$ 都得是實數，只要係數藏了 $i$，判別式就立刻失靈！",
+    "example": "(1) 實係數方程 $x^2 - 2x + 5 = 0$ 的 $\\Delta = (-2)^2 - 4(1)(5) = -16 < 0$，得兩共軛虛根 $x = \\dfrac{2 \\pm 4i}{2} = 1 \\pm 2i$；(2) 複係數反例 $x^2 - 2ix - 2 = 0$ 的 $\\Delta = (-2i)^2 - 4(1)(-2) = 4 > 0$，但根為 $x = \\dfrac{2i \\pm 2}{2} = \\pm 1 + i$，竟全為非共軛虛根！",
+    "pitfall": "段考與分科測驗頭號概念殺手：沒看清楚題目有沒有寫「實係數」，看到 $b^2 - 4ac > 0$ 就反射性斷言「有兩相異實根」，直接踩中複係數反例（如 $x^2 - 2ix - 2 = 0$）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於複係數一元二次方程式 $x^2 - 2ix - 2 = 0$，下列敘述何者正確？",
+      "mcqCorrect": "雖然判別式 $\\Delta = 4 > 0$，但此方程式沒有任何實根",
+      "mcqDistractors": [
+        "因為判別式 $\\Delta = 4 > 0$，故此方程式必有兩相異實根",
+        "此方程式有兩共軛虛根 $1 + i$ 與 $1 - i$",
+        "此方程式有重根 $i$"
+      ],
+      "clozeTemplate": "利用判別式 $\\Delta = b^2 - 4ac$ 的正負來判定 $ax^2 + bx + c = 0$（$a \\neq 0$）是否有實根或共軛虛根時，必須先確認係數 $a, b, c$ 皆為 {{blank}}。",
+      "clozeAnswer": "實數",
+      "clozeOptions": [
+        "實數",
+        "整數",
+        "有理數",
+        "非零複數"
+      ],
+      "tfStatement": "若一元二次方程式 $ax^2 + bx + c = 0$（$a \\neq 0$）的判別式 $b^2 - 4ac > 0$，則此方程式必有兩個相異實根。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！必須加上「$a, b, c$ 皆為實數」的前提才成立；例如 $x^2 - 2ix - 2 = 0$ 的 $\\Delta = 4 > 0$，但兩根為 $1 + i$ 與 $-1 + i$，皆非實數。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U03-05",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與多項式方程式",
+    "section": "乙、二次方程式的根",
+    "curriculumCodes": [
+      "A-12甲-1"
+    ],
+    "category": "公式",
+    "name": "一元二次與三次方程式的根與係數關係（韋達定理）",
+    "enName": "Vieta's Formulas for Quadratic & Cubic Equations",
+    "symbol": "\\alpha + \\beta = -\\frac{b}{a},\\quad \\alpha\\beta = \\frac{c}{a}",
+    "statement": "設二次方程式 $ax^2 + bx + c = 0$（$a \\neq 0$）之兩根為 $\\alpha, \\beta$，則 $\\alpha + \\beta = -\\dfrac{b}{a}$ 且 $\\alpha\\beta = \\dfrac{c}{a}$。設三次方程式 $ax^3 + bx^2 + cx + d = 0$（$a \\neq 0$）之三根為 $\\alpha, \\beta, \\gamma$，則 $\\alpha + \\beta + \\gamma = -\\dfrac{b}{a}$、$\\alpha\\beta + \\beta\\gamma + \\gamma\\alpha = \\dfrac{c}{a}$、$\\alpha\\beta\\gamma = -\\dfrac{d}{a}$。",
+    "conditions": "只要領導係數 $a \\neq 0$，本定理對**實係數與複係數方程式皆恆成立**，且無論根為實根、虛根或含重根皆完全適用。",
+    "explanation": "正負號依「一次和為負、兩兩積和為正、三根積為負」交錯排列；只要遇到求對稱式（如 $\\alpha^2 + \\beta^2 + \\gamma^2$ 或倒數和），根本不必真的把根解出來，直接套韋達定理秒殺！",
+    "example": "設三次方程式 $2x^3 - 4x^2 + 3x + 6 = 0$ 之三根為 $\\alpha, \\beta, \\gamma$，則 $\\alpha + \\beta + \\gamma = 2$、$\\alpha\\beta + \\beta\\gamma + \\gamma\\alpha = \\dfrac{3}{2}$、$\\alpha\\beta\\gamma = -3$。故 $\\alpha^2 + \\beta^2 + \\gamma^2 = 2^2 - 2\\left(\\dfrac{3}{2}\\right) = 1$，且 $\\dfrac{1}{\\alpha} + \\dfrac{1}{\\beta} + \\dfrac{1}{\\gamma} = \\dfrac{3/2}{-3} = -\\dfrac{1}{2}$。",
+    "pitfall": "兩大高頻失誤：(1) 方程式**缺項**（如 $x^3 - 5x + 4 = 0$ 缺 $x^2$ 項）時忘記補係數 $0$，把 $-5$ 誤當成 $b$；(2) 三根乘積漏掉負號，誤記成 $+\\dfrac{d}{a}$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設三次方程式 $x^3 - 5x + 4 = 0$ 的三個根為 $\\alpha, \\beta, \\gamma$，則 $(\\alpha + \\beta + \\gamma) + \\alpha\\beta\\gamma$ 之值為何？",
+      "mcqCorrect": "$-4$",
+      "mcqDistractors": [
+        "$1$",
+        "$4$",
+        "$-9$"
+      ],
+      "clozeTemplate": "設三次方程式 $ax^3 + bx^2 + cx + d = 0$（$a \\neq 0$）的三根為 $\\alpha, \\beta, \\gamma$，則三根乘積 $\\alpha\\beta\\gamma =$ {{blank}}。",
+      "clozeAnswer": "$-\\dfrac{d}{a}$",
+      "clozeOptions": [
+        "$-\\dfrac{d}{a}$",
+        "$\\dfrac{d}{a}$",
+        "$-\\dfrac{c}{a}$",
+        "$\\dfrac{b}{a}$"
+      ],
+      "tfStatement": "根與係數關係（韋達定理）對於複係數多項式方程式同樣成立，且方程式有虛根或重根時依然適用。",
+      "tfAnswer": true,
+      "tfReason": "正確！韋達定理由 $a(x-\\alpha)(x-\\beta)\\cdots$ 展開比較係數而得，在複數系中恆成立，不要求係數或根為實數。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U03-06",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與多項式方程式",
+    "section": "丙、n 次方程式的根",
+    "curriculumCodes": [
+      "A-12甲-1"
+    ],
+    "category": "定理",
+    "name": "代數基本定理與 $n$ 次複係數方程式根的個數",
+    "enName": "Fundamental Theorem of Algebra",
+    "symbol": "f(x) = a_n(x - \\alpha_1)(x - \\alpha_2)\\cdots(x - \\alpha_n)",
+    "statement": "代數基本定理指出：任一個次數 $n \\ge 1$ 的複係數多項式方程式 $f(x) = 0$，在複數系中至少有一個複數根。配合因式定理反覆分解，可得推論：任一 $n$ 次複係數多項式 $f(x) = a_n x^n + \\cdots + a_0$（$a_n \\neq 0$）必可唯一分解為 $f(x) = a_n(x - \\alpha_1)(x - \\alpha_2)\\cdots(x - \\alpha_n)$，亦即 $f(x) = 0$ 在複數系中**恰有 $n$ 個複數根**（重根依重數計次）。",
+    "conditions": "必須滿足次數 $n \\ge 1$（非零常數方程如 $5 = 0$ 無根）；此外，「恰有 $n$ 個根」是指在複數系 $\\mathbb{C}$ 中且計入重根次數，既不保證皆為實根，也不保證兩兩相異。",
+    "explanation": "實數系會發生 $x^2 + 1 = 0$ 無解的窘境，但只要把舞臺擴大到複數系，所有 $n$ 次多項式都能拆得乾乾淨淨，剛好 $n$ 個一次因式、一個不少！",
+    "example": "四次方程式 $x^4 - 1 = 0$ 可分解為 $(x - 1)(x + 1)(x - i)(x + i) = 0$，恰有 $4$ 個複數根 $1, -1, i, -i$；而 $(x - 2)^3(x + 1) = 0$ 計入重數同樣恰有 $4$ 個根（$2$ 為三重根、$-1$ 為單根），但相異根僅 $2$ 個。",
+    "pitfall": "三大觀念混淆：(1) 把「至少有一個複數根」誤記成「至少有一個實根」；(2) 把「恰有 $n$ 個根（計重數）」誤讀成「恰有 $n$ 個相異根」；(3) 以為複係數方程的虛根也一定成對出現。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "根據代數基本定理與其推論，關於 $n$ 次複係數多項式方程式 $f(x) = 0$（$n \\ge 1$），下列敘述何者**恆成立**？",
+      "mcqCorrect": "在複數系中，若將重根依重數計次，則恰有 $n$ 個複數根",
+      "mcqDistractors": [
+        "至少必有一個實數根",
+        "在複數系中恰有 $n$ 個相異的複數根",
+        "所有虛根必定成共軛對出現"
+      ],
+      "clozeTemplate": "依據代數基本定理與因式定理，任意 $n \\ge 1$ 次複係數多項式在複數系中皆可完全分解為領導係數乘上 $n$ 個 {{blank}} 之積。",
+      "clozeAnswer": "一次因式",
+      "clozeOptions": [
+        "一次因式",
+        "實係數一次因式",
+        "有理係數因式",
+        "不可約二次因式"
+      ],
+      "tfStatement": "任一個 $4$ 次複係數多項式方程式，在複數系中若將重根依重數計次，則恰有 $4$ 個複數根。",
+      "tfAnswer": true,
+      "tfReason": "正確！由代數基本定理與因式定理推論，任一 $n \\ge 1$ 次複係數多項式皆可分解為 $n$ 個一次因式之積，計重數恰有 $n$ 個複數根。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U03-07",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與多項式方程式",
+    "section": "丙、n 次方程式的根",
+    "curriculumCodes": [
+      "A-12甲-1"
+    ],
+    "category": "定理",
+    "name": "實係數方程式的虛根成對定理",
+    "enName": "Complex Conjugate Root Theorem",
+    "symbol": "f(z) = 0 \\implies f(\\bar{z}) = 0 \\quad (f \\text{ 為實係數多項式})",
+    "statement": "設 $f(x) = a_n x^n + \\cdots + a_1 x + a_0$ 為**實係數**多項式。若複數 $z = a + bi$（$a, b \\in \\mathbb{R},\\; b \\neq 0$）為 $f(x) = 0$ 的根，則其共軛複數 $\\bar{z} = a - bi$ 亦必為 $f(x) = 0$ 的根，且兩者重數相同。重要推論：(1) 實係數多項式方程式的虛根必成對（偶數個）出現；(2) **奇數次實係數多項式方程式至少必有一個實數根**。",
+    "conditions": "核心防雷前提：**所有係數必須全為實數**！證明關鍵是對 $f(z) = 0$ 兩邊取共軛時，唯有實數係數滿足 $\\overline{a_k} = a_k$，才能推出 $f(\\bar{z}) = \\overline{f(z)} = 0$；若含複係數則完全不保證成對！",
+    "explanation": "奇數次實係數方程就像參加雙人舞會的奇數個人——虛根一定要成雙成對跳雙人舞，所以怎麼配對都至少會剩下 $1$ 個落單的「實根」！",
+    "example": "已知實係數三次方程式 $x^3 + ax^2 + bx - 10 = 0$ 有一根為 $1 + 2i$。由實係數知另一根為 $1 - 2i$；設第三根為 $r$，由三根積 $(1 + 2i)(1 - 2i)r = 10 \\implies 5r = 10 \\implies r = 2$。展開 $\\big((x - 1)^2 + 4\\big)(x - 2) = x^3 - 4x^2 + 9x - 10$，故 $a = -4,\\; b = 9$。",
+    "pitfall": "看到題目給一個虛根 $1 + 2i$，沒檢查前面寫的是「實係數」還是「複係數」就直接認定 $1 - 2i$ 也是根！例如 $(x - 1 - 2i)(x - 3) = 0$ 是複係數方程，另一根為 $3$ 而非 $1 - 2i$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設 $f(x)$ 為實係數五次多項式，則方程式 $f(x) = 0$ 的實根個數（若重根依重數計次）**不可能**為下列何者？",
+      "mcqCorrect": "$2$",
+      "mcqDistractors": [
+        "$1$",
+        "$3$",
+        "$5$"
+      ],
+      "clozeTemplate": "因實係數多項式方程式的虛根必成共軛對出現，故任一個 {{blank}} 次實係數多項式方程式至少必有一個實數根。",
+      "clozeAnswer": "奇數",
+      "clozeOptions": [
+        "奇數",
+        "偶數",
+        "質數",
+        "正整數"
+      ],
+      "tfStatement": "任一個五次實係數多項式方程式至少必有一個實數根。",
+      "tfAnswer": true,
+      "tfReason": "正確！五次實係數方程式計重數共有 $5$ 個複數根，由於虛根必成共軛對（偶數個）出現，扣除虛根後至少會剩下 $1$ 個實根。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U03-08",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與多項式方程式",
+    "section": "丙、n 次方程式的根",
+    "curriculumCodes": [
+      "A-12甲-1"
+    ],
+    "category": "定理",
+    "name": "整係數一次因式檢驗法（牛頓有理根定理）",
+    "enName": "Rational Root Theorem",
+    "symbol": "f\\left(\\frac{q}{p}\\right) = 0 \\implies p \\mid a_n \\;\\text{ 且 }\\; q \\mid a_0 \\quad (\\gcd(p, q) = 1)",
+    "statement": "設 $f(x) = a_n x^n + a_{n-1} x^{n-1} + \\cdots + a_1 x + a_0$ 為**整係數**多項式（$a_n \\neq 0,\\; a_0 \\neq 0$）。若既約分數 $\\dfrac{q}{p}$（$p, q \\in \\mathbb{Z},\\; p > 0,\\; \\gcd(p, q) = 1$）為 $f(x) = 0$ 之有理根（等價於 $px - q$ 為 $f(x)$ 之整係數一次因式），則必滿足 $p \\mid a_n$（分母整除領導係數）且 $q \\mid a_0$（分子整除常數項）。特別地，若 $a_n = 1$，則任何有理根必為 $a_0$ 的整數因數。",
+    "conditions": "須先確保所有係數皆為**整數**且分數 $\\dfrac{q}{p}$ 已約成**最簡分數**；本定理僅為「必要條件」，用來列出所有可能的有理根候選人，仍須代入或以綜合除法逐一檢驗是否真為根。",
+    "explanation": "記憶口訣：「**尾（常數項）在分子，頭（領導係數）在分母**」！從 $px - q$ 看最直覺：領頭係數 $p$ 配領頭 $a_n$，尾端常數 $q$ 配尾端 $a_0$，解 $px - q = 0$ 自然是 $x = \\dfrac{q}{p}$！",
+    "example": "求 $f(x) = 2x^3 - 3x^2 - 8x - 3 = 0$ 的有理根。因 $p \\mid 2$ 得 $p \\in \\{1, 2\\}$，$q \\mid (-3)$ 得 $q \\in \\{\\pm 1, \\pm 3\\}$，候選有理根為 $\\pm 1, \\pm 3, \\pm\\dfrac{1}{2}, \\pm\\dfrac{3}{2}$。代入檢驗得 $f\\left(-\\dfrac{1}{2}\\right) = 0$，分解得 $(2x + 1)(x - 3)(x + 1) = 0$，故有理根為 $-\\dfrac{1}{2}, -1, 3$。",
+    "pitfall": "兩大經典失誤：(1) 分子分母顛倒，誤把領導係數因數放分子、常數項因數放分母；(2) 漏掉負號候選人，或誤以為符合 $p \\mid a_n$ 且 $q \\mid a_0$ 的每個分數就一定都是根！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設整係數多項式 $f(x) = 3x^3 + ax^2 + bx - 4$，下列哪一個數**不可能**是方程式 $f(x) = 0$ 的有理根？",
+      "mcqCorrect": "$\\dfrac{3}{2}$",
+      "mcqDistractors": [
+        "$-\\dfrac{4}{3}$",
+        "$2$",
+        "$-\\dfrac{1}{3}$"
+      ],
+      "clozeTemplate": "若既約分數 $\\dfrac{q}{p}$ 為整係數多項式 $f(x) = a_n x^n + \\cdots + a_0$（$a_n a_0 \\neq 0$）之有理根，則必滿足 $p \\mid a_n$ 且 {{blank}}。",
+      "clozeAnswer": "$q \\mid a_0$",
+      "clozeOptions": [
+        "$q \\mid a_0$",
+        "$q \\mid a_n$",
+        "$p \\mid a_0$",
+        "$a_0 \\mid q$"
+      ],
+      "tfStatement": "若正整數 $p$ 與整數 $q$ 互質且滿足 $p \\mid a_n$、$q \\mid a_0$，則 $\\dfrac{q}{p}$ 必定是整係數方程式 $a_n x^n + \\cdots + a_0 = 0$ 的根。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！整係數一次因式檢驗法僅為「必要條件」，僅能縮小可能的有理根名單，候選值仍須代入檢驗是否使 $f\\left(\\dfrac{q}{p}\\right) = 0$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U03-09",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與多項式方程式",
+    "section": "丙、n 次方程式的根",
+    "curriculumCodes": [
+      "A-12甲-1"
+    ],
+    "category": "性質",
+    "name": "有理係數方程式的無理根成對定理對照",
+    "enName": "Irrational Conjugate Root Theorem",
+    "symbol": "f(p + q\\sqrt{d}) = 0 \\implies f(p - q\\sqrt{d}) = 0 \\quad (f \\text{ 為有理係數},\\; \\sqrt{d} \\notin \\mathbb{Q})",
+    "statement": "設 $f(x)$ 為**有理係數**多項式，且 $p, q, d \\in \\mathbb{Q}$、$d > 0$、$\\sqrt{d}$ 為無理數。若 $p + q\\sqrt{d}$ 為方程式 $f(x) = 0$ 之根，則其共軛無理數 $p - q\\sqrt{d}$ 亦必為 $f(x) = 0$ 之根，且兩者重數相同。",
+    "conditions": "務必精準區分兩大成對定理的前提：(1) 虛根成對（$a \\pm bi$）需要「**實係數**」；(2) 二次無理根成對（$p \\pm q\\sqrt{d}$）需要更嚴格的「**有理係數**」！若僅為實係數（含無理數係數），則無理根不保證成對。",
+    "explanation": "多項式係數的「視力」決定它能不能分辨兩個根：實係數看不出 $+i$ 與 $-i$ 的差別，所以虛根成對；有理係數看不出 $+\\sqrt{d}$ 與 $-\\sqrt{d}$ 的差別，所以二次無理根成對；但無理係數（如含 $\\sqrt{2}$）一眼就認得 $\\sqrt{2}$，自然不必成對！",
+    "example": "(1) 有理係數三次多項式 $f(x) = x^3 + ax^2 + bx + c$ 滿足 $f(1 + \\sqrt{3}) = 0$ 且 $f(2) = 0$，因有理係數故 $1 - \\sqrt{3}$ 亦為根，得 $f(x) = (x - 2)\\big((x - 1)^2 - 3\\big) = x^3 - 4x^2 + 2x + 4$；(2) 反例：$x^2 - (1 + \\sqrt{2})x + \\sqrt{2} = (x - \\sqrt{2})(x - 1) = 0$ 為實係數方程，有根 $\\sqrt{2}$，但 $-\\sqrt{2}$ 非其根。",
+    "pitfall": "學測與分科測驗最愛混考的文字陷阱：題幹只寫「設 $f(x)$ 為**實係數**多項式，且 $1 + \\sqrt{2}$ 為 $f(x) = 0$ 之一根」，選項誘騙你選「$1 - \\sqrt{2}$ 亦必為根」——千萬別上當！必須看到「有理係數」（或整係數）才成立！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "已知多項式方程式 $f(x) = 0$ 有一根為 $2 + \\sqrt{5}$，在下列哪一個條件下，我們可以**確定** $2 - \\sqrt{5}$ 必為 $f(x) = 0$ 的另一根？",
+      "mcqCorrect": "$f(x)$ 為有理係數多項式",
+      "mcqDistractors": [
+        "$f(x)$ 為實係數多項式",
+        "$f(x)$ 為複係數多項式",
+        "$f(x)$ 為奇數次實係數多項式"
+      ],
+      "clozeTemplate": "虛根成對定理要求多項式為實係數，而二次無理根 $p \\pm q\\sqrt{d}$（$p, q \\in \\mathbb{Q},\\; \\sqrt{d} \\notin \\mathbb{Q}$）成對出現則要求多項式必須為 {{blank}} 係數。",
+      "clozeAnswer": "有理",
+      "clozeOptions": [
+        "有理",
+        "實數",
+        "複數",
+        "無理"
+      ],
+      "tfStatement": "若實係數多項式方程式 $f(x) = 0$ 有一根為 $1 + \\sqrt{2}$，則 $1 - \\sqrt{2}$ 必定也是 $f(x) = 0$ 的根。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！二次無理根成對需要更嚴格的「有理係數」前提；例如 $f(x) = x - (1 + \\sqrt{2}) = 0$ 為實係數方程，但 $1 - \\sqrt{2}$ 並非其根。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U03-10",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與多項式方程式",
+    "section": "丁、勘根定理",
+    "curriculumCodes": [
+      "A-12甲-1"
+    ],
+    "category": "定理",
+    "name": "勘根定理與實根個數判定",
+    "enName": "Location of Roots Theorem (Bolzano's Theorem)",
+    "symbol": "f(a)f(b) < 0 \\implies \\exists\\, c \\in (a, b) \\text{ 使 } f(c) = 0",
+    "statement": "設 $f(x)$ 為實係數多項式（更一般地，在閉區間 $[a, b]$ 上連續的實函數）。若兩端點函數值異號，即 $f(a)f(b) < 0$，則方程式 $f(x) = 0$ 在開區間 $(a, b)$ 內**至少有一個實根**；若將重根依重數計次，則 $(a, b)$ 內必有**奇數個**實根。反之，若 $f(a)f(b) > 0$（同號），僅能確定 $(a, b)$ 內有**偶數個（含 $0$ 個）**實根（計重數）。",
+    "conditions": "函數在 $[a, b]$ 上須連續（實係數多項式恆連續）；勘根定理只能用來偵測實根，且對偶數重根（曲線觸及 $x$ 軸後反彈不變號）無法靠端點異號察覺。",
+    "explanation": "把 $x$ 軸當作一條河：如果 $x = a$ 時你在河北岸、$x = b$ 時你在河南岸，連續走路絕不會瞬移，途中必定至少過河一次（且過河次數為奇數）；但如果兩端都在北岸，你可能是沒過河，也可能是過去又回來（偶數次）！",
+    "example": "判別 $f(x) = x^3 - 3x + 1 = 0$ 的實根區間。計算得 $f(-2) = -1 < 0$、$f(-1) = 3 > 0$、$f(0) = 1 > 0$、$f(1) = -1 < 0$、$f(2) = 3 > 0$。因 $(-2, -1)$、$(0, 1)$、$(1, 2)$ 兩端皆異號，故各至少有一實根；又次數為 $3$，因此恰有這 $3$ 個相異實根。",
+    "pitfall": "全國高中最經典邏輯錯誤：看到 $f(a)f(b) > 0$ 就斷言「區間 $(a, b)$ 內沒有實根」！只要曲線先穿下去再穿回來（兩個根）或切到 $x$ 軸反彈（二重根），端點都會呈現同號！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設 $f(x)$ 為實係數多項式，已知 $f(1) = 2$ 且 $f(3) = 5$，則下列敘述何者**必定正確**？",
+      "mcqCorrect": "若重根依重數計次，$f(x) = 0$ 在開區間 $(1, 3)$ 內有偶數個（含 $0$ 個）實根",
+      "mcqDistractors": [
+        "$f(x) = 0$ 在開區間 $(1, 3)$ 內一定沒有實根",
+        "$f(x) = 0$ 在開區間 $(1, 3)$ 內至少有兩個相異實根",
+        "$f(x) = 0$ 在開區間 $(1, 3)$ 內不可能有重根"
+      ],
+      "clozeTemplate": "對實係數多項式 $f(x)$，若 $f(a)f(b) < 0$，則方程式 $f(x) = 0$ 在開區間 $(a, b)$ 內（計入重根次數）必有 {{blank}} 個實根。",
+      "clozeAnswer": "奇數",
+      "clozeOptions": [
+        "奇數",
+        "偶數",
+        "恰好一",
+        "至少兩"
+      ],
+      "tfStatement": "若實係數多項式 $f(x)$ 滿足 $f(0) = 1$ 且 $f(2) = 3$，因兩端點同號，故方程式 $f(x) = 0$ 在開區間 $(0, 2)$ 內必無實根。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！端點同號僅表有偶數個（含 $0$ 個）實根，不能斷言無實根；例如 $f(x) = 3x^2 - 5x + 1$ 滿足 $f(0) = 1,\\; f(2) = 3$，但 $f(1) = -1 < 0$，顯然在 $(0, 2)$ 內有兩個實根。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U03-11",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "複數與多項式方程式",
+    "section": "戊、牛頓法",
+    "curriculumCodes": [
+      "A-12甲-1"
+    ],
+    "category": "方法",
+    "name": "牛頓求根法（切線逼近法）",
+    "enName": "Newton's Method (Newton-Raphson Method)",
+    "symbol": "x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}",
+    "statement": "欲求可微函數方程式 $f(x) = 0$ 的實根近似值，先選取接近根的初值 $x_0$，過圖形點 $(x_n, f(x_n))$ 作切線 $y - f(x_n) = f'(x_n)(x - x_n)$，令 $y = 0$ 求得切線與 $x$ 軸之交點作為下一個更精準的估計值：$x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$。反覆迭代即可快速逼近實根。",
+    "conditions": "每次迭代皆須滿足 **$f'(x_n) \\neq 0$**（避免切線水平無法交 $x$ 軸）；初值 $x_0$ 宜先用勘根定理鎖定小區間後就近選取，若初值過遠或靠近極值點，數列可能發散、震盪或跳向其他根。",
+    "explanation": "勘根定理的十分逼近法像「慢慢縮小包圍網」，牛頓法則像「沿著切線滑梯直衝 $x$ 軸」——只要起點夠近，每迭代一次有效位數幾乎翻倍！",
+    "example": "用牛頓法求 $\\sqrt{2}$（解 $f(x) = x^2 - 2 = 0$ 之正根），取初值 $x_0 = 1$。因 $f'(x) = 2x$，得 $x_1 = 1 - \\dfrac{1^2 - 2}{2(1)} = \\dfrac{3}{2} = 1.5$；再迭代得 $x_2 = \\dfrac{3}{2} - \\dfrac{(3/2)^2 - 2}{2(3/2)} = \\dfrac{17}{12} \\approx 1.4167$，已相當逼近 $\\sqrt{2} \\approx 1.4142$。",
+    "pitfall": "兩大常見錯誤：(1) 迭代公式把減號誤記成加號，或把 $\\dfrac{f(x_n)}{f'(x_n)}$ 倒寫成 $\\dfrac{f'(x_n)}{f(x_n)}$；(2) 以為任意挑一個初值 $x_0$ 都必能收斂至目標根，忽略 $f'(x_n) = 0$ 時公式失效。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "利用牛頓法求解方程式 $f(x) = x^3 - 2 = 0$，若取初值 $x_0 = 1$，則第一次迭代所得近似值 $x_1$ 為何？",
+      "mcqCorrect": "$\\dfrac{4}{3}$",
+      "mcqDistractors": [
+        "$\\dfrac{2}{3}$",
+        "$4$",
+        "$\\dfrac{5}{3}$"
+      ],
+      "clozeTemplate": "牛頓求根法以點 $(x_n, f(x_n))$ 的切線與 $x$ 軸交點作為下一次近似根，當 $f'(x_n) \\neq 0$ 時，其迭代公式為 $x_{n+1} =$ {{blank}}。",
+      "clozeAnswer": "$x_n - \\dfrac{f(x_n)}{f'(x_n)}$",
+      "clozeOptions": [
+        "$x_n - \\dfrac{f(x_n)}{f'(x_n)}$",
+        "$x_n + \\dfrac{f(x_n)}{f'(x_n)}$",
+        "$x_n - \\dfrac{f'(x_n)}{f(x_n)}$",
+        "$\\dfrac{f(x_n)}{f'(x_n)}$"
+      ],
+      "tfStatement": "使用牛頓法求實根時，若在某次迭代點 $x_n$ 處恰有 $f'(x_n) = 0$，則因該處切線呈水平而無法決定唯一交點，迭代公式將會失效。",
+      "tfAnswer": true,
+      "tfReason": "正確！當 $f'(x_n) = 0$ 時，公式分母為 $0$ 無意義，幾何上代表該處切線與 $x$ 軸平行（或重合），無法求得下一個近似交點。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U04-01",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "複數的幾何意涵",
+    "section": "甲、複數平面",
+    "curriculumCodes": [
+      "N-12甲-3"
+    ],
+    "category": "定義",
+    "name": "複數平面（高斯平面）、絕對值與距離",
+    "enName": "Complex Plane (Argand Plane), Modulus & Distance",
+    "symbol": "|z| = \\sqrt{a^2 + b^2},\\quad d(z_1, z_2) = |z_1 - z_2|",
+    "statement": "將每個複數 $z = a + bi$（$a, b \\in \\mathbb{R}$）唯一對應到坐標平面上的點 $P(a, b)$，此平面稱為複數平面（高斯平面）；其中水平軸（$x$ 軸）稱為實軸，鉛直軸（$y$ 軸）稱為虛軸。定義 $z$ 的絕對值（模長）為 $|z| = \\sqrt{a^2 + b^2}$，幾何上表示點 $P$ 到原點 $O$ 的距離；兩複數差的絕對值 $|z_1 - z_2|$ 表示兩對應點間的距離；共軛複數 $\\bar{z} = a - bi$ 幾何上即點 $P$ 關於**實軸**的對稱點。",
+    "conditions": "須先整理為標準式 $z = a + bi$ 且確認 $a, b \\in \\mathbb{R}$，才可讀出坐標 $(a, b)$ 與計算模長 $\\sqrt{a^2 + b^2}$；複數絕對值恆為非負實數。",
+    "explanation": "把複數看成二維平面上的點或從原點出發的向量，加減法瞬間變成向量合成，絕對值就是畢氏定理算長度，「代數看式子、幾何看圖形」雙軌思考超好用！",
+    "example": "設 $z_1 = 2 + 5i$、$z_2 = -1 + i$，兩點間距離為 $|z_1 - z_2| = |3 + 4i| = \\sqrt{3^2 + 4^2} = 5$；又 $\\overline{z_1} = 2 - 5i$ 對應點 $(2, -5)$，與 $(2, 5)$ 關於實軸對稱。",
+    "pitfall": "兩大經典失分點：(1) 算 $|3 - 4i|$ 時把 $i$ 帶進平方寫成 $\\sqrt{3^2 + (-4i)^2} = \\sqrt{-7}$，大錯特錯，應只取實數虛部得 $\\sqrt{3^2 + (-4)^2} = 5$；(2) 把 $\\bar{z}$ 誤當成對虛軸對稱（對虛軸對稱實為 $-\\bar{z}$）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在複數平面上，複數 $z = -3 + 4i$ 對應點 $P$，則其共軛複數 $\\bar{z}$ 對應的點與點 $P$ 之間的距離為何？",
+      "mcqCorrect": "$8$",
+      "mcqDistractors": [
+        "$6$",
+        "$10$",
+        "$4$"
+      ],
+      "clozeTemplate": "在複數平面上，共軛複數 $\\bar{z}$ 與原複數 $z$ 所對應的兩點必定關於 {{blank}} 對稱。",
+      "clozeAnswer": "實軸",
+      "clozeOptions": [
+        "實軸",
+        "虛軸",
+        "原點",
+        "直線 $y = x$"
+      ],
+      "tfStatement": "對複數 $z = 3 - 4i$，其絕對值的計算方式為 $|z| = \\sqrt{3^2 + (-4i)^2} = \\sqrt{-7}$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$|a + bi| = \\sqrt{a^2 + b^2}$ 中的 $b$ 是不含 $i$ 的實數 $-4$，故 $|3 - 4i| = \\sqrt{3^2 + (-4)^2} = 5$，絕對值恆為非負實數。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U04-02",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "複數的幾何意涵",
+    "section": "甲、複數平面",
+    "curriculumCodes": [
+      "N-12甲-3"
+    ],
+    "category": "性質",
+    "name": "複數絕對值的運算性質與三角不等式",
+    "enName": "Properties of Complex Modulus & Triangle Inequality",
+    "symbol": "|z_1 z_2| = |z_1||z_2|,\\quad \\big||z_1| - |z_2|\\big| \\le |z_1 + z_2| \\le |z_1| + |z_2|",
+    "statement": "對任意複數 $z, z_1, z_2$，絕對值恆滿足：(1) $|z| = |\\bar{z}| = |-z| \\ge 0$，且 $|z| = 0 \\iff z = 0$；(2) **$|z|^2 = z\\bar{z}$**；(3) 乘、除、整數次方可自由拆分：$|z_1 z_2| = |z_1||z_2|$、$\\left|\\dfrac{z_1}{z_2}\\right| = \\dfrac{|z_1|}{|z_2|}$（$z_2 \\neq 0$）、$|z^n| = |z|^n$（$n \\in \\mathbb{Z}$）；(4) 三角不等式：$\\big||z_1| - |z_2|\\big| \\le |z_1 \\pm z_2| \\le |z_1| + |z_2|$。",
+    "conditions": "除法與負整數次方須要求分母（或底數）非零；三角不等式右側 $|z_1 + z_2| = |z_1| + |z_2|$ 等號成立當且僅當兩對應向量同向（或其中之一為 $0$）。",
+    "explanation": "遇到複雜分式或高次方求絕對值時，千萬別硬展開！直接把絕對值拆進乘除與次方裡，十秒出答案；遇到 $|z_1 + z_2|^2$ 則立刻用 $|w|^2 = w\\bar{w}$ 展開！",
+    "example": "求 $\\left|\\dfrac{(1 + i)^6}{(3 - 4i)^2}\\right|$。直接拆絕對值：原式 $= \\dfrac{|1 + i|^6}{|3 - 4i|^2} = \\dfrac{(\\sqrt{2})^6}{5^2} = \\dfrac{8}{25}$，完全不必展開多項式！",
+    "pitfall": "兩大超高頻錯誤：(1) 把實數的 $|x|^2 = x^2$ 誤套到複數寫成 $|z|^2 = z^2$（反例：$|i|^2 = 1 \\neq -1 = i^2$，正確是 $|z|^2 = z\\bar{z}$！）；(2) 誤以為 $|z_1 + z_2| = |z_1| + |z_2|$ 恆成立（加減不能拆絕對值，只有乘除可以！）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "計算複數 $\\dfrac{(1 - \\sqrt{3}i)^4}{(3 + 4i)^2}$ 的絕對值為何？",
+      "mcqCorrect": "$\\dfrac{16}{25}$",
+      "mcqDistractors": [
+        "$\\dfrac{8}{25}$",
+        "$\\dfrac{16}{5}$",
+        "$\\dfrac{4}{5}$"
+      ],
+      "clozeTemplate": "將複數絕對值平方化為代數運算時，對任意複數 $z$ 皆恆有 $|z|^2 =$ {{blank}}。",
+      "clozeAnswer": "$z\\bar{z}$",
+      "clozeOptions": [
+        "$z\\bar{z}$",
+        "$z^2$",
+        "$(\\bar{z})^2$",
+        "$z + \\bar{z}$"
+      ],
+      "tfStatement": "對任意複數 $z, z_1, z_2$，等式 $|z|^2 = z^2$ 與 $|z_1 + z_2| = |z_1| + |z_2|$ 皆恆成立。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！複數應滿足 $|z|^2 = z\\bar{z}$（如 $z = i$ 時 $|i|^2 = 1 \\neq -1 = i^2$），且加法僅滿足三角不等式 $|z_1 + z_2| \\le |z_1| + |z_2|$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U04-03",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "複數的幾何意涵",
+    "section": "甲、複數平面",
+    "curriculumCodes": [
+      "N-12甲-3"
+    ],
+    "category": "方法",
+    "name": "複數平面上的經典軌跡翻譯",
+    "enName": "Geometric Loci in the Complex Plane",
+    "symbol": "|z - z_0| = r,\\quad |z - z_1| = |z - z_2|,\\quad |z - z_1| + |z - z_2| = 2a",
+    "statement": "利用 $|z - w|$ 代表點 $z$ 到定點 $w$ 的距離，可將複數方程式直接翻譯成幾何軌跡：(1) $|z - z_0| = r$（$r > 0$）：以 $z_0$ 為圓心、$r$ 為半徑的**圓**；(2) $|z - z_1| = |z - z_2|$（$z_1 \\neq z_2$）：連接 $z_1, z_2$ 之線段的**中垂線**；(3) $|z - z_1| + |z - z_2| = 2a$：當 $2a > |z_1 - z_2|$ 時為以 $z_1, z_2$ 為焦點、長軸長 $2a$ 的**橢圓**；當 $2a = |z_1 - z_2|$ 時退化為連接 $z_1, z_2$ 的**線段**。",
+    "conditions": "辨認定點前必先整理成「$|z - \\text{定點}|$」減號形式（例如 $|z + 2 - 3i| = |z - (-2 + 3i)|$）；判斷橢圓前務必核對 $2a$ 是否**嚴格大於**兩焦點距 $|z_1 - z_2|$！",
+    "explanation": "看到 $|z - z_0| = r$ 又要求 $|z - w|$ 的最大／最小值，不用設 $z = x + yi$ 硬算——畫一個圓，用「圓心到 $w$ 之距離 $\\pm$ 半徑」一秒收工！",
+    "example": "設複數 $z$ 滿足 $|z - (3 + 4i)| = 2$，求 $|z|$ 的最大與最小值。$z$ 的軌跡為圓心 $C(3, 4)$、半徑 $r = 2$ 的圓；圓心到原點距 $OC = \\sqrt{3^2 + 4^2} = 5$，故 $|z|$ 最大值為 $5 + 2 = 7$，最小值為 $5 - 2 = 3$。",
+    "pitfall": "兩大經典誤判：(1) 把 $|z + 3 - 4i| = 2$ 的圓心錯看成 $(3, -4)$，忘記先改成減號 $|z - (-3 + 4i)| = 2$；(2) 看到 $|z - 2| + |z + 2| = 4$ 就秒選橢圓，沒檢查 $2a = 4 = |2 - (-2)|$ 其實已退化成線段！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "在複數平面上，滿足方程式 $|z - 2| + |z + 2| = 4$ 的所有複數 $z$ 所形成的圖形為何？",
+      "mcqCorrect": "連接點 $(2, 0)$ 與 $(-2, 0)$ 的線段",
+      "mcqDistractors": [
+        "以 $(2, 0)$、$(-2, 0)$ 為焦點的橢圓",
+        "以原點為圓心、半徑為 $2$ 的圓",
+        "空集合（無圖形）"
+      ],
+      "clozeTemplate": "在複數平面上，方程式 $|z - (1 + 2i)| = |z - (5 - 2i)|$ 所代表的圖形是連接點 $(1, 2)$ 與 $(5, -2)$ 之線段的 {{blank}}。",
+      "clozeAnswer": "中垂線",
+      "clozeOptions": [
+        "中垂線",
+        "圓",
+        "橢圓",
+        "雙曲線"
+      ],
+      "tfStatement": "若複數 $z$ 滿足 $|z - (3 + 4i)| = 2$，則 $|z|$ 的最大值為 $7$、最小值為 $3$。",
+      "tfAnswer": true,
+      "tfReason": "正確！$z$ 落在以 $(3, 4)$ 為圓心、半徑 $2$ 的圓上，圓心到原點距離為 $5$，故 $|z|$ 介於 $5 - 2 = 3$ 與 $5 + 2 = 7$ 之間。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U04-04",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "複數的幾何意涵",
+    "section": "乙、複數的極式",
+    "curriculumCodes": [
+      "N-12甲-3"
+    ],
+    "category": "定義",
+    "name": "複數的極式、輻角與主輻角",
+    "enName": "Polar Form, Argument & Principal Argument of a Complex Number",
+    "symbol": "z = r(\\cos\\theta + i\\sin\\theta),\\quad r = |z| \\ge 0,\\; \\operatorname{Arg}(z) \\in [0, 2\\pi)",
+    "statement": "非零複數 $z = a + bi$ 對應點 $P(a, b)$，令 $r = |z| = \\sqrt{a^2 + b^2} > 0$，由正向實軸逆時針旋轉至射線 $OP$ 的有向角 $\\theta$ 稱為 $z$ 的輻角（所有同界角 $\\theta + 2k\\pi,\\; k \\in \\mathbb{Z}$ 皆為輻角），其中唯一落在 $[0, 2\\pi)$（即 $0^\\circ \\le \\theta < 360^\\circ$）者稱為主輻角，記作 $\\operatorname{Arg}(z)$。將 $z$ 寫為 $z = r(\\cos\\theta + i\\sin\\theta)$ 稱為 $z$ 的極式。",
+    "conditions": "標準極式三大鐵律：(1) 前方係數 $r \\ge 0$；(2) 實部為 $+\\cos\\theta$；(3) 虛部為 $+i\\sin\\theta$ 且兩處同角！此外，**零複數 $z = 0$ 的輻角無定義**。",
+    "explanation": "求極式兩步驟：先提長度 $r = \\sqrt{a^2 + b^2}$，再看 $(a, b)$ 在第幾象限決定角度 $\\theta$，千萬別只靠 $\\tan\\theta = \\dfrac{b}{a}$ 就亂猜象限！",
+    "example": "將 $z = -1 + \\sqrt{3}i$ 化為標準極式。先算 $r = \\sqrt{(-1)^2 + (\\sqrt{3})^2} = 2$，寫作 $z = 2\\left(-\\dfrac{1}{2} + \\dfrac{\\sqrt{3}}{2}i\\right)$；因點 $(-1, \\sqrt{3})$ 在第二象限，得主輻角 $\\operatorname{Arg}(z) = \\dfrac{2\\pi}{3}$，極式為 $2\\left(\\cos\\dfrac{2\\pi}{3} + i\\sin\\dfrac{2\\pi}{3}\\right)$。",
+    "pitfall": "兩大高頻陷阱：(1) 誤以為 $z = 0$ 的主輻角是 $0$（其實 $0$ 的輻角無定義）；(2) 求第三象限複數（如 $-\\sqrt{3} - i$）的主輻角時忘記加 $\\pi$，誤答第一象限角 $\\dfrac{\\pi}{6}$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "複數 $z = -\\sqrt{3} - i$ 的主輻角 $\\operatorname{Arg}(z)$（採 $[0, 2\\pi)$ 規範）為何？",
+      "mcqCorrect": "$\\dfrac{7\\pi}{6}$",
+      "mcqDistractors": [
+        "$\\dfrac{\\pi}{6}$",
+        "$\\dfrac{5\\pi}{6}$",
+        "$\\dfrac{4\\pi}{3}$"
+      ],
+      "clozeTemplate": "複數 $z = r(\\cos\\theta + i\\sin\\theta)$ 為標準極式須滿足三大鐵律：$r \\ge 0$、實部為 $\\cos\\theta$、虛部為 {{blank}}，且主輻角落在 $[0, 2\\pi)$ 內。",
+      "clozeAnswer": "$+i\\sin\\theta$",
+      "clozeOptions": [
+        "$+i\\sin\\theta$",
+        "$-i\\sin\\theta$",
+        "$+i\\cos\\theta$",
+        "$+\\sin\\theta$"
+      ],
+      "tfStatement": "零複數 $z = 0$ 在複數平面上對應原點，因此其主輻角為 $0$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！從原點無法定出唯一射線方向（$0 = 0(\\cos\\theta + i\\sin\\theta)$ 對任意角 $\\theta$ 皆成立），故零複數 $0$ 的輻角「無定義」。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U04-05",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "複數的幾何意涵",
+    "section": "乙、複數的極式",
+    "curriculumCodes": [
+      "N-12甲-3"
+    ],
+    "category": "方法",
+    "name": "非標準三角式改寫為標準極式",
+    "enName": "Converting Non-Standard Trigonometric Forms to Standard Polar Form",
+    "symbol": "\\cos\\theta - i\\sin\\theta = \\cos(-\\theta) + i\\sin(-\\theta),\\quad \\sin\\theta + i\\cos\\theta = \\cos\\left(\\frac{\\pi}{2} - \\theta\\right) + i\\sin\\left(\\frac{\\pi}{2} - \\theta\\right)",
+    "statement": "對於不符「$r > 0$、$+\\cos$、$+i\\sin$」三大鐵律的偽極式，必須先利用三角函數誘導公式（廣義角變換）改寫為標準極式，才能讀取輻角或套用極式乘除與棣美弗定理。常見改寫：(1) $\\cos\\theta - i\\sin\\theta = \\cos(-\\theta) + i\\sin(-\\theta)$；(2) $-\\cos\\theta + i\\sin\\theta = \\cos(\\pi - \\theta) + i\\sin(\\pi - \\theta)$；(3) $-\\cos\\theta - i\\sin\\theta = \\cos(\\pi + \\theta) + i\\sin(\\pi + \\theta)$；(4) $\\sin\\theta + i\\cos\\theta = \\cos\\left(\\dfrac{\\pi}{2} - \\theta\\right) + i\\sin\\left(\\dfrac{\\pi}{2} - \\theta\\right)$。",
+    "conditions": "若括號前方係數為負數 $-r$（$r > 0$），須將負號移入括號內（幾何上相當於輻角加 $\\pi$）；改寫完務必反向展開核對實部與虛部正負號。",
+    "explanation": "看到「正負號不對」用 $180^\\circ \\pm \\theta$ 或 $-\\theta$ 調整；看到「$\\sin$ 與 $\\cos$ 坐錯位子」就用 $90^\\circ \\pm \\theta$ 或 $270^\\circ \\pm \\theta$ 幫它們換座位！",
+    "example": "將 $z = -2(\\sin 20^\\circ - i\\cos 20^\\circ)$ 化為標準極式。先把負號移入得 $z = 2(-\\sin 20^\\circ + i\\cos 20^\\circ)$；因 $\\cos 110^\\circ = -\\sin 20^\\circ$ 且 $\\sin 110^\\circ = \\cos 20^\\circ$，故 $z = 2(\\cos 110^\\circ + i\\sin 110^\\circ)$，即 $|z| = 2,\\; \\operatorname{Arg}(z) = 110^\\circ$。",
+    "pitfall": "高三必考死神陷阱：沒把偽極式改寫就直接套棣美弗！例如把 $(\\sin 20^\\circ + i\\cos 20^\\circ)^3$ 錯算成 $\\sin 60^\\circ + i\\cos 60^\\circ = \\dfrac{\\sqrt{3}}{2} + \\dfrac{1}{2}i$，正確應先改為 $(\\cos 70^\\circ + i\\sin 70^\\circ)^3 = \\cos 210^\\circ + i\\sin 210^\\circ = -\\dfrac{\\sqrt{3}}{2} - \\dfrac{1}{2}i$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "將非標準式 $z = -\\cos 40^\\circ + i\\sin 40^\\circ$ 改寫為標準極式後，其主輻角為幾度？",
+      "mcqCorrect": "$140^\\circ$",
+      "mcqDistractors": [
+        "$220^\\circ$",
+        "$320^\\circ$",
+        "$50^\\circ$"
+      ],
+      "clozeTemplate": "將 $z = \\sin 35^\\circ + i\\cos 35^\\circ$ 改寫為標準極式 $\\cos\\theta + i\\sin\\theta$（$0^\\circ \\le \\theta < 360^\\circ$），則主輻角 $\\theta =$ {{blank}}。",
+      "clozeAnswer": "$55^\\circ$",
+      "clozeOptions": [
+        "$55^\\circ$",
+        "$35^\\circ$",
+        "$125^\\circ$",
+        "$145^\\circ$"
+      ],
+      "tfStatement": "計算 $(\\sin 20^\\circ + i\\cos 20^\\circ)^3$ 時，可直接將角度乘以 $3$ 得到 $\\sin 60^\\circ + i\\cos 60^\\circ$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！底數並非標準極式，須先改寫為 $(\\cos 70^\\circ + i\\sin 70^\\circ)^3 = \\cos 210^\\circ + i\\sin 210^\\circ = -\\dfrac{\\sqrt{3}}{2} - \\dfrac{1}{2}i$，與 $\\sin 60^\\circ + i\\cos 60^\\circ$ 相差一個負號。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U04-06",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "複數的幾何意涵",
+    "section": "乙、複數的極式",
+    "curriculumCodes": [
+      "N-12甲-3"
+    ],
+    "category": "定理",
+    "name": "複數極式的乘除法則與旋轉伸縮幾何意涵",
+    "enName": "Polar Multiplication, Division & Rotation-Scaling Geometry",
+    "symbol": "z_1 z_2 = r_1 r_2\\big(\\cos(\\theta_1 + \\theta_2) + i\\sin(\\theta_1 + \\theta_2)\\big)",
+    "statement": "設 $z_1 = r_1(\\cos\\theta_1 + i\\sin\\theta_1)$、$z_2 = r_2(\\cos\\theta_2 + i\\sin\\theta_2)$（$r_1, r_2 > 0$），則：(1) 乘法：$z_1 z_2 = r_1 r_2\\big(\\cos(\\theta_1 + \\theta_2) + i\\sin(\\theta_1 + \\theta_2)\\big)$（長度相乘、輻角相加）；(2) 除法：$\\dfrac{z_1}{z_2} = \\dfrac{r_1}{r_2}\\big(\\cos(\\theta_1 - \\theta_2) + i\\sin(\\theta_1 - \\theta_2)\\big)$（長度相除、輻角相減）。幾何上，將複數 $z$ 乘以 $r(\\cos\\theta + i\\sin\\theta)$，相當於把點 $z$ 以原點為中心**逆時針旋轉 $\\theta$** 並將長度**伸縮 $r$ 倍**；特例：乘以 $i$ 即逆時針旋轉 $90^\\circ$。",
+    "conditions": "兩複數皆須先化為標準極式始能套用；若要求乘積或商的「主輻角」，角度加減後須增減 $2\\pi$（$360^\\circ$）調回 $[0, 2\\pi)$。繞非原點 $z_0$ 旋轉 $\\theta$ 時，須先平移再旋轉：$z' - z_0 = (z - z_0)(\\cos\\theta + i\\sin\\theta)$。",
+    "explanation": "複數乘法根本就是平面幾何的「旋轉＋縮放」神器！想找正方形或正三角形的第三個頂點，直接把邊向量乘上 $i$ 或 $\\cos 60^\\circ + i\\sin 60^\\circ$，完全免列旋轉矩陣！",
+    "example": "將點 $P(4 + 3i)$ 以定點 $C(1 + 2i)$ 為中心逆時針旋轉 $90^\\circ$ 得點 $P'(z')$。由平移旋轉公式：$z' - (1 + 2i) = \\big((4 + 3i) - (1 + 2i)\\big)\\cdot i = (3 + i)i = -1 + 3i$，故 $z' = 5i$，即點 $P'(0, 5)$。",
+    "pitfall": "兩大常見失誤：(1) 繞非原點 $C(z_0)$ 旋轉時忘記先減去 $z_0$、轉完再加回 $z_0$；(2) 把「順時針旋轉 $90^\\circ$」誤乘 $+i$（順時針應乘 $-i = \\cos(-90^\\circ) + i\\sin(-90^\\circ)$）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在複數平面上，將複數 $z = 2 + 3i$ 所對應的點以原點為中心**順時針**旋轉 $90^\\circ$，所得新複數為何？",
+      "mcqCorrect": "$3 - 2i$",
+      "mcqDistractors": [
+        "$-3 + 2i$",
+        "$-2 - 3i$",
+        "$3 + 2i$"
+      ],
+      "clozeTemplate": "在複數平面上，將任意複數 $z$ 乘以虛數單位 $i$，其幾何意義為將點 $z$ 以原點為中心 {{blank}} 旋轉 $90^\\circ$。",
+      "clozeAnswer": "逆時針",
+      "clozeOptions": [
+        "逆時針",
+        "順時針",
+        "沿實軸對稱",
+        "沿虛軸對稱"
+      ],
+      "tfStatement": "若將點 $P(z)$ 繞定點 $C(z_0)$ 逆時針旋轉角度 $\\theta$ 得到點 $P'(z')$，則複數關係式為 $z' - z_0 = (z - z_0)(\\cos\\theta + i\\sin\\theta)$。",
+      "tfAnswer": true,
+      "tfReason": "正確！先以 $z - z_0$ 將旋轉中心平移至原點，再乘以單位複數 $\\cos\\theta + i\\sin\\theta$ 完成逆時針旋轉 $\\theta$，即得新相對向量 $z' - z_0$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U04-07",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "複數的幾何意涵",
+    "section": "丙、棣美弗定理",
+    "curriculumCodes": [
+      "N-12甲-3"
+    ],
+    "category": "定理",
+    "name": "棣美弗定理",
+    "enName": "De Moivre's Theorem",
+    "symbol": "\\big[r(\\cos\\theta + i\\sin\\theta)\\big]^n = r^n(\\cos n\\theta + i\\sin n\\theta) \\quad (n \\in \\mathbb{Z})",
+    "statement": "對任意非零複數 $z = r(\\cos\\theta + i\\sin\\theta)$（$r > 0$）與任意**整數 $n \\in \\mathbb{Z}$**（包含正整數、$0$ 與**負整數**），恆有 $\\big[r(\\cos\\theta + i\\sin\\theta)\\big]^n = r^n(\\cos n\\theta + i\\sin n\\theta)$。亦即複數取整數次方時，長度取 $n$ 次方、輻角直接乘以 $n$ 倍。",
+    "conditions": "底數必先化為標準極式；指數 $n$ 須為**整數**（負整數與 $0$ 須 $r > 0$）；若遇到分數次方（開 $n$ 次方根），因有 $n$ 個相異複數根，必須改用 $n$ 次方根公式加上同界角 $2k\\pi$！",
+    "explanation": "把極式乘法「長度相乘、角度相加」重複做 $n$ 次，就誕生了棣美弗定理！計算 $(1 - \\sqrt{3}i)^{100}$ 這類恐怖高次方時，化極式後一瞬間就能降維打擊！",
+    "example": "(1) $1 - \\sqrt{3}i = 2(\\cos 300^\\circ + i\\sin 300^\\circ)$，故 $(1 - \\sqrt{3}i)^6 = 2^6(\\cos 1800^\\circ + i\\sin 1800^\\circ) = 64$；(2) $1 + i = \\sqrt{2}(\\cos 45^\\circ + i\\sin 45^\\circ)$，故 $(1 + i)^{-8} = (\\sqrt{2})^{-8}\\big(\\cos(-360^\\circ) + i\\sin(-360^\\circ)\\big) = \\dfrac{1}{16}$。",
+    "pitfall": "兩大高頻失分點：(1) 記得把角度乘 $n$，卻忘記把長度 $r$ 一起取 $n$ 次方（漏掉 $r^n$）；(2) 以為棣美弗定理只適用於正整數，遇到負整數次方（如 $z^{-8}$）不知可直接把 $-8$ 乘進角度！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "利用棣美弗定理計算 $(1 + \\sqrt{3}i)^5$ 的值為何？",
+      "mcqCorrect": "$16 - 16\\sqrt{3}i$",
+      "mcqDistractors": [
+        "$-16 + 16\\sqrt{3}i$",
+        "$16 + 16\\sqrt{3}i$",
+        "$\\dfrac{1}{2} - \\dfrac{\\sqrt{3}}{2}i$"
+      ],
+      "clozeTemplate": "根據棣美弗定理，對非零複數 $z = r(\\cos\\theta + i\\sin\\theta)$ 與正整數 $n$，可得 $z^{-n} = r^{-n}\\big(\\cos(-n\\theta) + i\\sin(-n\\theta)\\big) = r^{-n}\\big(\\cos n\\theta$ {{blank}} $\\big)$。",
+      "clozeAnswer": "$- i\\sin n\\theta$",
+      "clozeOptions": [
+        "$- i\\sin n\\theta$",
+        "$+ i\\sin n\\theta$",
+        "$- i\\cos n\\theta$",
+        "$+ i\\cos n\\theta$"
+      ],
+      "tfStatement": "棣美弗定理 $\\big[r(\\cos\\theta + i\\sin\\theta)\\big]^n = r^n(\\cos n\\theta + i\\sin n\\theta)$ 對於負整數 $n$（當 $r > 0$ 時）同樣成立。",
+      "tfAnswer": true,
+      "tfReason": "正確！由 $(\\cos\\theta + i\\sin\\theta)^{-1} = \\cos(-\\theta) + i\\sin(-\\theta)$ 與正整數次方結合，可推得所有整數 $n \\in \\mathbb{Z}$ 皆成立。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U04-08",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "複數的幾何意涵",
+    "section": "丁、複數的 n 次方根",
+    "curriculumCodes": [
+      "N-12甲-3"
+    ],
+    "category": "公式",
+    "name": "複數的 $n$ 次方根公式與正 $n$ 邊形幾何分布",
+    "enName": "nth Roots of a Complex Number & Regular n-gon Distribution",
+    "symbol": "z_k = r^{\\frac{1}{n}}\\left(\\cos\\frac{\\theta + 2k\\pi}{n} + i\\sin\\frac{\\theta + 2k\\pi}{n}\\right),\\quad k = 0, 1, \\dots, n-1",
+    "statement": "設非零複數 $w = r(\\cos\\theta + i\\sin\\theta)$（$r > 0$），則方程式 $z^n = w$（$n \\in \\mathbb{N}$）在複數系中恰有 $n$ 個相異的 $n$ 次方根：$z_k = r^{\\frac{1}{n}}\\left(\\cos\\dfrac{\\theta + 2k\\pi}{n} + i\\sin\\dfrac{\\theta + 2k\\pi}{n}\\right)$，$k = 0, 1, \\dots, n-1$。這 $n$ 個根皆位於以原點為圓心、半徑為 $r^{\\frac{1}{n}}$ 的圓周上，相鄰兩根輻角差恆為 $\\dfrac{2\\pi}{n}$，當 $n \\ge 3$ 時必構成圓內接**正 $n$ 邊形**。",
+    "conditions": "必先將 $w$ 化為標準極式，$r^{\\frac{1}{n}}$ 取實數正 $n$ 次方根，且 $k$ 須取滿連續 $n$ 個整數（不可遺漏同界角 $+2k\\pi$）。",
+    "explanation": "找 $n$ 次方根最優雅的心法：「先找一個起始根（長度開 $n$ 次方、角度除以 $n$），接著繞圓周每次逆時針跳 $\\dfrac{360^\\circ}{n}$，跳滿 $n$ 個點剛好圍成完美正 $n$ 邊形！」",
+    "example": "解 $z^3 = -8i$。先化極式 $-8i = 8(\\cos 270^\\circ + i\\sin 270^\\circ)$，半徑 $8^{\\frac{1}{3}} = 2$，輻角為 $\\dfrac{270^\\circ + 360^\\circ k}{3} = 90^\\circ, 210^\\circ, 330^\\circ$，得三根 $2i$、$-\\sqrt{3} - i$、$\\sqrt{3} - i$，三點構成外接圓半徑為 $2$ 的正三角形。",
+    "pitfall": "兩大常見扣分：(1) 只把角度除以 $n$ 漏掉 $+2k\\pi$，導致 $n$ 個根只算出 $1$ 個；(2) 求正 $n$ 邊形面積或邊長時，把外接圓半徑 $r^{\\frac{1}{n}}$ 誤直接寫成 $r$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "方程式 $z^4 = 16(\\cos 80^\\circ + i\\sin 80^\\circ)$ 的四個根在複數平面上所圍成四邊形的面積為何？",
+      "mcqCorrect": "$8$",
+      "mcqDistractors": [
+        "$16$",
+        "$4$",
+        "$32$"
+      ],
+      "clozeTemplate": "非零複數 $w = r(\\cos\\theta + i\\sin\\theta)$ 的 $n$ 個 $n$ 次方根（$n \\ge 3$）均勻分布於半徑為 $r^{\\frac{1}{n}}$ 的圓周上構成正 $n$ 邊形，相鄰兩根的輻角差為 {{blank}}。",
+      "clozeAnswer": "$\\dfrac{2\\pi}{n}$",
+      "clozeOptions": [
+        "$\\dfrac{2\\pi}{n}$",
+        "$\\dfrac{\\pi}{n}$",
+        "$\\dfrac{\\theta}{n}$",
+        "$\\dfrac{2\\pi}{n - 1}$"
+      ],
+      "tfStatement": "若複數 $z_0$ 是方程式 $z^6 = w$（$w \\neq 0$）的一個根，則將 $z_0$ 以原點為中心依序每次逆時針旋轉 $60^\\circ$，即可得到此方程式的全部 $6$ 個根。",
+      "tfAnswer": true,
+      "tfReason": "正確！六次方根長度皆相同且相鄰輻角差為 $\\dfrac{360^\\circ}{6} = 60^\\circ$，從任一根依序逆時針旋轉 $60^\\circ$ 即可得全部 $6$ 個根。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U04-09",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "複數的幾何意涵",
+    "section": "丁、複數的 n 次方根",
+    "curriculumCodes": [
+      "N-12甲-3"
+    ],
+    "category": "性質",
+    "name": "$1$ 的 $n$ 次方根（單位根 $\\omega$）及其核心恆等式",
+    "enName": "nth Roots of Unity & Fundamental Identities",
+    "symbol": "\\omega = \\cos\\frac{2\\pi}{n} + i\\sin\\frac{2\\pi}{n},\\quad \\omega^n = 1,\\quad 1 + \\omega + \\cdots + \\omega^{n-1} = 0",
+    "statement": "方程式 $z^n = 1$（$n \\ge 2$）的 $n$ 個根稱為 $1$ 的 $n$ 次方根（單位根）。令 $\\omega = \\cos\\dfrac{2\\pi}{n} + i\\sin\\dfrac{2\\pi}{n}$，則全部 $n$ 個根依序為 $1, \\omega, \\omega^2, \\dots, \\omega^{n-1}$，且具核心恆等式：(1) $\\omega^n = 1$；(2) $1 + \\omega + \\omega^2 + \\cdots + \\omega^{n-1} = 0$；(3) $\\overline{\\omega^k} = \\omega^{-k} = \\omega^{n-k}$；(4) $z^n - 1 = \\prod_{k=0}^{n-1}(z - \\omega^k)$。特別熟記三次單位根（$n = 3$）：$\\omega = \\dfrac{-1 + \\sqrt{3}i}{2}$，滿足 $\\omega^3 = 1$、$1 + \\omega + \\omega^2 = 0$、$\\bar{\\omega} = \\omega^2$。",
+    "conditions": "使用「根和為零」$1 + \\omega + \\cdots + \\omega^{n-1} = 0$ 的關鍵前提是 **$\\omega \\neq 1$**！若只知 $\\alpha^n = 1$ 而未排除 $\\alpha = 1$，不可直接推得該和為 $0$。",
+    "explanation": "單位根 $\\omega$ 就是單位圓正 $n$ 邊形的「基本步長」：幾何上 $n$ 個均勻朝向四面八方的等長向量加起來合力為零，正呼應代數式 $1 + \\omega + \\cdots + \\omega^{n-1} = 0$！",
+    "example": "設 $\\omega = \\cos\\dfrac{2\\pi}{3} + i\\sin\\dfrac{2\\pi}{3}$，求 $(1 + \\omega - \\omega^2)(1 - \\omega + \\omega^2)$。由 $1 + \\omega + \\omega^2 = 0$ 得 $1 + \\omega = -\\omega^2$ 且 $1 + \\omega^2 = -\\omega$，故原式 $= (-2\\omega^2)(-2\\omega) = 4\\omega^3 = 4$！",
+    "pitfall": "兩大經典陷阱：(1) 題目只給 $\\alpha^5 = 1$ 沒說 $\\alpha \\neq 1$，就草率寫 $1 + \\alpha + \\alpha^2 + \\alpha^3 + \\alpha^4 = 0$（當 $\\alpha = 1$ 時和為 $5$！）；(2) 三次單位根常被誤記成 $1 - \\omega + \\omega^2 = 0$（正確是全加號 $1 + \\omega + \\omega^2 = 0$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設 $\\omega = \\cos\\dfrac{2\\pi}{3} + i\\sin\\dfrac{2\\pi}{3}$，則 $(1 - \\omega + \\omega^2)^3$ 的值為何？",
+      "mcqCorrect": "$-8$",
+      "mcqDistractors": [
+        "$8$",
+        "$-8\\omega$",
+        "$0$"
+      ],
+      "clozeTemplate": "設 $\\omega = \\cos\\dfrac{2\\pi}{n} + i\\sin\\dfrac{2\\pi}{n}$（$n \\ge 2$），因 $\\omega \\neq 1$ 且 $\\omega^n = 1$，故恆滿足 $1 + \\omega + \\omega^2 + \\cdots + \\omega^{n-1} =$ {{blank}}。",
+      "clozeAnswer": "$0$",
+      "clozeOptions": [
+        "$0$",
+        "$1$",
+        "$n$",
+        "$-1$"
+      ],
+      "tfStatement": "若複數 $\\alpha$ 滿足 $\\alpha^5 = 1$，則必有 $1 + \\alpha + \\alpha^2 + \\alpha^3 + \\alpha^4 = 0$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！必須排除 $\\alpha = 1$ 的情形；當 $\\alpha = 1$ 時同樣滿足 $\\alpha^5 = 1$，但 $1 + 1 + 1 + 1 + 1 = 5 \\neq 0$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U04-10",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "複數的幾何意涵",
+    "section": "丁、複數的 n 次方根",
+    "curriculumCodes": [
+      "N-12甲-3"
+    ],
+    "category": "方法",
+    "name": "利用單位根因式分解求正 $n$ 邊形頂點距離乘積",
+    "enName": "Chord Length Products of Regular n-gons via Roots of Unity",
+    "symbol": "\\prod_{k=1}^{n-1}(1 - \\omega^k) = n,\\quad \\prod_{k=1}^{n-1} \\overline{P_0 P_k} = n",
+    "statement": "將單位根分解式 $z^n - 1 = (z - 1)\\prod_{k=1}^{n-1}(z - \\omega^k)$（$\\omega = \\cos\\dfrac{2\\pi}{n} + i\\sin\\dfrac{2\\pi}{n}$）兩邊同除以 $(z - 1)$，得恆等式 $1 + z + z^2 + \\cdots + z^{n-1} = \\prod_{k=1}^{n-1}(z - \\omega^k)$。代入 $z = 1$ 得 $\\prod_{k=1}^{n-1}(1 - \\omega^k) = n$，兩邊取絕對值得 $\\prod_{k=1}^{n-1}|1 - \\omega^k| = n$。幾何上即：**單位圓內接正 $n$ 邊形從任一頂點出發至其餘 $n - 1$ 個頂點的所有弦長乘積恆等於 $n$**；若外接圓半徑為 $R$，則乘積為 $nR^{n-1}$。",
+    "conditions": "代入 $z = 1$ 前必須先將兩邊的因式 $(z - 1)$ 約去；推廣至半徑為 $R$ 的圓時，從單一頂點出發的弦共有 **$n - 1$ 條**而非 $n$ 條，故放大倍率為 $R^{n-1}$。",
+    "explanation": "這招是「代數因式分解降維解決幾何難題」的巔峰代表作！甚至連冷門三角連乘 $\\prod_{k=1}^{n-1}\\sin\\dfrac{k\\pi}{n}$ 都能由 $|1 - \\omega^k| = 2\\sin\\dfrac{k\\pi}{n}$ 瞬間算出等於 $\\dfrac{n}{2^{n-1}}$！",
+    "example": "求半徑為 $2$ 的圓內接正六邊形 $P_0 P_1 P_2 P_3 P_4 P_5$ 中，乘積 $\\overline{P_0 P_1}\\cdot\\overline{P_0 P_2}\\cdot\\overline{P_0 P_3}\\cdot\\overline{P_0 P_4}\\cdot\\overline{P_0 P_5}$ 之值。套用推廣公式 $nR^{n-1} = 6 \\times 2^{6-1} = 6 \\times 32 = 192$（與實算 $2 \\times 2\\sqrt{3} \\times 4 \\times 2\\sqrt{3} \\times 2 = 192$ 完全一致）。",
+    "pitfall": "兩大高頻扣分點：(1) 面對半徑為 $R$ 的圓內接正 $n$ 邊形，誤把乘積寫成 $nR^n$（錯把 $n - 1$ 條弦當成 $n$ 條！）；(2) 算三角連乘 $\\prod_{k=1}^{n-1}\\sin\\dfrac{k\\pi}{n}$ 時忘記除以 $2^{n-1}$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知半徑為 $2$ 的圓內接正五邊形頂點依序為 $A_0, A_1, A_2, A_3, A_4$，則乘積 $\\overline{A_0 A_1}\\cdot\\overline{A_0 A_2}\\cdot\\overline{A_0 A_3}\\cdot\\overline{A_0 A_4}$ 的值為何？",
+      "mcqCorrect": "$80$",
+      "mcqDistractors": [
+        "$160$",
+        "$10$",
+        "$5$"
+      ],
+      "clozeTemplate": "設 $\\omega = \\cos\\dfrac{2\\pi}{n} + i\\sin\\dfrac{2\\pi}{n}$，將恆等式 $1 + z + \\cdots + z^{n-1} = \\prod_{k=1}^{n-1}(z - \\omega^k)$ 代入 $z = 1$，即可推得 $\\prod_{k=1}^{n-1}(1 - \\omega^k) =$ {{blank}}。",
+      "clozeAnswer": "$n$",
+      "clozeOptions": [
+        "$n$",
+        "$n - 1$",
+        "$1$",
+        "$0$"
+      ],
+      "tfStatement": "在半徑為 $R$ 的圓內接正 $n$ 邊形中，從單一頂點出發連至其餘所有頂點的線段長度乘積等於 $nR^n$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！從單一頂點出發連至其餘頂點共有「$n - 1$ 條」線段，每條長度放大 $R$ 倍後，乘積應為 $nR^{n-1}$ 而非 $nR^n$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U05-01",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "拋物線",
+    "section": "甲、拋物線的幾何定義",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "定義",
+    "name": "拋物線的幾何定義與退化條件",
+    "enName": "Geometric Definition & Degenerate Case of a Parabola",
+    "symbol": "d(P, F) = d(P, L) \\quad (F \\notin L)",
+    "statement": "在平面上給定一定點 $F$ 與一條不過 $F$ 的定直線 $L$，所有滿足「到 $F$ 的距離等於到 $L$ 的垂直距離」之動點 $P$ 所成的集合，稱為拋物線，即 $d(P, F) = d(P, L)$；其中 $F$ 稱為焦點，$L$ 稱為準線。",
+    "conditions": "必須滿足 **$F \\notin L$**；若焦點 $F$ 落在準線 $L$ 上（即 $F \\in L$），則條件 $d(P, F) = d(P, L)$ 退化為「過點 $F$ 且垂直於直線 $L$ 的一條直線」，不再是拋物線。",
+    "explanation": "把 $d(P, F) = d(P, L)$ 想像成點 $P$ 永遠與焦點 $F$、準線 $L$ 維持 $1 : 1$ 的等距平衡；如果 $F$ 就在 $L$ 上，只有沿著 $L$ 的法線方向離開 $F$ 才能讓到 $F$ 的距離與到 $L$ 的垂距相等！",
+    "example": "(1) 設 $F(0, 2)$、$L: y = -2$（$F \\notin L$），則 $\\sqrt{x^2 + (y - 2)^2} = |y + 2|$，兩邊平方化簡得拋物線 $x^2 = 8y$。(2) 若 $F(1, 3)$、$L: x + y = 4$，因 $1 + 3 = 4$ 知 $F \\in L$，故滿足 $d(P, F) = d(P, L)$ 的軌跡退化為過 $(1, 3)$ 且垂直 $L$ 的直線 $x - y = -2$。",
+    "pitfall": "看到 $\\sqrt{(x - x_0)^2 + (y - y_0)^2} = \\dfrac{|ax + by + d|}{\\sqrt{a^2 + b^2}}$ 就直接判為拋物線！務必先把焦點 $(x_0, y_0)$ 代入直線 $ax + by + d = 0$ 檢查是否等於 $0$，否則會漏掉退化成直線的陷阱。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在坐標平面上，滿足 $\\sqrt{(x - 2)^2 + (y - 1)^2} = \\dfrac{|x + y - 3|}{\\sqrt{2}}$ 的所有點 $P(x, y)$ 所成的圖形為何？",
+      "mcqCorrect": "過點 $(2, 1)$ 且垂直於 $x + y - 3 = 0$ 的直線",
+      "mcqDistractors": [
+        "以 $(2, 1)$ 為焦點、$x + y - 3 = 0$ 為準線的拋物線",
+        "直線 $x + y - 3 = 0$",
+        "單一點 $(2, 1)$"
+      ],
+      "clozeTemplate": "在拋物線的幾何定義 $d(P, F) = d(P, L)$ 中，若焦點 $F$ 恰好落在準線 $L$ 上，則動點 $P$ 的軌跡會退化為過 $F$ 且 {{blank}} 於 $L$ 的直線。",
+      "clozeAnswer": "垂直",
+      "clozeOptions": [
+        "垂直",
+        "平行",
+        "重合",
+        "夾 $45^\\circ$ 角"
+      ],
+      "tfStatement": "平面上任給一點 $F$ 與一直線 $L$，所有滿足 $d(P, F) = d(P, L)$ 的動點 $P$ 必形成一條拋物線。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！必須附加前提 $F \\notin L$；若 $F \\in L$，軌跡會退化為過 $F$ 且垂直於 $L$ 的直線。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U05-02",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "拋物線",
+    "section": "甲、拋物線的幾何定義",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "專有名詞",
+    "name": "拋物線的軸、頂點、焦距與正焦弦長",
+    "enName": "Axis, Vertex, Focal Length & Latus Rectum of a Parabola",
+    "symbol": "|c| = d(V, F) = d(V, L), \\quad \\text{正焦弦長} = |4c|",
+    "statement": "過焦點 $F$ 且垂直於準線 $L$ 的直線稱為拋物線的對稱軸（簡稱軸），設軸與 $L$ 交於垂足 $H$，則線段 $\\overline{FH}$ 之中點 $V$ 稱為頂點；頂點到焦點（或準線）的距離 $|c| = d(V, F) = d(V, L)$ 稱為焦距（焦點到準線的距離為 $2|c|$）；過焦點且垂直於軸的弦稱為正焦弦，其長度恆為 $|4c|$。",
+    "conditions": "焦距 $|c| > 0$ 與正焦弦長 $|4c| > 0$ 皆為長度量，恆取正值；帶符號的參數 $c$ 則另兼顧開口方向，兩者不可混淆。",
+    "explanation": "為何正焦弦長必為 $|4c|$？因為正焦弦端點 $Q$ 到準線的距離等於 $d(F, L) = 2|c|$，由定義知 $\\overline{QF} = d(Q, L) = 2|c|$，左右對稱兩段合起來正是 $2|c| + 2|c| = 4|c|$！",
+    "example": "已知拋物線焦點為 $F(2, 5)$、準線為 $L: y = -1$。過 $F$ 垂直 $L$ 的對稱軸為 $x = 2$，垂足為 $H(2, -1)$；頂點為 $\\overline{FH}$ 中點 $V(2, 2)$；焦距 $|c| = d(V, F) = 3$；正焦弦長為 $|4c| = 12$。",
+    "pitfall": "最常見的倍數誤判：將「焦點到準線的距離 $d(F, L)$」誤當成 $|c|$！事實上 $d(F, L) = 2|c|$，所以焦距 $|c| = \\dfrac{1}{2}d(F, L)$，而正焦弦長 $|4c| = 2\\,d(F, L)$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知一拋物線的焦點為 $F(4, 1)$、準線為 $L: x = -2$，則此拋物線的頂點坐標與正焦弦長分別為何？",
+      "mcqCorrect": "頂點 $(1, 1)$，正焦弦長 $12$",
+      "mcqDistractors": [
+        "頂點 $(1, 1)$，正焦弦長 $24$",
+        "頂點 $(1, 1)$，正焦弦長 $6$",
+        "頂點 $(2, 1)$，正焦弦長 $12$"
+      ],
+      "clozeTemplate": "若拋物線的焦點 $F$ 到準線 $L$ 的距離為 $d$，則其頂點到焦點的焦距 $|c|$ 為 $\\dfrac{d}{2}$，且正焦弦長為 {{blank}}。",
+      "clozeAnswer": "$2d$",
+      "clozeOptions": [
+        "$2d$",
+        "$4d$",
+        "$d$",
+        "$\\dfrac{d}{2}$"
+      ],
+      "tfStatement": "任意拋物線的正焦弦長，恆等於該拋物線焦點到準線垂直距離的 $2$ 倍。",
+      "tfAnswer": true,
+      "tfReason": "正確！焦點到準線的距離為 $2|c|$，而正焦弦長為 $4|c| = 2(2|c|)$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U05-03",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "拋物線",
+    "section": "乙、頂點為原點的拋物線方程式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "公式",
+    "name": "頂點在原點的拋物線標準式",
+    "enName": "Standard Equations of Parabolas with Vertex at the Origin",
+    "symbol": "x^2 = 4cy \\quad \\text{或} \\quad y^2 = 4cx \\quad (c \\neq 0)",
+    "statement": "頂點在原點 $(0, 0)$、對稱軸為坐標軸的拋物線標準式有兩型：(1) 上下型 $x^2 = 4cy$，對稱軸為 $y$ 軸（$x = 0$），焦點 $(0, c)$，準線 $y = -c$；$c > 0$ 開口向上、$c < 0$ 開口向下。(2) 左右型 $y^2 = 4cx$，對稱軸為 $x$ 軸（$y = 0$），焦點 $(c, 0)$，準線 $x = -c$；$c > 0$ 開口向右、$c < 0$ 開口向左。",
+    "conditions": "必須滿足 $c \\neq 0$，且平方項係數必已整理為 $1$；一次項的係數才是 $4c$。",
+    "explanation": "速記口訣「**看一次項定軸向，看 $c$ 正負定開口**」：一次項是 $y$ 就沿 $y$ 軸開（上下），一次項是 $x$ 就沿 $x$ 軸開（左右）；焦點永遠在開口裡面，準線永遠在頂點背後！",
+    "example": "求拋物線 $y^2 = -12x$ 的各項要素：一次項為 $x$ 故為左右型，由 $4c = -12$ 得 $c = -3 < 0$，因此開口向左，頂點 $(0, 0)$，對稱軸 $y = 0$，焦點 $(-3, 0)$，準線 $x = 3$，正焦弦長 $|4c| = 12$。",
+    "pitfall": "對國中習慣 $y = ax^2$ 的學生而言，遇到 $y = 2x^2$ 常誤把 $2$ 當成 $4c$！正確應改寫成標準式 $x^2 = \\dfrac{1}{2}y$，故 $4c = \\dfrac{1}{2} \\implies c = \\dfrac{1}{8}$，焦點為 $\\left(0, \\dfrac{1}{8}\\right)$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "拋物線 $y = 4x^2$ 的焦點坐標與準線方程式分別為何？",
+      "mcqCorrect": "焦點 $\\left(0, \\dfrac{1}{16}\\right)$，準線 $y = -\\dfrac{1}{16}$",
+      "mcqDistractors": [
+        "焦點 $(0, 1)$，準線 $y = -1$",
+        "焦點 $\\left(\\dfrac{1}{16}, 0\\right)$，準線 $x = -\\dfrac{1}{16}$",
+        "焦點 $(0, 4)$，準線 $y = -4$"
+      ],
+      "clozeTemplate": "頂點在原點的拋物線 $x^2 = -20y$，其焦點坐標為 $(0, -5)$，準線方程式為 {{blank}}。",
+      "clozeAnswer": "$y = 5$",
+      "clozeOptions": [
+        "$y = 5$",
+        "$y = -5$",
+        "$x = 5$",
+        "$y = 20$"
+      ],
+      "tfStatement": "拋物線 $y^2 = -8x$ 的開口向下，焦點為 $(0, -2)$，準線為 $y = 2$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$y^2 = -8x$ 的一次項是 $x$，屬左右型且 $c = -2 < 0$，故開口向左，焦點為 $(-2, 0)$，準線為 $x = 2$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U05-04",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "拋物線",
+    "section": "丙、拋物線的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "公式",
+    "name": "平移後一般拋物線標準式",
+    "enName": "Translated Standard Equations of a Parabola",
+    "symbol": "(x - h)^2 = 4c(y - k) \\quad \\text{或} \\quad (y - k)^2 = 4c(x - h)",
+    "statement": "將頂點在原點的拋物線平移向量 $(h, k)$ 後，頂點移至 $V(h, k)$：(1) 上下型 $(x - h)^2 = 4c(y - k)$，對稱軸 $x = h$，焦點 $(h, k + c)$，準線 $y = k - c$；(2) 左右型 $(y - k)^2 = 4c(x - h)$，對稱軸 $y = k$，焦點 $(h + c, k)$，準線 $x = h - c$。",
+    "conditions": "必須確認 $c \\neq 0$，且等號右側的一次括號內 $x$ 或 $y$ 的係數已提出化為 $+1$（例如看到 $3 - x$ 須提出負號改寫成 $-(x - 3)$）。",
+    "explanation": "不用死背四組公式！只要先讀出頂點 $(h, k)$、看一次項知道焦點是改 $x$ 還是改 $y$，接著從頂點「加 $c$ 得焦點，減 $c$ 得準線」，無論 $c$ 正負都一步到位！",
+    "example": "對拋物線 $(y + 2)^2 = -8(x - 3)$：一次項是 $x$ 故為左右型，頂點 $V(3, -2)$，$4c = -8 \\implies c = -2$（開口向左）。因此對稱軸為 $y = -2$，焦點為 $(3 + (-2), -2) = (1, -2)$，準線為 $x = 3 - (-2) = 5$。",
+    "pitfall": "兩大秒錯陷阱：(1) 看到 $(y - 2)^2 = 4(x + 1)$ 時誤把頂點寫成 $(2, -1)$，忘記橫坐標看 $x$、縱坐標看 $y$（正確為 $(-1, 2)$）；(2) 看到 $(x - 1)^2 = 4(2 - y)$ 未提出負號，誤判 $c = 1$ 開口向上（實際是 $-4(y - 2)$，開口向下）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "拋物線 $(x - 1)^2 = 12(y + 3)$ 的焦點坐標與準線方程式分別為何？",
+      "mcqCorrect": "焦點 $(1, 0)$，準線 $y = -6$",
+      "mcqDistractors": [
+        "焦點 $(1, -6)$，準線 $y = 0$",
+        "焦點 $(4, -3)$，準線 $x = -2$",
+        "焦點 $(-1, 6)$，準線 $y = 0$"
+      ],
+      "clozeTemplate": "拋物線 $(y - 4)^2 = 8(2 - x)$ 化為標準式後可得 $c = -2$，其頂點坐標為 $(2, 4)$，焦點坐標為 {{blank}}。",
+      "clozeAnswer": "$(0, 4)$",
+      "clozeOptions": [
+        "$(0, 4)$",
+        "$(4, 4)$",
+        "$(2, 2)$",
+        "$(2, 6)$"
+      ],
+      "tfStatement": "對於拋物線 $(y - k)^2 = 4c(x - h)$，不論 $c$ 為正或為負，其焦點坐標皆為 $(h + c, k)$，準線皆為 $x = h - c$。",
+      "tfAnswer": true,
+      "tfReason": "正確！當 $c > 0$ 時焦點在頂點右側、準線在左側；當 $c < 0$ 時 $h + c < h < h - c$，焦點自動落在左側、準線在右側，公式統一成立。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U05-05",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "拋物線",
+    "section": "丙、拋物線的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "方法",
+    "name": "一般式配方化拋物線標準式",
+    "enName": "Completing the Square from General Form to Standard Form",
+    "symbol": "Ax^2 + Dx + Ey + F = 0 \\;(A \\neq 0,\\; E \\neq 0) \\iff (x - h)^2 = 4c(y - k)",
+    "statement": "凡軸平行於坐標軸的拋物線，其一般式必為 $Ax^2 + Dx + Ey + F = 0\\;(AE \\neq 0)$ 或 $Cy^2 + Dx + Ey + F = 0\\;(CD \\neq 0)$（僅含單一平方項且另一變數一次項係數非零）。化為標準式的步驟為：(1) 兩邊同除以平方項係數使其成為 $1$；(2) 對平方變數配方；(3) 將另一變數移至等號右側並提出其係數即得 $4c$。",
+    "conditions": "必須確認**另一變數的一次項係數不為 $0$**（若 $E = 0$，則 $Ax^2 + Dx + F = 0$ 退化為兩平行直線、一直線或無圖形）；且**平方項係數必先化為 $1$** 才能讀出 $4c$。",
+    "explanation": "配方時切忌急著看右側係數！先把 $2y^2$ 或 $3x^2$ 的係數除乾淨，變成「係數為 $1$ 的完全平方 $=$ 常數 $\\times$ 係數為 $1$ 的一次括號」，那個常數才是真正的 $4c$。",
+    "example": "將 $2y^2 - 12y - 16x + 2 = 0$ 化為標準式：先同除以 $2$ 得 $y^2 - 6y = 8x - 1$，兩邊加 $9$ 配方得 $(y - 3)^2 = 8x + 8 = 8(x + 1)$。故頂點 $(-1, 3)$，$4c = 8 \\implies c = 2$，焦點 $(1, 3)$，準線 $x = -3$，正焦弦長 $8$。",
+    "pitfall": "段考最高頻死神陷阱：對 $2x^2 - 8x - 12y + 20 = 0$ 配方寫成 $2(x - 2)^2 = 12(y - 1)$ 後，直接把 $12$ 當成 $4c$ 而算出正焦弦長 $12$！忘記還要同除以 $2$ 得 $(x - 2)^2 = 6(y - 1)$，真正的正焦弦長是 $6$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "拋物線 $3x^2 - 12x + 12y = 0$ 的焦點坐標與正焦弦長分別為何？",
+      "mcqCorrect": "焦點 $(2, 0)$，正焦弦長 $4$",
+      "mcqDistractors": [
+        "焦點 $(2, -2)$，正焦弦長 $12$",
+        "焦點 $(2, 2)$，正焦弦長 $4$",
+        "焦點 $(2, -3)$，正焦弦長 $12$"
+      ],
+      "clozeTemplate": "將 $2y^2 - 12y - 16x + 2 = 0$ 兩邊同除以 $2$ 並配方後，可得標準式 $(y - 3)^2 = 8(x + 1)$，其焦點坐標為 {{blank}}。",
+      "clozeAnswer": "$(1, 3)$",
+      "clozeOptions": [
+        "$(1, 3)$",
+        "$(3, 3)$",
+        "$(-3, 3)$",
+        "$(-1, 5)$"
+      ],
+      "tfStatement": "拋物線 $2x^2 - 8x - 12y + 20 = 0$ 的正焦弦長為 $12$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！同除以 $2$ 並配方得 $(x - 2)^2 = 6(y - 1)$，故 $4c = 6$，正焦弦長應為 $6$ 而非 $12$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U05-06",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "拋物線",
+    "section": "丙、拋物線的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "方法",
+    "name": "利用定義轉化焦半徑與求折線最短距離",
+    "enName": "Focal Radius Conversion & Minimum Broken-Line Distance",
+    "symbol": "\\overline{PF} + \\overline{PA} = d(P, L) + \\overline{PA} \\ge d(A, L)",
+    "statement": "設 $F$ 為拋物線 $\\Gamma$ 的焦點、$L$ 為準線。對於 $\\Gamma$ 上任意點 $P$，焦半徑 $\\overline{PF}$ 恆等於點 $P$ 到準線的距離 $d(P, L)$（例如對 $y^2 = 4cx\\;(c > 0)$，點 $P(x_0, y_0)$ 滿足 $\\overline{PF} = x_0 + c$）。若定點 $A$ 位於拋物線內部（與焦點同側），則動點 $P \\in \\Gamma$ 滿足 $\\overline{PF} + \\overline{PA} = d(P, L) + \\overline{PA} \\ge d(A, L)$，最小值等於 $A$ 到準線 $L$ 的垂直距離。",
+    "conditions": "最小值等於 $d(A, L)$ 的前提是**定點 $A$ 必須在拋物線內部（與焦點同側）**，此時自 $A$ 向 $L$ 作垂線與拋物線的交點 $P$ 恰落在 $A$ 與垂足之間；若 $A$ 在拋物線外部（與準線同側），則線段 $\\overline{AF}$ 會直接穿過拋物線，此時 $\\overline{PF} + \\overline{PA}$ 的最小值反而是 $\\overline{AF}$！",
+    "explanation": "硬代距離公式會出現兩個根號相加，極難處理！用定義把「到焦點的斜距離 $\\overline{PF}$」換成「到準線的垂直距離 $\\overline{PH}$」，折線 $A \\to P \\to H$ 拉成一條垂直於準線的直線段就是最短路徑。",
+    "example": "已知拋物線 $y^2 = 8x$ 的焦點為 $F(2, 0)$、準線 $L: x = -2$，定點 $A(5, 4)$。先檢驗 $4^2 = 16 < 8(5) = 40$，故 $A$ 在拋物線內部。對動點 $P(x, y)$，$\\overline{PF} + \\overline{PA} = d(P, L) + \\overline{PA} \\ge d(A, L) = 5 - (-2) = 7$，等號成立於 $y = 4 \\implies x = 2$，即 $P(2, 4)$。",
+    "pitfall": "未檢查定點 $A$ 在拋物線內外就無腦套 $d(A, L)$！若題目問「$\\overline{PA} + d(P, L)$ 的最小值」且 $A$ 在外部，或問「$\\overline{PF} + \\overline{PA}$」但 $A$ 在外部，畫個簡圖確認線段 $\\overline{AF}$ 與垂線誰先碰到拋物線即可避雷。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設 $F$ 為拋物線 $y^2 = 12x$ 的焦點，$A(4, 3)$ 為平面上一定點。若點 $P$ 在拋物線上移動，則 $\\overline{PF} + \\overline{PA}$ 的最小值為何？",
+      "mcqCorrect": "$7$",
+      "mcqDistractors": [
+        "$5$",
+        "$\\sqrt{10}$",
+        "$10$"
+      ],
+      "clozeTemplate": "已知拋物線 $y^2 = 8x$ 的焦點為 $F(2, 0)$，準線為 $x = -2$。若拋物線上一點 $P(x_0, y_0)$ 滿足焦半徑 $\\overline{PF} = 10$，則其橫坐標 $x_0$ 等於 {{blank}}。",
+      "clozeAnswer": "$8$",
+      "clozeOptions": [
+        "$8$",
+        "$10$",
+        "$12$",
+        "$6$"
+      ],
+      "tfStatement": "設 $F$ 與 $L$ 分別為拋物線 $\\Gamma$ 的焦點與準線；若定點 $A$ 位於 $\\Gamma$ 的內部（與焦點同側），則 $\\Gamma$ 上動點 $P$ 使 $\\overline{PF} + \\overline{PA}$ 取得的最小值等於 $d(A, L)$。",
+      "tfAnswer": true,
+      "tfReason": "正確！因 $A$ 在內部，過 $A$ 垂直 $L$ 的線段必與 $\\Gamma$ 交於一點 $P_0$，此時 $\\overline{PF} + \\overline{PA} = \\overline{PH} + \\overline{PA} \\ge d(A, L)$，且於 $P = P_0$ 處取等號。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U05-07",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "拋物線",
+    "section": "丙、拋物線的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "性質",
+    "name": "拋物線的參數表示與任意兩拋物線相似性",
+    "enName": "Parametric Form & Similarity of All Parabolas",
+    "symbol": "\\begin{cases} x = 2ct \\\\ y = ct^2 \\end{cases} \\quad (t \\in \\mathbb{R})",
+    "statement": "標準拋物線 $x^2 = 4cy$ 可參數化為 $(2ct, ct^2)\\;(t \\in \\mathbb{R})$，而 $y^2 = 4cx$ 可參數化為 $(ct^2, 2ct)\\;(t \\in \\mathbb{R})$。此外，平面上**任意兩條拋物線皆相似**：任何拋物線經平移、旋轉移成 $x^2 = 4c_1 y\\;(c_1 > 0)$ 後，再以原點為中心作等比例伸縮 $(x', y') = \\left(\\dfrac{c_2}{c_1}x, \\dfrac{c_2}{c_1}y\\right)$，即可完全疊合至 $x'^2 = 4c_2 y'$。",
+    "conditions": "只有當兩拋物線的焦距相等（$|c_1| = |c_2|$）時才「全等」（僅需平移與旋轉）；但只要是拋物線，無論焦距為何，在允許等比例縮放（相似變換）下皆「相似」。",
+    "explanation": "就像所有圓都是相似形一樣，所有拋物線也都彼此相似！看起來開口比較窄的 $y = 4x^2$，其實只是把 $y = x^2$ 縮小成 $\\dfrac{1}{4}$ 倍的「遠距鏡頭版」。",
+    "example": "將拋物線 $y = 2x^2$ 以原點為中心等比例放大 $2$ 倍，令 $(x', y') = (2x, 2y)$，即 $x = \\dfrac{x'}{2},\\; y = \\dfrac{y'}{2}$，代入原式得 $\\dfrac{y'}{2} = 2\\left(\\dfrac{x'}{2}\\right)^2 \\implies y' = x'^2$，證明 $y = 2x^2$ 與 $y = x^2$ 相似。",
+    "pitfall": "將「全等」與「相似」混為一談！考試常出陷阱選項「$y = x^2$ 與 $y = 3x^2$ 開口大小不同故不相似」，實則兩者不「全等」，但一定「相似」；相較之下，兩橢圓或兩雙曲線須離心率相同才相似。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "關於平面上兩條拋物線 $\\Gamma_1: y = x^2$ 與 $\\Gamma_2: y = 4x^2$ 的幾何關係，下列敘述何者正確？",
+      "mcqCorrect": "$\\Gamma_1$ 與 $\\Gamma_2$ 不全等，但彼此相似",
+      "mcqDistractors": [
+        "$\\Gamma_1$ 與 $\\Gamma_2$ 既不全等也不相似",
+        "$\\Gamma_1$ 經適當平移即可與 $\\Gamma_2$ 完全重合",
+        "將 $\\Gamma_2$ 以原點為中心放大 $2$ 倍即可疊合於 $\\Gamma_1$"
+      ],
+      "clozeTemplate": "將拋物線 $y = 3x^2$ 以原點為中心作等比例伸縮 $(x', y') = (kx, ky)\\;(k > 0)$ 後恰好與 $y' = x'^2$ 重合，則伸縮倍率 $k$ 為 {{blank}}。",
+      "clozeAnswer": "$3$",
+      "clozeOptions": [
+        "$3$",
+        "$\\dfrac{1}{3}$",
+        "$\\sqrt{3}$",
+        "$9$"
+      ],
+      "tfStatement": "因為拋物線 $y = x^2$ 與 $y = 4x^2$ 的焦距不相等，所以這兩條拋物線不相似。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！焦距不等只代表兩者不「全等」；只要以原點為中心將 $y = 4x^2$ 等比例放大 $4$ 倍即可與 $y = x^2$ 重合，平面上任意兩條拋物線皆相似。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U05-08",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "拋物線",
+    "section": "丙、拋物線的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "性質",
+    "name": "拋物線的焦弦長性質與光學反射性質",
+    "enName": "Focal Chord Length & Optical Reflection Property of a Parabola",
+    "symbol": "\\overline{AB} = x_1 + x_2 + 2c \\quad (y^2 = 4cx,\\; c > 0)",
+    "statement": "(1) 焦弦長公式：對開口向右的拋物線 $y^2 = 4cx\\;(c > 0)$，若弦 $\\overline{AB}$ 通過焦點 $F(c, 0)$ 且端點為 $A(x_1, y_1), B(x_2, y_2)$，則 $\\overline{AB} = \\overline{AF} + \\overline{BF} = (x_1 + c) + (x_2 + c) = x_1 + x_2 + 2c$（開口向上 $x^2 = 4cy$ 則為 $y_1 + y_2 + 2c$），且所有焦弦中以正焦弦最短，長度為 $4c$。(2) 光學性質：自焦點發出的光線經拋物面反射後必平行於對稱軸；反之，平行於對稱軸的入射光線經拋物面反射後必匯聚於焦點。",
+    "conditions": "公式 $\\overline{AB} = x_1 + x_2 + 2c$ 必須在**弦 $\\overline{AB}$ 確實通過焦點 $F$**（焦弦）且 $y^2 = 4cx\\;(c > 0)$ 時才成立；對一般不過焦點的弦不可直接套用！",
+    "explanation": "把聯立直線與拋物線所得的一元二次方程式直接用韋達定理求 $x_1 + x_2$，再加 $2c$ 就能秒殺焦弦長，完全不用解根號坐標！而車頭燈與衛星碟形天線正是利用拋物面的光學反射性質。",
+    "example": "設直線 $y = x - 3$ 通過拋物線 $y^2 = 12x$（$c = 3$）的焦點 $F(3, 0)$，且交拋物線於 $A(x_1, y_1), B(x_2, y_2)$ 兩點。聯立得 $(x - 3)^2 = 12x \\implies x^2 - 18x + 9 = 0$，由根與係數關係知 $x_1 + x_2 = 18$，故焦弦長 $\\overline{AB} = x_1 + x_2 + 2c = 18 + 6 = 24$。",
+    "pitfall": "兩大常見錯誤：(1) 把不過焦點的普通弦也套用 $x_1 + x_2 + 2c$（務必先將焦點代入直線驗證）；(2) 忘記加的是 $2c$（兩端點各一個 $c$），只加了一次 $c$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知直線 $L$ 通過拋物線 $y^2 = 8x$ 的焦點 $F$ 且與拋物線交於 $A(x_1, y_1), B(x_2, y_2)$ 兩點。若 $x_1 + x_2 = 10$，則弦長 $\\overline{AB}$ 為何？",
+      "mcqCorrect": "$14$",
+      "mcqDistractors": [
+        "$12$",
+        "$18$",
+        "$10$"
+      ],
+      "clozeTemplate": "依據拋物線的光學反射性質，凡平行於對稱軸射向拋物面內側的光線，經反射後必會匯聚於 {{blank}}。",
+      "clozeAnswer": "焦點",
+      "clozeOptions": [
+        "焦點",
+        "頂點",
+        "準線",
+        "正焦弦端點"
+      ],
+      "tfStatement": "過拋物線焦點的所有弦（焦弦）中，長度最短者恰為正焦弦，其長度為 $|4c|$。",
+      "tfAnswer": true,
+      "tfReason": "正確！對 $y^2 = 4cx\\;(c > 0)$，焦弦端點滿足 $x_1 x_2 = c^2$，由算幾不等式 $x_1 + x_2 \\ge 2\\sqrt{x_1 x_2} = 2c$，故 $\\overline{AB} = x_1 + x_2 + 2c \\ge 4c$，等號成立於正焦弦。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U05-09",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "拋物線",
+    "section": "丙、拋物線的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "方法",
+    "name": "依已知幾何條件反求拋物線方程式",
+    "enName": "Determining Parabola Equations from Geometric Conditions",
+    "symbol": "y = ax^2 + bx + d \\quad \\text{或} \\quad x = ay^2 + by + d \\quad (a \\neq 0)",
+    "statement": "依題目所給條件選擇最簡設法：(1) 給焦點 $F$ 與準線 $L$（不論軸是否傾斜）：直接列定義 $d(P, F) = d(P, L)$ 平方化簡；(2) 給頂點 $(h, k)$ 與焦點或準線：先畫簡圖定軸向與帶號 $c$，代入標準式；(3) 給「對稱軸平行 $y$ 軸（或 $x$ 軸）」且過三點：設 $y = ax^2 + bx + d$（或 $x = ay^2 + by + d$），解三元一次聯立方程式。",
+    "conditions": "設一般式 $y = ax^2 + bx + d$ 或 $x = ay^2 + by + d$ 時須確認 $a \\neq 0$；若題目僅說「對稱軸平行於坐標軸」而未指明是 $x$ 軸還是 $y$ 軸，則**上下型與左右型兩類情形皆須討論**！",
+    "explanation": "求圓錐曲線方程式的核心策略就是「對症下藥」：有焦點準線用定義、有頂點用標準式、給三點用一般式，且只要沒鎖定開口方向就要警覺可能有兩解！",
+    "example": "求頂點為 $V(1, 2)$、對稱軸平行於坐標軸且過點 $P(3, 6)$ 的拋物線方程式：(1) 若軸平行 $y$ 軸，設 $(x - 1)^2 = 4c(y - 2)$，代入 $(3, 6)$ 得 $4 = 16c \\implies 4c = 1$，方程式為 $(x - 1)^2 = y - 2$；(2) 若軸平行 $x$ 軸，設 $(y - 2)^2 = 4c(x - 1)$，代入 $(3, 6)$ 得 $16 = 8c \\implies 4c = 8$，方程式為 $(y - 2)^2 = 8(x - 1)$。",
+    "pitfall": "看到「對稱軸平行於坐標軸」就習慣性只設上下型 $(x - h)^2 = 4c(y - k)$，直接漏掉左右型 $(y - k)^2 = 4c(x - h)$ 而失掉一半的分數！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知一拋物線的對稱軸平行於 $x$ 軸，且通過 $(0, 0)$、$(1, 1)$、$(4, -2)$ 三點，則此拋物線方程式為何？",
+      "mcqCorrect": "$x = y^2$",
+      "mcqDistractors": [
+        "$y = x^2$",
+        "$x = 2y^2 - y$",
+        "$y = -x^2 + 2x$"
+      ],
+      "clozeTemplate": "已知拋物線頂點為 $(2, -1)$、焦點為 $(2, 1)$，則其開口向上且 $c = 2$，標準式為 {{blank}}。",
+      "clozeAnswer": "$(x - 2)^2 = 8(y + 1)$",
+      "clozeOptions": [
+        "$(x - 2)^2 = 8(y + 1)$",
+        "$(x - 2)^2 = 4(y + 1)$",
+        "$(y + 1)^2 = 8(x - 2)$",
+        "$(x - 2)^2 = -8(y + 1)$"
+      ],
+      "tfStatement": "已知一拋物線的對稱軸平行於坐標軸，頂點為 $(1, 2)$ 且過點 $(3, 6)$，則此拋物線的方程式是唯一的。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！題目未指定對稱軸平行於哪一條坐標軸，故上下型 $(x - 1)^2 = y - 2$ 與左右型 $(y - 2)^2 = 8(x - 1)$ 皆符合條件，共有兩解。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U06-01",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "橢圓",
+    "section": "甲、橢圓的幾何定義",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "定義",
+    "name": "橢圓的幾何定義與退化情形",
+    "enName": "Geometric Definition & Degenerate Cases of an Ellipse",
+    "symbol": "\\overline{PF_1} + \\overline{PF_2} = 2a > \\overline{F_1F_2} = 2c",
+    "statement": "在平面上給定兩相異定點 $F_1, F_2$（焦點，距離 $\\overline{F_1F_2} = 2c > 0$）與一正定數 $2a$，若滿足 **$2a > 2c$**，則所有到兩焦點距離和恆等於 $2a$ 的動點 $P$ 所成之軌跡（$\\overline{PF_1} + \\overline{PF_2} = 2a$），稱為橢圓。",
+    "conditions": "必須嚴格比較定值 $2a$ 與兩焦點距離 $2c = \\overline{F_1F_2}$：(1) 當 $2a > 2c$ 時為橢圓；(2) 當 **$2a = 2c$** 時退化為連接兩焦點的**線段 $\\overline{F_1F_2}$**；(3) 當 **$2a < 2c$** 時因違反三角不等式而**無圖形**（空集合）。",
+    "explanation": "把線繩兩端固定在圖釘 $F_1, F_2$ 上再用筆尖撐緊畫圖：繩長 $2a$ 一定要比兩釘距離 $2c$ 長才能撐出橢圓；如果繩子剛好跟兩釘一樣長，筆尖只能在線段 $\\overline{F_1F_2}$ 上滑動；繩子比兩釘還短就根本綁不上！",
+    "example": "設兩定點 $F_1(-3, 0)$、$F_2(3, 0)$，則 $\\overline{F_1F_2} = 6$。對方程式 $\\sqrt{(x+3)^2+y^2} + \\sqrt{(x-3)^2+y^2} = k$：(1) $k = 10 > 6$ 為橢圓；(2) $k = 6$ 退化為線段 $\\overline{F_1F_2}$；(3) $k = 4 < 6$ 無圖形。",
+    "pitfall": "看到兩個根號相加等於正數就秒選「橢圓」！務必先算出兩定點距離 $\\overline{F_1F_2} = 2c$，再與右側常數 $k$ 比大小，學測與段考極愛考 $k = 2c$ 退化為線段的陷阱。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在坐標平面上，滿足 $\\sqrt{(x - 1)^2 + (y - 2)^2} + \\sqrt{(x - 5)^2 + (y + 1)^2} = 5$ 的所有點 $(x, y)$ 所成的圖形為何？",
+      "mcqCorrect": "以 $(1, 2)$ 與 $(5, -1)$ 為端點的線段",
+      "mcqDistractors": [
+        "長軸長為 $5$ 的橢圓",
+        "空集合（無圖形）",
+        "過 $(1, 2)$ 與 $(5, -1)$ 的直線"
+      ],
+      "clozeTemplate": "平面上兩定點 $F_1, F_2$ 距離為 $2c$，欲使滿足 $\\overline{PF_1} + \\overline{PF_2} = 2a$ 的動點軌跡成為橢圓，必滿足條件 {{blank}}。",
+      "clozeAnswer": "$2a > 2c$",
+      "clozeOptions": [
+        "$2a > 2c$",
+        "$2a \\ge 2c$",
+        "$2a = 2c$",
+        "$0 < 2a < 2c$"
+      ],
+      "tfStatement": "平面上滿足 $\\sqrt{(x + 3)^2 + y^2} + \\sqrt{(x - 3)^2 + y^2} = 6$ 的所有點 $(x, y)$ 所形成的圖形是一個橢圓。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！兩定點 $(-3, 0)$ 與 $(3, 0)$ 的距離恰為 $6$，等於右側定值，故軌跡退化為連接兩點的線段，而非橢圓。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U06-02",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "橢圓",
+    "section": "甲、橢圓的幾何定義",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "公式",
+    "name": "橢圓的基本要素與 $a, b, c$ 關係式",
+    "enName": "Basic Elements & Relation Among a, b, c of an Ellipse",
+    "symbol": "a^2 = b^2 + c^2 \\quad (a > b > 0,\\; a > c > 0), \\quad \\text{正焦弦長} = \\frac{2b^2}{a}",
+    "statement": "兩焦點 $F_1, F_2$ 的中點 $O$ 稱為橢圓中心；過兩焦點的直線交橢圓於兩長軸頂點 $A_1, A_2$，長軸長 $\\overline{A_1A_2} = 2a$；過中心且垂直長軸的直線交橢圓於兩短軸頂點 $B_1, B_2$，短軸長 $\\overline{B_1B_2} = 2b$；焦距 $\\overline{F_1F_2} = 2c$。三者恆滿足畢氏關係 **$a^2 = b^2 + c^2$**，且過焦點垂直長軸的正焦弦長為 $\\dfrac{2b^2}{a}$。",
+    "conditions": "在橢圓中 **$a$ 恆為三者最大**（$a > b > 0$ 且 $a > c > 0$），但 $b$ 與 $c$ 之間**沒有固定大小關係**（$b > c$、$b = c$、$b < c$ 皆有可能）。",
+    "explanation": "把動點移到短軸頂點 $B_1$：因對稱性 $\\overline{B_1F_1} = \\overline{B_1F_2} = a$，而中心 $O$ 到 $B_1$ 為 $b$、到 $F_1$ 為 $c$，直角三角形 $\\triangle OB_1F_1$ 的斜邊就是 $a$，一眼就看出 $a^2 = b^2 + c^2$！",
+    "example": "已知一橢圓的長軸長為 $10$、兩焦點距離為 $6$，則 $a = 5$、$c = 3$，由 $b^2 = a^2 - c^2 = 25 - 9 = 16$ 得 $b = 4$，故短軸長為 $2b = 8$，正焦弦長為 $\\dfrac{2b^2}{a} = \\dfrac{2 \\times 16}{5} = \\dfrac{32}{5}$。",
+    "pitfall": "兩大經典失分：(1) 學完雙曲線後把橢圓的 $a^2 = b^2 + c^2$ 與雙曲線的 $c^2 = a^2 + b^2$ 搞混（記住：橢圓是「$a$ 最大」、雙曲線是「$c$ 最大」）；(2) 誤把正焦弦長記成 $\\dfrac{b^2}{a}$，少乘了 $2$（上下半段合起來才是 $\\dfrac{2b^2}{a}$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知一橢圓的半長軸 $a = 5$、半焦距 $c = 4$，則此橢圓的短軸長與正焦弦長分別為何？",
+      "mcqCorrect": "短軸長 $6$，正焦弦長 $\\dfrac{18}{5}$",
+      "mcqDistractors": [
+        "短軸長 $3$，正焦弦長 $\\dfrac{9}{5}$",
+        "短軸長 $6$，正焦弦長 $\\dfrac{9}{5}$",
+        "短軸長 $8$，正焦弦長 $\\dfrac{32}{5}$"
+      ],
+      "clozeTemplate": "設橢圓的半長軸為 $a$、半短軸為 $b$、半焦距為 $c$，則三者恆滿足 $a^2 = b^2 + c^2$，且過焦點垂直長軸的正焦弦長為 {{blank}}。",
+      "clozeAnswer": "$\\dfrac{2b^2}{a}$",
+      "clozeOptions": [
+        "$\\dfrac{2b^2}{a}$",
+        "$\\dfrac{b^2}{a}$",
+        "$\\dfrac{2a^2}{b}$",
+        "$\\dfrac{2c^2}{a}$"
+      ],
+      "tfStatement": "在任意橢圓中，半長軸 $a$、半短軸 $b$ 與半焦距 $c$ 必滿足 $a > b > c > 0$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！橢圓中僅保證 $a$ 為最大（$a > b > 0$ 且 $a > c > 0$），$b$ 與 $c$ 並無必然大小關係，例如 $a = 5, b = 3, c = 4$ 時即有 $c > b$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U06-03",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "橢圓",
+    "section": "乙、中心為原點的橢圓方程式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "公式",
+    "name": "中心在原點的橢圓標準式",
+    "enName": "Standard Equations of Ellipses Centered at the Origin",
+    "symbol": "\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1 \\quad \\text{或} \\quad \\frac{x^2}{b^2} + \\frac{y^2}{a^2} = 1 \\quad (a > b > 0)",
+    "statement": "中心在原點 $(0, 0)$、對稱軸為坐標軸的橢圓標準式（皆設 $a > b > 0$ 且 $c = \\sqrt{a^2 - b^2}$）：(1) 左右型 $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1$，長軸在 $x$ 軸，長軸頂點 $(\\pm a, 0)$、短軸頂點 $(0, \\pm b)$、焦點 $(\\pm c, 0)$；(2) 上下型 $\\dfrac{x^2}{b^2} + \\dfrac{y^2}{a^2} = 1$，長軸在 $y$ 軸，長軸頂點 $(0, \\pm a)$、短軸頂點 $(\\pm b, 0)$、焦點 $(0, \\pm c)$。",
+    "conditions": "判別長短軸方向前，務必先把等號右側常數化為 $1$，並將 $x^2, y^2$ 的分子係數化為 $1$，改寫為 $\\dfrac{x^2}{p} + \\dfrac{y^2}{q} = 1\\;(p, q > 0,\\; p \\neq q)$。",
+    "explanation": "黃金判別口訣：「**右側化為 $1$ 後，分母較大者對應長軸方向**」！較大的分母就是 $a^2$，較小的分母就是 $b^2$，焦點一定跟著 $a^2$ 落在同一條坐標軸上。",
+    "example": "求橢圓 $16x^2 + 9y^2 = 144$ 的焦點與頂點：兩邊同除以 $144$ 得 $\\dfrac{x^2}{9} + \\dfrac{y^2}{16} = 1$。因 $y^2$ 下方分母 $16$ 較大，故長軸在 $y$ 軸，$a = 4, b = 3, c = \\sqrt{16 - 9} = \\sqrt{7}$，長軸頂點 $(0, \\pm 4)$，短軸頂點 $(\\pm 3, 0)$，焦點 $(0, \\pm\\sqrt{7})$。",
+    "pitfall": "看到 $9x^2 + 4y^2 = 36$ 中 $x^2$ 前面的係數 $9$ 比較大，就誤以為長軸在 $x$ 軸！事實上同除以 $36$ 後成為 $\\dfrac{x^2}{4} + \\dfrac{y^2}{9} = 1$，分母較大者在 $y^2$ 下方，長軸反而是在 $y$ 軸！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "橢圓 $25x^2 + 16y^2 = 400$ 的焦點坐標與長軸頂點分別為何？",
+      "mcqCorrect": "焦點 $(0, \\pm 3)$，長軸頂點 $(0, \\pm 5)$",
+      "mcqDistractors": [
+        "焦點 $(\\pm 3, 0)$，長軸頂點 $(\\pm 5, 0)$",
+        "焦點 $(0, \\pm 4)$，長軸頂點 $(0, \\pm 5)$",
+        "焦點 $(\\pm 3, 0)$，長軸頂點 $(0, \\pm 4)$"
+      ],
+      "clozeTemplate": "將橢圓方程式 $9x^2 + 4y^2 = 36$ 化為標準式後，其焦點坐標為 {{blank}}。",
+      "clozeAnswer": "$(0, \\pm\\sqrt{5})$",
+      "clozeOptions": [
+        "$(0, \\pm\\sqrt{5})$",
+        "$(\\pm\\sqrt{5}, 0)$",
+        "$(0, \\pm 5)$",
+        "$(\\pm\\sqrt{13}, 0)$"
+      ],
+      "tfStatement": "方程式 $9x^2 + 4y^2 = 36$ 所表橢圓的長軸在 $x$ 軸上，焦點坐標為 $(\\pm\\sqrt{5}, 0)$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！同除以 $36$ 化為標準式 $\\dfrac{x^2}{4} + \\dfrac{y^2}{9} = 1$，分母較大者在 $y^2$ 下方，故長軸在 $y$ 軸上，焦點為 $(0, \\pm\\sqrt{5})$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U06-04",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "橢圓",
+    "section": "丙、橢圓的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "公式",
+    "name": "平移後橢圓標準式與一般式配方判定",
+    "enName": "Translated Standard Form & Completing the Square for Ellipses",
+    "symbol": "\\frac{(x - h)^2}{a^2} + \\frac{(y - k)^2}{b^2} = 1 \\quad (a > b > 0)",
+    "statement": "中心在 $(h, k)$、長短軸平行坐標軸的橢圓標準式為 $\\dfrac{(x-h)^2}{a^2} + \\dfrac{(y-k)^2}{b^2} = 1$（左右型，焦點 $(h \\pm c, k)$）或 $\\dfrac{(x-h)^2}{b^2} + \\dfrac{(y-k)^2}{a^2} = 1$（上下型，焦點 $(h, k \\pm c)$）。對一般式 $Ax^2 + Cy^2 + Dx + Ey + F = 0$（設 $A > 0, C > 0, A \\neq C$），配方成 $A(x - h)^2 + C(y - k)^2 = M$ 後：當 $M > 0$ 為橢圓；$M = 0$ 退化為一點 $(h, k)$；$M < 0$ 無圖形。",
+    "conditions": "須先確認 $AC > 0$ 且 $A \\neq C$（若 $A = C > 0$ 且 $M > 0$ 則為圓）；配方時若將 $A, C$ 調整為皆正，直接檢驗右側常數 $M$ 的正、零、負即可判定圖形。",
+    "explanation": "配方時最容易出錯的是「移項補常數」！把 $4(x^2 - 4x + 4)$ 的 $+4$ 補到等號右側時，記住外面還乘著係數 $4$，右側要補的是 $4 \\times 4 = 16$，不是 $4$！",
+    "example": "化簡 $4x^2 + 9y^2 - 16x + 54y + 61 = 0$：分組配方得 $4(x^2 - 4x + 4) + 9(y^2 + 6y + 9) = -61 + 16 + 81 = 36$，同除以 $36$ 得 $\\dfrac{(x - 2)^2}{9} + \\dfrac{(y + 3)^2}{4} = 1$。故為左右型橢圓，中心 $(2, -3)$，$a = 3, b = 2, c = \\sqrt{5}$，焦點 $(2 \\pm \\sqrt{5}, -3)$。",
+    "pitfall": "看到 $Ax^2 + Cy^2 + Dx + Ey + F = 0$ 滿足 $AC > 0$ 且 $A \\neq C$ 就直接認定是橢圓，忘記檢查配方後右側常數 $M$ 是否為正！此外，把中心 $(h, k)$ 帶入焦點時，記得是沿「長軸方向」加減 $c$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知方程式 $4x^2 + 9y^2 - 16x + 54y + k = 0$ 的圖形為一個橢圓，則實數 $k$ 的範圍為何？",
+      "mcqCorrect": "$k < 97$",
+      "mcqDistractors": [
+        "$k > 97$",
+        "$k \\le 97$",
+        "$k < 13$"
+      ],
+      "clozeTemplate": "橢圓 $4x^2 + 9y^2 - 16x + 54y + 61 = 0$ 經配方化為標準式 $\\dfrac{(x - 2)^2}{9} + \\dfrac{(y + 3)^2}{4} = 1$，其兩焦點坐標為 {{blank}}。",
+      "clozeAnswer": "$(2 \\pm \\sqrt{5}, -3)$",
+      "clozeOptions": [
+        "$(2 \\pm \\sqrt{5}, -3)$",
+        "$(2, -3 \\pm \\sqrt{5})$",
+        "$(-2 \\pm \\sqrt{5}, 3)$",
+        "$(2 \\pm 5, -3)$"
+      ],
+      "tfStatement": "方程式 $4(x - 1)^2 + 9(y + 2)^2 = 0$ 在實數平面上的圖形退化為單一點 $(1, -2)$，而非橢圓。",
+      "tfAnswer": true,
+      "tfReason": "正確！實數平方和為 $0$ 僅能使 $x - 1 = 0$ 且 $y + 2 = 0$，故只有唯一實數解 $(1, -2)$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U06-05",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "橢圓",
+    "section": "丙、橢圓的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "性質",
+    "name": "橢圓焦點三角形周長、面積與夾角極值",
+    "enName": "Focal Triangle Perimeter, Area & Maximum Angle",
+    "symbol": "\\triangle PF_1F_2 \\text{ 周長} = 2a + 2c, \\quad \\max\\text{面積} = bc",
+    "statement": "設 $F_1, F_2$ 為橢圓的兩焦點，$P$ 為橢圓上異於長軸頂點的任意點，則焦點三角形 $\\triangle PF_1F_2$ 滿足：(1) 周長恆為定值 $\\overline{PF_1} + \\overline{PF_2} + \\overline{F_1F_2} = 2a + 2c$；(2) 面積最大值為 $\\dfrac{1}{2}(2c)b = bc$，發生於 $P$ 在短軸頂點處；(3) 頂角 $\\angle F_1PF_2$ 亦在 $P$ 位於短軸頂點處取最大值，此時 $\\cos(\\angle F_1PF_2) = \\dfrac{2b^2}{a^2} - 1$。",
+    "conditions": "構成三角形須排除兩長軸頂點；又在橢圓上存在使 $\\angle F_1PF_2 = 90^\\circ$ 之點 $P$ 的充要條件為最大角 $\\ge 90^\\circ$，即 $\\dfrac{2b^2}{a^2} - 1 \\le 0 \\iff b \\le c$。",
+    "explanation": "為何短軸端點夾角最大？設 $r_1 = \\overline{PF_1}, r_2 = \\overline{PF_2}$，由餘弦定理整理得 $\\cos(\\angle F_1PF_2) = \\dfrac{2b^2}{r_1 r_2} - 1$。因 $r_1 + r_2 = 2a$，算幾不等式告訴我們 $r_1 r_2$ 在 $r_1 = r_2 = a$（即短軸端點）時最大，於是 $\\cos$ 值最小、張角最大！",
+    "example": "對橢圓 $\\dfrac{x^2}{25} + \\dfrac{y^2}{16} = 1$（$a = 5, b = 4, c = 3$）：任意焦點三角形 $\\triangle PF_1F_2$ 周長恆為 $2(5) + 2(3) = 16$；面積最大值為 $bc = 4 \\times 3 = 12$；短軸頂點 $(0, 4)$ 處張角最大，此時 $\\cos(\\angle F_1PF_2) = \\dfrac{2 \\times 16}{25} - 1 = \\dfrac{7}{25} > 0$，故此橢圓上不存在使 $\\angle F_1PF_2 = 90^\\circ$ 的點。",
+    "pitfall": "不少學生以為「凡橢圓上必可找到點 $P$ 使 $\\angle F_1PF_2 = 90^\\circ$」，忘記以 $\\overline{F_1F_2}$ 為直徑的圓半徑為 $c$，當 $c < b$ 時此圓完全包在橢圓內部，根本與橢圓無交點！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知橢圓 $\\dfrac{x^2}{169} + \\dfrac{y^2}{25} = 1$ 的兩焦點為 $F_1, F_2$，點 $P$ 在橢圓上且不與 $F_1, F_2$ 共線，則 $\\triangle PF_1F_2$ 的周長與最大面積分別為何？",
+      "mcqCorrect": "周長 $50$，最大面積 $60$",
+      "mcqDistractors": [
+        "周長 $25$，最大面積 $60$",
+        "周長 $50$，最大面積 $120$",
+        "周長 $36$，最大面積 $65$"
+      ],
+      "clozeTemplate": "若橢圓 $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1\\;(a > b > 0)$ 上存在點 $P$ 使得 $\\angle F_1PF_2 = 90^\\circ$，則半短軸 $b$ 與半焦距 $c$ 必滿足關係 {{blank}}。",
+      "clozeAnswer": "$b \\le c$",
+      "clozeOptions": [
+        "$b \\le c$",
+        "$b \\ge c$",
+        "$b = c$",
+        "$b < 2c$"
+      ],
+      "tfStatement": "設 $F_1, F_2$ 為橢圓的兩焦點，當動點 $P$ 在橢圓上移動（不共線）時，焦點三角形 $\\triangle PF_1F_2$ 的面積與頂角 $\\angle F_1PF_2$ 皆於 $P$ 位於短軸端點時同時達到最大值。",
+      "tfAnswer": true,
+      "tfReason": "正確！底邊 $\\overline{F_1F_2} = 2c$ 固定，高在短軸端點達最大 $b$ 故面積最大為 $bc$；同時 $r_1 r_2$ 達最大 $a^2$ 使 $\\cos(\\angle F_1PF_2) = \\dfrac{2b^2}{r_1r_2} - 1$ 最小，故頂角也最大。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U06-06",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "橢圓",
+    "section": "丁、橢圓的幾何應用",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "公式",
+    "name": "橢圓的參數式與圓的參數式",
+    "enName": "Parametric Equations of an Ellipse and a Circle",
+    "symbol": "\\begin{cases} x = h + a\\cos\\theta \\\\ y = k + b\\sin\\theta \\end{cases} \\quad (0 \\le \\theta < 2\\pi)",
+    "statement": "橢圓 $\\dfrac{(x - h)^2}{a^2} + \\dfrac{(y - k)^2}{b^2} = 1$（$a, b > 0$）可寫為參數式 $x = h + a\\cos\\theta,\\; y = k + b\\sin\\theta$（$0 \\le \\theta < 2\\pi$，或 $\\theta \\in \\mathbb{R}$）。當 $a = b = r$ 時即退化為圓 $(x - h)^2 + (y - k)^2 = r^2$ 的參數式 $x = h + r\\cos\\theta,\\; y = k + r\\sin\\theta$。",
+    "conditions": "必須注意參數 $\\theta$ 的幾何意義為「離心角」（對應大輔助圓與小輔助圓之圓心角），當 $a \\neq b$ 時，**$\\theta$ 一般不等於向徑 $\\overrightarrow{OP}$ 與正向 $x$ 軸的夾角（輻角）$\\phi$**！",
+    "explanation": "因為 $\\cos^2\\theta + \\sin^2\\theta = 1$，把雙變數 $(x, y)$ 壓縮成單變數 $\\theta$，極大化簡了橢圓上的極值與動點問題！但要牢記只有 $a = b$（圓）時 $\\theta$ 才是真實輻角，橢圓上點 $P(a\\cos\\theta, b\\sin\\theta)$ 的直線 $OP$ 斜率為 $\\tan\\phi = \\dfrac{b}{a}\\tan\\theta$。",
+    "example": "將橢圓 $\\dfrac{x^2}{16} + \\dfrac{y^2}{9} = 1$ 參數化為 $(4\\cos\\theta, 3\\sin\\theta)$。當 $\\theta = \\dfrac{\\pi}{4}$ 時，點 $P = \\left(2\\sqrt{2}, \\dfrac{3\\sqrt{2}}{2}\\right)$，此時向徑 $\\overrightarrow{OP}$ 的斜率為 $\\dfrac{3}{4} \\neq \\tan\\dfrac{\\pi}{4} = 1$，可見 $\\theta \\neq \\phi$。",
+    "pitfall": "學測經典概念陷阱：誤把橢圓參數式 $(a\\cos\\theta, b\\sin\\theta)$ 中的 $\\theta$ 當作「射線 $OP$ 與正向 $x$ 軸的夾角」，進而誤以為 $\\theta = 60^\\circ$ 時 $\\overline{OP}$ 的斜率是 $\\sqrt{3}$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設點 $P(5\\cos\\theta, 3\\sin\\theta)$ 為橢圓 $\\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$ 上一點，其中 $\\theta = 45^\\circ$，則直線 $OP$（$O$ 為原點）的斜率為何？",
+      "mcqCorrect": "$\\dfrac{3}{5}$",
+      "mcqDistractors": [
+        "$1$",
+        "$\\dfrac{5}{3}$",
+        "$\\dfrac{3\\sqrt{2}}{5}$"
+      ],
+      "clozeTemplate": "將橢圓 $\\dfrac{(x - 2)^2}{9} + \\dfrac{(y + 1)^2}{16} = 1$ 寫成參數式 $x = 2 + 3\\cos\\theta$，則 $y$ 的參數表示式為 {{blank}}（其中 $0 \\le \\theta < 2\\pi$）。",
+      "clozeAnswer": "$-1 + 4\\sin\\theta$",
+      "clozeOptions": [
+        "$-1 + 4\\sin\\theta$",
+        "$1 + 4\\sin\\theta$",
+        "$-1 + 16\\sin\\theta$",
+        "$-1 + 3\\sin\\theta$"
+      ],
+      "tfStatement": "對於橢圓 $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1\\;(a > b > 0)$ 的參數式 $(a\\cos\\theta, b\\sin\\theta)$，參數 $\\theta$ 恆等於點 $P$ 對原點 $O$ 的廣義輻角。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！對橢圓而言 $\\tan\\phi = \\dfrac{y}{x} = \\dfrac{b}{a}\\tan\\theta$，僅在四個頂點（$\\theta = 0, \\dfrac{\\pi}{2}, \\pi, \\dfrac{3\\pi}{2}$）處 $\\theta$ 與輻角 $\\phi$ 相等；只有圓（$a = b$）才處處相等。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U06-07",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "橢圓",
+    "section": "丁、橢圓的幾何應用",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "方法",
+    "name": "利用橢圓參數式求線性極值與最大內接矩形",
+    "enName": "Linear Extrema & Maximum Inscribed Rectangle via Parametric Form",
+    "symbol": "px + qy = pa\\cos\\theta + qb\\sin\\theta \\in \\left[-\\sqrt{p^2a^2 + q^2b^2},\\; \\sqrt{p^2a^2 + q^2b^2}\\right]",
+    "statement": "設點 $P(x, y)$ 在橢圓 $\\dfrac{(x-h)^2}{a^2} + \\dfrac{(y-k)^2}{b^2} = 1$ 上，代入參數式 $x = h + a\\cos\\theta,\\; y = k + b\\sin\\theta$：(1) 線性目標式 $px + qy = (ph + qk) + (pa\\cos\\theta + qb\\sin\\theta)$，搭配正餘弦疊合得最大值 $(ph + qk) + \\sqrt{p^2a^2 + q^2b^2}$、最小值 $(ph + qk) - \\sqrt{p^2a^2 + q^2b^2}$；(2) 各邊平行坐標軸的內接矩形面積為 $2a\\cos\\theta \\cdot 2b\\sin\\theta = 2ab\\sin 2\\theta$（$0 < \\theta < \\dfrac{\\pi}{2}$），最大面積恆為 **$2ab$**。",
+    "conditions": "使用正餘弦疊合求整個週期的上下界時，參數 $\\theta$ 須能遍歷 $[0, 2\\pi)$（即動點在整條橢圓上）；若題目限定第一象限（$0 \\le \\theta \\le \\dfrac{\\pi}{2}$），則須檢查極值角度是否落在此範圍內。",
+    "explanation": "線性極值也可用柯西不等式速算，但參數式不只給出最值，還能同步處理「點到直線最短／最長距離」與「內接矩形面積／周長極值」（$\\sin 2\\theta = 1 \\implies \\theta = 45^\\circ$ 時矩形面積最大）！",
+    "example": "(1) 設 $(x, y)$ 在橢圓 $\\dfrac{(x - 1)^2}{9} + \\dfrac{(y + 2)^2}{16} = 1$ 上，令 $x = 1 + 3\\cos\\theta,\\; y = -2 + 4\\sin\\theta$，則 $x + y = -1 + 3\\cos\\theta + 4\\sin\\theta \\in [-1 - 5, -1 + 5] = [-6, 4]$。(2) 該橢圓各邊平行坐標軸的內接矩形最大面積為 $2ab = 2(3)(4) = 24$。",
+    "pitfall": "求內接矩形面積時，把長與寬誤寫成 $a\\cos\\theta$ 與 $b\\sin\\theta$ 而漏乘對稱的 $2$ 倍（算出 $\\dfrac{1}{2}ab$ 而非 $2ab$）；或在算 $x + y$ 最值時，忘記加上中心平移項 $ph + qk$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知點 $P(x, y)$ 在橢圓 $\\dfrac{x^2}{9} + \\dfrac{y^2}{16} = 1$ 上移動，則 $4x + 3y$ 的最大值為何？",
+      "mcqCorrect": "$12\\sqrt{2}$",
+      "mcqDistractors": [
+        "$24$",
+        "$25$",
+        "$7$"
+      ],
+      "clozeTemplate": "橢圓 $\\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$ 的所有各邊平行坐標軸的內接矩形中，面積最大值為 {{blank}}。",
+      "clozeAnswer": "$30$",
+      "clozeOptions": [
+        "$30$",
+        "$15$",
+        "$60$",
+        "$15\\pi$"
+      ],
+      "tfStatement": "橢圓 $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1$ 中，各邊平行於坐標軸的內接矩形，其最大面積為 $2ab$。",
+      "tfAnswer": true,
+      "tfReason": "正確！設第一象限頂點為 $(a\\cos\\theta, b\\sin\\theta)\\;(0 < \\theta < \\dfrac{\\pi}{2})$，面積為 $(2a\\cos\\theta)(2b\\sin\\theta) = 2ab\\sin 2\\theta \\le 2ab$，於 $\\theta = \\dfrac{\\pi}{4}$ 取得最大值 $2ab$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U06-08",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "橢圓",
+    "section": "丁、橢圓的幾何應用",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "性質",
+    "name": "橢圓的伸縮變換與面積公式",
+    "enName": "Scaling Transformation & Area Formula of an Ellipse",
+    "symbol": "\\begin{bmatrix} a & 0 \\\\ 0 & b \\end{bmatrix} : x^2 + y^2 = 1 \\longmapsto \\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1, \\quad \\text{面積} = \\pi ab",
+    "statement": "在線性變換 $T = \\begin{bmatrix} a & 0 \\\\ 0 & b \\end{bmatrix}\\;(a, b > 0)$ 下，單位圓 $u^2 + v^2 = 1$ 上每點 $(u, v)$ 映至 $(x, y) = (au, bv)$，滿足 $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1$。由於線性變換將任意平面區域的面積放大為 $|\\det T| = ab$ 倍，且單位圓面積為 $\\pi$，故半軸長為 $a, b$ 的橢圓面積恆為 **$\\pi ab$**。",
+    "conditions": "公式 $\\pi ab$ 中的 $a, b$ 指的是**半長軸長與半短軸長**（並非長軸長 $2a$ 與短軸長 $2b$，也不是標準式分母 $a^2, b^2$）；且平移與旋轉皆不影響面積。",
+    "explanation": "把橢圓當作「把半徑 $1$ 的圓沿 $x$ 方向拉長 $a$ 倍、沿 $y$ 方向拉長 $b$ 倍」的成果：面積自然變成 $\\pi \\cdot a \\cdot b$；同樣道理，圓內接正三角形最大面積是 $\\dfrac{3\\sqrt{3}}{4}$，映到橢圓上就立刻變成 $\\dfrac{3\\sqrt{3}}{4}ab$！",
+    "example": "求橢圓 $4x^2 + 9y^2 = 36$ 所圍成的區域面積：先化為標準式 $\\dfrac{x^2}{9} + \\dfrac{y^2}{4} = 1$，讀出半軸長 $a = 3,\\; b = 2$，故面積為 $\\pi ab = 6\\pi$。",
+    "pitfall": "兩大低級失誤：(1) 看到 $\\dfrac{x^2}{9} + \\dfrac{y^2}{4} = 1$ 忘記開根號，直接算成 $9 \\times 4\\pi = 36\\pi$；(2) 把長軸長 $2a$ 與短軸長 $2b$ 直接相乘寫成 $4\\pi ab$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知橢圓方程式為 $9x^2 + 16y^2 - 18x + 64y - 71 = 0$，則此橢圓所圍成區域的面積為何？",
+      "mcqCorrect": "$12\\pi$",
+      "mcqDistractors": [
+        "$48\\pi$",
+        "$144\\pi$",
+        "$24\\pi$"
+      ],
+      "clozeTemplate": "將單位圓 $x^2 + y^2 = 1$ 經伸縮矩陣 $\\begin{bmatrix} 5 & 0 \\\\ 0 & 2 \\end{bmatrix}$ 變換後所得橢圓的面積為 {{blank}}。",
+      "clozeAnswer": "$10\\pi$",
+      "clozeOptions": [
+        "$10\\pi$",
+        "$20\\pi$",
+        "$40\\pi$",
+        "$7\\pi$"
+      ],
+      "tfStatement": "橢圓 $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1\\;(a > b > 0)$ 可視為單位圓經伸縮矩陣 $\\begin{bmatrix} a & 0 \\\\ 0 & b \\end{bmatrix}$ 變換所得，故其所圍面積為 $\\pi ab$。",
+      "tfAnswer": true,
+      "tfReason": "正確！單位圓面積為 $\\pi$，伸縮矩陣行列式絕對值為 $ab$，故變換後之橢圓面積為 $\\pi ab$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U06-09",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "橢圓",
+    "section": "丁、橢圓的幾何應用",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "方法",
+    "name": "橢圓的旋轉變換與含 $xy$ 項二元二次方程式",
+    "enName": "Rotation Transformation of an Ellipse & the xy-Term",
+    "symbol": "\\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} \\cos\\theta & \\sin\\theta \\\\ -\\sin\\theta & \\cos\\theta \\end{bmatrix}\\begin{bmatrix} x' \\\\ y' \\end{bmatrix}",
+    "statement": "將標準橢圓 $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1\\;(a \\neq b)$ 以原點為中心逆時針旋轉 $\\theta$ 角，新坐標 $(x', y')$ 滿足 $\\begin{bmatrix} x' \\\\ y' \\end{bmatrix} = R(\\theta)\\begin{bmatrix} x \\\\ y \\end{bmatrix}$，故須以反矩陣 $R(-\\theta)$ 反解出 $x = x'\\cos\\theta + y'\\sin\\theta$、$y = -x'\\sin\\theta + y'\\cos\\theta$ 代入原方程式。當 $\\theta$ 非 $90^\\circ$ 的倍數時，新方程式必出現 $xy$ 交叉項（斜橢圓），但旋轉屬剛體變換，**長軸長、短軸長、焦距與面積皆保持不變**。",
+    "conditions": "求「圖形旋轉後的新方程式」務必代入**逆旋轉矩陣 $R(-\\theta)$**（將舊坐標用新坐標表示），絕不可直接把 $R(\\theta)$ 當作 $(x, y)$ 代入原式！",
+    "explanation": "點往逆時針轉 $+\\theta$，就像把坐標軸往反方向轉 $-\\theta$，所以代入舊方程式時角度要帶負號（$R(-\\theta)$）；代入完馬上挑一個原頂點旋轉後代檢，就能百分百確認 $xy$ 項正負號沒寫反！",
+    "example": "將橢圓 $\\dfrac{x^2}{4} + y^2 = 1$（即 $x^2 + 4y^2 = 4$）逆時針旋轉 $45^\\circ$：代入 $x = \\dfrac{x' + y'}{\\sqrt{2}},\\; y = \\dfrac{-x' + y'}{\\sqrt{2}}$ 得 $\\dfrac{(x'+y')^2}{2} + 4\\cdot\\dfrac{(-x'+y')^2}{2} = 4$，整理得 $5x'^2 - 6x'y' + 5y'^2 = 8$。驗算：原長軸頂點 $(2, 0)$ 轉後為 $(\\sqrt{2}, \\sqrt{2})$，代入得 $10 - 12 + 10 = 8$ 吻合，且面積仍為 $2\\pi$。",
+    "pitfall": "最致命符號錯誤：把逆時針旋轉公式 $x' = x\\cos\\theta - y\\sin\\theta,\\; y' = x\\sin\\theta + y\\cos\\theta$ 直接誤當成 $x, y$ 代入原方程式，結果算出來的其實是「順時針」旋轉 $\\theta$ 的斜橢圓（$xy$ 項正負號剛好相反）！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "將橢圓 $x^2 + 4y^2 = 4$ 以原點為中心逆時針旋轉 $45^\\circ$ 後，所得新橢圓方程式為何？",
+      "mcqCorrect": "$5x^2 - 6xy + 5y^2 = 8$",
+      "mcqDistractors": [
+        "$5x^2 + 6xy + 5y^2 = 8$",
+        "$5x^2 - 3xy + 5y^2 = 4$",
+        "$3x^2 - 6xy + 3y^2 = 8$"
+      ],
+      "clozeTemplate": "欲將曲線 $F(x, y) = 0$ 以原點為中心逆時針旋轉 $\\theta$ 角得到新曲線方程式，應將 $\\begin{bmatrix} x \\\\ y \\end{bmatrix} = R({{blank}})\\begin{bmatrix} x' \\\\ y' \\end{bmatrix}$ 代入原式化簡。",
+      "clozeAnswer": "$-\\theta$",
+      "clozeOptions": [
+        "$-\\theta$",
+        "$\\theta$",
+        "$90^\\circ - \\theta$",
+        "$180^\\circ - \\theta$"
+      ],
+      "tfStatement": "將橢圓 $\\dfrac{x^2}{4} + y^2 = 1$ 以原點為中心逆時針旋轉 $45^\\circ$ 後，因為新方程式出現了 $xy$ 項，所以其圍成的面積也會隨之改變。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！旋轉變換為保距的剛體變換（$\\det R(\\theta) = 1$），不會改變橢圓的長短軸長與面積，新橢圓面積仍為 $2\\pi$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U06-10",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "橢圓",
+    "section": "甲、橢圓的幾何定義",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "性質",
+    "name": "橢圓的光學反射性質與離心率",
+    "enName": "Optical Reflection Property & Eccentricity of an Ellipse",
+    "symbol": "e = \\frac{c}{a} = \\sqrt{1 - \\frac{b^2}{a^2}} \\in (0, 1)",
+    "statement": "(1) 光學反射性質：自橢圓一焦點 $F_1$ 發出的光線（或聲波），經橢圓面任意點 $P$ 反射後必通過另一焦點 $F_2$，且所有反射路徑總長恆為定值 $2a$。(2) 離心率：定義 $e = \\dfrac{c}{a} = \\sqrt{1 - \\dfrac{b^2}{a^2}}$，衡量橢圓的扁平程度；對所有橢圓而言 $0 < e < 1$，兩橢圓相似的充要條件為離心率相等。",
+    "conditions": "$e$ 愈接近 $0$（$c \\ll a,\\; b \\approx a$），橢圓愈接近圓形；$e$ 愈接近 $1$（$c \\approx a,\\; b \\ll a$），橢圓愈扁平細長。",
+    "explanation": "離心率字面意思就是「焦點偏離中心的程度」：$e$ 越大，兩焦點被拉得越靠近長軸端點，橢圓就像被壓扁的橡皮圈；反過來說，圓可視為 $e = 0$ 的極限情形！體外震波碎石機與耳語迴廊都是橢圓光學性質的經典應用。",
+    "example": "比較橢圓 $E_1: \\dfrac{x^2}{25} + \\dfrac{y^2}{16} = 1$ 與 $E_2: \\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$ 的扁平程度：$E_1$ 的 $c_1 = 3,\\; e_1 = \\dfrac{3}{5} = 0.6$；$E_2$ 的 $c_2 = 4,\\; e_2 = \\dfrac{4}{5} = 0.8$。因 $e_2 > e_1$，故 $E_2$ 比 $E_1$ 更扁平。",
+    "pitfall": "常把離心率大小與「圓／扁」的對應記反！只要記住「離心率 $=$ 離開中心的比例 $c/a$」，焦點離中心愈遠（$e \\to 1$）就愈扁，永不混淆。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "下列哪一個橢圓的形狀最接近圓形？",
+      "mcqCorrect": "$\\dfrac{x^2}{25} + \\dfrac{y^2}{24} = 1$",
+      "mcqDistractors": [
+        "$\\dfrac{x^2}{25} + \\dfrac{y^2}{16} = 1$",
+        "$\\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$",
+        "$\\dfrac{x^2}{100} + \\dfrac{y^2}{1} = 1$"
+      ],
+      "clozeTemplate": "自橢圓 $\\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$ 的一焦點 $F_1$ 發出一道光線，射向橢圓上一點 $P$ 並經反射後必通過另一焦點 $F_2$，此光線從 $F_1$ 經 $P$ 至 $F_2$ 的總路徑長為 {{blank}}。",
+      "clozeAnswer": "$10$",
+      "clozeOptions": [
+        "$10$",
+        "$8$",
+        "$6$",
+        "$5$"
+      ],
+      "tfStatement": "橢圓的離心率 $e = \\dfrac{c}{a}$ 愈接近 $1$，代表此橢圓的形狀愈接近圓形。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！離心率 $e$ 愈接近 $0$ 才愈接近圓形；$e$ 愈接近 $1$ 代表 $c$ 愈接近 $a$（$b$ 愈小），橢圓愈扁平。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U06-11",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "橢圓",
+    "section": "丙、橢圓的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "方法",
+    "name": "由幾何條件求橢圓方程式與共焦點性質",
+    "enName": "Finding Ellipse Equations & Confocal Ellipses",
+    "symbol": "\\frac{x^2}{a^2 + k} + \\frac{y^2}{b^2 + k} = 1 \\quad (k > -b^2)",
+    "statement": "求橢圓方程式兩大常用技巧：(1) 定義法：已知兩焦點 $F_1, F_2$ 及橢圓上一點 $P$，直接計算 $2a = \\overline{PF_1} + \\overline{PF_2}$、中心為 $\\overline{F_1F_2}$ 中點、$2c = \\overline{F_1F_2}$，再由 $b^2 = a^2 - c^2$ 寫出標準式；(2) 共焦點族設法：凡與 $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1\\;(a > b > 0)$ 共焦點的橢圓，皆可設為 $\\dfrac{x^2}{a^2 + k} + \\dfrac{y^2}{b^2 + k} = 1$（$k > -b^2$），代入已知點解 $k$ 即可。",
+    "conditions": "使用共焦點族 $\\dfrac{x^2}{a^2 + k} + \\dfrac{y^2}{b^2 + k} = 1$ 時，解出的 $k$ **必須滿足 $k > -b^2$**（保證兩分母皆正）；若解得 $-a^2 < k < -b^2$，一正一負代表的是共焦點**雙曲線**，必須捨去！",
+    "explanation": "為何兩分母同加 $k$ 就能共焦點？因為 $(a^2 + k) - (b^2 + k) = a^2 - b^2 = c^2$ 完全抵銷了 $k$！這種單變數設法常會解出兩個 $k$（一個是共焦點橢圓、一個是共焦點雙曲線），記得挑出讓兩分母都為正的那一個。",
+    "example": "求與橢圓 $\\dfrac{x^2}{9} + \\dfrac{y^2}{5} = 1$ 共焦點且通過點 $(3, \\sqrt{2})$ 的橢圓方程式：設所求為 $\\dfrac{x^2}{9 + k} + \\dfrac{y^2}{5 + k} = 1\\;(k > -5)$。代入 $(3, \\sqrt{2})$ 得 $\\dfrac{9}{9 + k} + \\dfrac{2}{5 + k} = 1$，去分母整理得 $k^2 + 3k - 18 = 0 \\implies (k + 6)(k - 3) = 0$。因 $k = -6 < -5$ 不合（為雙曲線），取 $k = 3$ 得 $\\dfrac{x^2}{12} + \\dfrac{y^2}{8} = 1$。",
+    "pitfall": "代入共焦點族解二次方程式得到兩個 $k$ 值後，沒有檢驗 $k > -b^2$ 而把雙曲線解誤留成兩解；或已知中心在原點且過兩點時，忘記可直接設 $mx^2 + ny^2 = 1\\;(m, n > 0, m \\neq n)$ 避開分式聯立與長短軸分類討論！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知一橢圓的兩焦點為 $F_1(-3, 0)$、$F_2(3, 0)$，且通過點 $P(0, 4)$，則此橢圓的標準式為何？",
+      "mcqCorrect": "$\\dfrac{x^2}{25} + \\dfrac{y^2}{16} = 1$",
+      "mcqDistractors": [
+        "$\\dfrac{x^2}{16} + \\dfrac{y^2}{25} = 1$",
+        "$\\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$",
+        "$\\dfrac{x^2}{16} + \\dfrac{y^2}{7} = 1$"
+      ],
+      "clozeTemplate": "欲求中心在原點、對稱軸為坐標軸且通過兩定點 $(2, 1)$ 與 $(1, 3)$ 的橢圓，為避免事先討論長軸方向，最簡便的設法為設方程式為 {{blank}}（其中 $m, n > 0$ 且 $m \\neq n$）。",
+      "clozeAnswer": "$mx^2 + ny^2 = 1$",
+      "clozeOptions": [
+        "$mx^2 + ny^2 = 1$",
+        "$\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1$",
+        "$x^2 + y^2 + Dx + Ey + F = 0$",
+        "$y = ax^2 + bx + c$"
+      ],
+      "tfStatement": "與橢圓 $\\dfrac{x^2}{9} + \\dfrac{y^2}{5} = 1$ 共焦點的橢圓皆可設為 $\\dfrac{x^2}{9 + k} + \\dfrac{y^2}{5 + k} = 1$，且參數 $k$ 必須滿足 $k > -5$。",
+      "tfAnswer": true,
+      "tfReason": "正確！分母同加 $k$ 不改變 $c^2 = (9 + k) - (5 + k) = 4$，但須確保兩分母皆為正數（即 $k > -5$）才能表示橢圓；若 $-9 < k < -5$ 則為共焦點雙曲線。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U07-01",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "雙曲線",
+    "section": "甲、雙曲線的幾何定義",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "定義",
+    "name": "雙曲線的幾何定義與退化情形",
+    "enName": "Geometric Definition and Degenerate Cases of a Hyperbola",
+    "symbol": "|\\overline{PF_1} - \\overline{PF_2}| = 2a \\quad (0 < 2a < \\overline{F_1F_2})",
+    "statement": "平面上給定兩相異定點 $F_1, F_2$（稱為焦點，焦距 $\\overline{F_1F_2} = 2c > 0$），所有滿足「到兩焦點距離差的絕對值恆為定值 $2a$」的動點 $P$，即 $|\\overline{PF_1} - \\overline{PF_2}| = 2a$，當 $0 < 2a < 2c$ 時，其軌跡稱為雙曲線（包含兩支）。",
+    "conditions": "必須同時有絕對值且滿足 $0 < 2a < 2c$ 才是完整的雙曲線！若條件改變會出現退化：(1) 拿掉絕對值如 $\\overline{PF_1} - \\overline{PF_2} = 2a$（$0 < 2a < 2c$）僅為靠近 $F_2$ 的「單支」；(2) $2a = 2c$ 退化為以 $F_1, F_2$ 為端點向外延伸的「兩條反向射線」；(3) $2a = 0$ 退化為 $\\overline{F_1F_2}$ 的「中垂線」；(4) $2a > 2c$ 違反三角不等式，故「無圖形」。",
+    "explanation": "在 $\\triangle PF_1F_2$ 中，兩邊之差必小於第三邊，即 $|\\overline{PF_1} - \\overline{PF_2}| < \\overline{F_1F_2}$；只有在等號成立時三點共線，動點才被擠到 $F_1, F_2$ 外側形成兩條反向射線。",
+    "example": "設 $F_1(-5, 0), F_2(5, 0)$，則 $\\overline{F_1F_2} = 10$：(1) $|\\overline{PF_1} - \\overline{PF_2}| = 6$ 為完整的雙曲線；(2) $\\overline{PF_1} - \\overline{PF_2} = 6$ 僅為靠近 $F_2(5, 0)$ 的右支；(3) $|\\overline{PF_1} - \\overline{PF_2}| = 10$ 為 $x$ 軸上 $x \\le -5$ 與 $x \\ge 5$ 的兩條反向射線；(4) $|\\overline{PF_1} - \\overline{PF_2}| = 12$ 無圖形。",
+    "pitfall": "兩大經典考場陷阱：(1) 沒看清楚題目有沒有「絕對值」，把 $\\overline{PF_1} - \\overline{PF_2} = 2a$ 誤判為整條雙曲線（其實只有靠近 $F_2$ 的單支）；(2) 把退化條件 $2a = 2c$ 與橢圓混在一起，誤以為是線段 $\\overline{F_1F_2}$（橢圓 $2a = 2c$ 才是線段，雙曲線是「兩條反向射線」）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "平面上兩定點 $F_1(-4, 0)$、$F_2(4, 0)$，則滿足方程式 $|\\overline{PF_1} - \\overline{PF_2}| = 8$ 的動點 $P$ 所成圖形為何？",
+      "mcqCorrect": "以 $F_1, F_2$ 為端點向外延伸的兩條反向射線",
+      "mcqDistractors": [
+        "完整的雙曲線（包含左、右兩支）",
+        "線段 $\\overline{F_1F_2}$ 的中垂線",
+        "無圖形"
+      ],
+      "clozeTemplate": "平面上到兩相異定點 $F_1, F_2$ 的距離差之絕對值恆為定值 $2a$，欲使軌跡為完整的雙曲線，必須滿足條件 {{blank}}。",
+      "clozeAnswer": "$0 < 2a < \\overline{F_1F_2}$",
+      "clozeOptions": [
+        "$0 < 2a < \\overline{F_1F_2}$",
+        "$2a > \\overline{F_1F_2}$",
+        "$2a = \\overline{F_1F_2}$",
+        "$0 \\le 2a \\le \\overline{F_1F_2}$"
+      ],
+      "tfStatement": "已知兩定點 $F_1(-5, 0)$、$F_2(5, 0)$，則方程式 $\\overline{PF_1} - \\overline{PF_2} = 6$ 在平面上所代表的圖形為一整條雙曲線（包含左、右兩支）。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！方程式沒有絕對值，且 $\\overline{PF_1} > \\overline{PF_2}$ 表示點 $P$ 必較靠近 $F_2(5, 0)$，故圖形僅為雙曲線的「右支」，並非完整兩支。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U07-02",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "雙曲線",
+    "section": "甲、雙曲線的幾何定義",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "公式",
+    "name": "雙曲線的基本要素與 $a, b, c$ 關係式",
+    "enName": "Elements of a Hyperbola and the Relation of a, b, c",
+    "symbol": "c^2 = a^2 + b^2, \\quad L = \\frac{2b^2}{a}",
+    "statement": "雙曲線以兩焦點中點為中心 $O$，焦點連線與雙曲線的交點為兩頂點 $V_1, V_2$，線段 $\\overline{V_1V_2}$ 為貫軸（貫軸長 $2a$）；過中心且垂直貫軸、長為 $2b$ 的線段為共軛軸（共軛軸長 $2b$）；兩焦點距離為焦距 $2c$。三正數恆滿足 $c^2 = a^2 + b^2$，且過焦點垂直貫軸之正焦弦長恆為 $\\dfrac{2b^2}{a}$。",
+    "conditions": "在雙曲線的 $a, b, c$ 三個正數中，恆有 $c > a > 0$ 與 $c > b > 0$（以 $c$ 為最大）；而「$a$ 與 $b$ 之間的大小沒有任何限制」，可以 $a > b$、$a = b$ 或 $a < b$。",
+    "explanation": "將 $(a, b, c)$ 記成一個以半貫軸 $a$ 與半共軛軸 $b$ 為兩股、半焦距 $c$ 為斜邊的直角三角形！由此馬上記得 $c^2 = a^2 + b^2$，且離心率 $e = \\dfrac{c}{a} > 1$。",
+    "example": "若一雙曲線的貫軸長為 $6$、共軛軸長為 $8$，則 $a = 3, b = 4$，半焦距 $c = \\sqrt{3^2 + 4^2} = 5$（焦距 $2c = 10$），正焦弦長 $= \\dfrac{2b^2}{a} = \\dfrac{2 \\times 16}{3} = \\dfrac{32}{3}$。",
+    "pitfall": "受橢圓 $a^2 = b^2 + c^2$（$a$ 最大）的影響，常誤把雙曲線的關係式背錯，或以為貫軸長 $2a$ 一定比共軛軸長 $2b$ 長；記住「橢圓 $a$ 最大、雙曲線 $c$ 最大」，且正焦弦長分子永遠是 $2b^2$、分母永遠是 $a$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知一雙曲線的貫軸長為 $10$、共軛軸長為 $24$，則此雙曲線的焦距 $2c$ 與正焦弦長分別為何？",
+      "mcqCorrect": "焦距為 $26$，正焦弦長為 $\\dfrac{288}{5}$",
+      "mcqDistractors": [
+        "焦距為 $26$，正焦弦長為 $\\dfrac{25}{6}$",
+        "焦距為 $13$，正焦弦長為 $\\dfrac{288}{5}$",
+        "焦距為 $2\\sqrt{119}$，正焦弦長為 $\\dfrac{288}{5}$"
+      ],
+      "clozeTemplate": "雙曲線的半貫軸長 $a$、半共軛軸長 $b$ 與半焦距 $c$ 恆滿足關係式 {{blank}}，因此三個正數中必以 $c$ 為最大。",
+      "clozeAnswer": "$c^2 = a^2 + b^2$",
+      "clozeOptions": [
+        "$c^2 = a^2 + b^2$",
+        "$a^2 = b^2 + c^2$",
+        "$b^2 = a^2 + c^2$",
+        "$c = a + b$"
+      ],
+      "tfStatement": "與橢圓的長軸恆大於短軸相同，雙曲線的貫軸長 $2a$ 也必定大於共軛軸長 $2b$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！雙曲線滿足 $c^2 = a^2 + b^2$，僅保證 $c$ 最大，而 $a$ 與 $b$ 的大小關係完全不受限制（例如 $a = 3, b = 4, c = 5$ 即為合法雙曲線）。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U07-03",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "雙曲線",
+    "section": "乙、中心為原點的雙曲線方程式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "公式",
+    "name": "中心在原點的雙曲線標準式與方向判別",
+    "enName": "Standard Equations of a Hyperbola Centered at the Origin",
+    "symbol": "\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1 \\quad \\text{vs.} \\quad \\frac{y^2}{a^2} - \\frac{x^2}{b^2} = 1",
+    "statement": "中心在原點 $(0, 0)$、$a > 0, b > 0$ 且 $c = \\sqrt{a^2 + b^2}$ 的雙曲線標準式分為兩型：(1) 左右型（貫軸在 $x$ 軸）：$\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$，頂點 $(\\pm a, 0)$，焦點 $(\\pm c, 0)$；(2) 上下型（貫軸在 $y$ 軸）：$\\dfrac{y^2}{a^2} - \\dfrac{x^2}{b^2} = 1$，頂點 $(0, \\pm a)$，焦點 $(0, \\pm c)$。",
+    "conditions": "判別貫軸方向前，務必先把標準式右側常數化為「$+1$」；接著只看平方項「係數為正的變數」即為貫軸所在坐標軸，且正項分母必為 $a^2$、負項分母必為 $b^2$。",
+    "explanation": "為何看正項就能決定方向？對 $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$，移項得 $\\dfrac{x^2}{a^2} = 1 + \\dfrac{y^2}{b^2} \\ge 1$，故 $|x| \\ge a$（圖形往左、右兩側打開，貫軸必在 $x$ 軸）；同理對 $\\dfrac{y^2}{a^2} - \\dfrac{x^2}{b^2} = 1$ 有 $|y| \\ge a$，故為上下型。",
+    "example": "對雙曲線 $\\dfrac{y^2}{9} - \\dfrac{x^2}{16} = 1$：右側已為 $+1$ 且 $y^2$ 項為正，故為上下型（貫軸在 $y$ 軸）；儘管 $9 < 16$，仍有 $a^2 = 9 \\Rightarrow a = 3$、$b^2 = 16 \\Rightarrow b = 4$、$c = \\sqrt{9 + 16} = 5$，頂點為 $(0, \\pm 3)$，焦點為 $(0, \\pm 5)$。",
+    "pitfall": "本單元頭號死神陷阱：看到 $\\dfrac{y^2}{9} - \\dfrac{x^2}{16} = 1$ 就直覺比大小「$16 > 9$ 所以焦點在 $x$ 軸」！切記：橢圓看分母「誰大」，雙曲線看係數「誰正」，絕不可比較 $a, b$ 大小！若右側是 $-1$（如 $\\dfrac{x^2}{9} - \\dfrac{y^2}{16} = -1$），必須先同乘 $-1$ 化為 $\\dfrac{y^2}{16} - \\dfrac{x^2}{9} = 1$ 再判別！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "雙曲線 $\\dfrac{y^2}{7} - \\dfrac{x^2}{9} = 1$ 的兩焦點坐標為何？",
+      "mcqCorrect": "$(0, 4)$ 與 $(0, -4)$",
+      "mcqDistractors": [
+        "$(4, 0)$ 與 $(-4, 0)$",
+        "$(0, \\sqrt{2})$ 與 $(0, -\\sqrt{2})$",
+        "$(\\sqrt{2}, 0)$ 與 $(-\\sqrt{2}, 0)$"
+      ],
+      "clozeTemplate": "將雙曲線標準式右側常數化為 $+1$ 後，恆以平方項係數為正的變數作為貫軸方向，且該正項的分母恆等於 {{blank}}。",
+      "clozeAnswer": "$a^2$",
+      "clozeOptions": [
+        "$a^2$",
+        "$b^2$",
+        "$c^2$",
+        "$\\max(a^2, b^2)$"
+      ],
+      "tfStatement": "雙曲線 $\\dfrac{x^2}{4} - \\dfrac{y^2}{25} = 1$ 因為 $y^2$ 的分母 $25$ 大於 $x^2$ 的分母 $4$，所以其貫軸位於 $y$ 軸上。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！雙曲線右側化為 $+1$ 後，係數為正的變數是 $x^2$，故其貫軸位於 $x$ 軸上（左右型），$a^2 = 4, b^2 = 25$，不可用分母大小來判別方向。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U07-04",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "雙曲線",
+    "section": "乙、中心為原點的雙曲線方程式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "公式",
+    "name": "雙曲線的漸近線方程式與雙曲線族設法",
+    "enName": "Asymptotes of a Hyperbola and Family of Hyperbolas",
+    "symbol": "\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 0 \\implies y = \\pm \\frac{b}{a}x",
+    "statement": "將雙曲線標準式右側的常數 $1$ 改為 $0$ 並因式分解，即得其兩條漸近線方程式：左右型 $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$ 的漸近線為 $y = \\pm \\dfrac{b}{a}x$；上下型 $\\dfrac{y^2}{a^2} - \\dfrac{x^2}{b^2} = 1$ 的漸近線為 $y = \\pm \\dfrac{a}{b}x$。反之，已知兩相交直線 $L_1 = 0$ 與 $L_2 = 0$ 為漸近線時，雙曲線族可直接設為 $L_1 L_2 = k$（$k \\neq 0$）。",
+    "conditions": "設雙曲線族 $L_1 L_2 = k$ 時，常數 $k$ 必須滿足 $k \\neq 0$；當 $k = 0$ 時圖形會退化回原本的兩條漸近線本身。",
+    "explanation": "對左右型雙曲線，當 $|x| \\to \\infty$ 時，$|y| = \\dfrac{b}{a}\\sqrt{x^2 - a^2} = \\dfrac{b}{a}|x|\\sqrt{1 - \\dfrac{a^2}{x^2}}$ 無限貼近直線 $y = \\pm \\dfrac{b}{a}x$ 卻永不相交；兩漸近線的交點恰為雙曲線中心。",
+    "example": "若一雙曲線以 $2x - y = 0$ 與 $2x + y = 0$ 為漸近線且通過點 $(2, 2)$，直接設 $(2x - y)(2x + y) = k$，代入 $(2, 2)$ 得 $(4 - 2)(4 + 2) = 12 = k$，故方程式為 $4x^2 - y^2 = 12$，即 $\\dfrac{x^2}{3} - \\dfrac{y^2}{12} = 1$。",
+    "pitfall": "硬背斜率是 $\\pm \\dfrac{b}{a}$ 還是 $\\pm \\dfrac{a}{b}$ 極容易在上下型題目搞反！最零失誤的做法是「永遠把標準式右側的 $1$ 改成 $0$」，解出 $y$ 與 $x$ 的關係，左右型與上下型一體適用絕不會錯！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "雙曲線 $\\dfrac{y^2}{16} - \\dfrac{x^2}{9} = 1$ 的兩條漸近線方程式為何？",
+      "mcqCorrect": "$y = \\pm \\dfrac{4}{3}x$",
+      "mcqDistractors": [
+        "$y = \\pm \\dfrac{3}{4}x$",
+        "$y = \\pm \\dfrac{16}{9}x$",
+        "$y = \\pm \\dfrac{9}{16}x$"
+      ],
+      "clozeTemplate": "已知一雙曲線的兩條漸近線為 $L_1 = 0$ 與 $L_2 = 0$，則此雙曲線方程式可直接設為 {{blank}}（其中 $k \\neq 0$）。",
+      "clozeAnswer": "$L_1 L_2 = k$",
+      "clozeOptions": [
+        "$L_1 L_2 = k$",
+        "$L_1 + L_2 = k$",
+        "$L_1^2 + L_2^2 = k$",
+        "$L_1 L_2 = 0$"
+      ],
+      "tfStatement": "將任一雙曲線標準式右側的常數 $1$ 改為 $0$，因式分解後所得的兩條直線方程式即為該雙曲線的兩條漸近線。",
+      "tfAnswer": true,
+      "tfReason": "正確！無論是中心在原點或平移後的左右型、上下型標準式，將右側 $1$ 改為 $0$ 皆可依平方差分解出兩條漸近線方程式。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U07-05",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "雙曲線",
+    "section": "乙、中心為原點的雙曲線方程式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "定義",
+    "name": "等軸雙曲線與共軛雙曲線",
+    "enName": "Equilateral Hyperbola and Conjugate Hyperbolas",
+    "symbol": "a = b \\iff L_1 \\perp L_2, \\quad \\frac{x^2}{a^2} - \\frac{y^2}{b^2} = \\pm 1",
+    "statement": "(1) 等軸雙曲線（直角雙曲線）：滿足貫軸長等於共軛軸長（$a = b$）的雙曲線，其兩條漸近線互相垂直，且離心率恆為 $e = \\dfrac{c}{a} = \\sqrt{2}$。(2) 共軛雙曲線：將標準式 $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$ 右側的 $+1$ 改為 $-1$ 所得之 $\\dfrac{y^2}{b^2} - \\dfrac{x^2}{a^2} = 1$，兩者互為共軛雙曲線。",
+    "conditions": "互為共軛的兩條雙曲線必同時滿足三大特性：(1) 共用相同的中心與相同的兩條漸近線；(2) 貫軸與共軛軸角色互換；(3) 半焦距 $c = \\sqrt{a^2 + b^2}$ 相等，四個焦點共圓。",
+    "explanation": "等軸雙曲線中，除了常見的 $x^2 - y^2 = \\pm a^2$，反比例函數圖形 $xy = k$（$k \\neq 0$）以兩坐標軸（互相垂直）為漸近線，其實也是旋轉了 $45^\\circ$ 的等軸雙曲線！",
+    "example": "雙曲線 $\\Gamma_1: \\dfrac{x^2}{9} - \\dfrac{y^2}{16} = 1$ 與其共軛雙曲線 $\\Gamma_2: \\dfrac{y^2}{16} - \\dfrac{x^2}{9} = 1$ 共用漸近線 $y = \\pm \\dfrac{4}{3}x$；$\\Gamma_1$ 焦點 $(\\pm 5, 0)$、貫軸長 $6$，$\\Gamma_2$ 焦點 $(0, \\pm 5)$、貫軸長 $8$，四個焦點皆在圓 $x^2 + y^2 = 25$ 上。",
+    "pitfall": "小心別誤以為互為共軛的兩條雙曲線「什麼都一樣」！當 $a \\neq b$ 時，它們的貫軸長（$2a$ vs. $2b$）、離心率（$\\dfrac{c}{a}$ vs. $\\dfrac{c}{b}$）與正焦弦長（$\\dfrac{2b^2}{a}$ vs. $\\dfrac{2a^2}{b}$）皆不相同！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "關於一對互為共軛的雙曲線 $\\Gamma_1: \\dfrac{x^2}{9} - \\dfrac{y^2}{16} = 1$ 與 $\\Gamma_2: \\dfrac{y^2}{16} - \\dfrac{x^2}{9} = 1$，下列敘述何者錯誤？",
+      "mcqCorrect": "兩者具有相同的正焦弦長",
+      "mcqDistractors": [
+        "兩者具有相同的中心與兩條漸近線",
+        "兩者的半焦距 $c$ 皆為 $5$，四個焦點共圓",
+        "$\\Gamma_1$ 的貫軸恰為 $\\Gamma_2$ 的共軛軸"
+      ],
+      "clozeTemplate": "當雙曲線滿足 $a = b$ 時稱為等軸雙曲線，其兩條漸近線互相垂直，且離心率 $e = \\dfrac{c}{a}$ 恆等於 {{blank}}。",
+      "clozeAnswer": "$\\sqrt{2}$",
+      "clozeOptions": [
+        "$\\sqrt{2}$",
+        "$1$",
+        "$2$",
+        "$\\dfrac{\\sqrt{2}}{2}$"
+      ],
+      "tfStatement": "一條雙曲線為等軸雙曲線的充要條件，是它的兩條漸近線互相垂直。",
+      "tfAnswer": true,
+      "tfReason": "正確！以左右型為例，兩漸近線斜率為 $\\dfrac{b}{a}$ 與 $-\\dfrac{b}{a}$，互相垂直充要於乘積 $-\\dfrac{b^2}{a^2} = -1$，因 $a, b > 0$ 等價於 $a = b$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U07-06",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "雙曲線",
+    "section": "丙、雙曲線的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "公式",
+    "name": "平移後雙曲線標準式與一般式配方判定",
+    "enName": "Translated Standard Form and Completing the Square",
+    "symbol": "\\frac{(x-h)^2}{a^2} - \\frac{(y-k)^2}{b^2} = 1 \\quad (AC < 0)",
+    "statement": "中心平移至 $(h, k)$ 的雙曲線標準式為左右型 $\\dfrac{(x-h)^2}{a^2} - \\dfrac{(y-k)^2}{b^2} = 1$ 或上下型 $\\dfrac{(y-k)^2}{a^2} - \\dfrac{(x-h)^2}{b^2} = 1$（頂點、焦點與漸近線皆同步平移 $(h, k)$）。對一般式 $Ax^2 + Cy^2 + Dx + Ey + F = 0$（$AC < 0$）配方化為 $A(x-h)^2 + C(y-k)^2 = M$ 時：若 $M \\neq 0$ 為雙曲線；若 $M = 0$ 則退化為兩條相交直線。",
+    "conditions": "由一般式判定時，$AC < 0$ 僅代表不含旋轉項的「雙曲線型」二次式，必須完成配方並檢查右側常數 $M$ 的正負與是否為 $0$，才能確認貫軸方向或是否退化。",
+    "explanation": "與橢圓配方後可能「無圖形」（$M$ 與 $A, C$ 異號）不同，雙曲線因為 $A, C$ 本身就一正一負，所以 $M$ 無論是正或負都能同除 $M$ 變成合法雙曲線，只是 $M$ 的正負會翻轉左右型與上下型；唯有 $M = 0$ 時退化為兩條相交直線（即漸近線）。",
+    "example": "將 $4x^2 - 9y^2 - 16x - 18y + 7 = 0$ 配方得 $4(x^2 - 4x + 4) - 9(y^2 + 2y + 1) = -7 + 16 - 9 = 0$，即 $4(x - 2)^2 - 9(y + 1)^2 = 0$，因右側為 $0$，分解得兩條相交直線 $2x - 3y - 7 = 0$ 與 $2x + 3y - 1 = 0$，交點為 $(2, -1)$。",
+    "pitfall": "配方時最常踩兩大雷：(1) 提出負係數如 $-9(y^2 + 2y + 1)$ 時，等號右側忘記跟著減 $9$ 而誤加成 $+9$；(2) 看到 $4x^2 - y^2$ 開頭就直接斷定是左右型，卻沒注意到配方後右側常數 $M$ 為負數，同除以 $M$ 後正負號對調反而變成「上下型」！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "方程式 $4x^2 - y^2 - 8x - 4y + 4 = 0$ 在坐標平面上所代表的圖形為何？",
+      "mcqCorrect": "中心在 $(1, -2)$、貫軸平行 $y$ 軸的雙曲線",
+      "mcqDistractors": [
+        "中心在 $(1, -2)$、貫軸平行 $x$ 軸的雙曲線",
+        "交點在 $(1, -2)$ 的兩條相交直線",
+        "無圖形"
+      ],
+      "clozeTemplate": "對於二元二次方程式 $Ax^2 + Cy^2 + Dx + Ey + F = 0$，當 $AC < 0$ 且配方後化為 $A(x-h)^2 + C(y-k)^2 = 0$ 時，其圖形退化為 {{blank}}。",
+      "clozeAnswer": "兩條相交直線",
+      "clozeOptions": [
+        "兩條相交直線",
+        "一點 $(h, k)$",
+        "兩條平行直線",
+        "無圖形"
+      ],
+      "tfStatement": "方程式 $Ax^2 + Cy^2 + Dx + Ey + F = 0$ 只要滿足 $AC < 0$，其圖形就必定是雙曲線，不會退化為其他圖形。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！當配方後右側常數 $M = 0$ 時，方程式可利用平方差因式分解，圖形會退化為過 $(h, k)$ 的兩條相交直線。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U07-07",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "雙曲線",
+    "section": "丙、雙曲線的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "性質",
+    "name": "雙曲線焦點三角形與單支判別",
+    "enName": "Focal Triangle and Branch Identification",
+    "symbol": "|\\overline{PF_1} - \\overline{PF_2}| = 2a, \\quad \\overline{F_1F_2}^2 = \\overline{PF_1}^2 + \\overline{PF_2}^2 - 2\\overline{PF_1}\\cdot\\overline{PF_2}\\cos\\theta",
+    "statement": "設 $F_1(-c, 0), F_2(c, 0)$ 為雙曲線 $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$ 之左、右焦點，動點 $P$ 在雙曲線上（非頂點）：若 $P$ 在右支則 $\\overline{PF_1} - \\overline{PF_2} = 2a$；若 $P$ 在左支則 $\\overline{PF_2} - \\overline{PF_1} = 2a$。令 $r_1 = \\overline{PF_1}, r_2 = \\overline{PF_2}, \\theta = \\angle F_1PF_2$，搭配餘弦定理可得 $r_1 r_2 = \\dfrac{2b^2}{1 - \\cos\\theta}$，且焦點三角形面積 $\\triangle PF_1F_2 = \\dfrac{b^2 \\sin\\theta}{1 - \\cos\\theta} = \\dfrac{b^2}{\\tan(\\theta/2)}$。",
+    "conditions": "點 $P$ 不可為雙曲線的兩頂點（否則三點共線無法構成三角形）；題目若要求單支距離，必須先確認 $P$ 落在左支還是右支，以決定誰減誰等於 $2a$。",
+    "explanation": "推導完全不靠死背！將餘弦定理 $4c^2 = r_1^2 + r_2^2 - 2r_1r_2\\cos\\theta$ 改寫成 $4c^2 = (r_1 - r_2)^2 + 2r_1r_2(1 - \\cos\\theta)$，代入 $(r_1 - r_2)^2 = 4a^2$ 與 $c^2 - a^2 = b^2$，立刻秒解出 $r_1r_2$！特別當 $\\theta = 90^\\circ$ 時，面積恰為 $b^2$。",
+    "example": "已知雙曲線 $\\dfrac{x^2}{9} - \\dfrac{y^2}{16} = 1$（$a = 3, b = 4, c = 5$），點 $P$ 在雙曲線上且 $\\angle F_1PF_2 = 60^\\circ$。由 $4c^2 = (r_1 - r_2)^2 + 2r_1r_2(1 - \\cos 60^\\circ)$ 得 $100 = 36 + r_1r_2 \\implies r_1r_2 = 64$，故 $\\triangle PF_1F_2$ 面積 $= \\dfrac{1}{2} \\cdot 64 \\cdot \\sin 60^\\circ = 16\\sqrt{3}$。",
+    "pitfall": "焦點三角形面積公式常與橢圓搞混：橢圓是 $b^2 \\tan\\dfrac{\\theta}{2}$，而雙曲線是 $\\dfrac{b^2}{\\tan(\\theta/2)}$（互為倒數關係）！考場建議直接寫「餘弦定理＋$(r_1 - r_2)^2 = 4a^2$」三行推導，既快又保證零背錯！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知雙曲線 $\\dfrac{x^2}{16} - \\dfrac{y^2}{9} = 1$ 的兩焦點為 $F_1, F_2$，點 $P$ 在雙曲線上且滿足 $\\angle F_1PF_2 = 90^\\circ$，則 $\\triangle PF_1F_2$ 的面積為何？",
+      "mcqCorrect": "$9$",
+      "mcqDistractors": [
+        "$16$",
+        "$18$",
+        "$12$"
+      ],
+      "clozeTemplate": "設 $F_1(-c, 0), F_2(c, 0)$ 為雙曲線 $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$ 之左、右焦點，若點 $P$ 位於雙曲線的右支上，且已知 $\\overline{PF_2} = 5$、$a = 3$，則 $\\overline{PF_1} =$ {{blank}}。",
+      "clozeAnswer": "$11$",
+      "clozeOptions": [
+        "$11$",
+        "$8$",
+        "$2$",
+        "$1$"
+      ],
+      "tfStatement": "已知雙曲線 $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$ 的左、右焦點為 $F_1, F_2$，當雙曲線上的點 $P$ 滿足 $\\overline{PF_1} \\perp \\overline{PF_2}$ 時，$\\triangle PF_1F_2$ 的面積恆等於 $b^2$。",
+      "tfAnswer": true,
+      "tfReason": "正確！當 $\\theta = 90^\\circ$ 時，$r_1^2 + r_2^2 = 4c^2$，減去 $(r_1 - r_2)^2 = 4a^2$ 得 $2r_1r_2 = 4(c^2 - a^2) = 4b^2$，故面積 $\\dfrac{1}{2}r_1r_2 = b^2$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U07-08",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "雙曲線",
+    "section": "丙、雙曲線的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "性質",
+    "name": "雙曲線上任一點到兩漸近線距離乘積為定值",
+    "enName": "Constant Product of Distances from a Point to the Asymptotes",
+    "symbol": "d(P, L_1) \\cdot d(P, L_2) = \\frac{a^2 b^2}{a^2 + b^2} = \\frac{a^2 b^2}{c^2}",
+    "statement": "對於雙曲線 $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$ 上任意一點 $P(x_0, y_0)$，其到兩條漸近線 $L_1: bx - ay = 0$ 與 $L_2: bx + ay = 0$ 的垂直距離之積恆為定值 $d(P, L_1) \\cdot d(P, L_2) = \\dfrac{a^2 b^2}{a^2 + b^2} = \\dfrac{a^2 b^2}{c^2}$。",
+    "conditions": "此定值性質具有平移與旋轉不變性，無論是左右型、上下型或中心平移至 $(h, k)$ 的雙曲線皆成立，數值只與 $a, b$（或 $c$）有關。",
+    "explanation": "直接用點到直線距離公式即可驗證：$\\dfrac{|bx_0 - ay_0|}{\\sqrt{a^2 + b^2}} \\cdot \\dfrac{|bx_0 + ay_0|}{\\sqrt{a^2 + b^2}} = \\dfrac{|b^2 x_0^2 - a^2 y_0^2|}{a^2 + b^2}$，再把點 $P$ 滿足的雙曲線方程式 $b^2 x_0^2 - a^2 y_0^2 = a^2 b^2$ 代入分子即證畢！",
+    "example": "求雙曲線 $\\dfrac{x^2}{9} - \\dfrac{y^2}{16} = 1$ 上任一點 $P$ 到兩漸近線 $4x - 3y = 0$ 與 $4x + 3y = 0$ 的距離乘積：由 $a^2 = 9, b^2 = 16, c^2 = 25$，得定值為 $\\dfrac{9 \\times 16}{9 + 16} = \\dfrac{144}{25}$（亦可直接代頂點 $(3, 0)$ 驗算：$\\dfrac{12}{5} \\times \\dfrac{12}{5} = \\dfrac{144}{25}$）。",
+    "pitfall": "忘記公式時千萬別慌，也別硬設動點 $(x_0, y_0)$ 算半天！既然題目強調「任一點距離乘積皆相同」，最快的考場驗證技巧就是直接挑「頂點」（例如 $(a, 0)$）代入兩條漸近線求距離相乘！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "已知點 $P$ 為雙曲線 $\\dfrac{(x-2)^2}{16} - \\dfrac{(y+1)^2}{9} = 1$ 上任意一點，則 $P$ 到此雙曲線兩條漸近線的距離乘積恆為何？",
+      "mcqCorrect": "$\\dfrac{144}{25}$",
+      "mcqDistractors": [
+        "$\\dfrac{12}{5}$",
+        "$\\dfrac{144}{7}$",
+        "$\\dfrac{25}{144}$"
+      ],
+      "clozeTemplate": "雙曲線 $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$ 上任一點 $P$ 到兩條漸近線的距離之積恆為定值 {{blank}}。",
+      "clozeAnswer": "$\\dfrac{a^2 b^2}{c^2}$",
+      "clozeOptions": [
+        "$\\dfrac{a^2 b^2}{c^2}$",
+        "$\\dfrac{ab}{c}$",
+        "$\\dfrac{c^2}{a^2 b^2}$",
+        "$\\dfrac{2b^2}{a}$"
+      ],
+      "tfStatement": "將雙曲線在坐標平面上進行平移後，雙曲線上任一點到兩漸近線的距離乘積仍保持為 $\\dfrac{a^2 b^2}{a^2 + b^2}$，不受中心坐標 $(h, k)$ 影響。",
+      "tfAnswer": true,
+      "tfReason": "正確！平移屬於剛體變換，不改變點與直線間的相對距離，因此距離乘積恆維持定值 $\\dfrac{a^2 b^2}{a^2 + b^2}$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U07-09",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "雙曲線",
+    "section": "丙、雙曲線的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "性質",
+    "name": "雙曲線的光學反射性質與雙曲線定位原理",
+    "enName": "Optical Reflection Property and Hyperbolic Navigation",
+    "symbol": "\\overline{PF_1} - \\overline{PF_2} = v \\cdot \\Delta t",
+    "statement": "(1) 光學反射性質：從雙曲線外側朝向其中一焦點 $F_1$ 射入的光線，經雙曲線鏡面反射後，反射光線（或其反向延長線）必通過另一焦點 $F_2$（即切線平分 $\\angle F_1PF_2$）。(2) 雙曲線定位原理：兩固定觀測站 $F_1, F_2$ 接收同一波源（聲波或電磁波）的時間差為定值 $\\Delta t$、波速為 $v$，則波源 $P$ 到兩站距離差為定值 $v \\cdot \\Delta t$，故 $P$ 必落在以 $F_1, F_2$ 為焦點的雙曲線上（且依哪站先收到訊號鎖定於單支）。",
+    "conditions": "在定位應用中，須滿足 $0 < v \\cdot \\Delta t < \\overline{F_1F_2}$ 才能形成雙曲線；而且「先收到訊號的觀測站距離波源較近」，波源僅落在靠近該站的「單支」上。",
+    "explanation": "雙曲線光學性質常見於天文學的卡塞格林式（Cassegrain）反射望遠鏡，將拋物面主鏡聚焦向外的光線再經雙曲面副鏡折返至目鏡；而雙曲線導航系統（如 LORAN）與地震／聲源定位，皆利用「時間差固定 $\\iff$ 距離差固定」的幾何本質。",
+    "example": "兩監聽站 $A(-850, 0)$ 與 $B(850, 0)$（單位：公尺）相距 $1700$ 公尺，聲速 $v = 340\\text{ m/s}$。若 $B$ 站比 $A$ 站早 $3$ 秒聽到巨響，則 $\\overline{PA} - \\overline{PB} = 340 \\times 3 = 1020$。由此得 $c = 850, a = 510, b = \\sqrt{850^2 - 510^2} = 680$，聲源 $P$ 必落在雙曲線 $\\dfrac{x^2}{510^2} - \\dfrac{y^2}{680^2} = 1$ 的右支（$x \\ge 510$）。",
+    "pitfall": "定位應用題最常寫反左、右支！口訣記牢：「誰先聽到，聲源就離誰比較近！」若 $B$ 站先聽到，代表 $\\overline{PB} < \\overline{PA}$，因此是 $\\overline{PA} - \\overline{PB} = 2a$，波源在靠近 $B$ 的那一支！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "平面上有兩監聽站 $A(-850, 0)$ 與 $B(850, 0)$（單位：公尺），設聲速為 $340\\text{ m/s}$。若 $B$ 站比 $A$ 站早 $3$ 秒聽到某處發出的爆炸聲，則聲源 $P$ 必位於下列哪一個圖形上？",
+      "mcqCorrect": "雙曲線 $\\dfrac{x^2}{510^2} - \\dfrac{y^2}{680^2} = 1$ 的右支（$x \\ge 510$）",
+      "mcqDistractors": [
+        "雙曲線 $\\dfrac{x^2}{510^2} - \\dfrac{y^2}{680^2} = 1$ 的左支（$x \\le -510$）",
+        "完整的雙曲線 $\\dfrac{x^2}{510^2} - \\dfrac{y^2}{680^2} = 1$（包含左右兩支）",
+        "橢圓 $\\dfrac{x^2}{850^2} + \\dfrac{y^2}{510^2} = 1$"
+      ],
+      "clozeTemplate": "依據雙曲線的光學反射性質，由外側朝向焦點 $F_1$ 射入雙曲線鏡面的光線，經鏡面反射後，其反射光線的反向延長線必通過 {{blank}}。",
+      "clozeAnswer": "另一焦點 $F_2$",
+      "clozeOptions": [
+        "另一焦點 $F_2$",
+        "雙曲線的中心",
+        "雙曲線的頂點",
+        "平行於貫軸射出"
+      ],
+      "tfStatement": "在雙曲線導航定位中，若已知 $A$ 站比 $B$ 站早 $2$ 秒收到某發射源的訊號，則該發射源可能同時落在雙曲線的左支或右支上。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$A$ 站較早收到訊號表示發射源距離 $A$ 站較近（$\\overline{PB} - \\overline{PA} = 2v > 0$），因此發射源只能落在靠近 $A$ 站的那一單支上。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U07-10",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "雙曲線",
+    "section": "丙、雙曲線的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "性質",
+    "name": "三大二次曲線核心公式與判別總比較",
+    "enName": "Comprehensive Comparison of Conic Sections",
+    "symbol": "a^2 = b^2 + c^2 \\text{（橢圓）} \\quad \\text{vs.} \\quad c^2 = a^2 + b^2 \\text{（雙曲線）}",
+    "statement": "對不含旋轉項的二次方程式 $Ax^2 + Cy^2 + Dx + Ey + F = 0$：(1) 拋物線（$AC = 0$ 且不同為 $0$）：到焦點與準線等距，正焦弦長 $4|c|$，由一次項定開口方向；(2) 橢圓（$AC > 0, A \\neq C$）：$\\overline{PF_1} + \\overline{PF_2} = 2a > 2c$，$a^2 = b^2 + c^2$（$a$ 最大），正焦弦長 $\\dfrac{2b^2}{a}$，由分母較大者定長軸方向；(3) 雙曲線（$AC < 0$）：$|\\overline{PF_1} - \\overline{PF_2}| = 2a < 2c$，$c^2 = a^2 + b^2$（$c$ 最大），正焦弦長 $\\dfrac{2b^2}{a}$，右側為 $+1$ 時由係數為正者定貫軸方向，且獨有漸近線。",
+    "conditions": "處理含參數的標準型方程式 $\\dfrac{x^2}{m} + \\dfrac{y^2}{n} = 1$ 時：圓須 $m = n > 0$；橢圓須 $m > 0, n > 0, m \\neq n$（$m > n$ 焦點在 $x$ 軸，$m < n$ 焦點在 $y$ 軸）；雙曲線須 $mn < 0$（$m > 0 > n$ 為左右型，$n > 0 > m$ 為上下型）。",
+    "explanation": "把橢圓與雙曲線放在一起對照最省腦力：兩者的正焦弦長都是 $\\dfrac{2b^2}{a}$；關鍵差異只有三處——「定義和 vs. 差」、「$a$ 最大 vs. $c$ 最大」、「方向比大小 vs. 看正負」！",
+    "example": "考慮方程式 $\\dfrac{x^2}{k - 2} + \\dfrac{y^2}{8 - k} = 1$：(1) 焦點在 $x$ 軸的橢圓 $\\iff k - 2 > 8 - k > 0 \\iff 5 < k < 8$；(2) 焦點在 $y$ 軸的橢圓 $\\iff 8 - k > k - 2 > 0 \\iff 2 < k < 5$（$k = 5$ 為圓）；(3) 雙曲線 $\\iff (k - 2)(8 - k) < 0 \\iff k < 2$（上下型）或 $k > 8$（左右型）。",
+    "pitfall": "含參數題 $\\dfrac{x^2}{m} + \\dfrac{y^2}{n} = 1$ 中，若題目問「為橢圓的條件」，常忘記扣除 $m = n$ 的「圓」；若題目問「為雙曲線的條件」，常寫成 $m > 0, n < 0$ 而漏掉 $m < 0, n > 0$ 的上下型雙曲線！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "若方程式 $\\dfrac{x^2}{k - 3} + \\dfrac{y^2}{9 - k} = 1$ 所代表的圖形為「貫軸在 $x$ 軸上的雙曲線」，則實數 $k$ 的範圍為何？",
+      "mcqCorrect": "$k > 9$",
+      "mcqDistractors": [
+        "$6 < k < 9$",
+        "$k < 3$",
+        "$k < 3$ 或 $k > 9$"
+      ],
+      "clozeTemplate": "橢圓與雙曲線的正焦弦長公式皆同為 $\\dfrac{2b^2}{a}$，但判別焦點軸方向時，橢圓看分母較大者，雙曲線（右側為 $+1$ 時）則看 {{blank}}。",
+      "clozeAnswer": "平方項係數為正的變數",
+      "clozeOptions": [
+        "平方項係數為正的變數",
+        "平方項分母較大的變數",
+        "平方項係數為負的變數",
+        "一次項係數的正負號"
+      ],
+      "tfStatement": "橢圓滿足 $a^2 = b^2 + c^2$（$a$ 最大），雙曲線滿足 $c^2 = a^2 + b^2$（$c$ 最大），但兩者的正焦弦長公式皆同為 $\\dfrac{2b^2}{a}$。",
+      "tfAnswer": true,
+      "tfReason": "正確！在兩種曲線中，將焦點坐標 $x = c$ 代入標準式皆可得 $|y| = \\dfrac{b^2}{a}$，故正焦弦全長皆為 $\\dfrac{2b^2}{a}$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U07-11",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "雙曲線",
+    "section": "丙、雙曲線的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "方法",
+    "name": "由漸近線或焦點條件反求雙曲線方程式",
+    "enName": "Finding the Equation of a Hyperbola from Asymptotes or Foci",
+    "symbol": "(m_1 x + n_1 y + c_1)(m_2 x + n_2 y + c_2) = k \\quad (k \\neq 0)",
+    "statement": "反求雙曲線方程式的三大核心策略：(1) 已知兩漸近線 $L_1 = 0, L_2 = 0$ 與過一點 $P$：直接設 $L_1 L_2 = k$（$k \\neq 0$），代入 $P$ 立刻定出 $k$ 與貫軸方向；(2) 已知兩漸近線與軸長（或焦距）：先求兩線交點得中心，並視題目是否限定方向討論左右型與上下型；(3) 已知與他曲線共焦點：先求出半焦距 $c$，再依焦點軸設 $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{c^2 - a^2} = 1$（$0 < a^2 < c^2$）代入條件解 $a^2$。",
+    "conditions": "使用 $L_1 L_2 = k$ 時，所代入的點 $P$ 不可落在任一條漸近線上（否則算出 $k = 0$ 無解）；使用共焦點設法時，務必檢驗解出的 $a^2$ 滿足 $0 < a^2 < c^2$。",
+    "explanation": "為何強烈推薦 $L_1 L_2 = k$？因為已知漸近線與過一點時，許多同學常憑感覺直接設 $\\dfrac{(x-h)^2}{a^2} - \\dfrac{(y-k)^2}{b^2} = 1$，結果代點算不出正數解才發現原來是上下型！改設 $L_1 L_2 = k$，讓常數 $k$ 的正負號自動決定左右或上下型，省時又零失誤。",
+    "example": "求以 $2x - y - 1 = 0$ 與 $2x + y - 3 = 0$ 為漸近線，且通過點 $(2, 5)$ 的雙曲線標準式：設 $(2x - y - 1)(2x + y - 3) = k$，代入 $(2, 5)$ 得 $(4 - 5 - 1)(4 + 5 - 3) = -12 = k$。兩漸近線交於中心 $(1, 1)$，改寫為 $[2(x - 1) - (y - 1)][2(x - 1) + (y - 1)] = -12 \\implies 4(x - 1)^2 - (y - 1)^2 = -12$，整理得標準式 $\\dfrac{(y - 1)^2}{12} - \\dfrac{(x - 1)^2}{3} = 1$。",
+    "pitfall": "若題目僅給「兩漸近線方程式」加上「焦距（或貫軸長）」而沒有給過點坐標，千萬別只寫一種型態！同一對漸近線搭配給定焦距時，往往存在「左右型」與「上下型」兩組雙曲線（互為共軛）同時滿足條件，少討論一型直接失分！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知一雙曲線的兩條漸近線為 $3x - 2y = 0$ 與 $3x + 2y = 0$，且通過點 $(2, 6)$，則此雙曲線的標準式為何？",
+      "mcqCorrect": "$\\dfrac{y^2}{27} - \\dfrac{x^2}{12} = 1$",
+      "mcqDistractors": [
+        "$\\dfrac{x^2}{12} - \\dfrac{y^2}{27} = 1$",
+        "$\\dfrac{y^2}{12} - \\dfrac{x^2}{27} = 1$",
+        "$\\dfrac{x^2}{27} - \\dfrac{y^2}{12} = 1$"
+      ],
+      "clozeTemplate": "已知雙曲線的兩漸近線為 $x - y = 0$ 與 $x + y = 0$，且通過點 $(1, 3)$，若設其方程式為 $(x - y)(x + y) = k$，代入該點可得 $k =$ {{blank}}。",
+      "clozeAnswer": "$-8$",
+      "clozeOptions": [
+        "$-8$",
+        "$8$",
+        "$-10$",
+        "$10$"
+      ],
+      "tfStatement": "若只知道一雙曲線的兩條漸近線為 $y = \\pm \\dfrac{3}{4}x$ 且焦距為 $10$，卻未指定貫軸方向，則符合條件的雙曲線有左右型與上下型共兩條。",
+      "tfAnswer": true,
+      "tfReason": "正確！半焦距 $c = 5$，左右型 $\\dfrac{x^2}{16} - \\dfrac{y^2}{9} = 1$ 與上下型 $\\dfrac{y^2}{9} - \\dfrac{x^2}{16} = 1$ 皆以 $y = \\pm \\dfrac{3}{4}x$ 為漸近線且焦距皆為 $10$。"
+    }
+  }
+]

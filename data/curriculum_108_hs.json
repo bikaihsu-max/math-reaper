@@ -134,8 +134,16 @@
       "title": "選修數學甲（下）",
       "grade": "12年級（高三下）",
       "track": "加深加廣選修",
-      "status": "planned",
-      "units": []
+      "status": "ready",
+      "units": [
+        { "unitNumber": 1, "title": "離散型隨機變數", "codes": ["D-12甲-1"], "ready": true },
+        { "unitNumber": 2, "title": "二項分布與幾何分布", "codes": ["D-12甲-2", "D-12甲-1"], "ready": true },
+        { "unitNumber": 3, "title": "複數與多項式方程式", "codes": ["A-12甲-1", "N-12甲-3"], "ready": true },
+        { "unitNumber": 4, "title": "複數的幾何意涵", "codes": ["N-12甲-3"], "ready": true },
+        { "unitNumber": 5, "title": "拋物線", "codes": ["G-12甲-1"], "ready": true },
+        { "unitNumber": 6, "title": "橢圓", "codes": ["G-12甲-1"], "ready": true },
+        { "unitNumber": 7, "title": "雙曲線", "codes": ["G-12甲-1"], "ready": true }
+      ]
     },
     {
       "id": "math_yi_1",
@@ -489,6 +497,31 @@
       "title": "積分的應用",
       "description": "連續函數值的平均，兩曲線所圍面積，圓的面積，球的體積，切片積分法，旋轉體體積。",
       "performance": ["f-V-9"]
+    },
+    "D-12甲-1": {
+      "title": "離散型隨機變數",
+      "description": "離散型隨機變數的機率分布、期望值、變異數與標準差、線性變換性質、獨立性、伯努力試驗與重複獨立試驗。",
+      "performance": ["d-V-4"]
+    },
+    "D-12甲-2": {
+      "title": "二項分布與幾何分布",
+      "description": "二項分布與幾何分布的機率公式、期望值與變異數性質，以及應用於事件發生機率的合理性檢定與顯著水準。",
+      "performance": ["d-V-4", "d-V-5", "a-V-1"]
+    },
+    "A-12甲-1": {
+      "title": "複數與方程式",
+      "description": "複數四則運算與共軛複數、一元二次與高次方程式的虛根、代數基本定理、實係數方程式虛根成對定理、勘根定理與牛頓法。",
+      "performance": ["a-V-2", "n-V-3"]
+    },
+    "N-12甲-3": {
+      "title": "複數",
+      "description": "複數平面（高斯平面）、複數的極式與主輻角、複數四則運算與絕對值的幾何意涵、棣美弗定理與複數的 n 次方根（單位根）。",
+      "performance": ["n-V-3", "n-V-4", "g-V-4", "s-V-1"]
+    },
+    "G-12甲-1": {
+      "title": "二次曲線",
+      "description": "拋物線、橢圓、雙曲線的幾何定義、標準式、平移與伸縮、橢圓與圓的參數式、雙曲線漸近線，以及運用旋轉變換認識含 xy 項的斜橢圓方程式。",
+      "performance": ["g-V-4", "g-V-5"]
     }
   }
 }

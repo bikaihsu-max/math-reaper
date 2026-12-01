@@ -1,0 +1,486 @@
+[
+  {
+    "id": "CON-12P-2-U07-01",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "雙曲線",
+    "section": "甲、雙曲線的幾何定義",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "定義",
+    "name": "雙曲線的幾何定義與退化情形",
+    "enName": "Geometric Definition and Degenerate Cases of a Hyperbola",
+    "symbol": "|\\overline{PF_1} - \\overline{PF_2}| = 2a \\quad (0 < 2a < \\overline{F_1F_2})",
+    "statement": "平面上給定兩相異定點 $F_1, F_2$（稱為焦點，焦距 $\\overline{F_1F_2} = 2c > 0$），所有滿足「到兩焦點距離差的絕對值恆為定值 $2a$」的動點 $P$，即 $|\\overline{PF_1} - \\overline{PF_2}| = 2a$，當 $0 < 2a < 2c$ 時，其軌跡稱為雙曲線（包含兩支）。",
+    "conditions": "必須同時有絕對值且滿足 $0 < 2a < 2c$ 才是完整的雙曲線！若條件改變會出現退化：(1) 拿掉絕對值如 $\\overline{PF_1} - \\overline{PF_2} = 2a$（$0 < 2a < 2c$）僅為靠近 $F_2$ 的「單支」；(2) $2a = 2c$ 退化為以 $F_1, F_2$ 為端點向外延伸的「兩條反向射線」；(3) $2a = 0$ 退化為 $\\overline{F_1F_2}$ 的「中垂線」；(4) $2a > 2c$ 違反三角不等式，故「無圖形」。",
+    "explanation": "在 $\\triangle PF_1F_2$ 中，兩邊之差必小於第三邊，即 $|\\overline{PF_1} - \\overline{PF_2}| < \\overline{F_1F_2}$；只有在等號成立時三點共線，動點才被擠到 $F_1, F_2$ 外側形成兩條反向射線。",
+    "example": "設 $F_1(-5, 0), F_2(5, 0)$，則 $\\overline{F_1F_2} = 10$：(1) $|\\overline{PF_1} - \\overline{PF_2}| = 6$ 為完整的雙曲線；(2) $\\overline{PF_1} - \\overline{PF_2} = 6$ 僅為靠近 $F_2(5, 0)$ 的右支；(3) $|\\overline{PF_1} - \\overline{PF_2}| = 10$ 為 $x$ 軸上 $x \\le -5$ 與 $x \\ge 5$ 的兩條反向射線；(4) $|\\overline{PF_1} - \\overline{PF_2}| = 12$ 無圖形。",
+    "pitfall": "兩大經典考場陷阱：(1) 沒看清楚題目有沒有「絕對值」，把 $\\overline{PF_1} - \\overline{PF_2} = 2a$ 誤判為整條雙曲線（其實只有靠近 $F_2$ 的單支）；(2) 把退化條件 $2a = 2c$ 與橢圓混在一起，誤以為是線段 $\\overline{F_1F_2}$（橢圓 $2a = 2c$ 才是線段，雙曲線是「兩條反向射線」）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "平面上兩定點 $F_1(-4, 0)$、$F_2(4, 0)$，則滿足方程式 $|\\overline{PF_1} - \\overline{PF_2}| = 8$ 的動點 $P$ 所成圖形為何？",
+      "mcqCorrect": "以 $F_1, F_2$ 為端點向外延伸的兩條反向射線",
+      "mcqDistractors": [
+        "完整的雙曲線（包含左、右兩支）",
+        "線段 $\\overline{F_1F_2}$ 的中垂線",
+        "無圖形"
+      ],
+      "clozeTemplate": "平面上到兩相異定點 $F_1, F_2$ 的距離差之絕對值恆為定值 $2a$，欲使軌跡為完整的雙曲線，必須滿足條件 {{blank}}。",
+      "clozeAnswer": "$0 < 2a < \\overline{F_1F_2}$",
+      "clozeOptions": [
+        "$0 < 2a < \\overline{F_1F_2}$",
+        "$2a > \\overline{F_1F_2}$",
+        "$2a = \\overline{F_1F_2}$",
+        "$0 \\le 2a \\le \\overline{F_1F_2}$"
+      ],
+      "tfStatement": "已知兩定點 $F_1(-5, 0)$、$F_2(5, 0)$，則方程式 $\\overline{PF_1} - \\overline{PF_2} = 6$ 在平面上所代表的圖形為一整條雙曲線（包含左、右兩支）。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！方程式沒有絕對值，且 $\\overline{PF_1} > \\overline{PF_2}$ 表示點 $P$ 必較靠近 $F_2(5, 0)$，故圖形僅為雙曲線的「右支」，並非完整兩支。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U07-02",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "雙曲線",
+    "section": "甲、雙曲線的幾何定義",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "公式",
+    "name": "雙曲線的基本要素與 $a, b, c$ 關係式",
+    "enName": "Elements of a Hyperbola and the Relation of a, b, c",
+    "symbol": "c^2 = a^2 + b^2, \\quad L = \\frac{2b^2}{a}",
+    "statement": "雙曲線以兩焦點中點為中心 $O$，焦點連線與雙曲線的交點為兩頂點 $V_1, V_2$，線段 $\\overline{V_1V_2}$ 為貫軸（貫軸長 $2a$）；過中心且垂直貫軸、長為 $2b$ 的線段為共軛軸（共軛軸長 $2b$）；兩焦點距離為焦距 $2c$。三正數恆滿足 $c^2 = a^2 + b^2$，且過焦點垂直貫軸之正焦弦長恆為 $\\dfrac{2b^2}{a}$。",
+    "conditions": "在雙曲線的 $a, b, c$ 三個正數中，恆有 $c > a > 0$ 與 $c > b > 0$（以 $c$ 為最大）；而「$a$ 與 $b$ 之間的大小沒有任何限制」，可以 $a > b$、$a = b$ 或 $a < b$。",
+    "explanation": "將 $(a, b, c)$ 記成一個以半貫軸 $a$ 與半共軛軸 $b$ 為兩股、半焦距 $c$ 為斜邊的直角三角形！由此馬上記得 $c^2 = a^2 + b^2$，且離心率 $e = \\dfrac{c}{a} > 1$。",
+    "example": "若一雙曲線的貫軸長為 $6$、共軛軸長為 $8$，則 $a = 3, b = 4$，半焦距 $c = \\sqrt{3^2 + 4^2} = 5$（焦距 $2c = 10$），正焦弦長 $= \\dfrac{2b^2}{a} = \\dfrac{2 \\times 16}{3} = \\dfrac{32}{3}$。",
+    "pitfall": "受橢圓 $a^2 = b^2 + c^2$（$a$ 最大）的影響，常誤把雙曲線的關係式背錯，或以為貫軸長 $2a$ 一定比共軛軸長 $2b$ 長；記住「橢圓 $a$ 最大、雙曲線 $c$ 最大」，且正焦弦長分子永遠是 $2b^2$、分母永遠是 $a$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知一雙曲線的貫軸長為 $10$、共軛軸長為 $24$，則此雙曲線的焦距 $2c$ 與正焦弦長分別為何？",
+      "mcqCorrect": "焦距為 $26$，正焦弦長為 $\\dfrac{288}{5}$",
+      "mcqDistractors": [
+        "焦距為 $26$，正焦弦長為 $\\dfrac{25}{6}$",
+        "焦距為 $13$，正焦弦長為 $\\dfrac{288}{5}$",
+        "焦距為 $2\\sqrt{119}$，正焦弦長為 $\\dfrac{288}{5}$"
+      ],
+      "clozeTemplate": "雙曲線的半貫軸長 $a$、半共軛軸長 $b$ 與半焦距 $c$ 恆滿足關係式 {{blank}}，因此三個正數中必以 $c$ 為最大。",
+      "clozeAnswer": "$c^2 = a^2 + b^2$",
+      "clozeOptions": [
+        "$c^2 = a^2 + b^2$",
+        "$a^2 = b^2 + c^2$",
+        "$b^2 = a^2 + c^2$",
+        "$c = a + b$"
+      ],
+      "tfStatement": "與橢圓的長軸恆大於短軸相同，雙曲線的貫軸長 $2a$ 也必定大於共軛軸長 $2b$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！雙曲線滿足 $c^2 = a^2 + b^2$，僅保證 $c$ 最大，而 $a$ 與 $b$ 的大小關係完全不受限制（例如 $a = 3, b = 4, c = 5$ 即為合法雙曲線）。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U07-03",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "雙曲線",
+    "section": "乙、中心為原點的雙曲線方程式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "公式",
+    "name": "中心在原點的雙曲線標準式與方向判別",
+    "enName": "Standard Equations of a Hyperbola Centered at the Origin",
+    "symbol": "\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1 \\quad \\text{vs.} \\quad \\frac{y^2}{a^2} - \\frac{x^2}{b^2} = 1",
+    "statement": "中心在原點 $(0, 0)$、$a > 0, b > 0$ 且 $c = \\sqrt{a^2 + b^2}$ 的雙曲線標準式分為兩型：(1) 左右型（貫軸在 $x$ 軸）：$\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$，頂點 $(\\pm a, 0)$，焦點 $(\\pm c, 0)$；(2) 上下型（貫軸在 $y$ 軸）：$\\dfrac{y^2}{a^2} - \\dfrac{x^2}{b^2} = 1$，頂點 $(0, \\pm a)$，焦點 $(0, \\pm c)$。",
+    "conditions": "判別貫軸方向前，務必先把標準式右側常數化為「$+1$」；接著只看平方項「係數為正的變數」即為貫軸所在坐標軸，且正項分母必為 $a^2$、負項分母必為 $b^2$。",
+    "explanation": "為何看正項就能決定方向？對 $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$，移項得 $\\dfrac{x^2}{a^2} = 1 + \\dfrac{y^2}{b^2} \\ge 1$，故 $|x| \\ge a$（圖形往左、右兩側打開，貫軸必在 $x$ 軸）；同理對 $\\dfrac{y^2}{a^2} - \\dfrac{x^2}{b^2} = 1$ 有 $|y| \\ge a$，故為上下型。",
+    "example": "對雙曲線 $\\dfrac{y^2}{9} - \\dfrac{x^2}{16} = 1$：右側已為 $+1$ 且 $y^2$ 項為正，故為上下型（貫軸在 $y$ 軸）；儘管 $9 < 16$，仍有 $a^2 = 9 \\Rightarrow a = 3$、$b^2 = 16 \\Rightarrow b = 4$、$c = \\sqrt{9 + 16} = 5$，頂點為 $(0, \\pm 3)$，焦點為 $(0, \\pm 5)$。",
+    "pitfall": "本單元頭號死神陷阱：看到 $\\dfrac{y^2}{9} - \\dfrac{x^2}{16} = 1$ 就直覺比大小「$16 > 9$ 所以焦點在 $x$ 軸」！切記：橢圓看分母「誰大」，雙曲線看係數「誰正」，絕不可比較 $a, b$ 大小！若右側是 $-1$（如 $\\dfrac{x^2}{9} - \\dfrac{y^2}{16} = -1$），必須先同乘 $-1$ 化為 $\\dfrac{y^2}{16} - \\dfrac{x^2}{9} = 1$ 再判別！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "雙曲線 $\\dfrac{y^2}{7} - \\dfrac{x^2}{9} = 1$ 的兩焦點坐標為何？",
+      "mcqCorrect": "$(0, 4)$ 與 $(0, -4)$",
+      "mcqDistractors": [
+        "$(4, 0)$ 與 $(-4, 0)$",
+        "$(0, \\sqrt{2})$ 與 $(0, -\\sqrt{2})$",
+        "$(\\sqrt{2}, 0)$ 與 $(-\\sqrt{2}, 0)$"
+      ],
+      "clozeTemplate": "將雙曲線標準式右側常數化為 $+1$ 後，恆以平方項係數為正的變數作為貫軸方向，且該正項的分母恆等於 {{blank}}。",
+      "clozeAnswer": "$a^2$",
+      "clozeOptions": [
+        "$a^2$",
+        "$b^2$",
+        "$c^2$",
+        "$\\max(a^2, b^2)$"
+      ],
+      "tfStatement": "雙曲線 $\\dfrac{x^2}{4} - \\dfrac{y^2}{25} = 1$ 因為 $y^2$ 的分母 $25$ 大於 $x^2$ 的分母 $4$，所以其貫軸位於 $y$ 軸上。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！雙曲線右側化為 $+1$ 後，係數為正的變數是 $x^2$，故其貫軸位於 $x$ 軸上（左右型），$a^2 = 4, b^2 = 25$，不可用分母大小來判別方向。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U07-04",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "雙曲線",
+    "section": "乙、中心為原點的雙曲線方程式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "公式",
+    "name": "雙曲線的漸近線方程式與雙曲線族設法",
+    "enName": "Asymptotes of a Hyperbola and Family of Hyperbolas",
+    "symbol": "\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 0 \\implies y = \\pm \\frac{b}{a}x",
+    "statement": "將雙曲線標準式右側的常數 $1$ 改為 $0$ 並因式分解，即得其兩條漸近線方程式：左右型 $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$ 的漸近線為 $y = \\pm \\dfrac{b}{a}x$；上下型 $\\dfrac{y^2}{a^2} - \\dfrac{x^2}{b^2} = 1$ 的漸近線為 $y = \\pm \\dfrac{a}{b}x$。反之，已知兩相交直線 $L_1 = 0$ 與 $L_2 = 0$ 為漸近線時，雙曲線族可直接設為 $L_1 L_2 = k$（$k \\neq 0$）。",
+    "conditions": "設雙曲線族 $L_1 L_2 = k$ 時，常數 $k$ 必須滿足 $k \\neq 0$；當 $k = 0$ 時圖形會退化回原本的兩條漸近線本身。",
+    "explanation": "對左右型雙曲線，當 $|x| \\to \\infty$ 時，$|y| = \\dfrac{b}{a}\\sqrt{x^2 - a^2} = \\dfrac{b}{a}|x|\\sqrt{1 - \\dfrac{a^2}{x^2}}$ 無限貼近直線 $y = \\pm \\dfrac{b}{a}x$ 卻永不相交；兩漸近線的交點恰為雙曲線中心。",
+    "example": "若一雙曲線以 $2x - y = 0$ 與 $2x + y = 0$ 為漸近線且通過點 $(2, 2)$，直接設 $(2x - y)(2x + y) = k$，代入 $(2, 2)$ 得 $(4 - 2)(4 + 2) = 12 = k$，故方程式為 $4x^2 - y^2 = 12$，即 $\\dfrac{x^2}{3} - \\dfrac{y^2}{12} = 1$。",
+    "pitfall": "硬背斜率是 $\\pm \\dfrac{b}{a}$ 還是 $\\pm \\dfrac{a}{b}$ 極容易在上下型題目搞反！最零失誤的做法是「永遠把標準式右側的 $1$ 改成 $0$」，解出 $y$ 與 $x$ 的關係，左右型與上下型一體適用絕不會錯！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "雙曲線 $\\dfrac{y^2}{16} - \\dfrac{x^2}{9} = 1$ 的兩條漸近線方程式為何？",
+      "mcqCorrect": "$y = \\pm \\dfrac{4}{3}x$",
+      "mcqDistractors": [
+        "$y = \\pm \\dfrac{3}{4}x$",
+        "$y = \\pm \\dfrac{16}{9}x$",
+        "$y = \\pm \\dfrac{9}{16}x$"
+      ],
+      "clozeTemplate": "已知一雙曲線的兩條漸近線為 $L_1 = 0$ 與 $L_2 = 0$，則此雙曲線方程式可直接設為 {{blank}}（其中 $k \\neq 0$）。",
+      "clozeAnswer": "$L_1 L_2 = k$",
+      "clozeOptions": [
+        "$L_1 L_2 = k$",
+        "$L_1 + L_2 = k$",
+        "$L_1^2 + L_2^2 = k$",
+        "$L_1 L_2 = 0$"
+      ],
+      "tfStatement": "將任一雙曲線標準式右側的常數 $1$ 改為 $0$，因式分解後所得的兩條直線方程式即為該雙曲線的兩條漸近線。",
+      "tfAnswer": true,
+      "tfReason": "正確！無論是中心在原點或平移後的左右型、上下型標準式，將右側 $1$ 改為 $0$ 皆可依平方差分解出兩條漸近線方程式。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U07-05",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "雙曲線",
+    "section": "乙、中心為原點的雙曲線方程式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "定義",
+    "name": "等軸雙曲線與共軛雙曲線",
+    "enName": "Equilateral Hyperbola and Conjugate Hyperbolas",
+    "symbol": "a = b \\iff L_1 \\perp L_2, \\quad \\frac{x^2}{a^2} - \\frac{y^2}{b^2} = \\pm 1",
+    "statement": "(1) 等軸雙曲線（直角雙曲線）：滿足貫軸長等於共軛軸長（$a = b$）的雙曲線，其兩條漸近線互相垂直，且離心率恆為 $e = \\dfrac{c}{a} = \\sqrt{2}$。(2) 共軛雙曲線：將標準式 $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$ 右側的 $+1$ 改為 $-1$ 所得之 $\\dfrac{y^2}{b^2} - \\dfrac{x^2}{a^2} = 1$，兩者互為共軛雙曲線。",
+    "conditions": "互為共軛的兩條雙曲線必同時滿足三大特性：(1) 共用相同的中心與相同的兩條漸近線；(2) 貫軸與共軛軸角色互換；(3) 半焦距 $c = \\sqrt{a^2 + b^2}$ 相等，四個焦點共圓。",
+    "explanation": "等軸雙曲線中，除了常見的 $x^2 - y^2 = \\pm a^2$，反比例函數圖形 $xy = k$（$k \\neq 0$）以兩坐標軸（互相垂直）為漸近線，其實也是旋轉了 $45^\\circ$ 的等軸雙曲線！",
+    "example": "雙曲線 $\\Gamma_1: \\dfrac{x^2}{9} - \\dfrac{y^2}{16} = 1$ 與其共軛雙曲線 $\\Gamma_2: \\dfrac{y^2}{16} - \\dfrac{x^2}{9} = 1$ 共用漸近線 $y = \\pm \\dfrac{4}{3}x$；$\\Gamma_1$ 焦點 $(\\pm 5, 0)$、貫軸長 $6$，$\\Gamma_2$ 焦點 $(0, \\pm 5)$、貫軸長 $8$，四個焦點皆在圓 $x^2 + y^2 = 25$ 上。",
+    "pitfall": "小心別誤以為互為共軛的兩條雙曲線「什麼都一樣」！當 $a \\neq b$ 時，它們的貫軸長（$2a$ vs. $2b$）、離心率（$\\dfrac{c}{a}$ vs. $\\dfrac{c}{b}$）與正焦弦長（$\\dfrac{2b^2}{a}$ vs. $\\dfrac{2a^2}{b}$）皆不相同！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "關於一對互為共軛的雙曲線 $\\Gamma_1: \\dfrac{x^2}{9} - \\dfrac{y^2}{16} = 1$ 與 $\\Gamma_2: \\dfrac{y^2}{16} - \\dfrac{x^2}{9} = 1$，下列敘述何者錯誤？",
+      "mcqCorrect": "兩者具有相同的正焦弦長",
+      "mcqDistractors": [
+        "兩者具有相同的中心與兩條漸近線",
+        "兩者的半焦距 $c$ 皆為 $5$，四個焦點共圓",
+        "$\\Gamma_1$ 的貫軸恰為 $\\Gamma_2$ 的共軛軸"
+      ],
+      "clozeTemplate": "當雙曲線滿足 $a = b$ 時稱為等軸雙曲線，其兩條漸近線互相垂直，且離心率 $e = \\dfrac{c}{a}$ 恆等於 {{blank}}。",
+      "clozeAnswer": "$\\sqrt{2}$",
+      "clozeOptions": [
+        "$\\sqrt{2}$",
+        "$1$",
+        "$2$",
+        "$\\dfrac{\\sqrt{2}}{2}$"
+      ],
+      "tfStatement": "一條雙曲線為等軸雙曲線的充要條件，是它的兩條漸近線互相垂直。",
+      "tfAnswer": true,
+      "tfReason": "正確！以左右型為例，兩漸近線斜率為 $\\dfrac{b}{a}$ 與 $-\\dfrac{b}{a}$，互相垂直充要於乘積 $-\\dfrac{b^2}{a^2} = -1$，因 $a, b > 0$ 等價於 $a = b$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U07-06",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "雙曲線",
+    "section": "丙、雙曲線的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "公式",
+    "name": "平移後雙曲線標準式與一般式配方判定",
+    "enName": "Translated Standard Form and Completing the Square",
+    "symbol": "\\frac{(x-h)^2}{a^2} - \\frac{(y-k)^2}{b^2} = 1 \\quad (AC < 0)",
+    "statement": "中心平移至 $(h, k)$ 的雙曲線標準式為左右型 $\\dfrac{(x-h)^2}{a^2} - \\dfrac{(y-k)^2}{b^2} = 1$ 或上下型 $\\dfrac{(y-k)^2}{a^2} - \\dfrac{(x-h)^2}{b^2} = 1$（頂點、焦點與漸近線皆同步平移 $(h, k)$）。對一般式 $Ax^2 + Cy^2 + Dx + Ey + F = 0$（$AC < 0$）配方化為 $A(x-h)^2 + C(y-k)^2 = M$ 時：若 $M \\neq 0$ 為雙曲線；若 $M = 0$ 則退化為兩條相交直線。",
+    "conditions": "由一般式判定時，$AC < 0$ 僅代表不含旋轉項的「雙曲線型」二次式，必須完成配方並檢查右側常數 $M$ 的正負與是否為 $0$，才能確認貫軸方向或是否退化。",
+    "explanation": "與橢圓配方後可能「無圖形」（$M$ 與 $A, C$ 異號）不同，雙曲線因為 $A, C$ 本身就一正一負，所以 $M$ 無論是正或負都能同除 $M$ 變成合法雙曲線，只是 $M$ 的正負會翻轉左右型與上下型；唯有 $M = 0$ 時退化為兩條相交直線（即漸近線）。",
+    "example": "將 $4x^2 - 9y^2 - 16x - 18y + 7 = 0$ 配方得 $4(x^2 - 4x + 4) - 9(y^2 + 2y + 1) = -7 + 16 - 9 = 0$，即 $4(x - 2)^2 - 9(y + 1)^2 = 0$，因右側為 $0$，分解得兩條相交直線 $2x - 3y - 7 = 0$ 與 $2x + 3y - 1 = 0$，交點為 $(2, -1)$。",
+    "pitfall": "配方時最常踩兩大雷：(1) 提出負係數如 $-9(y^2 + 2y + 1)$ 時，等號右側忘記跟著減 $9$ 而誤加成 $+9$；(2) 看到 $4x^2 - y^2$ 開頭就直接斷定是左右型，卻沒注意到配方後右側常數 $M$ 為負數，同除以 $M$ 後正負號對調反而變成「上下型」！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "方程式 $4x^2 - y^2 - 8x - 4y + 4 = 0$ 在坐標平面上所代表的圖形為何？",
+      "mcqCorrect": "中心在 $(1, -2)$、貫軸平行 $y$ 軸的雙曲線",
+      "mcqDistractors": [
+        "中心在 $(1, -2)$、貫軸平行 $x$ 軸的雙曲線",
+        "交點在 $(1, -2)$ 的兩條相交直線",
+        "無圖形"
+      ],
+      "clozeTemplate": "對於二元二次方程式 $Ax^2 + Cy^2 + Dx + Ey + F = 0$，當 $AC < 0$ 且配方後化為 $A(x-h)^2 + C(y-k)^2 = 0$ 時，其圖形退化為 {{blank}}。",
+      "clozeAnswer": "兩條相交直線",
+      "clozeOptions": [
+        "兩條相交直線",
+        "一點 $(h, k)$",
+        "兩條平行直線",
+        "無圖形"
+      ],
+      "tfStatement": "方程式 $Ax^2 + Cy^2 + Dx + Ey + F = 0$ 只要滿足 $AC < 0$，其圖形就必定是雙曲線，不會退化為其他圖形。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！當配方後右側常數 $M = 0$ 時，方程式可利用平方差因式分解，圖形會退化為過 $(h, k)$ 的兩條相交直線。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U07-07",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "雙曲線",
+    "section": "丙、雙曲線的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "性質",
+    "name": "雙曲線焦點三角形與單支判別",
+    "enName": "Focal Triangle and Branch Identification",
+    "symbol": "|\\overline{PF_1} - \\overline{PF_2}| = 2a, \\quad \\overline{F_1F_2}^2 = \\overline{PF_1}^2 + \\overline{PF_2}^2 - 2\\overline{PF_1}\\cdot\\overline{PF_2}\\cos\\theta",
+    "statement": "設 $F_1(-c, 0), F_2(c, 0)$ 為雙曲線 $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$ 之左、右焦點，動點 $P$ 在雙曲線上（非頂點）：若 $P$ 在右支則 $\\overline{PF_1} - \\overline{PF_2} = 2a$；若 $P$ 在左支則 $\\overline{PF_2} - \\overline{PF_1} = 2a$。令 $r_1 = \\overline{PF_1}, r_2 = \\overline{PF_2}, \\theta = \\angle F_1PF_2$，搭配餘弦定理可得 $r_1 r_2 = \\dfrac{2b^2}{1 - \\cos\\theta}$，且焦點三角形面積 $\\triangle PF_1F_2 = \\dfrac{b^2 \\sin\\theta}{1 - \\cos\\theta} = \\dfrac{b^2}{\\tan(\\theta/2)}$。",
+    "conditions": "點 $P$ 不可為雙曲線的兩頂點（否則三點共線無法構成三角形）；題目若要求單支距離，必須先確認 $P$ 落在左支還是右支，以決定誰減誰等於 $2a$。",
+    "explanation": "推導完全不靠死背！將餘弦定理 $4c^2 = r_1^2 + r_2^2 - 2r_1r_2\\cos\\theta$ 改寫成 $4c^2 = (r_1 - r_2)^2 + 2r_1r_2(1 - \\cos\\theta)$，代入 $(r_1 - r_2)^2 = 4a^2$ 與 $c^2 - a^2 = b^2$，立刻秒解出 $r_1r_2$！特別當 $\\theta = 90^\\circ$ 時，面積恰為 $b^2$。",
+    "example": "已知雙曲線 $\\dfrac{x^2}{9} - \\dfrac{y^2}{16} = 1$（$a = 3, b = 4, c = 5$），點 $P$ 在雙曲線上且 $\\angle F_1PF_2 = 60^\\circ$。由 $4c^2 = (r_1 - r_2)^2 + 2r_1r_2(1 - \\cos 60^\\circ)$ 得 $100 = 36 + r_1r_2 \\implies r_1r_2 = 64$，故 $\\triangle PF_1F_2$ 面積 $= \\dfrac{1}{2} \\cdot 64 \\cdot \\sin 60^\\circ = 16\\sqrt{3}$。",
+    "pitfall": "焦點三角形面積公式常與橢圓搞混：橢圓是 $b^2 \\tan\\dfrac{\\theta}{2}$，而雙曲線是 $\\dfrac{b^2}{\\tan(\\theta/2)}$（互為倒數關係）！考場建議直接寫「餘弦定理＋$(r_1 - r_2)^2 = 4a^2$」三行推導，既快又保證零背錯！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知雙曲線 $\\dfrac{x^2}{16} - \\dfrac{y^2}{9} = 1$ 的兩焦點為 $F_1, F_2$，點 $P$ 在雙曲線上且滿足 $\\angle F_1PF_2 = 90^\\circ$，則 $\\triangle PF_1F_2$ 的面積為何？",
+      "mcqCorrect": "$9$",
+      "mcqDistractors": [
+        "$16$",
+        "$18$",
+        "$12$"
+      ],
+      "clozeTemplate": "設 $F_1(-c, 0), F_2(c, 0)$ 為雙曲線 $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$ 之左、右焦點，若點 $P$ 位於雙曲線的右支上，且已知 $\\overline{PF_2} = 5$、$a = 3$，則 $\\overline{PF_1} =$ {{blank}}。",
+      "clozeAnswer": "$11$",
+      "clozeOptions": [
+        "$11$",
+        "$8$",
+        "$2$",
+        "$1$"
+      ],
+      "tfStatement": "已知雙曲線 $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$ 的左、右焦點為 $F_1, F_2$，當雙曲線上的點 $P$ 滿足 $\\overline{PF_1} \\perp \\overline{PF_2}$ 時，$\\triangle PF_1F_2$ 的面積恆等於 $b^2$。",
+      "tfAnswer": true,
+      "tfReason": "正確！當 $\\theta = 90^\\circ$ 時，$r_1^2 + r_2^2 = 4c^2$，減去 $(r_1 - r_2)^2 = 4a^2$ 得 $2r_1r_2 = 4(c^2 - a^2) = 4b^2$，故面積 $\\dfrac{1}{2}r_1r_2 = b^2$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U07-08",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "雙曲線",
+    "section": "丙、雙曲線的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "性質",
+    "name": "雙曲線上任一點到兩漸近線距離乘積為定值",
+    "enName": "Constant Product of Distances from a Point to the Asymptotes",
+    "symbol": "d(P, L_1) \\cdot d(P, L_2) = \\frac{a^2 b^2}{a^2 + b^2} = \\frac{a^2 b^2}{c^2}",
+    "statement": "對於雙曲線 $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$ 上任意一點 $P(x_0, y_0)$，其到兩條漸近線 $L_1: bx - ay = 0$ 與 $L_2: bx + ay = 0$ 的垂直距離之積恆為定值 $d(P, L_1) \\cdot d(P, L_2) = \\dfrac{a^2 b^2}{a^2 + b^2} = \\dfrac{a^2 b^2}{c^2}$。",
+    "conditions": "此定值性質具有平移與旋轉不變性，無論是左右型、上下型或中心平移至 $(h, k)$ 的雙曲線皆成立，數值只與 $a, b$（或 $c$）有關。",
+    "explanation": "直接用點到直線距離公式即可驗證：$\\dfrac{|bx_0 - ay_0|}{\\sqrt{a^2 + b^2}} \\cdot \\dfrac{|bx_0 + ay_0|}{\\sqrt{a^2 + b^2}} = \\dfrac{|b^2 x_0^2 - a^2 y_0^2|}{a^2 + b^2}$，再把點 $P$ 滿足的雙曲線方程式 $b^2 x_0^2 - a^2 y_0^2 = a^2 b^2$ 代入分子即證畢！",
+    "example": "求雙曲線 $\\dfrac{x^2}{9} - \\dfrac{y^2}{16} = 1$ 上任一點 $P$ 到兩漸近線 $4x - 3y = 0$ 與 $4x + 3y = 0$ 的距離乘積：由 $a^2 = 9, b^2 = 16, c^2 = 25$，得定值為 $\\dfrac{9 \\times 16}{9 + 16} = \\dfrac{144}{25}$（亦可直接代頂點 $(3, 0)$ 驗算：$\\dfrac{12}{5} \\times \\dfrac{12}{5} = \\dfrac{144}{25}$）。",
+    "pitfall": "忘記公式時千萬別慌，也別硬設動點 $(x_0, y_0)$ 算半天！既然題目強調「任一點距離乘積皆相同」，最快的考場驗證技巧就是直接挑「頂點」（例如 $(a, 0)$）代入兩條漸近線求距離相乘！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "已知點 $P$ 為雙曲線 $\\dfrac{(x-2)^2}{16} - \\dfrac{(y+1)^2}{9} = 1$ 上任意一點，則 $P$ 到此雙曲線兩條漸近線的距離乘積恆為何？",
+      "mcqCorrect": "$\\dfrac{144}{25}$",
+      "mcqDistractors": [
+        "$\\dfrac{12}{5}$",
+        "$\\dfrac{144}{7}$",
+        "$\\dfrac{25}{144}$"
+      ],
+      "clozeTemplate": "雙曲線 $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$ 上任一點 $P$ 到兩條漸近線的距離之積恆為定值 {{blank}}。",
+      "clozeAnswer": "$\\dfrac{a^2 b^2}{c^2}$",
+      "clozeOptions": [
+        "$\\dfrac{a^2 b^2}{c^2}$",
+        "$\\dfrac{ab}{c}$",
+        "$\\dfrac{c^2}{a^2 b^2}$",
+        "$\\dfrac{2b^2}{a}$"
+      ],
+      "tfStatement": "將雙曲線在坐標平面上進行平移後，雙曲線上任一點到兩漸近線的距離乘積仍保持為 $\\dfrac{a^2 b^2}{a^2 + b^2}$，不受中心坐標 $(h, k)$ 影響。",
+      "tfAnswer": true,
+      "tfReason": "正確！平移屬於剛體變換，不改變點與直線間的相對距離，因此距離乘積恆維持定值 $\\dfrac{a^2 b^2}{a^2 + b^2}$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U07-09",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "雙曲線",
+    "section": "丙、雙曲線的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "性質",
+    "name": "雙曲線的光學反射性質與雙曲線定位原理",
+    "enName": "Optical Reflection Property and Hyperbolic Navigation",
+    "symbol": "\\overline{PF_1} - \\overline{PF_2} = v \\cdot \\Delta t",
+    "statement": "(1) 光學反射性質：從雙曲線外側朝向其中一焦點 $F_1$ 射入的光線，經雙曲線鏡面反射後，反射光線（或其反向延長線）必通過另一焦點 $F_2$（即切線平分 $\\angle F_1PF_2$）。(2) 雙曲線定位原理：兩固定觀測站 $F_1, F_2$ 接收同一波源（聲波或電磁波）的時間差為定值 $\\Delta t$、波速為 $v$，則波源 $P$ 到兩站距離差為定值 $v \\cdot \\Delta t$，故 $P$ 必落在以 $F_1, F_2$ 為焦點的雙曲線上（且依哪站先收到訊號鎖定於單支）。",
+    "conditions": "在定位應用中，須滿足 $0 < v \\cdot \\Delta t < \\overline{F_1F_2}$ 才能形成雙曲線；而且「先收到訊號的觀測站距離波源較近」，波源僅落在靠近該站的「單支」上。",
+    "explanation": "雙曲線光學性質常見於天文學的卡塞格林式（Cassegrain）反射望遠鏡，將拋物面主鏡聚焦向外的光線再經雙曲面副鏡折返至目鏡；而雙曲線導航系統（如 LORAN）與地震／聲源定位，皆利用「時間差固定 $\\iff$ 距離差固定」的幾何本質。",
+    "example": "兩監聽站 $A(-850, 0)$ 與 $B(850, 0)$（單位：公尺）相距 $1700$ 公尺，聲速 $v = 340\\text{ m/s}$。若 $B$ 站比 $A$ 站早 $3$ 秒聽到巨響，則 $\\overline{PA} - \\overline{PB} = 340 \\times 3 = 1020$。由此得 $c = 850, a = 510, b = \\sqrt{850^2 - 510^2} = 680$，聲源 $P$ 必落在雙曲線 $\\dfrac{x^2}{510^2} - \\dfrac{y^2}{680^2} = 1$ 的右支（$x \\ge 510$）。",
+    "pitfall": "定位應用題最常寫反左、右支！口訣記牢：「誰先聽到，聲源就離誰比較近！」若 $B$ 站先聽到，代表 $\\overline{PB} < \\overline{PA}$，因此是 $\\overline{PA} - \\overline{PB} = 2a$，波源在靠近 $B$ 的那一支！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "平面上有兩監聽站 $A(-850, 0)$ 與 $B(850, 0)$（單位：公尺），設聲速為 $340\\text{ m/s}$。若 $B$ 站比 $A$ 站早 $3$ 秒聽到某處發出的爆炸聲，則聲源 $P$ 必位於下列哪一個圖形上？",
+      "mcqCorrect": "雙曲線 $\\dfrac{x^2}{510^2} - \\dfrac{y^2}{680^2} = 1$ 的右支（$x \\ge 510$）",
+      "mcqDistractors": [
+        "雙曲線 $\\dfrac{x^2}{510^2} - \\dfrac{y^2}{680^2} = 1$ 的左支（$x \\le -510$）",
+        "完整的雙曲線 $\\dfrac{x^2}{510^2} - \\dfrac{y^2}{680^2} = 1$（包含左右兩支）",
+        "橢圓 $\\dfrac{x^2}{850^2} + \\dfrac{y^2}{510^2} = 1$"
+      ],
+      "clozeTemplate": "依據雙曲線的光學反射性質，由外側朝向焦點 $F_1$ 射入雙曲線鏡面的光線，經鏡面反射後，其反射光線的反向延長線必通過 {{blank}}。",
+      "clozeAnswer": "另一焦點 $F_2$",
+      "clozeOptions": [
+        "另一焦點 $F_2$",
+        "雙曲線的中心",
+        "雙曲線的頂點",
+        "平行於貫軸射出"
+      ],
+      "tfStatement": "在雙曲線導航定位中，若已知 $A$ 站比 $B$ 站早 $2$ 秒收到某發射源的訊號，則該發射源可能同時落在雙曲線的左支或右支上。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$A$ 站較早收到訊號表示發射源距離 $A$ 站較近（$\\overline{PB} - \\overline{PA} = 2v > 0$），因此發射源只能落在靠近 $A$ 站的那一單支上。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U07-10",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "雙曲線",
+    "section": "丙、雙曲線的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "性質",
+    "name": "三大二次曲線核心公式與判別總比較",
+    "enName": "Comprehensive Comparison of Conic Sections",
+    "symbol": "a^2 = b^2 + c^2 \\text{（橢圓）} \\quad \\text{vs.} \\quad c^2 = a^2 + b^2 \\text{（雙曲線）}",
+    "statement": "對不含旋轉項的二次方程式 $Ax^2 + Cy^2 + Dx + Ey + F = 0$：(1) 拋物線（$AC = 0$ 且不同為 $0$）：到焦點與準線等距，正焦弦長 $4|c|$，由一次項定開口方向；(2) 橢圓（$AC > 0, A \\neq C$）：$\\overline{PF_1} + \\overline{PF_2} = 2a > 2c$，$a^2 = b^2 + c^2$（$a$ 最大），正焦弦長 $\\dfrac{2b^2}{a}$，由分母較大者定長軸方向；(3) 雙曲線（$AC < 0$）：$|\\overline{PF_1} - \\overline{PF_2}| = 2a < 2c$，$c^2 = a^2 + b^2$（$c$ 最大），正焦弦長 $\\dfrac{2b^2}{a}$，右側為 $+1$ 時由係數為正者定貫軸方向，且獨有漸近線。",
+    "conditions": "處理含參數的標準型方程式 $\\dfrac{x^2}{m} + \\dfrac{y^2}{n} = 1$ 時：圓須 $m = n > 0$；橢圓須 $m > 0, n > 0, m \\neq n$（$m > n$ 焦點在 $x$ 軸，$m < n$ 焦點在 $y$ 軸）；雙曲線須 $mn < 0$（$m > 0 > n$ 為左右型，$n > 0 > m$ 為上下型）。",
+    "explanation": "把橢圓與雙曲線放在一起對照最省腦力：兩者的正焦弦長都是 $\\dfrac{2b^2}{a}$；關鍵差異只有三處——「定義和 vs. 差」、「$a$ 最大 vs. $c$ 最大」、「方向比大小 vs. 看正負」！",
+    "example": "考慮方程式 $\\dfrac{x^2}{k - 2} + \\dfrac{y^2}{8 - k} = 1$：(1) 焦點在 $x$ 軸的橢圓 $\\iff k - 2 > 8 - k > 0 \\iff 5 < k < 8$；(2) 焦點在 $y$ 軸的橢圓 $\\iff 8 - k > k - 2 > 0 \\iff 2 < k < 5$（$k = 5$ 為圓）；(3) 雙曲線 $\\iff (k - 2)(8 - k) < 0 \\iff k < 2$（上下型）或 $k > 8$（左右型）。",
+    "pitfall": "含參數題 $\\dfrac{x^2}{m} + \\dfrac{y^2}{n} = 1$ 中，若題目問「為橢圓的條件」，常忘記扣除 $m = n$ 的「圓」；若題目問「為雙曲線的條件」，常寫成 $m > 0, n < 0$ 而漏掉 $m < 0, n > 0$ 的上下型雙曲線！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "若方程式 $\\dfrac{x^2}{k - 3} + \\dfrac{y^2}{9 - k} = 1$ 所代表的圖形為「貫軸在 $x$ 軸上的雙曲線」，則實數 $k$ 的範圍為何？",
+      "mcqCorrect": "$k > 9$",
+      "mcqDistractors": [
+        "$6 < k < 9$",
+        "$k < 3$",
+        "$k < 3$ 或 $k > 9$"
+      ],
+      "clozeTemplate": "橢圓與雙曲線的正焦弦長公式皆同為 $\\dfrac{2b^2}{a}$，但判別焦點軸方向時，橢圓看分母較大者，雙曲線（右側為 $+1$ 時）則看 {{blank}}。",
+      "clozeAnswer": "平方項係數為正的變數",
+      "clozeOptions": [
+        "平方項係數為正的變數",
+        "平方項分母較大的變數",
+        "平方項係數為負的變數",
+        "一次項係數的正負號"
+      ],
+      "tfStatement": "橢圓滿足 $a^2 = b^2 + c^2$（$a$ 最大），雙曲線滿足 $c^2 = a^2 + b^2$（$c$ 最大），但兩者的正焦弦長公式皆同為 $\\dfrac{2b^2}{a}$。",
+      "tfAnswer": true,
+      "tfReason": "正確！在兩種曲線中，將焦點坐標 $x = c$ 代入標準式皆可得 $|y| = \\dfrac{b^2}{a}$，故正焦弦全長皆為 $\\dfrac{2b^2}{a}$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U07-11",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "雙曲線",
+    "section": "丙、雙曲線的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "方法",
+    "name": "由漸近線或焦點條件反求雙曲線方程式",
+    "enName": "Finding the Equation of a Hyperbola from Asymptotes or Foci",
+    "symbol": "(m_1 x + n_1 y + c_1)(m_2 x + n_2 y + c_2) = k \\quad (k \\neq 0)",
+    "statement": "反求雙曲線方程式的三大核心策略：(1) 已知兩漸近線 $L_1 = 0, L_2 = 0$ 與過一點 $P$：直接設 $L_1 L_2 = k$（$k \\neq 0$），代入 $P$ 立刻定出 $k$ 與貫軸方向；(2) 已知兩漸近線與軸長（或焦距）：先求兩線交點得中心，並視題目是否限定方向討論左右型與上下型；(3) 已知與他曲線共焦點：先求出半焦距 $c$，再依焦點軸設 $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{c^2 - a^2} = 1$（$0 < a^2 < c^2$）代入條件解 $a^2$。",
+    "conditions": "使用 $L_1 L_2 = k$ 時，所代入的點 $P$ 不可落在任一條漸近線上（否則算出 $k = 0$ 無解）；使用共焦點設法時，務必檢驗解出的 $a^2$ 滿足 $0 < a^2 < c^2$。",
+    "explanation": "為何強烈推薦 $L_1 L_2 = k$？因為已知漸近線與過一點時，許多同學常憑感覺直接設 $\\dfrac{(x-h)^2}{a^2} - \\dfrac{(y-k)^2}{b^2} = 1$，結果代點算不出正數解才發現原來是上下型！改設 $L_1 L_2 = k$，讓常數 $k$ 的正負號自動決定左右或上下型，省時又零失誤。",
+    "example": "求以 $2x - y - 1 = 0$ 與 $2x + y - 3 = 0$ 為漸近線，且通過點 $(2, 5)$ 的雙曲線標準式：設 $(2x - y - 1)(2x + y - 3) = k$，代入 $(2, 5)$ 得 $(4 - 5 - 1)(4 + 5 - 3) = -12 = k$。兩漸近線交於中心 $(1, 1)$，改寫為 $[2(x - 1) - (y - 1)][2(x - 1) + (y - 1)] = -12 \\implies 4(x - 1)^2 - (y - 1)^2 = -12$，整理得標準式 $\\dfrac{(y - 1)^2}{12} - \\dfrac{(x - 1)^2}{3} = 1$。",
+    "pitfall": "若題目僅給「兩漸近線方程式」加上「焦距（或貫軸長）」而沒有給過點坐標，千萬別只寫一種型態！同一對漸近線搭配給定焦距時，往往存在「左右型」與「上下型」兩組雙曲線（互為共軛）同時滿足條件，少討論一型直接失分！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知一雙曲線的兩條漸近線為 $3x - 2y = 0$ 與 $3x + 2y = 0$，且通過點 $(2, 6)$，則此雙曲線的標準式為何？",
+      "mcqCorrect": "$\\dfrac{y^2}{27} - \\dfrac{x^2}{12} = 1$",
+      "mcqDistractors": [
+        "$\\dfrac{x^2}{12} - \\dfrac{y^2}{27} = 1$",
+        "$\\dfrac{y^2}{12} - \\dfrac{x^2}{27} = 1$",
+        "$\\dfrac{x^2}{27} - \\dfrac{y^2}{12} = 1$"
+      ],
+      "clozeTemplate": "已知雙曲線的兩漸近線為 $x - y = 0$ 與 $x + y = 0$，且通過點 $(1, 3)$，若設其方程式為 $(x - y)(x + y) = k$，代入該點可得 $k =$ {{blank}}。",
+      "clozeAnswer": "$-8$",
+      "clozeOptions": [
+        "$-8$",
+        "$8$",
+        "$-10$",
+        "$10$"
+      ],
+      "tfStatement": "若只知道一雙曲線的兩條漸近線為 $y = \\pm \\dfrac{3}{4}x$ 且焦距為 $10$，卻未指定貫軸方向，則符合條件的雙曲線有左右型與上下型共兩條。",
+      "tfAnswer": true,
+      "tfReason": "正確！半焦距 $c = 5$，左右型 $\\dfrac{x^2}{16} - \\dfrac{y^2}{9} = 1$ 與上下型 $\\dfrac{y^2}{9} - \\dfrac{x^2}{16} = 1$ 皆以 $y = \\pm \\dfrac{3}{4}x$ 為漸近線且焦距皆為 $10$。"
+    }
+  }
+]

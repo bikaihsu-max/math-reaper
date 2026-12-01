@@ -69,6 +69,14 @@ import mj1u04 from '../../data/math_jia_1/u04.json';
 import mj1u05 from '../../data/math_jia_1/u05.json';
 import mj1u06 from '../../data/math_jia_1/u06.json';
 
+import mj2u01 from '../../data/math_jia_2/u01.json';
+import mj2u02 from '../../data/math_jia_2/u02.json';
+import mj2u03 from '../../data/math_jia_2/u03.json';
+import mj2u04 from '../../data/math_jia_2/u04.json';
+import mj2u05 from '../../data/math_jia_2/u05.json';
+import mj2u06 from '../../data/math_jia_2/u06.json';
+import mj2u07 from '../../data/math_jia_2/u07.json';
+
 import rawCurriculum from '../../data/curriculum_108_hs.json';
 import {
   BookExamPreset,
@@ -166,6 +174,16 @@ export const mathJia1Concepts: ConceptItem[] = [
   ...(mj1u06 as ConceptItem[])
 ];
 
+export const mathJia2Concepts: ConceptItem[] = [
+  ...(mj2u01 as ConceptItem[]),
+  ...(mj2u02 as ConceptItem[]),
+  ...(mj2u03 as ConceptItem[]),
+  ...(mj2u04 as ConceptItem[]),
+  ...(mj2u05 as ConceptItem[]),
+  ...(mj2u06 as ConceptItem[]),
+  ...(mj2u07 as ConceptItem[])
+];
+
 export interface ReadyBookBundle {
   id: ReadyBookId;
   title: string;
@@ -192,6 +210,7 @@ const math3bMeta = getBookMetaOrThrow('math3b');
 const math4aMeta = getBookMetaOrThrow('math4a');
 const math4bMeta = getBookMetaOrThrow('math4b');
 const mathJia1Meta = getBookMetaOrThrow('math_jia_1');
+const mathJia2Meta = getBookMetaOrThrow('math_jia_2');
 
 export const READY_BOOKS: ReadyBookBundle[] = [
   {
@@ -291,6 +310,20 @@ export const READY_BOOKS: ReadyBookBundle[] = [
       { label: '二段 微分 U03–04', units: [3, 4] },
       { label: '三段 積分 U05–06', units: [5, 6] }
     ]
+  },
+  {
+    id: 'math_jia_2',
+    title: mathJia2Meta.title,
+    shortTitle: '高三・選修數甲(下)',
+    gradeLabel: `${mathJia2Meta.grade}・${mathJia2Meta.track}`,
+    meta: mathJia2Meta,
+    units: mathJia2Meta.units,
+    concepts: mathJia2Concepts,
+    examPresets: [
+      { label: '一段 機率分布 U01–02', units: [1, 2] },
+      { label: '二段 複數 U03–04', units: [3, 4] },
+      { label: '三段 二次曲線 U05–07', units: [5, 6, 7] }
+    ]
   }
 ];
 
@@ -301,7 +334,8 @@ export const BOOKS_BY_ID: Record<ReadyBookId, ReadyBookBundle> = {
   math3b: READY_BOOKS[3],
   math4a: READY_BOOKS[4],
   math4b: READY_BOOKS[5],
-  math_jia_1: READY_BOOKS[6]
+  math_jia_1: READY_BOOKS[6],
+  math_jia_2: READY_BOOKS[7]
 };
 
 export const allConcepts: ConceptItem[] = [
@@ -311,5 +345,6 @@ export const allConcepts: ConceptItem[] = [
   ...math3bConcepts,
   ...math4aConcepts,
   ...math4bConcepts,
-  ...mathJia1Concepts
+  ...mathJia1Concepts,
+  ...mathJia2Concepts
 ];

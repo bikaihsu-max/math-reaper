@@ -1,0 +1,400 @@
+[
+  {
+    "id": "CON-12P-2-U02-01",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "二項分布與幾何分布",
+    "section": "甲、二項分布",
+    "curriculumCodes": [
+      "D-12甲-1"
+    ],
+    "category": "定義",
+    "name": "伯努力試驗與重複獨立試驗",
+    "enName": "Bernoulli Trial & Repeated Independent Trials",
+    "symbol": "P(X=1)=p,\\; P(X=0)=1-p \\implies E(X)=p,\\; \\text{Var}(X)=p(1-p)",
+    "statement": "僅有「成功」與「失敗」兩種互斥結果的單次隨機試驗稱為伯努力試驗（Bernoulli trial），若每次成功機率為 $p$（$0 < p < 1$），失敗機率為 $q = 1-p$，且將此試驗在相同條件下重複進行、每次結果互不影響，即稱重複獨立伯努力試驗。定義單次試驗成功與否的指標隨機變數 $X \\in \\{0, 1\\}$，則 $E(X) = p$ 且 $\\text{Var}(X) = p(1-p)$。",
+    "conditions": "構成重複獨立伯努力試驗須同時滿足三大要件：(1) 每次試驗結果恰分為兩類（成功／失敗）；(2) 每次成功的機率 $p$ 恆為定值；(3) 各次試驗彼此相互獨立。",
+    "explanation": "伯努力試驗是二項分布與幾何分布的共同積木！單次變異數超好推：因 $X \\in \\{0, 1\\}$ 必滿足 $X^2 = X$，故 $E(X^2) = E(X) = p$，立即得 $\\text{Var}(X) = p - p^2 = p(1-p)$。",
+    "example": "擲一枚公正骰子，定義「出現 $5$ 點或 $6$ 點」為成功，則 $p = \\dfrac{2}{6} = \\dfrac{1}{3}$。令單次成功次數為 $X$，得 $E(X) = \\dfrac{1}{3}$，$\\text{Var}(X) = \\dfrac{1}{3}\\cdot\\dfrac{2}{3} = \\dfrac{2}{9}$。",
+    "pitfall": "只要能把多種結果明確歸類成「想要的事件（成功）」與「其餘事件（失敗）」，且每次機率不變又獨立，就是伯努力試驗；但若採「取後不放回」抽球，因每次成功機率隨抽樣改變而不獨立，就不屬於重複獨立伯努力試驗！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設隨機變數 $X$ 服從成功機率為 $p = 0.4$ 的單次伯努力試驗（成功記 $1$、失敗記 $0$），則其變異數 $\\text{Var}(X)$ 為何？",
+      "mcqCorrect": "$0.24$",
+      "mcqDistractors": [
+        "$0.4$",
+        "$0.16$",
+        "$0.6$"
+      ],
+      "clozeTemplate": "單次伯努力隨機變數 $X \\in \\{0, 1\\}$ 之成功機率為 $p$，其變異數 $\\text{Var}(X) = p(1-p)$ 在 $p =$ {{blank}} 時達到最大值 $\\dfrac{1}{4}$。",
+      "clozeAnswer": "$\\dfrac{1}{2}$",
+      "clozeOptions": [
+        "$\\dfrac{1}{2}$",
+        "$1$",
+        "$0$",
+        "$\\dfrac{1}{4}$"
+      ],
+      "tfStatement": "從裝有 $4$ 紅球、$6$ 白球的袋中每次抽一球、抽後「不放回」地連抽 $3$ 次，這 $3$ 次抽球可視為重複獨立的伯努力試驗。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！取後不放回會導致各次抽到紅球的條件機率隨先前結果改變，試驗之間不相互獨立，故非重複獨立伯努力試驗。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U02-02",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "二項分布與幾何分布",
+    "section": "甲、二項分布",
+    "curriculumCodes": [
+      "D-12甲-2",
+      "D-12甲-1"
+    ],
+    "category": "公式",
+    "name": "二項分布 $B(n, p)$ 的機率公式",
+    "enName": "Binomial Distribution Probability Formula",
+    "symbol": "P(X=k) = C_k^n p^k (1-p)^{n-k},\\quad k = 0, 1, 2, \\dots, n",
+    "statement": "進行 $n$ 次重複獨立伯努力試驗，每次成功機率為 $p$，令隨機變數 $X$ 表示總共成功的次數，則稱 $X$ 服從參數為 $(n, p)$ 的二項分布，記作 $X \\sim B(n, p)$。其機率質量函數為 $P(X=k) = C_k^n p^k (1-p)^{n-k}$（$k = 0, 1, \\dots, n$），其中組合數 $C_k^n = \\dfrac{n!}{k!(n-k)!}$ 代表 $k$ 次成功出現在 $n$ 次試驗中的位置選法數。",
+    "conditions": "試驗總次數 $n$ 必須是「事前固定」的正整數，且成功次數 $k$ 的取值範圍為從 $0$ 到 $n$ 共 $n+1$ 個整數（切勿漏掉 $k = 0$）。由二項式定理 $\\sum_{k=0}^{n} C_k^n p^k (1-p)^{n-k} = [p + (1-p)]^n = 1^n = 1$，保證總機率恆為 $1$。",
+    "explanation": "之所以叫「二項分布」，是因為把二項式 $[p + (1-p)]^n$ 展開後的每一項 $C_k^n p^k (1-p)^{n-k}$，恰好就是成功 $k$ 次的機率！公式結構很好記：「選位置 $C_k^n$ $\\times$ 成功 $k$ 次 $p^k$ $\\times$ 失敗 $n-k$ 次 $(1-p)^{n-k}$」。",
+    "example": "投籃命中率固定為 $\\dfrac{2}{3}$，各球相互獨立，連投 $4$ 球恰中 $3$ 球的機率為 $P(X=3) = C_3^4 \\left(\\dfrac{2}{3}\\right)^3 \\left(\\dfrac{1}{3}\\right)^1 = 4 \\cdot \\dfrac{8}{27} \\cdot \\dfrac{1}{3} = \\dfrac{32}{81}$。",
+    "pitfall": "兩大高頻失分點：(1) 算 $P(X=k)$ 時忘記乘前面安排順序的組合數 $C_k^n$（那樣只算出「單一特定順序」的機率！）；(2) 問「至少成功 $1$ 次」$P(X \\ge 1)$ 時，硬加 $k=1 \\sim n$ 既慢又易算錯，直接用反面 $1 - P(X=0) = 1 - (1-p)^n$ 最快最準！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設隨機變數 $X \\sim B\\left(5, \\dfrac{1}{3}\\right)$，則 $P(X = 2)$ 之值為何？",
+      "mcqCorrect": "$\\dfrac{80}{243}$",
+      "mcqDistractors": [
+        "$\\dfrac{8}{243}$",
+        "$\\dfrac{40}{243}$",
+        "$\\dfrac{160}{243}$"
+      ],
+      "clozeTemplate": "若 $X \\sim B(n, p)$，則「至少成功 $1$ 次」的機率 $P(X \\ge 1)$ 利用反面事件可簡寫為 {{blank}}。",
+      "clozeAnswer": "$1 - (1-p)^n$",
+      "clozeOptions": [
+        "$1 - (1-p)^n$",
+        "$1 - p^n$",
+        "$np(1-p)^{n-1}$",
+        "$(1-p)^n$"
+      ],
+      "tfStatement": "若 $X \\sim B(n, p)$，則將所有 $P(X=k)$ 從 $k=0$ 加到 $k=n$ 的總和等於 $[p + (1-p)]^n = 1$。",
+      "tfAnswer": true,
+      "tfReason": "正確！二項分布的機率總和正是二項式定理展開 $[p + (1-p)]^n = \\sum_{k=0}^{n} C_k^n p^k (1-p)^{n-k} = 1$ 的直接展現。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U02-03",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "二項分布與幾何分布",
+    "section": "乙、二項分布的性質",
+    "curriculumCodes": [
+      "D-12甲-2"
+    ],
+    "category": "公式",
+    "name": "二項分布的期望值、變異數與標準差",
+    "enName": "Expectation, Variance & SD of a Binomial Distribution",
+    "symbol": "E(X) = np,\\quad \\text{Var}(X) = np(1-p),\\quad \\sigma(X) = \\sqrt{np(1-p)}",
+    "statement": "若離散型隨機變數 $X \\sim B(n, p)$，則其期望值為 $E(X) = np$，變異數為 $\\text{Var}(X) = np(1-p)$，標準差為 $\\sigma(X) = \\sqrt{np(1-p)}$。",
+    "conditions": "上述變異數公式**僅適用於各次試驗相互獨立且成功機率固定**的二項分布（如「取後放回」抽樣）；若為「取後不放回」抽樣，雖然期望值仍為 $np$，但各次試驗不獨立，變異數小於 $np(1-p)$，切不可直接套用二項分布變異數公式！",
+    "explanation": "把總成功次數拆成 $n$ 個獨立伯努力變數之和 $X = X_1 + X_2 + \\cdots + X_n$，由期望值與獨立變異數的可加性立刻秒推：$E(X) = n \\cdot p = np$，$\\text{Var}(X) = n \\cdot p(1-p) = np(1-p)$，不必硬算繁雜級數！",
+    "example": "一份選擇題測驗共 $20$ 題，每題 $4$ 選 $1$，全憑亂猜則答對題數 $X \\sim B\\left(20, \\dfrac{1}{4}\\right)$。得 $E(X) = 20 \\cdot \\dfrac{1}{4} = 5$ 題，$\\text{Var}(X) = 20 \\cdot \\dfrac{1}{4} \\cdot \\dfrac{3}{4} = \\dfrac{15}{4}$，標準差 $\\sigma(X) = \\dfrac{\\sqrt{15}}{2}$ 題。若每答對一題得 $5$ 分（$Y = 5X$），則得分期望值 $E(Y) = 25$ 分，標準差 $\\sigma(Y) = \\dfrac{5\\sqrt{15}}{2}$ 分。",
+    "pitfall": "兩大常見陷阱：(1) 題目已知 $E(X)$ 與 $\\text{Var}(X)$ 要反推 $n, p$ 時，直接兩式相除 $\\dfrac{\\text{Var}(X)}{E(X)} = 1 - p$ 最快；(2) 把「取後不放回」抽球情境誤套 $\\text{Var}(X) = np(1-p)$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設隨機變數 $X \\sim B(n, p)$，已知 $E(X) = 12$ 且 $\\text{Var}(X) = 9$，則試驗次數 $n$ 之值為何？",
+      "mcqCorrect": "$48$",
+      "mcqDistractors": [
+        "$16$",
+        "$36$",
+        "$64$"
+      ],
+      "clozeTemplate": "若 $X \\sim B(n, p)$ 且已知 $E(X)$ 與 $\\text{Var}(X)$，則失敗機率 $1 - p$ 可直接由比值 {{blank}} 求得。",
+      "clozeAnswer": "$\\dfrac{\\text{Var}(X)}{E(X)}$",
+      "clozeOptions": [
+        "$\\dfrac{\\text{Var}(X)}{E(X)}$",
+        "$\\dfrac{E(X)}{\\text{Var}(X)}$",
+        "$\\dfrac{\\sigma(X)}{E(X)}$",
+        "$E(X) - \\text{Var}(X)$"
+      ],
+      "tfStatement": "從 $5$ 紅球、$5$ 白球中「取後不放回」連抽 $4$ 球，紅球數 $X$ 的期望值與變異數皆可直接套用二項分布公式 $E(X) = 4(0.5) = 2$ 與 $\\text{Var}(X) = 4(0.5)(0.5) = 1$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！取後不放回各次試驗並不獨立，雖然 $E(X) = 2$ 仍成立，但變異數不可直接套用二項分布公式 $np(1-p)$（實際變異數為 $\\dfrac{2}{3} < 1$）。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U02-04",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "二項分布與幾何分布",
+    "section": "乙、二項分布的性質",
+    "curriculumCodes": [
+      "D-12甲-2"
+    ],
+    "category": "性質",
+    "name": "二項分布的機率眾數與對稱性",
+    "enName": "Mode & Symmetry of a Binomial Distribution",
+    "symbol": "\\frac{P(X=k)}{P(X=k-1)} = \\frac{(n-k+1)p}{k(1-p)} \\ge 1 \\iff k \\le (n+1)p",
+    "statement": "對二項分布 $X \\sim B(n, p)$，比較相鄰兩項機率比值 $\\dfrac{P(X=k)}{P(X=k-1)} = \\dfrac{(n-k+1)p}{k(1-p)}$ 可知：當 $k < (n+1)p$ 時機率嚴格遞增，當 $k > (n+1)p$ 時嚴格遞減。因此機率最大值（眾數，即最可能成功次數）$k$ 必滿足 $(n+1)p - 1 \\le k \\le (n+1)p$。特別地，當 $p = \\dfrac{1}{2}$ 時，滿足 $P(X=k) = P(X=n-k)$，分布圖形左右完全對稱。",
+    "conditions": "須依 $(n+1)p$ 是否為整數分兩種情形判讀：(1) 若 $(n+1)p$ 非整數，則唯一眾數為小於 $(n+1)p$ 的最大整數 $\\lfloor (n+1)p \\rfloor$；(2) 若 $(n+1)p$ 恰好是整數，則會出現**雙眾數** $k = (n+1)p - 1$ 與 $k = (n+1)p$，兩者機率相等且同為最大！",
+    "explanation": "推導簡潔有力：解 $\\dfrac{(n-k+1)p}{k(1-p)} \\ge 1 \\iff (n-k+1)p \\ge k - kp \\iff (n+1)p \\ge k$！因此只要計算 $(n+1)p$，一秒就能定位機率最高峰，不必逐項硬算比大小。",
+    "example": "設 $X \\sim B\\left(11, \\dfrac{1}{3}\\right)$，計算 $(n+1)p = 12 \\cdot \\dfrac{1}{3} = 4$（恰為整數），故 $P(X=3) = P(X=4)$ 同為最大機率，最可能成功次數有 $3$ 次與 $4$ 次兩個！若改為 $Y \\sim B\\left(10, \\dfrac{1}{3}\\right)$，則 $(n+1)p = \\dfrac{11}{3} = 3\\dfrac{2}{3}$，唯一眾數為 $k = 3$。",
+    "pitfall": "兩大扣分雷區：(1) 把眾數判別式 $(n+1)p$ 誤背成期望值 $np$（如 $n=9, p=0.3$ 時 $np=2.7$，但 $(n+1)p=3$ 為整數，其實有雙眾數 $2$ 與 $3$！）；(2) 遇到 $(n+1)p$ 是整數時只答了一個眾數，漏掉相鄰等高的另一個！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "設隨機變數 $X \\sim B\\left(14,\\, \\dfrac{2}{5}\\right)$，則使 $P(X = k)$ 達到最大值的整數 $k$ 為何？",
+      "mcqCorrect": "$k = 5$ 與 $k = 6$",
+      "mcqDistractors": [
+        "僅 $k = 6$",
+        "僅 $k = 5$",
+        "$k = 6$ 與 $k = 7$"
+      ],
+      "clozeTemplate": "對二項分布 $X \\sim B(n, p)$，當 $(n+1)p$ 恰好為整數 $m$ 時，其機率最大值會同時出現在 $k = m$ 與 $k =$ {{blank}} 兩處。",
+      "clozeAnswer": "$m - 1$",
+      "clozeOptions": [
+        "$m - 1$",
+        "$m + 1$",
+        "$n - m$",
+        "$m - 2$"
+      ],
+      "tfStatement": "當成功機率 $p = \\dfrac{1}{2}$ 時，二項分布 $B\\left(n, \\dfrac{1}{2}\\right)$ 必滿足對稱性 $P(X = k) = P(X = n - k)$。",
+      "tfAnswer": true,
+      "tfReason": "正確！當 $p = \\dfrac{1}{2}$ 時，$P(X=k) = C_k^n \\left(\\dfrac{1}{2}\\right)^n = C_{n-k}^n \\left(\\dfrac{1}{2}\\right)^n = P(X=n-k)$，分布圖形左右完全對稱。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U02-05",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "二項分布與幾何分布",
+    "section": "丙、幾何分布",
+    "curriculumCodes": [
+      "D-12甲-2",
+      "D-12甲-1"
+    ],
+    "category": "定義",
+    "name": "幾何分布 $\\text{Geom}(p)$ 的機率公式",
+    "enName": "Geometric Distribution Probability Formula",
+    "symbol": "P(X=k) = (1-p)^{k-1}p,\\quad k = 1, 2, 3, \\dots",
+    "statement": "重複進行獨立的伯努力試驗（每次成功機率為 $p$，$0 < p \\le 1$），**直到第一次成功為止**所需的總試驗次數記為隨機變數 $X$，則稱 $X$ 服從參數為 $p$ 的幾何分布，記作 $X \\sim \\text{Geom}(p)$。其機率質量函數為 $P(X=k) = (1-p)^{k-1}p$（$k = 1, 2, 3, \\dots$），意即前 $k-1$ 次皆失敗且第 $k$ 次才首次成功。",
+    "conditions": "與二項分布最大差異：幾何分布的試驗次數沒有上限，$X$ 的可能取值為**可數無窮多個正整數** $1, 2, 3, \\dots$（不含 $0$！）；其機率構成首項為 $p$、公比為 $1-p$ 的無窮等比數列，總和為 $\\sum_{k=1}^{\\infty} (1-p)^{k-1}p = \\dfrac{p}{1-(1-p)} = 1$。",
+    "explanation": "之所以叫「幾何分布」，是因為機率序列 $p, (1-p)p, (1-p)^2 p, \\dots$ 正是一個等比數列（geometric sequence）！因為「前 $k-1$ 次全失敗、最後一次成功」的順序唯一鎖定，公式前面**沒有組合數**。",
+    "example": "某轉蛋機每次抽出稀有卡的機率固定為 $0.2$，各次獨立。恰在第 $3$ 抽首次抽中稀有卡的機率為 $P(X=3) = (0.8)^2(0.2) = 0.64 \\times 0.2 = 0.128$。",
+    "pitfall": "三大常踩陷阱：(1) 受二項分布慣性影響，誤在幾何分布公式前面多乘組合數 $C_1^k$，或把次方寫成 $(1-p)^k p$；(2) 把 $X$ 的最小取值誤當成 $0$（總試驗次數至少為 $1$）；(3) 誤以為 $p$ 很小時最容易在第 $\\frac{1}{p}$ 次成功——其實幾何分布嚴格遞減，最可能發生的單一取值永遠是 $k = 1$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "連續擲一枚公正骰子，直到第一次出現 $6$ 點即停止，則「恰在第 $4$ 次停止」的機率為何？",
+      "mcqCorrect": "$\\dfrac{125}{1296}$",
+      "mcqDistractors": [
+        "$\\dfrac{500}{1296}$",
+        "$\\dfrac{625}{1296}$",
+        "$\\dfrac{25}{216}$"
+      ],
+      "clozeTemplate": "若 $X \\sim \\text{Geom}(p)$（$0 < p < 1$），則所有可能取值的機率 $P(X=1), P(X=2), \\dots$ 構成一個公比為 {{blank}} 的無窮等比數列。",
+      "clozeAnswer": "$1 - p$",
+      "clozeOptions": [
+        "$1 - p$",
+        "$p$",
+        "$\\dfrac{1}{p}$",
+        "$1 + p$"
+      ],
+      "tfStatement": "若 $X \\sim \\text{Geom}(p)$ 且 $0 < p < 1$，不論 $p$ 有多小，機率最大的單一取值永遠是 $k = 1$。",
+      "tfAnswer": true,
+      "tfReason": "正確！因 $0 < 1 - p < 1$，故 $P(X=k) = (1-p)^{k-1}p$ 隨 $k$ 增加而嚴格遞減，最大值恆發生在 $k = 1$（機率為 $p$）。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U02-06",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "二項分布與幾何分布",
+    "section": "丁、幾何分布的性質",
+    "curriculumCodes": [
+      "D-12甲-2"
+    ],
+    "category": "公式",
+    "name": "幾何分布的期望值、變異數與標準差",
+    "enName": "Expectation, Variance & SD of a Geometric Distribution",
+    "symbol": "E(X) = \\frac{1}{p},\\quad \\text{Var}(X) = \\frac{1-p}{p^2},\\quad \\sigma(X) = \\frac{\\sqrt{1-p}}{p}",
+    "statement": "若離散型隨機變數 $X$ 服從參數為 $p$（$0 < p \\le 1$）的幾何分布，則直到第一次成功所需試驗次數的期望值為 $E(X) = \\dfrac{1}{p}$，變異數為 $\\text{Var}(X) = \\dfrac{1-p}{p^2}$，標準差為 $\\sigma(X) = \\dfrac{\\sqrt{1-p}}{p}$。",
+    "conditions": "參數須滿足 $0 < p \\le 1$。當 $p = 1$（必成功）時，$X$ 恆等於 $1$，公式給出 $E(X) = 1$ 且 $\\text{Var}(X) = 0$，完全吻合。",
+    "explanation": "期望值 $E(X) = \\dfrac{1}{p}$ 非常直觀：擲公正骰子出現 $6$ 點的機率是 $\\dfrac{1}{6}$，平均要擲 $6$ 次才會首次出現！記憶變異數口訣：「分母是 $p^2$，分子是失敗機率 $1-p$」，當 $p$ 很小時 $\\sigma(X) \\approx \\dfrac{1}{p}$，等待次數的波動幅度與平均值幾乎一樣大。",
+    "example": "某射箭選手每次命中紅心的機率為 $0.25$，各箭獨立。直到首次命中紅心所需的箭數 $X \\sim \\text{Geom}(0.25)$，其期望值 $E(X) = \\dfrac{1}{0.25} = 4$ 箭，變異數 $\\text{Var}(X) = \\dfrac{0.75}{0.25^2} = 12$，標準差 $\\sigma(X) = 2\\sqrt{3}$ 箭。",
+    "pitfall": "兩大易錯陷阱：(1) 算幾何分布變異數時漏掉分母平方（誤寫成 $\\dfrac{1-p}{p}$）或把分子分母對調；(2) 若題目問的是「首次成功之前的**失敗次數** $Y = X - 1$」，須套線性變換：$E(Y) = \\dfrac{1}{p} - 1 = \\dfrac{1-p}{p}$，但變異數不變 $\\text{Var}(Y) = \\dfrac{1-p}{p^2}$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設隨機變數 $X \\sim \\text{Geom}\\left(\\dfrac{1}{5}\\right)$，則其期望值 $E(X)$ 與變異數 $\\text{Var}(X)$ 分別為何？",
+      "mcqCorrect": "$E(X) = 5,\\; \\text{Var}(X) = 20$",
+      "mcqDistractors": [
+        "$E(X) = 5,\\; \\text{Var}(X) = 4$",
+        "$E(X) = \\dfrac{1}{5},\\; \\text{Var}(X) = \\dfrac{4}{25}$",
+        "$E(X) = 4,\\; \\text{Var}(X) = 20$"
+      ],
+      "clozeTemplate": "若 $X \\sim \\text{Geom}(p)$ 代表直到首次成功所需的總試驗次數，則首次成功前「失敗次數」$Y = X - 1$ 的變異數 $\\text{Var}(Y) =$ {{blank}}。",
+      "clozeAnswer": "$\\dfrac{1-p}{p^2}$",
+      "clozeOptions": [
+        "$\\dfrac{1-p}{p^2}$",
+        "$\\dfrac{1-p}{p^2} - 1$",
+        "$\\dfrac{1}{p^2}$",
+        "$\\dfrac{1-p}{p}$"
+      ],
+      "tfStatement": "已知某獨立重複試驗的單次成功機率為 $p = 0.1$，則 $X \\sim \\text{Geom}(0.1)$ 的標準差 $\\sigma(X) = \\sqrt{90} \\approx 9.49$，幾乎與期望值 $10$ 相當。",
+      "tfAnswer": true,
+      "tfReason": "正確！$E(X) = \\dfrac{1}{0.1} = 10$，而 $\\text{Var}(X) = \\dfrac{0.9}{0.01} = 90$，故 $\\sigma(X) = \\sqrt{90} \\approx 9.49$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U02-07",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "二項分布與幾何分布",
+    "section": "丁、幾何分布的性質",
+    "curriculumCodes": [
+      "D-12甲-2"
+    ],
+    "category": "性質",
+    "name": "幾何分布的尾端機率與無記憶性",
+    "enName": "Tail Probability & Memoryless Property of Geometric Distribution",
+    "symbol": "P(X > m) = (1-p)^m,\\quad P(X > m+n \\mid X > m) = P(X > n)",
+    "statement": "設 $X \\sim \\text{Geom}(p)$，對任意正整數 $m, n$：(1) 尾端機率 $P(X > m) = (1-p)^m$（意即前 $m$ 次皆失敗），進而 $P(X \\le m) = 1 - (1-p)^m$；(2) 無記憶性：$P(X > m + n \\mid X > m) = P(X > n)$，表示已知前 $m$ 次皆失敗的條件下，還需再失敗超過 $n$ 次的機率，與全新開始完全相同。",
+    "conditions": "務必辨別嚴格不等號與等號的差異：$P(X > m) = (1-p)^m$，但 $P(X \\ge m) = P(X > m-1) = (1-p)^{m-1}$！此外，幾何分布是**離散型隨機變數中唯一具備無記憶性**的分布。",
+    "explanation": "這是破解「賭徒謬誤（Gambler's Fallacy）」的數學利器！在獨立試驗中，已經連輸 $50$ 次並不會讓第 $51$ 次「累積運氣變得更容易中」；系統完全沒有記憶，從此刻起算還需嘗試幾次的分布與一開始一模一樣。",
+    "example": "每次抽中頭獎機率為 $0.1$（無保底機制）。已知前 $5$ 抽都未中，求總共「超過 $8$ 抽」才中（即還需再失敗至少 $3$ 抽）的條件機率：由無記憶性得 $P(X > 8 \\mid X > 5) = P(X > 3) = (0.9)^3 = 0.729$。",
+    "pitfall": "兩大常見失誤：(1) 把 $P(X \\ge m)$ 誤代成 $(1-p)^m$（記住「超過 $m$ 次 $\\iff$ 前 $m$ 次全失敗」，所以嚴格大於 $m$ 才是 $m$ 次方）；(2) 誤把總次數的條件期望值 $E(X \\mid X > m)$ 寫成 $\\dfrac{1}{p}$ 而忘記把前面已失敗的 $m$ 次加回來（正確為 $m + \\dfrac{1}{p}$）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設 $X \\sim \\text{Geom}(0.2)$，則條件機率 $P(X > 7 \\mid X > 4)$ 之值為何？",
+      "mcqCorrect": "$0.512$",
+      "mcqDistractors": [
+        "$0.4096$",
+        "$0.64$",
+        "$0.2097$"
+      ],
+      "clozeTemplate": "若 $X \\sim \\text{Geom}(p)$，則事件「至少需要 $m$ 次才首次成功」的機率 $P(X \\ge m)$ 等於 {{blank}}。",
+      "clozeAnswer": "$(1-p)^{m-1}$",
+      "clozeOptions": [
+        "$(1-p)^{m-1}$",
+        "$(1-p)^m$",
+        "$1 - (1-p)^m$",
+        "$(1-p)^{m-1}p$"
+      ],
+      "tfStatement": "設某獨立隨機抽卡系統（無保底機制）單次中獎機率固定為 $p$，若已連續 $10$ 次未中，則「從第 $11$ 次起算直到首次中獎」還需再抽的次數期望值會小於 $\\dfrac{1}{p}$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！依幾何分布的無記憶性，過去 $10$ 次失敗完全不影響未來，從第 $11$ 次重新起算還需再抽的期望次數依然是 $\\dfrac{1}{p}$（總次數條件期望值則為 $10 + \\dfrac{1}{p}$）。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U02-08",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "二項分布與幾何分布",
+    "section": "戊、合理性的檢定",
+    "curriculumCodes": [
+      "D-12甲-2"
+    ],
+    "category": "定義",
+    "name": "假設檢定、極端事件機率與顯著水準 $\\alpha$",
+    "enName": "Hypothesis Testing, Tail Probability & Significance Level",
+    "symbol": "P(\\text{觀測結果或更極端} \\mid p = p_0) < \\alpha \\implies \\text{拒絕原假設}",
+    "statement": "為檢驗某項宣稱機率 $p = p_0$（原假設／虛無假設）是否合理，先「假設此宣稱 $p = p_0$ 為真」，據此計算試驗中出現「該觀測結果**或比觀測結果更極端**」的機率。預先約定一個小機率門檻作為顯著水準 $\\alpha$（常用 $\\alpha = 0.05$ 或 $0.01$）：若該極端事件機率小於 $\\alpha$，代表在原宣稱下過於罕見，遂認定原宣稱不合理而加以拒絕；否則稱「沒有足夠證據推翻原宣稱」。",
+    "conditions": "假設檢定猶如「機率版的反證法」：當極端事件機率 $\\ge \\alpha$ 時，僅能結論為「不拒絕（沒有充分證據否定）原宣稱」，絕不可說「證明原宣稱一定正確」；且顯著水準 $\\alpha$ 應於檢定前事先設定。",
+    "explanation": "例如有人宣稱硬幣公正（$p_0 = 0.5$），結果丟 $6$ 次全正面，其機率僅 $\\left(\\dfrac{1}{2}\\right)^6 = \\dfrac{1}{64} \\approx 0.0156 < 0.05$！若硬幣真的公正這件事太罕見，我們因此認定「硬幣公正」的宣稱不合理而拒絕之。",
+    "example": "某工廠宣稱產品不良率為 $p_0 = 0.1$，設顯著水準 $\\alpha = 0.05$。若在 $p_0 = 0.1$ 假設下，算出出現本次觀測或更極端情況的機率為 $0.032$；因 $0.032 < 0.05$，我們拒絕原宣稱，認定實際不良率與宣稱不符。",
+    "pitfall": "兩大觀念迷思：(1) 把算出的極端事件機率 $0.032$ 誤解成「原宣稱有 $3.2\\%$ 的機率是對的」——錯！它是在「假設原宣稱為真」的條件下，觀測到如此極端數據的條件機率；(2) 當極端機率 $\\ge \\alpha$ 時，誤下結論說「證明宣稱絕對正確」！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在顯著水準 $\\alpha = 0.05$ 的合理性檢定中，若在假設原宣稱 $p = p_0$ 為真的前提下，算出「觀測結果或更極端事件」的機率為 $0.082$，則應作出何種結論？",
+      "mcqCorrect": "因 $0.082 \\ge 0.05$，沒有足夠證據拒絕原宣稱",
+      "mcqDistractors": [
+        "因 $0.082 \\ge 0.05$，證明原宣稱 $p = p_0$ 絕對正確",
+        "因 $0.082 < 0.1$，應拒絕原宣稱",
+        "原宣稱有 $8.2\\%$ 的機率是正確的"
+      ],
+      "clozeTemplate": "假設檢定中預先設定的小機率門檻 $\\alpha$（例如 $0.05$ 或 $0.01$），在統計學上稱為 {{blank}}。",
+      "clozeAnswer": "顯著水準",
+      "clozeOptions": [
+        "顯著水準",
+        "信賴水準",
+        "標準差",
+        "期望值"
+      ],
+      "tfStatement": "在合理性檢定中，當計算出的極端事件機率小於顯著水準 $\\alpha$ 時，表示在原假設下此觀測過於罕見，因此應拒絕原假設。",
+      "tfAnswer": true,
+      "tfReason": "正確！極端事件機率小於 $\\alpha$ 代表在原宣稱下屬罕見小機率事件，故有顯著證據認定原宣稱不合理而拒絕之。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U02-09",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "二項分布與幾何分布",
+    "section": "戊、合理性的檢定",
+    "curriculumCodes": [
+      "D-12甲-2"
+    ],
+    "category": "方法",
+    "name": "利用二項分布與幾何分布執行單尾與雙尾檢定",
+    "enName": "One-Tailed & Two-Tailed Tests via Binomial & Geometric Distributions",
+    "symbol": "\\text{右尾：}P(X \\ge k_0);\\; \\text{左尾：}P(X \\le k_0);\\; \\text{雙尾：}P(|X-\\mu| \\ge |k_0-\\mu|)",
+    "statement": "執行機率宣稱 $p = p_0$ 的檢定時，依問題檢驗方向分為單尾與雙尾：(1) **單尾檢定**：若懷疑真實機率偏大（或偏小），只計算偏向該側的累積尾端機率 $P(X \\ge k_0)$（或 $P(X \\le k_0)$）並與 $\\alpha$ 比較；(2) **雙尾檢定**：若檢驗「是否與 $p_0$ 不同」（雙向偏離皆算極端），則須同時計入左右兩側與觀測值同等或更極端的總機率（對稱時即 $2P(X \\ge k_0)$，一般為 $P(|X-\\mu| \\ge |k_0-\\mu|)$）再與 $\\alpha$ 比較。在幾何分布檢定中，若懷疑實際成功率低於 $p_0$ 且觀測到第 $m$ 次才首次成功，則計算尾端機率 $P(X \\ge m) = (1-p_0)^{m-1}$ 與 $\\alpha$ 比較。",
+    "conditions": "無論單尾或雙尾、二項分布或幾何分布，都必須計算「**觀測值以及所有比觀測更極端的值**」的累積尾端機率，絕不可只拿單點機率 $P(X = k_0)$ 與 $\\alpha$ 比較！",
+    "explanation": "為什麼絕不能只算單點 $P(X = k_0)$？試想丟公正硬幣 $1000$ 次，連最完美的 $500$ 次正面，其單點機率 $P(X=500)$ 也僅約 $0.025 < 0.05$！只看單點會連最正常的結果都誤判為作弊，因此必須累計整條更極端的尾巴。",
+    "example": "廠商宣稱中獎率為 $p_0 = 0.5$，取 $\\alpha = 0.05$。(1) 單尾檢定「中獎率是否偏低」：連抽 $5$ 次皆未中（$X = 0$），因 $P(X \\le 0) = \\left(\\dfrac{1}{2}\\right)^5 = \\dfrac{1}{32} \\approx 0.03125 < 0.05$，拒絕宣稱；(2) 若改做雙尾檢定「是否與 $0.5$ 不同」，雙尾機率為 $P(X=0) + P(X=5) = \\dfrac{2}{32} = 0.0625 \\ge 0.05$，反而不拒絕宣稱！",
+    "pitfall": "考試三大殺手：(1) 只算單點 $P(X = k_0)$ 而忘了把更極端的尾巴加起來；(2) 沒看清題意是「是否偏高／偏低」（單尾）還是「是否公正／不同」（雙尾），導致漏乘或誤乘 $2$；(3) 幾何分布檢定時把「前 $m$ 次皆未中」$P(X > m) = (1-p_0)^m$ 與「第 $m$ 次才首次中」$P(X \\ge m) = (1-p_0)^{m-1}$ 的次方搞混！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "某遊戲宣稱抽中大獎機率為 $p_0 = 0.2$，玩家懷疑實際機率「低於 $0.2$」，於是測試直到首次中獎，結果前 $10$ 抽皆未中，到第 $11$ 抽才首次中獎（$X = 11$）。以幾何分布進行單尾檢定時，應計算下列哪一個機率與顯著水準 $\\alpha$ 比較？",
+      "mcqCorrect": "$P(X \\ge 11) = (0.8)^{10}$",
+      "mcqDistractors": [
+        "$P(X = 11) = (0.8)^{10}(0.2)$",
+        "$P(X > 11) = (0.8)^{11}$",
+        "$P(X \\le 11) = 1 - (0.8)^{11}$"
+      ],
+      "clozeTemplate": "利用二項分布對宣稱 $p_0 = \\dfrac{1}{2}$ 的硬幣進行「是否公正」的雙尾檢定，若擲 $6$ 次出現 $5$ 次正面，則應計算累積雙尾機率 $P(X \\ge 5) +$ {{blank}} 再與 $\\alpha$ 比較。",
+      "clozeAnswer": "$P(X \\le 1)$",
+      "clozeOptions": [
+        "$P(X \\le 1)$",
+        "$P(X = 1)$",
+        "$P(X \\le 2)$",
+        "$P(X = 0)$"
+      ],
+      "tfStatement": "在二項分布的合理性檢定中，只需要計算單點機率 $P(X = k_0)$，只要 $P(X = k_0) < \\alpha$ 即可拒絕原假設。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！檢定必須計算「觀測值及比觀測更極端」的累積尾端機率（如 $P(X \\ge k_0)$），否則試驗次數 $n$ 很大時連最接近期望值的單點機率都會小於 $\\alpha$！"
+    }
+  }
+]

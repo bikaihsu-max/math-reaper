@@ -1,0 +1,398 @@
+[
+  {
+    "id": "CON-12P-2-U05-01",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "拋物線",
+    "section": "甲、拋物線的幾何定義",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "定義",
+    "name": "拋物線的幾何定義與退化條件",
+    "enName": "Geometric Definition & Degenerate Case of a Parabola",
+    "symbol": "d(P, F) = d(P, L) \\quad (F \\notin L)",
+    "statement": "在平面上給定一定點 $F$ 與一條不過 $F$ 的定直線 $L$，所有滿足「到 $F$ 的距離等於到 $L$ 的垂直距離」之動點 $P$ 所成的集合，稱為拋物線，即 $d(P, F) = d(P, L)$；其中 $F$ 稱為焦點，$L$ 稱為準線。",
+    "conditions": "必須滿足 **$F \\notin L$**；若焦點 $F$ 落在準線 $L$ 上（即 $F \\in L$），則條件 $d(P, F) = d(P, L)$ 退化為「過點 $F$ 且垂直於直線 $L$ 的一條直線」，不再是拋物線。",
+    "explanation": "把 $d(P, F) = d(P, L)$ 想像成點 $P$ 永遠與焦點 $F$、準線 $L$ 維持 $1 : 1$ 的等距平衡；如果 $F$ 就在 $L$ 上，只有沿著 $L$ 的法線方向離開 $F$ 才能讓到 $F$ 的距離與到 $L$ 的垂距相等！",
+    "example": "(1) 設 $F(0, 2)$、$L: y = -2$（$F \\notin L$），則 $\\sqrt{x^2 + (y - 2)^2} = |y + 2|$，兩邊平方化簡得拋物線 $x^2 = 8y$。(2) 若 $F(1, 3)$、$L: x + y = 4$，因 $1 + 3 = 4$ 知 $F \\in L$，故滿足 $d(P, F) = d(P, L)$ 的軌跡退化為過 $(1, 3)$ 且垂直 $L$ 的直線 $x - y = -2$。",
+    "pitfall": "看到 $\\sqrt{(x - x_0)^2 + (y - y_0)^2} = \\dfrac{|ax + by + d|}{\\sqrt{a^2 + b^2}}$ 就直接判為拋物線！務必先把焦點 $(x_0, y_0)$ 代入直線 $ax + by + d = 0$ 檢查是否等於 $0$，否則會漏掉退化成直線的陷阱。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在坐標平面上，滿足 $\\sqrt{(x - 2)^2 + (y - 1)^2} = \\dfrac{|x + y - 3|}{\\sqrt{2}}$ 的所有點 $P(x, y)$ 所成的圖形為何？",
+      "mcqCorrect": "過點 $(2, 1)$ 且垂直於 $x + y - 3 = 0$ 的直線",
+      "mcqDistractors": [
+        "以 $(2, 1)$ 為焦點、$x + y - 3 = 0$ 為準線的拋物線",
+        "直線 $x + y - 3 = 0$",
+        "單一點 $(2, 1)$"
+      ],
+      "clozeTemplate": "在拋物線的幾何定義 $d(P, F) = d(P, L)$ 中，若焦點 $F$ 恰好落在準線 $L$ 上，則動點 $P$ 的軌跡會退化為過 $F$ 且 {{blank}} 於 $L$ 的直線。",
+      "clozeAnswer": "垂直",
+      "clozeOptions": [
+        "垂直",
+        "平行",
+        "重合",
+        "夾 $45^\\circ$ 角"
+      ],
+      "tfStatement": "平面上任給一點 $F$ 與一直線 $L$，所有滿足 $d(P, F) = d(P, L)$ 的動點 $P$ 必形成一條拋物線。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！必須附加前提 $F \\notin L$；若 $F \\in L$，軌跡會退化為過 $F$ 且垂直於 $L$ 的直線。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U05-02",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "拋物線",
+    "section": "甲、拋物線的幾何定義",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "專有名詞",
+    "name": "拋物線的軸、頂點、焦距與正焦弦長",
+    "enName": "Axis, Vertex, Focal Length & Latus Rectum of a Parabola",
+    "symbol": "|c| = d(V, F) = d(V, L), \\quad \\text{正焦弦長} = |4c|",
+    "statement": "過焦點 $F$ 且垂直於準線 $L$ 的直線稱為拋物線的對稱軸（簡稱軸），設軸與 $L$ 交於垂足 $H$，則線段 $\\overline{FH}$ 之中點 $V$ 稱為頂點；頂點到焦點（或準線）的距離 $|c| = d(V, F) = d(V, L)$ 稱為焦距（焦點到準線的距離為 $2|c|$）；過焦點且垂直於軸的弦稱為正焦弦，其長度恆為 $|4c|$。",
+    "conditions": "焦距 $|c| > 0$ 與正焦弦長 $|4c| > 0$ 皆為長度量，恆取正值；帶符號的參數 $c$ 則另兼顧開口方向，兩者不可混淆。",
+    "explanation": "為何正焦弦長必為 $|4c|$？因為正焦弦端點 $Q$ 到準線的距離等於 $d(F, L) = 2|c|$，由定義知 $\\overline{QF} = d(Q, L) = 2|c|$，左右對稱兩段合起來正是 $2|c| + 2|c| = 4|c|$！",
+    "example": "已知拋物線焦點為 $F(2, 5)$、準線為 $L: y = -1$。過 $F$ 垂直 $L$ 的對稱軸為 $x = 2$，垂足為 $H(2, -1)$；頂點為 $\\overline{FH}$ 中點 $V(2, 2)$；焦距 $|c| = d(V, F) = 3$；正焦弦長為 $|4c| = 12$。",
+    "pitfall": "最常見的倍數誤判：將「焦點到準線的距離 $d(F, L)$」誤當成 $|c|$！事實上 $d(F, L) = 2|c|$，所以焦距 $|c| = \\dfrac{1}{2}d(F, L)$，而正焦弦長 $|4c| = 2\\,d(F, L)$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知一拋物線的焦點為 $F(4, 1)$、準線為 $L: x = -2$，則此拋物線的頂點坐標與正焦弦長分別為何？",
+      "mcqCorrect": "頂點 $(1, 1)$，正焦弦長 $12$",
+      "mcqDistractors": [
+        "頂點 $(1, 1)$，正焦弦長 $24$",
+        "頂點 $(1, 1)$，正焦弦長 $6$",
+        "頂點 $(2, 1)$，正焦弦長 $12$"
+      ],
+      "clozeTemplate": "若拋物線的焦點 $F$ 到準線 $L$ 的距離為 $d$，則其頂點到焦點的焦距 $|c|$ 為 $\\dfrac{d}{2}$，且正焦弦長為 {{blank}}。",
+      "clozeAnswer": "$2d$",
+      "clozeOptions": [
+        "$2d$",
+        "$4d$",
+        "$d$",
+        "$\\dfrac{d}{2}$"
+      ],
+      "tfStatement": "任意拋物線的正焦弦長，恆等於該拋物線焦點到準線垂直距離的 $2$ 倍。",
+      "tfAnswer": true,
+      "tfReason": "正確！焦點到準線的距離為 $2|c|$，而正焦弦長為 $4|c| = 2(2|c|)$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U05-03",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "拋物線",
+    "section": "乙、頂點為原點的拋物線方程式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "公式",
+    "name": "頂點在原點的拋物線標準式",
+    "enName": "Standard Equations of Parabolas with Vertex at the Origin",
+    "symbol": "x^2 = 4cy \\quad \\text{或} \\quad y^2 = 4cx \\quad (c \\neq 0)",
+    "statement": "頂點在原點 $(0, 0)$、對稱軸為坐標軸的拋物線標準式有兩型：(1) 上下型 $x^2 = 4cy$，對稱軸為 $y$ 軸（$x = 0$），焦點 $(0, c)$，準線 $y = -c$；$c > 0$ 開口向上、$c < 0$ 開口向下。(2) 左右型 $y^2 = 4cx$，對稱軸為 $x$ 軸（$y = 0$），焦點 $(c, 0)$，準線 $x = -c$；$c > 0$ 開口向右、$c < 0$ 開口向左。",
+    "conditions": "必須滿足 $c \\neq 0$，且平方項係數必已整理為 $1$；一次項的係數才是 $4c$。",
+    "explanation": "速記口訣「**看一次項定軸向，看 $c$ 正負定開口**」：一次項是 $y$ 就沿 $y$ 軸開（上下），一次項是 $x$ 就沿 $x$ 軸開（左右）；焦點永遠在開口裡面，準線永遠在頂點背後！",
+    "example": "求拋物線 $y^2 = -12x$ 的各項要素：一次項為 $x$ 故為左右型，由 $4c = -12$ 得 $c = -3 < 0$，因此開口向左，頂點 $(0, 0)$，對稱軸 $y = 0$，焦點 $(-3, 0)$，準線 $x = 3$，正焦弦長 $|4c| = 12$。",
+    "pitfall": "對國中習慣 $y = ax^2$ 的學生而言，遇到 $y = 2x^2$ 常誤把 $2$ 當成 $4c$！正確應改寫成標準式 $x^2 = \\dfrac{1}{2}y$，故 $4c = \\dfrac{1}{2} \\implies c = \\dfrac{1}{8}$，焦點為 $\\left(0, \\dfrac{1}{8}\\right)$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "拋物線 $y = 4x^2$ 的焦點坐標與準線方程式分別為何？",
+      "mcqCorrect": "焦點 $\\left(0, \\dfrac{1}{16}\\right)$，準線 $y = -\\dfrac{1}{16}$",
+      "mcqDistractors": [
+        "焦點 $(0, 1)$，準線 $y = -1$",
+        "焦點 $\\left(\\dfrac{1}{16}, 0\\right)$，準線 $x = -\\dfrac{1}{16}$",
+        "焦點 $(0, 4)$，準線 $y = -4$"
+      ],
+      "clozeTemplate": "頂點在原點的拋物線 $x^2 = -20y$，其焦點坐標為 $(0, -5)$，準線方程式為 {{blank}}。",
+      "clozeAnswer": "$y = 5$",
+      "clozeOptions": [
+        "$y = 5$",
+        "$y = -5$",
+        "$x = 5$",
+        "$y = 20$"
+      ],
+      "tfStatement": "拋物線 $y^2 = -8x$ 的開口向下，焦點為 $(0, -2)$，準線為 $y = 2$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$y^2 = -8x$ 的一次項是 $x$，屬左右型且 $c = -2 < 0$，故開口向左，焦點為 $(-2, 0)$，準線為 $x = 2$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U05-04",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "拋物線",
+    "section": "丙、拋物線的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "公式",
+    "name": "平移後一般拋物線標準式",
+    "enName": "Translated Standard Equations of a Parabola",
+    "symbol": "(x - h)^2 = 4c(y - k) \\quad \\text{或} \\quad (y - k)^2 = 4c(x - h)",
+    "statement": "將頂點在原點的拋物線平移向量 $(h, k)$ 後，頂點移至 $V(h, k)$：(1) 上下型 $(x - h)^2 = 4c(y - k)$，對稱軸 $x = h$，焦點 $(h, k + c)$，準線 $y = k - c$；(2) 左右型 $(y - k)^2 = 4c(x - h)$，對稱軸 $y = k$，焦點 $(h + c, k)$，準線 $x = h - c$。",
+    "conditions": "必須確認 $c \\neq 0$，且等號右側的一次括號內 $x$ 或 $y$ 的係數已提出化為 $+1$（例如看到 $3 - x$ 須提出負號改寫成 $-(x - 3)$）。",
+    "explanation": "不用死背四組公式！只要先讀出頂點 $(h, k)$、看一次項知道焦點是改 $x$ 還是改 $y$，接著從頂點「加 $c$ 得焦點，減 $c$ 得準線」，無論 $c$ 正負都一步到位！",
+    "example": "對拋物線 $(y + 2)^2 = -8(x - 3)$：一次項是 $x$ 故為左右型，頂點 $V(3, -2)$，$4c = -8 \\implies c = -2$（開口向左）。因此對稱軸為 $y = -2$，焦點為 $(3 + (-2), -2) = (1, -2)$，準線為 $x = 3 - (-2) = 5$。",
+    "pitfall": "兩大秒錯陷阱：(1) 看到 $(y - 2)^2 = 4(x + 1)$ 時誤把頂點寫成 $(2, -1)$，忘記橫坐標看 $x$、縱坐標看 $y$（正確為 $(-1, 2)$）；(2) 看到 $(x - 1)^2 = 4(2 - y)$ 未提出負號，誤判 $c = 1$ 開口向上（實際是 $-4(y - 2)$，開口向下）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "拋物線 $(x - 1)^2 = 12(y + 3)$ 的焦點坐標與準線方程式分別為何？",
+      "mcqCorrect": "焦點 $(1, 0)$，準線 $y = -6$",
+      "mcqDistractors": [
+        "焦點 $(1, -6)$，準線 $y = 0$",
+        "焦點 $(4, -3)$，準線 $x = -2$",
+        "焦點 $(-1, 6)$，準線 $y = 0$"
+      ],
+      "clozeTemplate": "拋物線 $(y - 4)^2 = 8(2 - x)$ 化為標準式後可得 $c = -2$，其頂點坐標為 $(2, 4)$，焦點坐標為 {{blank}}。",
+      "clozeAnswer": "$(0, 4)$",
+      "clozeOptions": [
+        "$(0, 4)$",
+        "$(4, 4)$",
+        "$(2, 2)$",
+        "$(2, 6)$"
+      ],
+      "tfStatement": "對於拋物線 $(y - k)^2 = 4c(x - h)$，不論 $c$ 為正或為負，其焦點坐標皆為 $(h + c, k)$，準線皆為 $x = h - c$。",
+      "tfAnswer": true,
+      "tfReason": "正確！當 $c > 0$ 時焦點在頂點右側、準線在左側；當 $c < 0$ 時 $h + c < h < h - c$，焦點自動落在左側、準線在右側，公式統一成立。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U05-05",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "拋物線",
+    "section": "丙、拋物線的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "方法",
+    "name": "一般式配方化拋物線標準式",
+    "enName": "Completing the Square from General Form to Standard Form",
+    "symbol": "Ax^2 + Dx + Ey + F = 0 \\;(A \\neq 0,\\; E \\neq 0) \\iff (x - h)^2 = 4c(y - k)",
+    "statement": "凡軸平行於坐標軸的拋物線，其一般式必為 $Ax^2 + Dx + Ey + F = 0\\;(AE \\neq 0)$ 或 $Cy^2 + Dx + Ey + F = 0\\;(CD \\neq 0)$（僅含單一平方項且另一變數一次項係數非零）。化為標準式的步驟為：(1) 兩邊同除以平方項係數使其成為 $1$；(2) 對平方變數配方；(3) 將另一變數移至等號右側並提出其係數即得 $4c$。",
+    "conditions": "必須確認**另一變數的一次項係數不為 $0$**（若 $E = 0$，則 $Ax^2 + Dx + F = 0$ 退化為兩平行直線、一直線或無圖形）；且**平方項係數必先化為 $1$** 才能讀出 $4c$。",
+    "explanation": "配方時切忌急著看右側係數！先把 $2y^2$ 或 $3x^2$ 的係數除乾淨，變成「係數為 $1$ 的完全平方 $=$ 常數 $\\times$ 係數為 $1$ 的一次括號」，那個常數才是真正的 $4c$。",
+    "example": "將 $2y^2 - 12y - 16x + 2 = 0$ 化為標準式：先同除以 $2$ 得 $y^2 - 6y = 8x - 1$，兩邊加 $9$ 配方得 $(y - 3)^2 = 8x + 8 = 8(x + 1)$。故頂點 $(-1, 3)$，$4c = 8 \\implies c = 2$，焦點 $(1, 3)$，準線 $x = -3$，正焦弦長 $8$。",
+    "pitfall": "段考最高頻死神陷阱：對 $2x^2 - 8x - 12y + 20 = 0$ 配方寫成 $2(x - 2)^2 = 12(y - 1)$ 後，直接把 $12$ 當成 $4c$ 而算出正焦弦長 $12$！忘記還要同除以 $2$ 得 $(x - 2)^2 = 6(y - 1)$，真正的正焦弦長是 $6$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "拋物線 $3x^2 - 12x + 12y = 0$ 的焦點坐標與正焦弦長分別為何？",
+      "mcqCorrect": "焦點 $(2, 0)$，正焦弦長 $4$",
+      "mcqDistractors": [
+        "焦點 $(2, -2)$，正焦弦長 $12$",
+        "焦點 $(2, 2)$，正焦弦長 $4$",
+        "焦點 $(2, -3)$，正焦弦長 $12$"
+      ],
+      "clozeTemplate": "將 $2y^2 - 12y - 16x + 2 = 0$ 兩邊同除以 $2$ 並配方後，可得標準式 $(y - 3)^2 = 8(x + 1)$，其焦點坐標為 {{blank}}。",
+      "clozeAnswer": "$(1, 3)$",
+      "clozeOptions": [
+        "$(1, 3)$",
+        "$(3, 3)$",
+        "$(-3, 3)$",
+        "$(-1, 5)$"
+      ],
+      "tfStatement": "拋物線 $2x^2 - 8x - 12y + 20 = 0$ 的正焦弦長為 $12$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！同除以 $2$ 並配方得 $(x - 2)^2 = 6(y - 1)$，故 $4c = 6$，正焦弦長應為 $6$ 而非 $12$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U05-06",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "拋物線",
+    "section": "丙、拋物線的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "方法",
+    "name": "利用定義轉化焦半徑與求折線最短距離",
+    "enName": "Focal Radius Conversion & Minimum Broken-Line Distance",
+    "symbol": "\\overline{PF} + \\overline{PA} = d(P, L) + \\overline{PA} \\ge d(A, L)",
+    "statement": "設 $F$ 為拋物線 $\\Gamma$ 的焦點、$L$ 為準線。對於 $\\Gamma$ 上任意點 $P$，焦半徑 $\\overline{PF}$ 恆等於點 $P$ 到準線的距離 $d(P, L)$（例如對 $y^2 = 4cx\\;(c > 0)$，點 $P(x_0, y_0)$ 滿足 $\\overline{PF} = x_0 + c$）。若定點 $A$ 位於拋物線內部（與焦點同側），則動點 $P \\in \\Gamma$ 滿足 $\\overline{PF} + \\overline{PA} = d(P, L) + \\overline{PA} \\ge d(A, L)$，最小值等於 $A$ 到準線 $L$ 的垂直距離。",
+    "conditions": "最小值等於 $d(A, L)$ 的前提是**定點 $A$ 必須在拋物線內部（與焦點同側）**，此時自 $A$ 向 $L$ 作垂線與拋物線的交點 $P$ 恰落在 $A$ 與垂足之間；若 $A$ 在拋物線外部（與準線同側），則線段 $\\overline{AF}$ 會直接穿過拋物線，此時 $\\overline{PF} + \\overline{PA}$ 的最小值反而是 $\\overline{AF}$！",
+    "explanation": "硬代距離公式會出現兩個根號相加，極難處理！用定義把「到焦點的斜距離 $\\overline{PF}$」換成「到準線的垂直距離 $\\overline{PH}$」，折線 $A \\to P \\to H$ 拉成一條垂直於準線的直線段就是最短路徑。",
+    "example": "已知拋物線 $y^2 = 8x$ 的焦點為 $F(2, 0)$、準線 $L: x = -2$，定點 $A(5, 4)$。先檢驗 $4^2 = 16 < 8(5) = 40$，故 $A$ 在拋物線內部。對動點 $P(x, y)$，$\\overline{PF} + \\overline{PA} = d(P, L) + \\overline{PA} \\ge d(A, L) = 5 - (-2) = 7$，等號成立於 $y = 4 \\implies x = 2$，即 $P(2, 4)$。",
+    "pitfall": "未檢查定點 $A$ 在拋物線內外就無腦套 $d(A, L)$！若題目問「$\\overline{PA} + d(P, L)$ 的最小值」且 $A$ 在外部，或問「$\\overline{PF} + \\overline{PA}$」但 $A$ 在外部，畫個簡圖確認線段 $\\overline{AF}$ 與垂線誰先碰到拋物線即可避雷。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設 $F$ 為拋物線 $y^2 = 12x$ 的焦點，$A(4, 3)$ 為平面上一定點。若點 $P$ 在拋物線上移動，則 $\\overline{PF} + \\overline{PA}$ 的最小值為何？",
+      "mcqCorrect": "$7$",
+      "mcqDistractors": [
+        "$5$",
+        "$\\sqrt{10}$",
+        "$10$"
+      ],
+      "clozeTemplate": "已知拋物線 $y^2 = 8x$ 的焦點為 $F(2, 0)$，準線為 $x = -2$。若拋物線上一點 $P(x_0, y_0)$ 滿足焦半徑 $\\overline{PF} = 10$，則其橫坐標 $x_0$ 等於 {{blank}}。",
+      "clozeAnswer": "$8$",
+      "clozeOptions": [
+        "$8$",
+        "$10$",
+        "$12$",
+        "$6$"
+      ],
+      "tfStatement": "設 $F$ 與 $L$ 分別為拋物線 $\\Gamma$ 的焦點與準線；若定點 $A$ 位於 $\\Gamma$ 的內部（與焦點同側），則 $\\Gamma$ 上動點 $P$ 使 $\\overline{PF} + \\overline{PA}$ 取得的最小值等於 $d(A, L)$。",
+      "tfAnswer": true,
+      "tfReason": "正確！因 $A$ 在內部，過 $A$ 垂直 $L$ 的線段必與 $\\Gamma$ 交於一點 $P_0$，此時 $\\overline{PF} + \\overline{PA} = \\overline{PH} + \\overline{PA} \\ge d(A, L)$，且於 $P = P_0$ 處取等號。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U05-07",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "拋物線",
+    "section": "丙、拋物線的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "性質",
+    "name": "拋物線的參數表示與任意兩拋物線相似性",
+    "enName": "Parametric Form & Similarity of All Parabolas",
+    "symbol": "\\begin{cases} x = 2ct \\\\ y = ct^2 \\end{cases} \\quad (t \\in \\mathbb{R})",
+    "statement": "標準拋物線 $x^2 = 4cy$ 可參數化為 $(2ct, ct^2)\\;(t \\in \\mathbb{R})$，而 $y^2 = 4cx$ 可參數化為 $(ct^2, 2ct)\\;(t \\in \\mathbb{R})$。此外，平面上**任意兩條拋物線皆相似**：任何拋物線經平移、旋轉移成 $x^2 = 4c_1 y\\;(c_1 > 0)$ 後，再以原點為中心作等比例伸縮 $(x', y') = \\left(\\dfrac{c_2}{c_1}x, \\dfrac{c_2}{c_1}y\\right)$，即可完全疊合至 $x'^2 = 4c_2 y'$。",
+    "conditions": "只有當兩拋物線的焦距相等（$|c_1| = |c_2|$）時才「全等」（僅需平移與旋轉）；但只要是拋物線，無論焦距為何，在允許等比例縮放（相似變換）下皆「相似」。",
+    "explanation": "就像所有圓都是相似形一樣，所有拋物線也都彼此相似！看起來開口比較窄的 $y = 4x^2$，其實只是把 $y = x^2$ 縮小成 $\\dfrac{1}{4}$ 倍的「遠距鏡頭版」。",
+    "example": "將拋物線 $y = 2x^2$ 以原點為中心等比例放大 $2$ 倍，令 $(x', y') = (2x, 2y)$，即 $x = \\dfrac{x'}{2},\\; y = \\dfrac{y'}{2}$，代入原式得 $\\dfrac{y'}{2} = 2\\left(\\dfrac{x'}{2}\\right)^2 \\implies y' = x'^2$，證明 $y = 2x^2$ 與 $y = x^2$ 相似。",
+    "pitfall": "將「全等」與「相似」混為一談！考試常出陷阱選項「$y = x^2$ 與 $y = 3x^2$ 開口大小不同故不相似」，實則兩者不「全等」，但一定「相似」；相較之下，兩橢圓或兩雙曲線須離心率相同才相似。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "關於平面上兩條拋物線 $\\Gamma_1: y = x^2$ 與 $\\Gamma_2: y = 4x^2$ 的幾何關係，下列敘述何者正確？",
+      "mcqCorrect": "$\\Gamma_1$ 與 $\\Gamma_2$ 不全等，但彼此相似",
+      "mcqDistractors": [
+        "$\\Gamma_1$ 與 $\\Gamma_2$ 既不全等也不相似",
+        "$\\Gamma_1$ 經適當平移即可與 $\\Gamma_2$ 完全重合",
+        "將 $\\Gamma_2$ 以原點為中心放大 $2$ 倍即可疊合於 $\\Gamma_1$"
+      ],
+      "clozeTemplate": "將拋物線 $y = 3x^2$ 以原點為中心作等比例伸縮 $(x', y') = (kx, ky)\\;(k > 0)$ 後恰好與 $y' = x'^2$ 重合，則伸縮倍率 $k$ 為 {{blank}}。",
+      "clozeAnswer": "$3$",
+      "clozeOptions": [
+        "$3$",
+        "$\\dfrac{1}{3}$",
+        "$\\sqrt{3}$",
+        "$9$"
+      ],
+      "tfStatement": "因為拋物線 $y = x^2$ 與 $y = 4x^2$ 的焦距不相等，所以這兩條拋物線不相似。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！焦距不等只代表兩者不「全等」；只要以原點為中心將 $y = 4x^2$ 等比例放大 $4$ 倍即可與 $y = x^2$ 重合，平面上任意兩條拋物線皆相似。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U05-08",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "拋物線",
+    "section": "丙、拋物線的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "性質",
+    "name": "拋物線的焦弦長性質與光學反射性質",
+    "enName": "Focal Chord Length & Optical Reflection Property of a Parabola",
+    "symbol": "\\overline{AB} = x_1 + x_2 + 2c \\quad (y^2 = 4cx,\\; c > 0)",
+    "statement": "(1) 焦弦長公式：對開口向右的拋物線 $y^2 = 4cx\\;(c > 0)$，若弦 $\\overline{AB}$ 通過焦點 $F(c, 0)$ 且端點為 $A(x_1, y_1), B(x_2, y_2)$，則 $\\overline{AB} = \\overline{AF} + \\overline{BF} = (x_1 + c) + (x_2 + c) = x_1 + x_2 + 2c$（開口向上 $x^2 = 4cy$ 則為 $y_1 + y_2 + 2c$），且所有焦弦中以正焦弦最短，長度為 $4c$。(2) 光學性質：自焦點發出的光線經拋物面反射後必平行於對稱軸；反之，平行於對稱軸的入射光線經拋物面反射後必匯聚於焦點。",
+    "conditions": "公式 $\\overline{AB} = x_1 + x_2 + 2c$ 必須在**弦 $\\overline{AB}$ 確實通過焦點 $F$**（焦弦）且 $y^2 = 4cx\\;(c > 0)$ 時才成立；對一般不過焦點的弦不可直接套用！",
+    "explanation": "把聯立直線與拋物線所得的一元二次方程式直接用韋達定理求 $x_1 + x_2$，再加 $2c$ 就能秒殺焦弦長，完全不用解根號坐標！而車頭燈與衛星碟形天線正是利用拋物面的光學反射性質。",
+    "example": "設直線 $y = x - 3$ 通過拋物線 $y^2 = 12x$（$c = 3$）的焦點 $F(3, 0)$，且交拋物線於 $A(x_1, y_1), B(x_2, y_2)$ 兩點。聯立得 $(x - 3)^2 = 12x \\implies x^2 - 18x + 9 = 0$，由根與係數關係知 $x_1 + x_2 = 18$，故焦弦長 $\\overline{AB} = x_1 + x_2 + 2c = 18 + 6 = 24$。",
+    "pitfall": "兩大常見錯誤：(1) 把不過焦點的普通弦也套用 $x_1 + x_2 + 2c$（務必先將焦點代入直線驗證）；(2) 忘記加的是 $2c$（兩端點各一個 $c$），只加了一次 $c$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知直線 $L$ 通過拋物線 $y^2 = 8x$ 的焦點 $F$ 且與拋物線交於 $A(x_1, y_1), B(x_2, y_2)$ 兩點。若 $x_1 + x_2 = 10$，則弦長 $\\overline{AB}$ 為何？",
+      "mcqCorrect": "$14$",
+      "mcqDistractors": [
+        "$12$",
+        "$18$",
+        "$10$"
+      ],
+      "clozeTemplate": "依據拋物線的光學反射性質，凡平行於對稱軸射向拋物面內側的光線，經反射後必會匯聚於 {{blank}}。",
+      "clozeAnswer": "焦點",
+      "clozeOptions": [
+        "焦點",
+        "頂點",
+        "準線",
+        "正焦弦端點"
+      ],
+      "tfStatement": "過拋物線焦點的所有弦（焦弦）中，長度最短者恰為正焦弦，其長度為 $|4c|$。",
+      "tfAnswer": true,
+      "tfReason": "正確！對 $y^2 = 4cx\\;(c > 0)$，焦弦端點滿足 $x_1 x_2 = c^2$，由算幾不等式 $x_1 + x_2 \\ge 2\\sqrt{x_1 x_2} = 2c$，故 $\\overline{AB} = x_1 + x_2 + 2c \\ge 4c$，等號成立於正焦弦。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U05-09",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "拋物線",
+    "section": "丙、拋物線的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "方法",
+    "name": "依已知幾何條件反求拋物線方程式",
+    "enName": "Determining Parabola Equations from Geometric Conditions",
+    "symbol": "y = ax^2 + bx + d \\quad \\text{或} \\quad x = ay^2 + by + d \\quad (a \\neq 0)",
+    "statement": "依題目所給條件選擇最簡設法：(1) 給焦點 $F$ 與準線 $L$（不論軸是否傾斜）：直接列定義 $d(P, F) = d(P, L)$ 平方化簡；(2) 給頂點 $(h, k)$ 與焦點或準線：先畫簡圖定軸向與帶號 $c$，代入標準式；(3) 給「對稱軸平行 $y$ 軸（或 $x$ 軸）」且過三點：設 $y = ax^2 + bx + d$（或 $x = ay^2 + by + d$），解三元一次聯立方程式。",
+    "conditions": "設一般式 $y = ax^2 + bx + d$ 或 $x = ay^2 + by + d$ 時須確認 $a \\neq 0$；若題目僅說「對稱軸平行於坐標軸」而未指明是 $x$ 軸還是 $y$ 軸，則**上下型與左右型兩類情形皆須討論**！",
+    "explanation": "求圓錐曲線方程式的核心策略就是「對症下藥」：有焦點準線用定義、有頂點用標準式、給三點用一般式，且只要沒鎖定開口方向就要警覺可能有兩解！",
+    "example": "求頂點為 $V(1, 2)$、對稱軸平行於坐標軸且過點 $P(3, 6)$ 的拋物線方程式：(1) 若軸平行 $y$ 軸，設 $(x - 1)^2 = 4c(y - 2)$，代入 $(3, 6)$ 得 $4 = 16c \\implies 4c = 1$，方程式為 $(x - 1)^2 = y - 2$；(2) 若軸平行 $x$ 軸，設 $(y - 2)^2 = 4c(x - 1)$，代入 $(3, 6)$ 得 $16 = 8c \\implies 4c = 8$，方程式為 $(y - 2)^2 = 8(x - 1)$。",
+    "pitfall": "看到「對稱軸平行於坐標軸」就習慣性只設上下型 $(x - h)^2 = 4c(y - k)$，直接漏掉左右型 $(y - k)^2 = 4c(x - h)$ 而失掉一半的分數！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知一拋物線的對稱軸平行於 $x$ 軸，且通過 $(0, 0)$、$(1, 1)$、$(4, -2)$ 三點，則此拋物線方程式為何？",
+      "mcqCorrect": "$x = y^2$",
+      "mcqDistractors": [
+        "$y = x^2$",
+        "$x = 2y^2 - y$",
+        "$y = -x^2 + 2x$"
+      ],
+      "clozeTemplate": "已知拋物線頂點為 $(2, -1)$、焦點為 $(2, 1)$，則其開口向上且 $c = 2$，標準式為 {{blank}}。",
+      "clozeAnswer": "$(x - 2)^2 = 8(y + 1)$",
+      "clozeOptions": [
+        "$(x - 2)^2 = 8(y + 1)$",
+        "$(x - 2)^2 = 4(y + 1)$",
+        "$(y + 1)^2 = 8(x - 2)$",
+        "$(x - 2)^2 = -8(y + 1)$"
+      ],
+      "tfStatement": "已知一拋物線的對稱軸平行於坐標軸，頂點為 $(1, 2)$ 且過點 $(3, 6)$，則此拋物線的方程式是唯一的。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！題目未指定對稱軸平行於哪一條坐標軸，故上下型 $(x - 1)^2 = y - 2$ 與左右型 $(y - 2)^2 = 8(x - 1)$ 皆符合條件，共有兩解。"
+    }
+  }
+]

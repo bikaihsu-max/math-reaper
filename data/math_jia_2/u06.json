@@ -1,0 +1,486 @@
+[
+  {
+    "id": "CON-12P-2-U06-01",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "橢圓",
+    "section": "甲、橢圓的幾何定義",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "定義",
+    "name": "橢圓的幾何定義與退化情形",
+    "enName": "Geometric Definition & Degenerate Cases of an Ellipse",
+    "symbol": "\\overline{PF_1} + \\overline{PF_2} = 2a > \\overline{F_1F_2} = 2c",
+    "statement": "在平面上給定兩相異定點 $F_1, F_2$（焦點，距離 $\\overline{F_1F_2} = 2c > 0$）與一正定數 $2a$，若滿足 **$2a > 2c$**，則所有到兩焦點距離和恆等於 $2a$ 的動點 $P$ 所成之軌跡（$\\overline{PF_1} + \\overline{PF_2} = 2a$），稱為橢圓。",
+    "conditions": "必須嚴格比較定值 $2a$ 與兩焦點距離 $2c = \\overline{F_1F_2}$：(1) 當 $2a > 2c$ 時為橢圓；(2) 當 **$2a = 2c$** 時退化為連接兩焦點的**線段 $\\overline{F_1F_2}$**；(3) 當 **$2a < 2c$** 時因違反三角不等式而**無圖形**（空集合）。",
+    "explanation": "把線繩兩端固定在圖釘 $F_1, F_2$ 上再用筆尖撐緊畫圖：繩長 $2a$ 一定要比兩釘距離 $2c$ 長才能撐出橢圓；如果繩子剛好跟兩釘一樣長，筆尖只能在線段 $\\overline{F_1F_2}$ 上滑動；繩子比兩釘還短就根本綁不上！",
+    "example": "設兩定點 $F_1(-3, 0)$、$F_2(3, 0)$，則 $\\overline{F_1F_2} = 6$。對方程式 $\\sqrt{(x+3)^2+y^2} + \\sqrt{(x-3)^2+y^2} = k$：(1) $k = 10 > 6$ 為橢圓；(2) $k = 6$ 退化為線段 $\\overline{F_1F_2}$；(3) $k = 4 < 6$ 無圖形。",
+    "pitfall": "看到兩個根號相加等於正數就秒選「橢圓」！務必先算出兩定點距離 $\\overline{F_1F_2} = 2c$，再與右側常數 $k$ 比大小，學測與段考極愛考 $k = 2c$ 退化為線段的陷阱。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在坐標平面上，滿足 $\\sqrt{(x - 1)^2 + (y - 2)^2} + \\sqrt{(x - 5)^2 + (y + 1)^2} = 5$ 的所有點 $(x, y)$ 所成的圖形為何？",
+      "mcqCorrect": "以 $(1, 2)$ 與 $(5, -1)$ 為端點的線段",
+      "mcqDistractors": [
+        "長軸長為 $5$ 的橢圓",
+        "空集合（無圖形）",
+        "過 $(1, 2)$ 與 $(5, -1)$ 的直線"
+      ],
+      "clozeTemplate": "平面上兩定點 $F_1, F_2$ 距離為 $2c$，欲使滿足 $\\overline{PF_1} + \\overline{PF_2} = 2a$ 的動點軌跡成為橢圓，必滿足條件 {{blank}}。",
+      "clozeAnswer": "$2a > 2c$",
+      "clozeOptions": [
+        "$2a > 2c$",
+        "$2a \\ge 2c$",
+        "$2a = 2c$",
+        "$0 < 2a < 2c$"
+      ],
+      "tfStatement": "平面上滿足 $\\sqrt{(x + 3)^2 + y^2} + \\sqrt{(x - 3)^2 + y^2} = 6$ 的所有點 $(x, y)$ 所形成的圖形是一個橢圓。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！兩定點 $(-3, 0)$ 與 $(3, 0)$ 的距離恰為 $6$，等於右側定值，故軌跡退化為連接兩點的線段，而非橢圓。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U06-02",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "橢圓",
+    "section": "甲、橢圓的幾何定義",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "公式",
+    "name": "橢圓的基本要素與 $a, b, c$ 關係式",
+    "enName": "Basic Elements & Relation Among a, b, c of an Ellipse",
+    "symbol": "a^2 = b^2 + c^2 \\quad (a > b > 0,\\; a > c > 0), \\quad \\text{正焦弦長} = \\frac{2b^2}{a}",
+    "statement": "兩焦點 $F_1, F_2$ 的中點 $O$ 稱為橢圓中心；過兩焦點的直線交橢圓於兩長軸頂點 $A_1, A_2$，長軸長 $\\overline{A_1A_2} = 2a$；過中心且垂直長軸的直線交橢圓於兩短軸頂點 $B_1, B_2$，短軸長 $\\overline{B_1B_2} = 2b$；焦距 $\\overline{F_1F_2} = 2c$。三者恆滿足畢氏關係 **$a^2 = b^2 + c^2$**，且過焦點垂直長軸的正焦弦長為 $\\dfrac{2b^2}{a}$。",
+    "conditions": "在橢圓中 **$a$ 恆為三者最大**（$a > b > 0$ 且 $a > c > 0$），但 $b$ 與 $c$ 之間**沒有固定大小關係**（$b > c$、$b = c$、$b < c$ 皆有可能）。",
+    "explanation": "把動點移到短軸頂點 $B_1$：因對稱性 $\\overline{B_1F_1} = \\overline{B_1F_2} = a$，而中心 $O$ 到 $B_1$ 為 $b$、到 $F_1$ 為 $c$，直角三角形 $\\triangle OB_1F_1$ 的斜邊就是 $a$，一眼就看出 $a^2 = b^2 + c^2$！",
+    "example": "已知一橢圓的長軸長為 $10$、兩焦點距離為 $6$，則 $a = 5$、$c = 3$，由 $b^2 = a^2 - c^2 = 25 - 9 = 16$ 得 $b = 4$，故短軸長為 $2b = 8$，正焦弦長為 $\\dfrac{2b^2}{a} = \\dfrac{2 \\times 16}{5} = \\dfrac{32}{5}$。",
+    "pitfall": "兩大經典失分：(1) 學完雙曲線後把橢圓的 $a^2 = b^2 + c^2$ 與雙曲線的 $c^2 = a^2 + b^2$ 搞混（記住：橢圓是「$a$ 最大」、雙曲線是「$c$ 最大」）；(2) 誤把正焦弦長記成 $\\dfrac{b^2}{a}$，少乘了 $2$（上下半段合起來才是 $\\dfrac{2b^2}{a}$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知一橢圓的半長軸 $a = 5$、半焦距 $c = 4$，則此橢圓的短軸長與正焦弦長分別為何？",
+      "mcqCorrect": "短軸長 $6$，正焦弦長 $\\dfrac{18}{5}$",
+      "mcqDistractors": [
+        "短軸長 $3$，正焦弦長 $\\dfrac{9}{5}$",
+        "短軸長 $6$，正焦弦長 $\\dfrac{9}{5}$",
+        "短軸長 $8$，正焦弦長 $\\dfrac{32}{5}$"
+      ],
+      "clozeTemplate": "設橢圓的半長軸為 $a$、半短軸為 $b$、半焦距為 $c$，則三者恆滿足 $a^2 = b^2 + c^2$，且過焦點垂直長軸的正焦弦長為 {{blank}}。",
+      "clozeAnswer": "$\\dfrac{2b^2}{a}$",
+      "clozeOptions": [
+        "$\\dfrac{2b^2}{a}$",
+        "$\\dfrac{b^2}{a}$",
+        "$\\dfrac{2a^2}{b}$",
+        "$\\dfrac{2c^2}{a}$"
+      ],
+      "tfStatement": "在任意橢圓中，半長軸 $a$、半短軸 $b$ 與半焦距 $c$ 必滿足 $a > b > c > 0$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！橢圓中僅保證 $a$ 為最大（$a > b > 0$ 且 $a > c > 0$），$b$ 與 $c$ 並無必然大小關係，例如 $a = 5, b = 3, c = 4$ 時即有 $c > b$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U06-03",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "橢圓",
+    "section": "乙、中心為原點的橢圓方程式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "公式",
+    "name": "中心在原點的橢圓標準式",
+    "enName": "Standard Equations of Ellipses Centered at the Origin",
+    "symbol": "\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1 \\quad \\text{或} \\quad \\frac{x^2}{b^2} + \\frac{y^2}{a^2} = 1 \\quad (a > b > 0)",
+    "statement": "中心在原點 $(0, 0)$、對稱軸為坐標軸的橢圓標準式（皆設 $a > b > 0$ 且 $c = \\sqrt{a^2 - b^2}$）：(1) 左右型 $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1$，長軸在 $x$ 軸，長軸頂點 $(\\pm a, 0)$、短軸頂點 $(0, \\pm b)$、焦點 $(\\pm c, 0)$；(2) 上下型 $\\dfrac{x^2}{b^2} + \\dfrac{y^2}{a^2} = 1$，長軸在 $y$ 軸，長軸頂點 $(0, \\pm a)$、短軸頂點 $(\\pm b, 0)$、焦點 $(0, \\pm c)$。",
+    "conditions": "判別長短軸方向前，務必先把等號右側常數化為 $1$，並將 $x^2, y^2$ 的分子係數化為 $1$，改寫為 $\\dfrac{x^2}{p} + \\dfrac{y^2}{q} = 1\\;(p, q > 0,\\; p \\neq q)$。",
+    "explanation": "黃金判別口訣：「**右側化為 $1$ 後，分母較大者對應長軸方向**」！較大的分母就是 $a^2$，較小的分母就是 $b^2$，焦點一定跟著 $a^2$ 落在同一條坐標軸上。",
+    "example": "求橢圓 $16x^2 + 9y^2 = 144$ 的焦點與頂點：兩邊同除以 $144$ 得 $\\dfrac{x^2}{9} + \\dfrac{y^2}{16} = 1$。因 $y^2$ 下方分母 $16$ 較大，故長軸在 $y$ 軸，$a = 4, b = 3, c = \\sqrt{16 - 9} = \\sqrt{7}$，長軸頂點 $(0, \\pm 4)$，短軸頂點 $(\\pm 3, 0)$，焦點 $(0, \\pm\\sqrt{7})$。",
+    "pitfall": "看到 $9x^2 + 4y^2 = 36$ 中 $x^2$ 前面的係數 $9$ 比較大，就誤以為長軸在 $x$ 軸！事實上同除以 $36$ 後成為 $\\dfrac{x^2}{4} + \\dfrac{y^2}{9} = 1$，分母較大者在 $y^2$ 下方，長軸反而是在 $y$ 軸！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "橢圓 $25x^2 + 16y^2 = 400$ 的焦點坐標與長軸頂點分別為何？",
+      "mcqCorrect": "焦點 $(0, \\pm 3)$，長軸頂點 $(0, \\pm 5)$",
+      "mcqDistractors": [
+        "焦點 $(\\pm 3, 0)$，長軸頂點 $(\\pm 5, 0)$",
+        "焦點 $(0, \\pm 4)$，長軸頂點 $(0, \\pm 5)$",
+        "焦點 $(\\pm 3, 0)$，長軸頂點 $(0, \\pm 4)$"
+      ],
+      "clozeTemplate": "將橢圓方程式 $9x^2 + 4y^2 = 36$ 化為標準式後，其焦點坐標為 {{blank}}。",
+      "clozeAnswer": "$(0, \\pm\\sqrt{5})$",
+      "clozeOptions": [
+        "$(0, \\pm\\sqrt{5})$",
+        "$(\\pm\\sqrt{5}, 0)$",
+        "$(0, \\pm 5)$",
+        "$(\\pm\\sqrt{13}, 0)$"
+      ],
+      "tfStatement": "方程式 $9x^2 + 4y^2 = 36$ 所表橢圓的長軸在 $x$ 軸上，焦點坐標為 $(\\pm\\sqrt{5}, 0)$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！同除以 $36$ 化為標準式 $\\dfrac{x^2}{4} + \\dfrac{y^2}{9} = 1$，分母較大者在 $y^2$ 下方，故長軸在 $y$ 軸上，焦點為 $(0, \\pm\\sqrt{5})$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U06-04",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "橢圓",
+    "section": "丙、橢圓的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "公式",
+    "name": "平移後橢圓標準式與一般式配方判定",
+    "enName": "Translated Standard Form & Completing the Square for Ellipses",
+    "symbol": "\\frac{(x - h)^2}{a^2} + \\frac{(y - k)^2}{b^2} = 1 \\quad (a > b > 0)",
+    "statement": "中心在 $(h, k)$、長短軸平行坐標軸的橢圓標準式為 $\\dfrac{(x-h)^2}{a^2} + \\dfrac{(y-k)^2}{b^2} = 1$（左右型，焦點 $(h \\pm c, k)$）或 $\\dfrac{(x-h)^2}{b^2} + \\dfrac{(y-k)^2}{a^2} = 1$（上下型，焦點 $(h, k \\pm c)$）。對一般式 $Ax^2 + Cy^2 + Dx + Ey + F = 0$（設 $A > 0, C > 0, A \\neq C$），配方成 $A(x - h)^2 + C(y - k)^2 = M$ 後：當 $M > 0$ 為橢圓；$M = 0$ 退化為一點 $(h, k)$；$M < 0$ 無圖形。",
+    "conditions": "須先確認 $AC > 0$ 且 $A \\neq C$（若 $A = C > 0$ 且 $M > 0$ 則為圓）；配方時若將 $A, C$ 調整為皆正，直接檢驗右側常數 $M$ 的正、零、負即可判定圖形。",
+    "explanation": "配方時最容易出錯的是「移項補常數」！把 $4(x^2 - 4x + 4)$ 的 $+4$ 補到等號右側時，記住外面還乘著係數 $4$，右側要補的是 $4 \\times 4 = 16$，不是 $4$！",
+    "example": "化簡 $4x^2 + 9y^2 - 16x + 54y + 61 = 0$：分組配方得 $4(x^2 - 4x + 4) + 9(y^2 + 6y + 9) = -61 + 16 + 81 = 36$，同除以 $36$ 得 $\\dfrac{(x - 2)^2}{9} + \\dfrac{(y + 3)^2}{4} = 1$。故為左右型橢圓，中心 $(2, -3)$，$a = 3, b = 2, c = \\sqrt{5}$，焦點 $(2 \\pm \\sqrt{5}, -3)$。",
+    "pitfall": "看到 $Ax^2 + Cy^2 + Dx + Ey + F = 0$ 滿足 $AC > 0$ 且 $A \\neq C$ 就直接認定是橢圓，忘記檢查配方後右側常數 $M$ 是否為正！此外，把中心 $(h, k)$ 帶入焦點時，記得是沿「長軸方向」加減 $c$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知方程式 $4x^2 + 9y^2 - 16x + 54y + k = 0$ 的圖形為一個橢圓，則實數 $k$ 的範圍為何？",
+      "mcqCorrect": "$k < 97$",
+      "mcqDistractors": [
+        "$k > 97$",
+        "$k \\le 97$",
+        "$k < 13$"
+      ],
+      "clozeTemplate": "橢圓 $4x^2 + 9y^2 - 16x + 54y + 61 = 0$ 經配方化為標準式 $\\dfrac{(x - 2)^2}{9} + \\dfrac{(y + 3)^2}{4} = 1$，其兩焦點坐標為 {{blank}}。",
+      "clozeAnswer": "$(2 \\pm \\sqrt{5}, -3)$",
+      "clozeOptions": [
+        "$(2 \\pm \\sqrt{5}, -3)$",
+        "$(2, -3 \\pm \\sqrt{5})$",
+        "$(-2 \\pm \\sqrt{5}, 3)$",
+        "$(2 \\pm 5, -3)$"
+      ],
+      "tfStatement": "方程式 $4(x - 1)^2 + 9(y + 2)^2 = 0$ 在實數平面上的圖形退化為單一點 $(1, -2)$，而非橢圓。",
+      "tfAnswer": true,
+      "tfReason": "正確！實數平方和為 $0$ 僅能使 $x - 1 = 0$ 且 $y + 2 = 0$，故只有唯一實數解 $(1, -2)$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U06-05",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "橢圓",
+    "section": "丙、橢圓的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "性質",
+    "name": "橢圓焦點三角形周長、面積與夾角極值",
+    "enName": "Focal Triangle Perimeter, Area & Maximum Angle",
+    "symbol": "\\triangle PF_1F_2 \\text{ 周長} = 2a + 2c, \\quad \\max\\text{面積} = bc",
+    "statement": "設 $F_1, F_2$ 為橢圓的兩焦點，$P$ 為橢圓上異於長軸頂點的任意點，則焦點三角形 $\\triangle PF_1F_2$ 滿足：(1) 周長恆為定值 $\\overline{PF_1} + \\overline{PF_2} + \\overline{F_1F_2} = 2a + 2c$；(2) 面積最大值為 $\\dfrac{1}{2}(2c)b = bc$，發生於 $P$ 在短軸頂點處；(3) 頂角 $\\angle F_1PF_2$ 亦在 $P$ 位於短軸頂點處取最大值，此時 $\\cos(\\angle F_1PF_2) = \\dfrac{2b^2}{a^2} - 1$。",
+    "conditions": "構成三角形須排除兩長軸頂點；又在橢圓上存在使 $\\angle F_1PF_2 = 90^\\circ$ 之點 $P$ 的充要條件為最大角 $\\ge 90^\\circ$，即 $\\dfrac{2b^2}{a^2} - 1 \\le 0 \\iff b \\le c$。",
+    "explanation": "為何短軸端點夾角最大？設 $r_1 = \\overline{PF_1}, r_2 = \\overline{PF_2}$，由餘弦定理整理得 $\\cos(\\angle F_1PF_2) = \\dfrac{2b^2}{r_1 r_2} - 1$。因 $r_1 + r_2 = 2a$，算幾不等式告訴我們 $r_1 r_2$ 在 $r_1 = r_2 = a$（即短軸端點）時最大，於是 $\\cos$ 值最小、張角最大！",
+    "example": "對橢圓 $\\dfrac{x^2}{25} + \\dfrac{y^2}{16} = 1$（$a = 5, b = 4, c = 3$）：任意焦點三角形 $\\triangle PF_1F_2$ 周長恆為 $2(5) + 2(3) = 16$；面積最大值為 $bc = 4 \\times 3 = 12$；短軸頂點 $(0, 4)$ 處張角最大，此時 $\\cos(\\angle F_1PF_2) = \\dfrac{2 \\times 16}{25} - 1 = \\dfrac{7}{25} > 0$，故此橢圓上不存在使 $\\angle F_1PF_2 = 90^\\circ$ 的點。",
+    "pitfall": "不少學生以為「凡橢圓上必可找到點 $P$ 使 $\\angle F_1PF_2 = 90^\\circ$」，忘記以 $\\overline{F_1F_2}$ 為直徑的圓半徑為 $c$，當 $c < b$ 時此圓完全包在橢圓內部，根本與橢圓無交點！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知橢圓 $\\dfrac{x^2}{169} + \\dfrac{y^2}{25} = 1$ 的兩焦點為 $F_1, F_2$，點 $P$ 在橢圓上且不與 $F_1, F_2$ 共線，則 $\\triangle PF_1F_2$ 的周長與最大面積分別為何？",
+      "mcqCorrect": "周長 $50$，最大面積 $60$",
+      "mcqDistractors": [
+        "周長 $25$，最大面積 $60$",
+        "周長 $50$，最大面積 $120$",
+        "周長 $36$，最大面積 $65$"
+      ],
+      "clozeTemplate": "若橢圓 $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1\\;(a > b > 0)$ 上存在點 $P$ 使得 $\\angle F_1PF_2 = 90^\\circ$，則半短軸 $b$ 與半焦距 $c$ 必滿足關係 {{blank}}。",
+      "clozeAnswer": "$b \\le c$",
+      "clozeOptions": [
+        "$b \\le c$",
+        "$b \\ge c$",
+        "$b = c$",
+        "$b < 2c$"
+      ],
+      "tfStatement": "設 $F_1, F_2$ 為橢圓的兩焦點，當動點 $P$ 在橢圓上移動（不共線）時，焦點三角形 $\\triangle PF_1F_2$ 的面積與頂角 $\\angle F_1PF_2$ 皆於 $P$ 位於短軸端點時同時達到最大值。",
+      "tfAnswer": true,
+      "tfReason": "正確！底邊 $\\overline{F_1F_2} = 2c$ 固定，高在短軸端點達最大 $b$ 故面積最大為 $bc$；同時 $r_1 r_2$ 達最大 $a^2$ 使 $\\cos(\\angle F_1PF_2) = \\dfrac{2b^2}{r_1r_2} - 1$ 最小，故頂角也最大。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U06-06",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "橢圓",
+    "section": "丁、橢圓的幾何應用",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "公式",
+    "name": "橢圓的參數式與圓的參數式",
+    "enName": "Parametric Equations of an Ellipse and a Circle",
+    "symbol": "\\begin{cases} x = h + a\\cos\\theta \\\\ y = k + b\\sin\\theta \\end{cases} \\quad (0 \\le \\theta < 2\\pi)",
+    "statement": "橢圓 $\\dfrac{(x - h)^2}{a^2} + \\dfrac{(y - k)^2}{b^2} = 1$（$a, b > 0$）可寫為參數式 $x = h + a\\cos\\theta,\\; y = k + b\\sin\\theta$（$0 \\le \\theta < 2\\pi$，或 $\\theta \\in \\mathbb{R}$）。當 $a = b = r$ 時即退化為圓 $(x - h)^2 + (y - k)^2 = r^2$ 的參數式 $x = h + r\\cos\\theta,\\; y = k + r\\sin\\theta$。",
+    "conditions": "必須注意參數 $\\theta$ 的幾何意義為「離心角」（對應大輔助圓與小輔助圓之圓心角），當 $a \\neq b$ 時，**$\\theta$ 一般不等於向徑 $\\overrightarrow{OP}$ 與正向 $x$ 軸的夾角（輻角）$\\phi$**！",
+    "explanation": "因為 $\\cos^2\\theta + \\sin^2\\theta = 1$，把雙變數 $(x, y)$ 壓縮成單變數 $\\theta$，極大化簡了橢圓上的極值與動點問題！但要牢記只有 $a = b$（圓）時 $\\theta$ 才是真實輻角，橢圓上點 $P(a\\cos\\theta, b\\sin\\theta)$ 的直線 $OP$ 斜率為 $\\tan\\phi = \\dfrac{b}{a}\\tan\\theta$。",
+    "example": "將橢圓 $\\dfrac{x^2}{16} + \\dfrac{y^2}{9} = 1$ 參數化為 $(4\\cos\\theta, 3\\sin\\theta)$。當 $\\theta = \\dfrac{\\pi}{4}$ 時，點 $P = \\left(2\\sqrt{2}, \\dfrac{3\\sqrt{2}}{2}\\right)$，此時向徑 $\\overrightarrow{OP}$ 的斜率為 $\\dfrac{3}{4} \\neq \\tan\\dfrac{\\pi}{4} = 1$，可見 $\\theta \\neq \\phi$。",
+    "pitfall": "學測經典概念陷阱：誤把橢圓參數式 $(a\\cos\\theta, b\\sin\\theta)$ 中的 $\\theta$ 當作「射線 $OP$ 與正向 $x$ 軸的夾角」，進而誤以為 $\\theta = 60^\\circ$ 時 $\\overline{OP}$ 的斜率是 $\\sqrt{3}$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設點 $P(5\\cos\\theta, 3\\sin\\theta)$ 為橢圓 $\\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$ 上一點，其中 $\\theta = 45^\\circ$，則直線 $OP$（$O$ 為原點）的斜率為何？",
+      "mcqCorrect": "$\\dfrac{3}{5}$",
+      "mcqDistractors": [
+        "$1$",
+        "$\\dfrac{5}{3}$",
+        "$\\dfrac{3\\sqrt{2}}{5}$"
+      ],
+      "clozeTemplate": "將橢圓 $\\dfrac{(x - 2)^2}{9} + \\dfrac{(y + 1)^2}{16} = 1$ 寫成參數式 $x = 2 + 3\\cos\\theta$，則 $y$ 的參數表示式為 {{blank}}（其中 $0 \\le \\theta < 2\\pi$）。",
+      "clozeAnswer": "$-1 + 4\\sin\\theta$",
+      "clozeOptions": [
+        "$-1 + 4\\sin\\theta$",
+        "$1 + 4\\sin\\theta$",
+        "$-1 + 16\\sin\\theta$",
+        "$-1 + 3\\sin\\theta$"
+      ],
+      "tfStatement": "對於橢圓 $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1\\;(a > b > 0)$ 的參數式 $(a\\cos\\theta, b\\sin\\theta)$，參數 $\\theta$ 恆等於點 $P$ 對原點 $O$ 的廣義輻角。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！對橢圓而言 $\\tan\\phi = \\dfrac{y}{x} = \\dfrac{b}{a}\\tan\\theta$，僅在四個頂點（$\\theta = 0, \\dfrac{\\pi}{2}, \\pi, \\dfrac{3\\pi}{2}$）處 $\\theta$ 與輻角 $\\phi$ 相等；只有圓（$a = b$）才處處相等。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U06-07",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "橢圓",
+    "section": "丁、橢圓的幾何應用",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "方法",
+    "name": "利用橢圓參數式求線性極值與最大內接矩形",
+    "enName": "Linear Extrema & Maximum Inscribed Rectangle via Parametric Form",
+    "symbol": "px + qy = pa\\cos\\theta + qb\\sin\\theta \\in \\left[-\\sqrt{p^2a^2 + q^2b^2},\\; \\sqrt{p^2a^2 + q^2b^2}\\right]",
+    "statement": "設點 $P(x, y)$ 在橢圓 $\\dfrac{(x-h)^2}{a^2} + \\dfrac{(y-k)^2}{b^2} = 1$ 上，代入參數式 $x = h + a\\cos\\theta,\\; y = k + b\\sin\\theta$：(1) 線性目標式 $px + qy = (ph + qk) + (pa\\cos\\theta + qb\\sin\\theta)$，搭配正餘弦疊合得最大值 $(ph + qk) + \\sqrt{p^2a^2 + q^2b^2}$、最小值 $(ph + qk) - \\sqrt{p^2a^2 + q^2b^2}$；(2) 各邊平行坐標軸的內接矩形面積為 $2a\\cos\\theta \\cdot 2b\\sin\\theta = 2ab\\sin 2\\theta$（$0 < \\theta < \\dfrac{\\pi}{2}$），最大面積恆為 **$2ab$**。",
+    "conditions": "使用正餘弦疊合求整個週期的上下界時，參數 $\\theta$ 須能遍歷 $[0, 2\\pi)$（即動點在整條橢圓上）；若題目限定第一象限（$0 \\le \\theta \\le \\dfrac{\\pi}{2}$），則須檢查極值角度是否落在此範圍內。",
+    "explanation": "線性極值也可用柯西不等式速算，但參數式不只給出最值，還能同步處理「點到直線最短／最長距離」與「內接矩形面積／周長極值」（$\\sin 2\\theta = 1 \\implies \\theta = 45^\\circ$ 時矩形面積最大）！",
+    "example": "(1) 設 $(x, y)$ 在橢圓 $\\dfrac{(x - 1)^2}{9} + \\dfrac{(y + 2)^2}{16} = 1$ 上，令 $x = 1 + 3\\cos\\theta,\\; y = -2 + 4\\sin\\theta$，則 $x + y = -1 + 3\\cos\\theta + 4\\sin\\theta \\in [-1 - 5, -1 + 5] = [-6, 4]$。(2) 該橢圓各邊平行坐標軸的內接矩形最大面積為 $2ab = 2(3)(4) = 24$。",
+    "pitfall": "求內接矩形面積時，把長與寬誤寫成 $a\\cos\\theta$ 與 $b\\sin\\theta$ 而漏乘對稱的 $2$ 倍（算出 $\\dfrac{1}{2}ab$ 而非 $2ab$）；或在算 $x + y$ 最值時，忘記加上中心平移項 $ph + qk$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知點 $P(x, y)$ 在橢圓 $\\dfrac{x^2}{9} + \\dfrac{y^2}{16} = 1$ 上移動，則 $4x + 3y$ 的最大值為何？",
+      "mcqCorrect": "$12\\sqrt{2}$",
+      "mcqDistractors": [
+        "$24$",
+        "$25$",
+        "$7$"
+      ],
+      "clozeTemplate": "橢圓 $\\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$ 的所有各邊平行坐標軸的內接矩形中，面積最大值為 {{blank}}。",
+      "clozeAnswer": "$30$",
+      "clozeOptions": [
+        "$30$",
+        "$15$",
+        "$60$",
+        "$15\\pi$"
+      ],
+      "tfStatement": "橢圓 $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1$ 中，各邊平行於坐標軸的內接矩形，其最大面積為 $2ab$。",
+      "tfAnswer": true,
+      "tfReason": "正確！設第一象限頂點為 $(a\\cos\\theta, b\\sin\\theta)\\;(0 < \\theta < \\dfrac{\\pi}{2})$，面積為 $(2a\\cos\\theta)(2b\\sin\\theta) = 2ab\\sin 2\\theta \\le 2ab$，於 $\\theta = \\dfrac{\\pi}{4}$ 取得最大值 $2ab$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U06-08",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "橢圓",
+    "section": "丁、橢圓的幾何應用",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "性質",
+    "name": "橢圓的伸縮變換與面積公式",
+    "enName": "Scaling Transformation & Area Formula of an Ellipse",
+    "symbol": "\\begin{bmatrix} a & 0 \\\\ 0 & b \\end{bmatrix} : x^2 + y^2 = 1 \\longmapsto \\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1, \\quad \\text{面積} = \\pi ab",
+    "statement": "在線性變換 $T = \\begin{bmatrix} a & 0 \\\\ 0 & b \\end{bmatrix}\\;(a, b > 0)$ 下，單位圓 $u^2 + v^2 = 1$ 上每點 $(u, v)$ 映至 $(x, y) = (au, bv)$，滿足 $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1$。由於線性變換將任意平面區域的面積放大為 $|\\det T| = ab$ 倍，且單位圓面積為 $\\pi$，故半軸長為 $a, b$ 的橢圓面積恆為 **$\\pi ab$**。",
+    "conditions": "公式 $\\pi ab$ 中的 $a, b$ 指的是**半長軸長與半短軸長**（並非長軸長 $2a$ 與短軸長 $2b$，也不是標準式分母 $a^2, b^2$）；且平移與旋轉皆不影響面積。",
+    "explanation": "把橢圓當作「把半徑 $1$ 的圓沿 $x$ 方向拉長 $a$ 倍、沿 $y$ 方向拉長 $b$ 倍」的成果：面積自然變成 $\\pi \\cdot a \\cdot b$；同樣道理，圓內接正三角形最大面積是 $\\dfrac{3\\sqrt{3}}{4}$，映到橢圓上就立刻變成 $\\dfrac{3\\sqrt{3}}{4}ab$！",
+    "example": "求橢圓 $4x^2 + 9y^2 = 36$ 所圍成的區域面積：先化為標準式 $\\dfrac{x^2}{9} + \\dfrac{y^2}{4} = 1$，讀出半軸長 $a = 3,\\; b = 2$，故面積為 $\\pi ab = 6\\pi$。",
+    "pitfall": "兩大低級失誤：(1) 看到 $\\dfrac{x^2}{9} + \\dfrac{y^2}{4} = 1$ 忘記開根號，直接算成 $9 \\times 4\\pi = 36\\pi$；(2) 把長軸長 $2a$ 與短軸長 $2b$ 直接相乘寫成 $4\\pi ab$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知橢圓方程式為 $9x^2 + 16y^2 - 18x + 64y - 71 = 0$，則此橢圓所圍成區域的面積為何？",
+      "mcqCorrect": "$12\\pi$",
+      "mcqDistractors": [
+        "$48\\pi$",
+        "$144\\pi$",
+        "$24\\pi$"
+      ],
+      "clozeTemplate": "將單位圓 $x^2 + y^2 = 1$ 經伸縮矩陣 $\\begin{bmatrix} 5 & 0 \\\\ 0 & 2 \\end{bmatrix}$ 變換後所得橢圓的面積為 {{blank}}。",
+      "clozeAnswer": "$10\\pi$",
+      "clozeOptions": [
+        "$10\\pi$",
+        "$20\\pi$",
+        "$40\\pi$",
+        "$7\\pi$"
+      ],
+      "tfStatement": "橢圓 $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1\\;(a > b > 0)$ 可視為單位圓經伸縮矩陣 $\\begin{bmatrix} a & 0 \\\\ 0 & b \\end{bmatrix}$ 變換所得，故其所圍面積為 $\\pi ab$。",
+      "tfAnswer": true,
+      "tfReason": "正確！單位圓面積為 $\\pi$，伸縮矩陣行列式絕對值為 $ab$，故變換後之橢圓面積為 $\\pi ab$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U06-09",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "橢圓",
+    "section": "丁、橢圓的幾何應用",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "方法",
+    "name": "橢圓的旋轉變換與含 $xy$ 項二元二次方程式",
+    "enName": "Rotation Transformation of an Ellipse & the xy-Term",
+    "symbol": "\\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} \\cos\\theta & \\sin\\theta \\\\ -\\sin\\theta & \\cos\\theta \\end{bmatrix}\\begin{bmatrix} x' \\\\ y' \\end{bmatrix}",
+    "statement": "將標準橢圓 $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1\\;(a \\neq b)$ 以原點為中心逆時針旋轉 $\\theta$ 角，新坐標 $(x', y')$ 滿足 $\\begin{bmatrix} x' \\\\ y' \\end{bmatrix} = R(\\theta)\\begin{bmatrix} x \\\\ y \\end{bmatrix}$，故須以反矩陣 $R(-\\theta)$ 反解出 $x = x'\\cos\\theta + y'\\sin\\theta$、$y = -x'\\sin\\theta + y'\\cos\\theta$ 代入原方程式。當 $\\theta$ 非 $90^\\circ$ 的倍數時，新方程式必出現 $xy$ 交叉項（斜橢圓），但旋轉屬剛體變換，**長軸長、短軸長、焦距與面積皆保持不變**。",
+    "conditions": "求「圖形旋轉後的新方程式」務必代入**逆旋轉矩陣 $R(-\\theta)$**（將舊坐標用新坐標表示），絕不可直接把 $R(\\theta)$ 當作 $(x, y)$ 代入原式！",
+    "explanation": "點往逆時針轉 $+\\theta$，就像把坐標軸往反方向轉 $-\\theta$，所以代入舊方程式時角度要帶負號（$R(-\\theta)$）；代入完馬上挑一個原頂點旋轉後代檢，就能百分百確認 $xy$ 項正負號沒寫反！",
+    "example": "將橢圓 $\\dfrac{x^2}{4} + y^2 = 1$（即 $x^2 + 4y^2 = 4$）逆時針旋轉 $45^\\circ$：代入 $x = \\dfrac{x' + y'}{\\sqrt{2}},\\; y = \\dfrac{-x' + y'}{\\sqrt{2}}$ 得 $\\dfrac{(x'+y')^2}{2} + 4\\cdot\\dfrac{(-x'+y')^2}{2} = 4$，整理得 $5x'^2 - 6x'y' + 5y'^2 = 8$。驗算：原長軸頂點 $(2, 0)$ 轉後為 $(\\sqrt{2}, \\sqrt{2})$，代入得 $10 - 12 + 10 = 8$ 吻合，且面積仍為 $2\\pi$。",
+    "pitfall": "最致命符號錯誤：把逆時針旋轉公式 $x' = x\\cos\\theta - y\\sin\\theta,\\; y' = x\\sin\\theta + y\\cos\\theta$ 直接誤當成 $x, y$ 代入原方程式，結果算出來的其實是「順時針」旋轉 $\\theta$ 的斜橢圓（$xy$ 項正負號剛好相反）！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "將橢圓 $x^2 + 4y^2 = 4$ 以原點為中心逆時針旋轉 $45^\\circ$ 後，所得新橢圓方程式為何？",
+      "mcqCorrect": "$5x^2 - 6xy + 5y^2 = 8$",
+      "mcqDistractors": [
+        "$5x^2 + 6xy + 5y^2 = 8$",
+        "$5x^2 - 3xy + 5y^2 = 4$",
+        "$3x^2 - 6xy + 3y^2 = 8$"
+      ],
+      "clozeTemplate": "欲將曲線 $F(x, y) = 0$ 以原點為中心逆時針旋轉 $\\theta$ 角得到新曲線方程式，應將 $\\begin{bmatrix} x \\\\ y \\end{bmatrix} = R({{blank}})\\begin{bmatrix} x' \\\\ y' \\end{bmatrix}$ 代入原式化簡。",
+      "clozeAnswer": "$-\\theta$",
+      "clozeOptions": [
+        "$-\\theta$",
+        "$\\theta$",
+        "$90^\\circ - \\theta$",
+        "$180^\\circ - \\theta$"
+      ],
+      "tfStatement": "將橢圓 $\\dfrac{x^2}{4} + y^2 = 1$ 以原點為中心逆時針旋轉 $45^\\circ$ 後，因為新方程式出現了 $xy$ 項，所以其圍成的面積也會隨之改變。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！旋轉變換為保距的剛體變換（$\\det R(\\theta) = 1$），不會改變橢圓的長短軸長與面積，新橢圓面積仍為 $2\\pi$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U06-10",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "橢圓",
+    "section": "甲、橢圓的幾何定義",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "性質",
+    "name": "橢圓的光學反射性質與離心率",
+    "enName": "Optical Reflection Property & Eccentricity of an Ellipse",
+    "symbol": "e = \\frac{c}{a} = \\sqrt{1 - \\frac{b^2}{a^2}} \\in (0, 1)",
+    "statement": "(1) 光學反射性質：自橢圓一焦點 $F_1$ 發出的光線（或聲波），經橢圓面任意點 $P$ 反射後必通過另一焦點 $F_2$，且所有反射路徑總長恆為定值 $2a$。(2) 離心率：定義 $e = \\dfrac{c}{a} = \\sqrt{1 - \\dfrac{b^2}{a^2}}$，衡量橢圓的扁平程度；對所有橢圓而言 $0 < e < 1$，兩橢圓相似的充要條件為離心率相等。",
+    "conditions": "$e$ 愈接近 $0$（$c \\ll a,\\; b \\approx a$），橢圓愈接近圓形；$e$ 愈接近 $1$（$c \\approx a,\\; b \\ll a$），橢圓愈扁平細長。",
+    "explanation": "離心率字面意思就是「焦點偏離中心的程度」：$e$ 越大，兩焦點被拉得越靠近長軸端點，橢圓就像被壓扁的橡皮圈；反過來說，圓可視為 $e = 0$ 的極限情形！體外震波碎石機與耳語迴廊都是橢圓光學性質的經典應用。",
+    "example": "比較橢圓 $E_1: \\dfrac{x^2}{25} + \\dfrac{y^2}{16} = 1$ 與 $E_2: \\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$ 的扁平程度：$E_1$ 的 $c_1 = 3,\\; e_1 = \\dfrac{3}{5} = 0.6$；$E_2$ 的 $c_2 = 4,\\; e_2 = \\dfrac{4}{5} = 0.8$。因 $e_2 > e_1$，故 $E_2$ 比 $E_1$ 更扁平。",
+    "pitfall": "常把離心率大小與「圓／扁」的對應記反！只要記住「離心率 $=$ 離開中心的比例 $c/a$」，焦點離中心愈遠（$e \\to 1$）就愈扁，永不混淆。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "下列哪一個橢圓的形狀最接近圓形？",
+      "mcqCorrect": "$\\dfrac{x^2}{25} + \\dfrac{y^2}{24} = 1$",
+      "mcqDistractors": [
+        "$\\dfrac{x^2}{25} + \\dfrac{y^2}{16} = 1$",
+        "$\\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$",
+        "$\\dfrac{x^2}{100} + \\dfrac{y^2}{1} = 1$"
+      ],
+      "clozeTemplate": "自橢圓 $\\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$ 的一焦點 $F_1$ 發出一道光線，射向橢圓上一點 $P$ 並經反射後必通過另一焦點 $F_2$，此光線從 $F_1$ 經 $P$ 至 $F_2$ 的總路徑長為 {{blank}}。",
+      "clozeAnswer": "$10$",
+      "clozeOptions": [
+        "$10$",
+        "$8$",
+        "$6$",
+        "$5$"
+      ],
+      "tfStatement": "橢圓的離心率 $e = \\dfrac{c}{a}$ 愈接近 $1$，代表此橢圓的形狀愈接近圓形。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！離心率 $e$ 愈接近 $0$ 才愈接近圓形；$e$ 愈接近 $1$ 代表 $c$ 愈接近 $a$（$b$ 愈小），橢圓愈扁平。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U06-11",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "橢圓",
+    "section": "丙、橢圓的標準式",
+    "curriculumCodes": [
+      "G-12甲-1"
+    ],
+    "category": "方法",
+    "name": "由幾何條件求橢圓方程式與共焦點性質",
+    "enName": "Finding Ellipse Equations & Confocal Ellipses",
+    "symbol": "\\frac{x^2}{a^2 + k} + \\frac{y^2}{b^2 + k} = 1 \\quad (k > -b^2)",
+    "statement": "求橢圓方程式兩大常用技巧：(1) 定義法：已知兩焦點 $F_1, F_2$ 及橢圓上一點 $P$，直接計算 $2a = \\overline{PF_1} + \\overline{PF_2}$、中心為 $\\overline{F_1F_2}$ 中點、$2c = \\overline{F_1F_2}$，再由 $b^2 = a^2 - c^2$ 寫出標準式；(2) 共焦點族設法：凡與 $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1\\;(a > b > 0)$ 共焦點的橢圓，皆可設為 $\\dfrac{x^2}{a^2 + k} + \\dfrac{y^2}{b^2 + k} = 1$（$k > -b^2$），代入已知點解 $k$ 即可。",
+    "conditions": "使用共焦點族 $\\dfrac{x^2}{a^2 + k} + \\dfrac{y^2}{b^2 + k} = 1$ 時，解出的 $k$ **必須滿足 $k > -b^2$**（保證兩分母皆正）；若解得 $-a^2 < k < -b^2$，一正一負代表的是共焦點**雙曲線**，必須捨去！",
+    "explanation": "為何兩分母同加 $k$ 就能共焦點？因為 $(a^2 + k) - (b^2 + k) = a^2 - b^2 = c^2$ 完全抵銷了 $k$！這種單變數設法常會解出兩個 $k$（一個是共焦點橢圓、一個是共焦點雙曲線），記得挑出讓兩分母都為正的那一個。",
+    "example": "求與橢圓 $\\dfrac{x^2}{9} + \\dfrac{y^2}{5} = 1$ 共焦點且通過點 $(3, \\sqrt{2})$ 的橢圓方程式：設所求為 $\\dfrac{x^2}{9 + k} + \\dfrac{y^2}{5 + k} = 1\\;(k > -5)$。代入 $(3, \\sqrt{2})$ 得 $\\dfrac{9}{9 + k} + \\dfrac{2}{5 + k} = 1$，去分母整理得 $k^2 + 3k - 18 = 0 \\implies (k + 6)(k - 3) = 0$。因 $k = -6 < -5$ 不合（為雙曲線），取 $k = 3$ 得 $\\dfrac{x^2}{12} + \\dfrac{y^2}{8} = 1$。",
+    "pitfall": "代入共焦點族解二次方程式得到兩個 $k$ 值後，沒有檢驗 $k > -b^2$ 而把雙曲線解誤留成兩解；或已知中心在原點且過兩點時，忘記可直接設 $mx^2 + ny^2 = 1\\;(m, n > 0, m \\neq n)$ 避開分式聯立與長短軸分類討論！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知一橢圓的兩焦點為 $F_1(-3, 0)$、$F_2(3, 0)$，且通過點 $P(0, 4)$，則此橢圓的標準式為何？",
+      "mcqCorrect": "$\\dfrac{x^2}{25} + \\dfrac{y^2}{16} = 1$",
+      "mcqDistractors": [
+        "$\\dfrac{x^2}{16} + \\dfrac{y^2}{25} = 1$",
+        "$\\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$",
+        "$\\dfrac{x^2}{16} + \\dfrac{y^2}{7} = 1$"
+      ],
+      "clozeTemplate": "欲求中心在原點、對稱軸為坐標軸且通過兩定點 $(2, 1)$ 與 $(1, 3)$ 的橢圓，為避免事先討論長軸方向，最簡便的設法為設方程式為 {{blank}}（其中 $m, n > 0$ 且 $m \\neq n$）。",
+      "clozeAnswer": "$mx^2 + ny^2 = 1$",
+      "clozeOptions": [
+        "$mx^2 + ny^2 = 1$",
+        "$\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1$",
+        "$x^2 + y^2 + Dx + Ey + F = 0$",
+        "$y = ax^2 + bx + c$"
+      ],
+      "tfStatement": "與橢圓 $\\dfrac{x^2}{9} + \\dfrac{y^2}{5} = 1$ 共焦點的橢圓皆可設為 $\\dfrac{x^2}{9 + k} + \\dfrac{y^2}{5 + k} = 1$，且參數 $k$ 必須滿足 $k > -5$。",
+      "tfAnswer": true,
+      "tfReason": "正確！分母同加 $k$ 不改變 $c^2 = (9 + k) - (5 + k) = 4$，但須確保兩分母皆為正數（即 $k > -5$）才能表示橢圓；若 $-9 < k < -5$ 則為共焦點雙曲線。"
+    }
+  }
+]

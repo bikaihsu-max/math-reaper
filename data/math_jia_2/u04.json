@@ -1,0 +1,442 @@
+[
+  {
+    "id": "CON-12P-2-U04-01",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "複數的幾何意涵",
+    "section": "甲、複數平面",
+    "curriculumCodes": [
+      "N-12甲-3"
+    ],
+    "category": "定義",
+    "name": "複數平面（高斯平面）、絕對值與距離",
+    "enName": "Complex Plane (Argand Plane), Modulus & Distance",
+    "symbol": "|z| = \\sqrt{a^2 + b^2},\\quad d(z_1, z_2) = |z_1 - z_2|",
+    "statement": "將每個複數 $z = a + bi$（$a, b \\in \\mathbb{R}$）唯一對應到坐標平面上的點 $P(a, b)$，此平面稱為複數平面（高斯平面）；其中水平軸（$x$ 軸）稱為實軸，鉛直軸（$y$ 軸）稱為虛軸。定義 $z$ 的絕對值（模長）為 $|z| = \\sqrt{a^2 + b^2}$，幾何上表示點 $P$ 到原點 $O$ 的距離；兩複數差的絕對值 $|z_1 - z_2|$ 表示兩對應點間的距離；共軛複數 $\\bar{z} = a - bi$ 幾何上即點 $P$ 關於**實軸**的對稱點。",
+    "conditions": "須先整理為標準式 $z = a + bi$ 且確認 $a, b \\in \\mathbb{R}$，才可讀出坐標 $(a, b)$ 與計算模長 $\\sqrt{a^2 + b^2}$；複數絕對值恆為非負實數。",
+    "explanation": "把複數看成二維平面上的點或從原點出發的向量，加減法瞬間變成向量合成，絕對值就是畢氏定理算長度，「代數看式子、幾何看圖形」雙軌思考超好用！",
+    "example": "設 $z_1 = 2 + 5i$、$z_2 = -1 + i$，兩點間距離為 $|z_1 - z_2| = |3 + 4i| = \\sqrt{3^2 + 4^2} = 5$；又 $\\overline{z_1} = 2 - 5i$ 對應點 $(2, -5)$，與 $(2, 5)$ 關於實軸對稱。",
+    "pitfall": "兩大經典失分點：(1) 算 $|3 - 4i|$ 時把 $i$ 帶進平方寫成 $\\sqrt{3^2 + (-4i)^2} = \\sqrt{-7}$，大錯特錯，應只取實數虛部得 $\\sqrt{3^2 + (-4)^2} = 5$；(2) 把 $\\bar{z}$ 誤當成對虛軸對稱（對虛軸對稱實為 $-\\bar{z}$）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在複數平面上，複數 $z = -3 + 4i$ 對應點 $P$，則其共軛複數 $\\bar{z}$ 對應的點與點 $P$ 之間的距離為何？",
+      "mcqCorrect": "$8$",
+      "mcqDistractors": [
+        "$6$",
+        "$10$",
+        "$4$"
+      ],
+      "clozeTemplate": "在複數平面上，共軛複數 $\\bar{z}$ 與原複數 $z$ 所對應的兩點必定關於 {{blank}} 對稱。",
+      "clozeAnswer": "實軸",
+      "clozeOptions": [
+        "實軸",
+        "虛軸",
+        "原點",
+        "直線 $y = x$"
+      ],
+      "tfStatement": "對複數 $z = 3 - 4i$，其絕對值的計算方式為 $|z| = \\sqrt{3^2 + (-4i)^2} = \\sqrt{-7}$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$|a + bi| = \\sqrt{a^2 + b^2}$ 中的 $b$ 是不含 $i$ 的實數 $-4$，故 $|3 - 4i| = \\sqrt{3^2 + (-4)^2} = 5$，絕對值恆為非負實數。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U04-02",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "複數的幾何意涵",
+    "section": "甲、複數平面",
+    "curriculumCodes": [
+      "N-12甲-3"
+    ],
+    "category": "性質",
+    "name": "複數絕對值的運算性質與三角不等式",
+    "enName": "Properties of Complex Modulus & Triangle Inequality",
+    "symbol": "|z_1 z_2| = |z_1||z_2|,\\quad \\big||z_1| - |z_2|\\big| \\le |z_1 + z_2| \\le |z_1| + |z_2|",
+    "statement": "對任意複數 $z, z_1, z_2$，絕對值恆滿足：(1) $|z| = |\\bar{z}| = |-z| \\ge 0$，且 $|z| = 0 \\iff z = 0$；(2) **$|z|^2 = z\\bar{z}$**；(3) 乘、除、整數次方可自由拆分：$|z_1 z_2| = |z_1||z_2|$、$\\left|\\dfrac{z_1}{z_2}\\right| = \\dfrac{|z_1|}{|z_2|}$（$z_2 \\neq 0$）、$|z^n| = |z|^n$（$n \\in \\mathbb{Z}$）；(4) 三角不等式：$\\big||z_1| - |z_2|\\big| \\le |z_1 \\pm z_2| \\le |z_1| + |z_2|$。",
+    "conditions": "除法與負整數次方須要求分母（或底數）非零；三角不等式右側 $|z_1 + z_2| = |z_1| + |z_2|$ 等號成立當且僅當兩對應向量同向（或其中之一為 $0$）。",
+    "explanation": "遇到複雜分式或高次方求絕對值時，千萬別硬展開！直接把絕對值拆進乘除與次方裡，十秒出答案；遇到 $|z_1 + z_2|^2$ 則立刻用 $|w|^2 = w\\bar{w}$ 展開！",
+    "example": "求 $\\left|\\dfrac{(1 + i)^6}{(3 - 4i)^2}\\right|$。直接拆絕對值：原式 $= \\dfrac{|1 + i|^6}{|3 - 4i|^2} = \\dfrac{(\\sqrt{2})^6}{5^2} = \\dfrac{8}{25}$，完全不必展開多項式！",
+    "pitfall": "兩大超高頻錯誤：(1) 把實數的 $|x|^2 = x^2$ 誤套到複數寫成 $|z|^2 = z^2$（反例：$|i|^2 = 1 \\neq -1 = i^2$，正確是 $|z|^2 = z\\bar{z}$！）；(2) 誤以為 $|z_1 + z_2| = |z_1| + |z_2|$ 恆成立（加減不能拆絕對值，只有乘除可以！）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "計算複數 $\\dfrac{(1 - \\sqrt{3}i)^4}{(3 + 4i)^2}$ 的絕對值為何？",
+      "mcqCorrect": "$\\dfrac{16}{25}$",
+      "mcqDistractors": [
+        "$\\dfrac{8}{25}$",
+        "$\\dfrac{16}{5}$",
+        "$\\dfrac{4}{5}$"
+      ],
+      "clozeTemplate": "將複數絕對值平方化為代數運算時，對任意複數 $z$ 皆恆有 $|z|^2 =$ {{blank}}。",
+      "clozeAnswer": "$z\\bar{z}$",
+      "clozeOptions": [
+        "$z\\bar{z}$",
+        "$z^2$",
+        "$(\\bar{z})^2$",
+        "$z + \\bar{z}$"
+      ],
+      "tfStatement": "對任意複數 $z, z_1, z_2$，等式 $|z|^2 = z^2$ 與 $|z_1 + z_2| = |z_1| + |z_2|$ 皆恆成立。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！複數應滿足 $|z|^2 = z\\bar{z}$（如 $z = i$ 時 $|i|^2 = 1 \\neq -1 = i^2$），且加法僅滿足三角不等式 $|z_1 + z_2| \\le |z_1| + |z_2|$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U04-03",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "複數的幾何意涵",
+    "section": "甲、複數平面",
+    "curriculumCodes": [
+      "N-12甲-3"
+    ],
+    "category": "方法",
+    "name": "複數平面上的經典軌跡翻譯",
+    "enName": "Geometric Loci in the Complex Plane",
+    "symbol": "|z - z_0| = r,\\quad |z - z_1| = |z - z_2|,\\quad |z - z_1| + |z - z_2| = 2a",
+    "statement": "利用 $|z - w|$ 代表點 $z$ 到定點 $w$ 的距離，可將複數方程式直接翻譯成幾何軌跡：(1) $|z - z_0| = r$（$r > 0$）：以 $z_0$ 為圓心、$r$ 為半徑的**圓**；(2) $|z - z_1| = |z - z_2|$（$z_1 \\neq z_2$）：連接 $z_1, z_2$ 之線段的**中垂線**；(3) $|z - z_1| + |z - z_2| = 2a$：當 $2a > |z_1 - z_2|$ 時為以 $z_1, z_2$ 為焦點、長軸長 $2a$ 的**橢圓**；當 $2a = |z_1 - z_2|$ 時退化為連接 $z_1, z_2$ 的**線段**。",
+    "conditions": "辨認定點前必先整理成「$|z - \\text{定點}|$」減號形式（例如 $|z + 2 - 3i| = |z - (-2 + 3i)|$）；判斷橢圓前務必核對 $2a$ 是否**嚴格大於**兩焦點距 $|z_1 - z_2|$！",
+    "explanation": "看到 $|z - z_0| = r$ 又要求 $|z - w|$ 的最大／最小值，不用設 $z = x + yi$ 硬算——畫一個圓，用「圓心到 $w$ 之距離 $\\pm$ 半徑」一秒收工！",
+    "example": "設複數 $z$ 滿足 $|z - (3 + 4i)| = 2$，求 $|z|$ 的最大與最小值。$z$ 的軌跡為圓心 $C(3, 4)$、半徑 $r = 2$ 的圓；圓心到原點距 $OC = \\sqrt{3^2 + 4^2} = 5$，故 $|z|$ 最大值為 $5 + 2 = 7$，最小值為 $5 - 2 = 3$。",
+    "pitfall": "兩大經典誤判：(1) 把 $|z + 3 - 4i| = 2$ 的圓心錯看成 $(3, -4)$，忘記先改成減號 $|z - (-3 + 4i)| = 2$；(2) 看到 $|z - 2| + |z + 2| = 4$ 就秒選橢圓，沒檢查 $2a = 4 = |2 - (-2)|$ 其實已退化成線段！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "在複數平面上，滿足方程式 $|z - 2| + |z + 2| = 4$ 的所有複數 $z$ 所形成的圖形為何？",
+      "mcqCorrect": "連接點 $(2, 0)$ 與 $(-2, 0)$ 的線段",
+      "mcqDistractors": [
+        "以 $(2, 0)$、$(-2, 0)$ 為焦點的橢圓",
+        "以原點為圓心、半徑為 $2$ 的圓",
+        "空集合（無圖形）"
+      ],
+      "clozeTemplate": "在複數平面上，方程式 $|z - (1 + 2i)| = |z - (5 - 2i)|$ 所代表的圖形是連接點 $(1, 2)$ 與 $(5, -2)$ 之線段的 {{blank}}。",
+      "clozeAnswer": "中垂線",
+      "clozeOptions": [
+        "中垂線",
+        "圓",
+        "橢圓",
+        "雙曲線"
+      ],
+      "tfStatement": "若複數 $z$ 滿足 $|z - (3 + 4i)| = 2$，則 $|z|$ 的最大值為 $7$、最小值為 $3$。",
+      "tfAnswer": true,
+      "tfReason": "正確！$z$ 落在以 $(3, 4)$ 為圓心、半徑 $2$ 的圓上，圓心到原點距離為 $5$，故 $|z|$ 介於 $5 - 2 = 3$ 與 $5 + 2 = 7$ 之間。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U04-04",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "複數的幾何意涵",
+    "section": "乙、複數的極式",
+    "curriculumCodes": [
+      "N-12甲-3"
+    ],
+    "category": "定義",
+    "name": "複數的極式、輻角與主輻角",
+    "enName": "Polar Form, Argument & Principal Argument of a Complex Number",
+    "symbol": "z = r(\\cos\\theta + i\\sin\\theta),\\quad r = |z| \\ge 0,\\; \\operatorname{Arg}(z) \\in [0, 2\\pi)",
+    "statement": "非零複數 $z = a + bi$ 對應點 $P(a, b)$，令 $r = |z| = \\sqrt{a^2 + b^2} > 0$，由正向實軸逆時針旋轉至射線 $OP$ 的有向角 $\\theta$ 稱為 $z$ 的輻角（所有同界角 $\\theta + 2k\\pi,\\; k \\in \\mathbb{Z}$ 皆為輻角），其中唯一落在 $[0, 2\\pi)$（即 $0^\\circ \\le \\theta < 360^\\circ$）者稱為主輻角，記作 $\\operatorname{Arg}(z)$。將 $z$ 寫為 $z = r(\\cos\\theta + i\\sin\\theta)$ 稱為 $z$ 的極式。",
+    "conditions": "標準極式三大鐵律：(1) 前方係數 $r \\ge 0$；(2) 實部為 $+\\cos\\theta$；(3) 虛部為 $+i\\sin\\theta$ 且兩處同角！此外，**零複數 $z = 0$ 的輻角無定義**。",
+    "explanation": "求極式兩步驟：先提長度 $r = \\sqrt{a^2 + b^2}$，再看 $(a, b)$ 在第幾象限決定角度 $\\theta$，千萬別只靠 $\\tan\\theta = \\dfrac{b}{a}$ 就亂猜象限！",
+    "example": "將 $z = -1 + \\sqrt{3}i$ 化為標準極式。先算 $r = \\sqrt{(-1)^2 + (\\sqrt{3})^2} = 2$，寫作 $z = 2\\left(-\\dfrac{1}{2} + \\dfrac{\\sqrt{3}}{2}i\\right)$；因點 $(-1, \\sqrt{3})$ 在第二象限，得主輻角 $\\operatorname{Arg}(z) = \\dfrac{2\\pi}{3}$，極式為 $2\\left(\\cos\\dfrac{2\\pi}{3} + i\\sin\\dfrac{2\\pi}{3}\\right)$。",
+    "pitfall": "兩大高頻陷阱：(1) 誤以為 $z = 0$ 的主輻角是 $0$（其實 $0$ 的輻角無定義）；(2) 求第三象限複數（如 $-\\sqrt{3} - i$）的主輻角時忘記加 $\\pi$，誤答第一象限角 $\\dfrac{\\pi}{6}$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "複數 $z = -\\sqrt{3} - i$ 的主輻角 $\\operatorname{Arg}(z)$（採 $[0, 2\\pi)$ 規範）為何？",
+      "mcqCorrect": "$\\dfrac{7\\pi}{6}$",
+      "mcqDistractors": [
+        "$\\dfrac{\\pi}{6}$",
+        "$\\dfrac{5\\pi}{6}$",
+        "$\\dfrac{4\\pi}{3}$"
+      ],
+      "clozeTemplate": "複數 $z = r(\\cos\\theta + i\\sin\\theta)$ 為標準極式須滿足三大鐵律：$r \\ge 0$、實部為 $\\cos\\theta$、虛部為 {{blank}}，且主輻角落在 $[0, 2\\pi)$ 內。",
+      "clozeAnswer": "$+i\\sin\\theta$",
+      "clozeOptions": [
+        "$+i\\sin\\theta$",
+        "$-i\\sin\\theta$",
+        "$+i\\cos\\theta$",
+        "$+\\sin\\theta$"
+      ],
+      "tfStatement": "零複數 $z = 0$ 在複數平面上對應原點，因此其主輻角為 $0$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！從原點無法定出唯一射線方向（$0 = 0(\\cos\\theta + i\\sin\\theta)$ 對任意角 $\\theta$ 皆成立），故零複數 $0$ 的輻角「無定義」。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U04-05",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "複數的幾何意涵",
+    "section": "乙、複數的極式",
+    "curriculumCodes": [
+      "N-12甲-3"
+    ],
+    "category": "方法",
+    "name": "非標準三角式改寫為標準極式",
+    "enName": "Converting Non-Standard Trigonometric Forms to Standard Polar Form",
+    "symbol": "\\cos\\theta - i\\sin\\theta = \\cos(-\\theta) + i\\sin(-\\theta),\\quad \\sin\\theta + i\\cos\\theta = \\cos\\left(\\frac{\\pi}{2} - \\theta\\right) + i\\sin\\left(\\frac{\\pi}{2} - \\theta\\right)",
+    "statement": "對於不符「$r > 0$、$+\\cos$、$+i\\sin$」三大鐵律的偽極式，必須先利用三角函數誘導公式（廣義角變換）改寫為標準極式，才能讀取輻角或套用極式乘除與棣美弗定理。常見改寫：(1) $\\cos\\theta - i\\sin\\theta = \\cos(-\\theta) + i\\sin(-\\theta)$；(2) $-\\cos\\theta + i\\sin\\theta = \\cos(\\pi - \\theta) + i\\sin(\\pi - \\theta)$；(3) $-\\cos\\theta - i\\sin\\theta = \\cos(\\pi + \\theta) + i\\sin(\\pi + \\theta)$；(4) $\\sin\\theta + i\\cos\\theta = \\cos\\left(\\dfrac{\\pi}{2} - \\theta\\right) + i\\sin\\left(\\dfrac{\\pi}{2} - \\theta\\right)$。",
+    "conditions": "若括號前方係數為負數 $-r$（$r > 0$），須將負號移入括號內（幾何上相當於輻角加 $\\pi$）；改寫完務必反向展開核對實部與虛部正負號。",
+    "explanation": "看到「正負號不對」用 $180^\\circ \\pm \\theta$ 或 $-\\theta$ 調整；看到「$\\sin$ 與 $\\cos$ 坐錯位子」就用 $90^\\circ \\pm \\theta$ 或 $270^\\circ \\pm \\theta$ 幫它們換座位！",
+    "example": "將 $z = -2(\\sin 20^\\circ - i\\cos 20^\\circ)$ 化為標準極式。先把負號移入得 $z = 2(-\\sin 20^\\circ + i\\cos 20^\\circ)$；因 $\\cos 110^\\circ = -\\sin 20^\\circ$ 且 $\\sin 110^\\circ = \\cos 20^\\circ$，故 $z = 2(\\cos 110^\\circ + i\\sin 110^\\circ)$，即 $|z| = 2,\\; \\operatorname{Arg}(z) = 110^\\circ$。",
+    "pitfall": "高三必考死神陷阱：沒把偽極式改寫就直接套棣美弗！例如把 $(\\sin 20^\\circ + i\\cos 20^\\circ)^3$ 錯算成 $\\sin 60^\\circ + i\\cos 60^\\circ = \\dfrac{\\sqrt{3}}{2} + \\dfrac{1}{2}i$，正確應先改為 $(\\cos 70^\\circ + i\\sin 70^\\circ)^3 = \\cos 210^\\circ + i\\sin 210^\\circ = -\\dfrac{\\sqrt{3}}{2} - \\dfrac{1}{2}i$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "將非標準式 $z = -\\cos 40^\\circ + i\\sin 40^\\circ$ 改寫為標準極式後，其主輻角為幾度？",
+      "mcqCorrect": "$140^\\circ$",
+      "mcqDistractors": [
+        "$220^\\circ$",
+        "$320^\\circ$",
+        "$50^\\circ$"
+      ],
+      "clozeTemplate": "將 $z = \\sin 35^\\circ + i\\cos 35^\\circ$ 改寫為標準極式 $\\cos\\theta + i\\sin\\theta$（$0^\\circ \\le \\theta < 360^\\circ$），則主輻角 $\\theta =$ {{blank}}。",
+      "clozeAnswer": "$55^\\circ$",
+      "clozeOptions": [
+        "$55^\\circ$",
+        "$35^\\circ$",
+        "$125^\\circ$",
+        "$145^\\circ$"
+      ],
+      "tfStatement": "計算 $(\\sin 20^\\circ + i\\cos 20^\\circ)^3$ 時，可直接將角度乘以 $3$ 得到 $\\sin 60^\\circ + i\\cos 60^\\circ$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！底數並非標準極式，須先改寫為 $(\\cos 70^\\circ + i\\sin 70^\\circ)^3 = \\cos 210^\\circ + i\\sin 210^\\circ = -\\dfrac{\\sqrt{3}}{2} - \\dfrac{1}{2}i$，與 $\\sin 60^\\circ + i\\cos 60^\\circ$ 相差一個負號。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U04-06",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "複數的幾何意涵",
+    "section": "乙、複數的極式",
+    "curriculumCodes": [
+      "N-12甲-3"
+    ],
+    "category": "定理",
+    "name": "複數極式的乘除法則與旋轉伸縮幾何意涵",
+    "enName": "Polar Multiplication, Division & Rotation-Scaling Geometry",
+    "symbol": "z_1 z_2 = r_1 r_2\\big(\\cos(\\theta_1 + \\theta_2) + i\\sin(\\theta_1 + \\theta_2)\\big)",
+    "statement": "設 $z_1 = r_1(\\cos\\theta_1 + i\\sin\\theta_1)$、$z_2 = r_2(\\cos\\theta_2 + i\\sin\\theta_2)$（$r_1, r_2 > 0$），則：(1) 乘法：$z_1 z_2 = r_1 r_2\\big(\\cos(\\theta_1 + \\theta_2) + i\\sin(\\theta_1 + \\theta_2)\\big)$（長度相乘、輻角相加）；(2) 除法：$\\dfrac{z_1}{z_2} = \\dfrac{r_1}{r_2}\\big(\\cos(\\theta_1 - \\theta_2) + i\\sin(\\theta_1 - \\theta_2)\\big)$（長度相除、輻角相減）。幾何上，將複數 $z$ 乘以 $r(\\cos\\theta + i\\sin\\theta)$，相當於把點 $z$ 以原點為中心**逆時針旋轉 $\\theta$** 並將長度**伸縮 $r$ 倍**；特例：乘以 $i$ 即逆時針旋轉 $90^\\circ$。",
+    "conditions": "兩複數皆須先化為標準極式始能套用；若要求乘積或商的「主輻角」，角度加減後須增減 $2\\pi$（$360^\\circ$）調回 $[0, 2\\pi)$。繞非原點 $z_0$ 旋轉 $\\theta$ 時，須先平移再旋轉：$z' - z_0 = (z - z_0)(\\cos\\theta + i\\sin\\theta)$。",
+    "explanation": "複數乘法根本就是平面幾何的「旋轉＋縮放」神器！想找正方形或正三角形的第三個頂點，直接把邊向量乘上 $i$ 或 $\\cos 60^\\circ + i\\sin 60^\\circ$，完全免列旋轉矩陣！",
+    "example": "將點 $P(4 + 3i)$ 以定點 $C(1 + 2i)$ 為中心逆時針旋轉 $90^\\circ$ 得點 $P'(z')$。由平移旋轉公式：$z' - (1 + 2i) = \\big((4 + 3i) - (1 + 2i)\\big)\\cdot i = (3 + i)i = -1 + 3i$，故 $z' = 5i$，即點 $P'(0, 5)$。",
+    "pitfall": "兩大常見失誤：(1) 繞非原點 $C(z_0)$ 旋轉時忘記先減去 $z_0$、轉完再加回 $z_0$；(2) 把「順時針旋轉 $90^\\circ$」誤乘 $+i$（順時針應乘 $-i = \\cos(-90^\\circ) + i\\sin(-90^\\circ)$）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在複數平面上，將複數 $z = 2 + 3i$ 所對應的點以原點為中心**順時針**旋轉 $90^\\circ$，所得新複數為何？",
+      "mcqCorrect": "$3 - 2i$",
+      "mcqDistractors": [
+        "$-3 + 2i$",
+        "$-2 - 3i$",
+        "$3 + 2i$"
+      ],
+      "clozeTemplate": "在複數平面上，將任意複數 $z$ 乘以虛數單位 $i$，其幾何意義為將點 $z$ 以原點為中心 {{blank}} 旋轉 $90^\\circ$。",
+      "clozeAnswer": "逆時針",
+      "clozeOptions": [
+        "逆時針",
+        "順時針",
+        "沿實軸對稱",
+        "沿虛軸對稱"
+      ],
+      "tfStatement": "若將點 $P(z)$ 繞定點 $C(z_0)$ 逆時針旋轉角度 $\\theta$ 得到點 $P'(z')$，則複數關係式為 $z' - z_0 = (z - z_0)(\\cos\\theta + i\\sin\\theta)$。",
+      "tfAnswer": true,
+      "tfReason": "正確！先以 $z - z_0$ 將旋轉中心平移至原點，再乘以單位複數 $\\cos\\theta + i\\sin\\theta$ 完成逆時針旋轉 $\\theta$，即得新相對向量 $z' - z_0$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U04-07",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "複數的幾何意涵",
+    "section": "丙、棣美弗定理",
+    "curriculumCodes": [
+      "N-12甲-3"
+    ],
+    "category": "定理",
+    "name": "棣美弗定理",
+    "enName": "De Moivre's Theorem",
+    "symbol": "\\big[r(\\cos\\theta + i\\sin\\theta)\\big]^n = r^n(\\cos n\\theta + i\\sin n\\theta) \\quad (n \\in \\mathbb{Z})",
+    "statement": "對任意非零複數 $z = r(\\cos\\theta + i\\sin\\theta)$（$r > 0$）與任意**整數 $n \\in \\mathbb{Z}$**（包含正整數、$0$ 與**負整數**），恆有 $\\big[r(\\cos\\theta + i\\sin\\theta)\\big]^n = r^n(\\cos n\\theta + i\\sin n\\theta)$。亦即複數取整數次方時，長度取 $n$ 次方、輻角直接乘以 $n$ 倍。",
+    "conditions": "底數必先化為標準極式；指數 $n$ 須為**整數**（負整數與 $0$ 須 $r > 0$）；若遇到分數次方（開 $n$ 次方根），因有 $n$ 個相異複數根，必須改用 $n$ 次方根公式加上同界角 $2k\\pi$！",
+    "explanation": "把極式乘法「長度相乘、角度相加」重複做 $n$ 次，就誕生了棣美弗定理！計算 $(1 - \\sqrt{3}i)^{100}$ 這類恐怖高次方時，化極式後一瞬間就能降維打擊！",
+    "example": "(1) $1 - \\sqrt{3}i = 2(\\cos 300^\\circ + i\\sin 300^\\circ)$，故 $(1 - \\sqrt{3}i)^6 = 2^6(\\cos 1800^\\circ + i\\sin 1800^\\circ) = 64$；(2) $1 + i = \\sqrt{2}(\\cos 45^\\circ + i\\sin 45^\\circ)$，故 $(1 + i)^{-8} = (\\sqrt{2})^{-8}\\big(\\cos(-360^\\circ) + i\\sin(-360^\\circ)\\big) = \\dfrac{1}{16}$。",
+    "pitfall": "兩大高頻失分點：(1) 記得把角度乘 $n$，卻忘記把長度 $r$ 一起取 $n$ 次方（漏掉 $r^n$）；(2) 以為棣美弗定理只適用於正整數，遇到負整數次方（如 $z^{-8}$）不知可直接把 $-8$ 乘進角度！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "利用棣美弗定理計算 $(1 + \\sqrt{3}i)^5$ 的值為何？",
+      "mcqCorrect": "$16 - 16\\sqrt{3}i$",
+      "mcqDistractors": [
+        "$-16 + 16\\sqrt{3}i$",
+        "$16 + 16\\sqrt{3}i$",
+        "$\\dfrac{1}{2} - \\dfrac{\\sqrt{3}}{2}i$"
+      ],
+      "clozeTemplate": "根據棣美弗定理，對非零複數 $z = r(\\cos\\theta + i\\sin\\theta)$ 與正整數 $n$，可得 $z^{-n} = r^{-n}\\big(\\cos(-n\\theta) + i\\sin(-n\\theta)\\big) = r^{-n}\\big(\\cos n\\theta$ {{blank}} $\\big)$。",
+      "clozeAnswer": "$- i\\sin n\\theta$",
+      "clozeOptions": [
+        "$- i\\sin n\\theta$",
+        "$+ i\\sin n\\theta$",
+        "$- i\\cos n\\theta$",
+        "$+ i\\cos n\\theta$"
+      ],
+      "tfStatement": "棣美弗定理 $\\big[r(\\cos\\theta + i\\sin\\theta)\\big]^n = r^n(\\cos n\\theta + i\\sin n\\theta)$ 對於負整數 $n$（當 $r > 0$ 時）同樣成立。",
+      "tfAnswer": true,
+      "tfReason": "正確！由 $(\\cos\\theta + i\\sin\\theta)^{-1} = \\cos(-\\theta) + i\\sin(-\\theta)$ 與正整數次方結合，可推得所有整數 $n \\in \\mathbb{Z}$ 皆成立。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U04-08",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "複數的幾何意涵",
+    "section": "丁、複數的 n 次方根",
+    "curriculumCodes": [
+      "N-12甲-3"
+    ],
+    "category": "公式",
+    "name": "複數的 $n$ 次方根公式與正 $n$ 邊形幾何分布",
+    "enName": "nth Roots of a Complex Number & Regular n-gon Distribution",
+    "symbol": "z_k = r^{\\frac{1}{n}}\\left(\\cos\\frac{\\theta + 2k\\pi}{n} + i\\sin\\frac{\\theta + 2k\\pi}{n}\\right),\\quad k = 0, 1, \\dots, n-1",
+    "statement": "設非零複數 $w = r(\\cos\\theta + i\\sin\\theta)$（$r > 0$），則方程式 $z^n = w$（$n \\in \\mathbb{N}$）在複數系中恰有 $n$ 個相異的 $n$ 次方根：$z_k = r^{\\frac{1}{n}}\\left(\\cos\\dfrac{\\theta + 2k\\pi}{n} + i\\sin\\dfrac{\\theta + 2k\\pi}{n}\\right)$，$k = 0, 1, \\dots, n-1$。這 $n$ 個根皆位於以原點為圓心、半徑為 $r^{\\frac{1}{n}}$ 的圓周上，相鄰兩根輻角差恆為 $\\dfrac{2\\pi}{n}$，當 $n \\ge 3$ 時必構成圓內接**正 $n$ 邊形**。",
+    "conditions": "必先將 $w$ 化為標準極式，$r^{\\frac{1}{n}}$ 取實數正 $n$ 次方根，且 $k$ 須取滿連續 $n$ 個整數（不可遺漏同界角 $+2k\\pi$）。",
+    "explanation": "找 $n$ 次方根最優雅的心法：「先找一個起始根（長度開 $n$ 次方、角度除以 $n$），接著繞圓周每次逆時針跳 $\\dfrac{360^\\circ}{n}$，跳滿 $n$ 個點剛好圍成完美正 $n$ 邊形！」",
+    "example": "解 $z^3 = -8i$。先化極式 $-8i = 8(\\cos 270^\\circ + i\\sin 270^\\circ)$，半徑 $8^{\\frac{1}{3}} = 2$，輻角為 $\\dfrac{270^\\circ + 360^\\circ k}{3} = 90^\\circ, 210^\\circ, 330^\\circ$，得三根 $2i$、$-\\sqrt{3} - i$、$\\sqrt{3} - i$，三點構成外接圓半徑為 $2$ 的正三角形。",
+    "pitfall": "兩大常見扣分：(1) 只把角度除以 $n$ 漏掉 $+2k\\pi$，導致 $n$ 個根只算出 $1$ 個；(2) 求正 $n$ 邊形面積或邊長時，把外接圓半徑 $r^{\\frac{1}{n}}$ 誤直接寫成 $r$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "方程式 $z^4 = 16(\\cos 80^\\circ + i\\sin 80^\\circ)$ 的四個根在複數平面上所圍成四邊形的面積為何？",
+      "mcqCorrect": "$8$",
+      "mcqDistractors": [
+        "$16$",
+        "$4$",
+        "$32$"
+      ],
+      "clozeTemplate": "非零複數 $w = r(\\cos\\theta + i\\sin\\theta)$ 的 $n$ 個 $n$ 次方根（$n \\ge 3$）均勻分布於半徑為 $r^{\\frac{1}{n}}$ 的圓周上構成正 $n$ 邊形，相鄰兩根的輻角差為 {{blank}}。",
+      "clozeAnswer": "$\\dfrac{2\\pi}{n}$",
+      "clozeOptions": [
+        "$\\dfrac{2\\pi}{n}$",
+        "$\\dfrac{\\pi}{n}$",
+        "$\\dfrac{\\theta}{n}$",
+        "$\\dfrac{2\\pi}{n - 1}$"
+      ],
+      "tfStatement": "若複數 $z_0$ 是方程式 $z^6 = w$（$w \\neq 0$）的一個根，則將 $z_0$ 以原點為中心依序每次逆時針旋轉 $60^\\circ$，即可得到此方程式的全部 $6$ 個根。",
+      "tfAnswer": true,
+      "tfReason": "正確！六次方根長度皆相同且相鄰輻角差為 $\\dfrac{360^\\circ}{6} = 60^\\circ$，從任一根依序逆時針旋轉 $60^\\circ$ 即可得全部 $6$ 個根。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U04-09",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "複數的幾何意涵",
+    "section": "丁、複數的 n 次方根",
+    "curriculumCodes": [
+      "N-12甲-3"
+    ],
+    "category": "性質",
+    "name": "$1$ 的 $n$ 次方根（單位根 $\\omega$）及其核心恆等式",
+    "enName": "nth Roots of Unity & Fundamental Identities",
+    "symbol": "\\omega = \\cos\\frac{2\\pi}{n} + i\\sin\\frac{2\\pi}{n},\\quad \\omega^n = 1,\\quad 1 + \\omega + \\cdots + \\omega^{n-1} = 0",
+    "statement": "方程式 $z^n = 1$（$n \\ge 2$）的 $n$ 個根稱為 $1$ 的 $n$ 次方根（單位根）。令 $\\omega = \\cos\\dfrac{2\\pi}{n} + i\\sin\\dfrac{2\\pi}{n}$，則全部 $n$ 個根依序為 $1, \\omega, \\omega^2, \\dots, \\omega^{n-1}$，且具核心恆等式：(1) $\\omega^n = 1$；(2) $1 + \\omega + \\omega^2 + \\cdots + \\omega^{n-1} = 0$；(3) $\\overline{\\omega^k} = \\omega^{-k} = \\omega^{n-k}$；(4) $z^n - 1 = \\prod_{k=0}^{n-1}(z - \\omega^k)$。特別熟記三次單位根（$n = 3$）：$\\omega = \\dfrac{-1 + \\sqrt{3}i}{2}$，滿足 $\\omega^3 = 1$、$1 + \\omega + \\omega^2 = 0$、$\\bar{\\omega} = \\omega^2$。",
+    "conditions": "使用「根和為零」$1 + \\omega + \\cdots + \\omega^{n-1} = 0$ 的關鍵前提是 **$\\omega \\neq 1$**！若只知 $\\alpha^n = 1$ 而未排除 $\\alpha = 1$，不可直接推得該和為 $0$。",
+    "explanation": "單位根 $\\omega$ 就是單位圓正 $n$ 邊形的「基本步長」：幾何上 $n$ 個均勻朝向四面八方的等長向量加起來合力為零，正呼應代數式 $1 + \\omega + \\cdots + \\omega^{n-1} = 0$！",
+    "example": "設 $\\omega = \\cos\\dfrac{2\\pi}{3} + i\\sin\\dfrac{2\\pi}{3}$，求 $(1 + \\omega - \\omega^2)(1 - \\omega + \\omega^2)$。由 $1 + \\omega + \\omega^2 = 0$ 得 $1 + \\omega = -\\omega^2$ 且 $1 + \\omega^2 = -\\omega$，故原式 $= (-2\\omega^2)(-2\\omega) = 4\\omega^3 = 4$！",
+    "pitfall": "兩大經典陷阱：(1) 題目只給 $\\alpha^5 = 1$ 沒說 $\\alpha \\neq 1$，就草率寫 $1 + \\alpha + \\alpha^2 + \\alpha^3 + \\alpha^4 = 0$（當 $\\alpha = 1$ 時和為 $5$！）；(2) 三次單位根常被誤記成 $1 - \\omega + \\omega^2 = 0$（正確是全加號 $1 + \\omega + \\omega^2 = 0$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設 $\\omega = \\cos\\dfrac{2\\pi}{3} + i\\sin\\dfrac{2\\pi}{3}$，則 $(1 - \\omega + \\omega^2)^3$ 的值為何？",
+      "mcqCorrect": "$-8$",
+      "mcqDistractors": [
+        "$8$",
+        "$-8\\omega$",
+        "$0$"
+      ],
+      "clozeTemplate": "設 $\\omega = \\cos\\dfrac{2\\pi}{n} + i\\sin\\dfrac{2\\pi}{n}$（$n \\ge 2$），因 $\\omega \\neq 1$ 且 $\\omega^n = 1$，故恆滿足 $1 + \\omega + \\omega^2 + \\cdots + \\omega^{n-1} =$ {{blank}}。",
+      "clozeAnswer": "$0$",
+      "clozeOptions": [
+        "$0$",
+        "$1$",
+        "$n$",
+        "$-1$"
+      ],
+      "tfStatement": "若複數 $\\alpha$ 滿足 $\\alpha^5 = 1$，則必有 $1 + \\alpha + \\alpha^2 + \\alpha^3 + \\alpha^4 = 0$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！必須排除 $\\alpha = 1$ 的情形；當 $\\alpha = 1$ 時同樣滿足 $\\alpha^5 = 1$，但 $1 + 1 + 1 + 1 + 1 = 5 \\neq 0$。"
+    }
+  },
+  {
+    "id": "CON-12P-2-U04-10",
+    "bookId": "math_jia_2",
+    "book": "選修數學甲（下）",
+    "track": [
+      "選修數甲"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "複數的幾何意涵",
+    "section": "丁、複數的 n 次方根",
+    "curriculumCodes": [
+      "N-12甲-3"
+    ],
+    "category": "方法",
+    "name": "利用單位根因式分解求正 $n$ 邊形頂點距離乘積",
+    "enName": "Chord Length Products of Regular n-gons via Roots of Unity",
+    "symbol": "\\prod_{k=1}^{n-1}(1 - \\omega^k) = n,\\quad \\prod_{k=1}^{n-1} \\overline{P_0 P_k} = n",
+    "statement": "將單位根分解式 $z^n - 1 = (z - 1)\\prod_{k=1}^{n-1}(z - \\omega^k)$（$\\omega = \\cos\\dfrac{2\\pi}{n} + i\\sin\\dfrac{2\\pi}{n}$）兩邊同除以 $(z - 1)$，得恆等式 $1 + z + z^2 + \\cdots + z^{n-1} = \\prod_{k=1}^{n-1}(z - \\omega^k)$。代入 $z = 1$ 得 $\\prod_{k=1}^{n-1}(1 - \\omega^k) = n$，兩邊取絕對值得 $\\prod_{k=1}^{n-1}|1 - \\omega^k| = n$。幾何上即：**單位圓內接正 $n$ 邊形從任一頂點出發至其餘 $n - 1$ 個頂點的所有弦長乘積恆等於 $n$**；若外接圓半徑為 $R$，則乘積為 $nR^{n-1}$。",
+    "conditions": "代入 $z = 1$ 前必須先將兩邊的因式 $(z - 1)$ 約去；推廣至半徑為 $R$ 的圓時，從單一頂點出發的弦共有 **$n - 1$ 條**而非 $n$ 條，故放大倍率為 $R^{n-1}$。",
+    "explanation": "這招是「代數因式分解降維解決幾何難題」的巔峰代表作！甚至連冷門三角連乘 $\\prod_{k=1}^{n-1}\\sin\\dfrac{k\\pi}{n}$ 都能由 $|1 - \\omega^k| = 2\\sin\\dfrac{k\\pi}{n}$ 瞬間算出等於 $\\dfrac{n}{2^{n-1}}$！",
+    "example": "求半徑為 $2$ 的圓內接正六邊形 $P_0 P_1 P_2 P_3 P_4 P_5$ 中，乘積 $\\overline{P_0 P_1}\\cdot\\overline{P_0 P_2}\\cdot\\overline{P_0 P_3}\\cdot\\overline{P_0 P_4}\\cdot\\overline{P_0 P_5}$ 之值。套用推廣公式 $nR^{n-1} = 6 \\times 2^{6-1} = 6 \\times 32 = 192$（與實算 $2 \\times 2\\sqrt{3} \\times 4 \\times 2\\sqrt{3} \\times 2 = 192$ 完全一致）。",
+    "pitfall": "兩大高頻扣分點：(1) 面對半徑為 $R$ 的圓內接正 $n$ 邊形，誤把乘積寫成 $nR^n$（錯把 $n - 1$ 條弦當成 $n$ 條！）；(2) 算三角連乘 $\\prod_{k=1}^{n-1}\\sin\\dfrac{k\\pi}{n}$ 時忘記除以 $2^{n-1}$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知半徑為 $2$ 的圓內接正五邊形頂點依序為 $A_0, A_1, A_2, A_3, A_4$，則乘積 $\\overline{A_0 A_1}\\cdot\\overline{A_0 A_2}\\cdot\\overline{A_0 A_3}\\cdot\\overline{A_0 A_4}$ 的值為何？",
+      "mcqCorrect": "$80$",
+      "mcqDistractors": [
+        "$160$",
+        "$10$",
+        "$5$"
+      ],
+      "clozeTemplate": "設 $\\omega = \\cos\\dfrac{2\\pi}{n} + i\\sin\\dfrac{2\\pi}{n}$，將恆等式 $1 + z + \\cdots + z^{n-1} = \\prod_{k=1}^{n-1}(z - \\omega^k)$ 代入 $z = 1$，即可推得 $\\prod_{k=1}^{n-1}(1 - \\omega^k) =$ {{blank}}。",
+      "clozeAnswer": "$n$",
+      "clozeOptions": [
+        "$n$",
+        "$n - 1$",
+        "$1$",
+        "$0$"
+      ],
+      "tfStatement": "在半徑為 $R$ 的圓內接正 $n$ 邊形中，從單一頂點出發連至其餘所有頂點的線段長度乘積等於 $nR^n$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！從單一頂點出發連至其餘頂點共有「$n - 1$ 條」線段，每條長度放大 $R$ 倍後，乘積應為 $nR^{n-1}$ 而非 $nR^n$。"
+    }
+  }
+]
