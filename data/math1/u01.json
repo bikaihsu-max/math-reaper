@@ -1,0 +1,927 @@
+[
+  {
+    "id": "m1-u01-01",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "有理數",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "定義",
+    "name": "有理數",
+    "enName": "Rational Number",
+    "symbol": "\\mathbb{Q}",
+    "statement": "凡是能表成兩整數之比 $\\dfrac{q}{p}$（其中 $p, q$ 為整數，且 $p \\neq 0$）的數，均稱為有理數。",
+    "conditions": "$p, q \\in \\mathbb{Z}$（兩者皆須為整數），且分母 $p \\neq 0$。",
+    "explanation": "有理數的表現方式並不唯一（可透過約分與擴分改寫，如 $\\dfrac{1}{3} = \\dfrac{2}{6}$）。所有整數 $n$ 皆可寫成 $\\dfrac{n}{1}$，因此整數都是有理數。",
+    "example": "例如 $-7 = \\dfrac{-7}{1}$、$0 = \\dfrac{0}{1}$、$0.45 = \\dfrac{9}{20}$、$0.\\overline{3} = \\dfrac{1}{3}$ 皆為有理數。",
+    "pitfall": "不可忽略「$p, q$ 皆為整數」的條件；若僅限制 $p, q$ 為實數，像 $\\dfrac{\\sqrt{2}}{1}$ 並不屬於有理數。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "下列哪一項是「有理數」的嚴謹定義？",
+      "mcqCorrect": "能表示為 $\\dfrac{q}{p}$，其中 $p, q$ 為整數且 $p \\neq 0$ 的數",
+      "mcqDistractors": [
+        "能表示為 $\\dfrac{q}{p}$，其中 $p, q$ 為任意實數且 $p \\neq 0$ 的數",
+        "只能表示為整數或有限小數的數，不包含無限小數",
+        "能表示為最簡分數且分子、分母皆為正整數的數"
+      ],
+      "clozeTemplate": "凡可表成 $\\dfrac{q}{p}$ 的數，當 $p, q$ 為整數且滿足 {{blank}} 時，即稱為有理數。",
+      "clozeAnswer": "$p \\neq 0$",
+      "clozeOptions": [
+        "$p \\neq 0$",
+        "$p > 0$",
+        "$q \\neq 0$",
+        "$p \\neq q$"
+      ],
+      "tfStatement": "凡是能寫成 $\\dfrac{q}{p}$（$p, q$ 為實數且 $p \\neq 0$）形式的數，皆稱為有理數。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。必須限定 $p, q$ 為「整數」而非實數，例如 $\\dfrac{\\pi}{2}$ 或 $\\dfrac{\\sqrt{3}}{1}$ 都不是有理數。"
+    }
+  },
+  {
+    "id": "m1-u01-02",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "有理數",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "性質",
+    "name": "有理數的四則封閉性",
+    "enName": "Closure of Rational Numbers",
+    "symbol": "a \\pm b,\\; ab,\\; \\frac{a}{b} \\in \\mathbb{Q}",
+    "statement": "任意兩個有理數經過加、減、乘、除（除數不得為 $0$）運算後，其結果必定仍為有理數。",
+    "conditions": "進行除法運算時，除數必須不為 $0$。",
+    "explanation": "此性質稱為有理數對四則運算的封閉性，常在反證法中被用來推論「某數與有理數運算後仍應為有理數」，進而產生矛盾。",
+    "example": "若 $a = \\dfrac{2}{3}$、$b = -\\dfrac{5}{4}$，則 $a+b = -\\dfrac{7}{12}$、$a \\div b = -\\dfrac{8}{15}$ 皆仍是有理數。",
+    "pitfall": "無理數對四則運算「不具」封閉性！例如 $\\sqrt{2} + (-\\sqrt{2}) = 0$ 與 $\\sqrt{2} \\times \\sqrt{2} = 2$，結果反而變成有理數。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於有理數與無理數的四則運算封閉性，下列何者正確？",
+      "mcqCorrect": "兩有理數作加、減、乘、除（除數非零）後必仍為有理數",
+      "mcqDistractors": [
+        "兩無理數相加、相乘的結果必定仍為無理數",
+        "任意兩有理數相除，不論除數為何，結果皆為有理數",
+        "有理數與無理數相乘的結果必定是無理數"
+      ],
+      "clozeTemplate": "任意兩個有理數作加、減、乘、除運算，只要 {{blank}}，運算結果必定仍為有理數。",
+      "clozeAnswer": "除數不為 $0$",
+      "clozeOptions": [
+        "除數不為 $0$",
+        "兩數皆為正數",
+        "兩數不相等",
+        "被除數不為 $0$"
+      ],
+      "tfStatement": "一個有理數乘上一個無理數，其乘積必定是無理數。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。若該有理數為 $0$，則 $0 \\times \\sqrt{2} = 0$ 為有理數。必須限定「非零有理數」乘以無理數才必為無理數。"
+    }
+  },
+  {
+    "id": "m1-u01-03",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "有理數",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "專有名詞",
+    "name": "循環小數與循環節",
+    "enName": "Repeating Decimal & Repetend",
+    "symbol": "0.\\overline{ab}",
+    "statement": "小數點後某一段數字依序不斷重複出現的無限小數稱為循環小數；重複出現的那一段數字稱為循環節，記法為在循環節上方加一橫線。",
+    "conditions": "循環節僅取小數點後最短的重複區段。",
+    "explanation": "將分數 $\\dfrac{q}{p}$ 進行直式除法時，每次餘數只可能落在 $0, 1, 2, \\dots, p-1$ 之中；若無法除盡，至多經過 $p-1$ 步餘數就會重複，因此必定形成循環小數。",
+    "example": "$\\dfrac{3}{11} = 0.272727\\cdots = 0.\\overline{27}$，其循環節為 $27$；又 $1.2\\overline{5} = \\dfrac{125 - 12}{90} = \\dfrac{113}{90}$。",
+    "pitfall": "注意 $0.\\overline{9} = \\dfrac{9}{9} = 1$；另外 $0.\\overline{4} + 0.\\overline{6} = \\dfrac{4}{9} + \\dfrac{6}{9} = \\dfrac{10}{9} = 1.\\overline{1}$，並不等於 $1$！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "為何一個分數在直式除法中若無法除盡，就一定會變成循環小數？",
+      "mcqCorrect": "因為除以正整數 $p$ 時，非零餘數只有 $1$ 到 $p-1$ 有限種，必會重複",
+      "mcqDistractors": [
+        "因為所有無限小數都是循環小數",
+        "因為分母必定可以擴分為 $10$ 的次方",
+        "因為分子每次補零後商數都會遞增"
+      ],
+      "clozeTemplate": "將循環小數 $0.\\overline{a_1 a_2}$ 化為分數時，其值等於 $\\dfrac{10a_1 + a_2}{\\text{?}}$，分母應為 {{blank}}。",
+      "clozeAnswer": "$99$",
+      "clozeOptions": [
+        "$99$",
+        "$100$",
+        "$90$",
+        "$9$"
+      ],
+      "tfStatement": "循環小數 $0.\\overline{4} + 0.\\overline{6}$ 的運算結果恰好等於 $1$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。$0.\\overline{4} = \\dfrac{4}{9}$、$0.\\overline{6} = \\dfrac{6}{9}$，兩者相加為 $\\dfrac{10}{9} = 1.\\overline{1} > 1$。"
+    }
+  },
+  {
+    "id": "m1-u01-04",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "有理數",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "性質",
+    "name": "有理數的十進位特徵",
+    "enName": "Decimal Characterization of Rationals",
+    "symbol": "\\mathbb{Q} \\iff \\text{整數 / 有限小數 / 循環小數}",
+    "statement": "一個實數為有理數，若且唯若它可以表示為整數、有限小數或循環小數。",
+    "conditions": "最簡分數 $\\dfrac{q}{p}$（$p > 0$）可化為有限小數的充要條件為：分母 $p$ 的質因數只含 $2$ 或 $5$。",
+    "explanation": "有理數和「整數、有限小數、循環小數」是完全等價的集合。反向來說，任何有限小數與循環小數也都一定能化成分數形式。",
+    "example": "$\\dfrac{7}{40} = \\dfrac{7}{2^3 \\times 5} = 0.175$（有限小數）；$\\dfrac{5}{6} = 0.8\\overline{3}$（因分母含質因數 $3$，為循環小數）。",
+    "pitfall": "判斷是否為有限小數前，務必先約分為「最簡分數」！例如 $\\dfrac{3}{12} = \\dfrac{1}{4} = 0.25$ 雖然原本分母 $12$ 含質因數 $3$，約分後其實是有限小數。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "下列哪一項完整且精確地描述了有理數的小數表示法特徵？",
+      "mcqCorrect": "有理數恰包含整數、有限小數與循環小數",
+      "mcqDistractors": [
+        "有理數僅包含整數與有限小數",
+        "只有分母為 $2$ 或 $5$ 的倍數之分數才是有理數",
+        "所有無限小數皆不屬於有理數"
+      ],
+      "clozeTemplate": "最簡分數 $\\dfrac{q}{p}$（$p>0$）可化為有限小數的充要條件是：分母 $p$ 的質因數只能包含 {{blank}}。",
+      "clozeAnswer": "$2$ 或 $5$",
+      "clozeOptions": [
+        "$2$ 或 $5$",
+        "$2$ 或 $3$",
+        "$5$ 或 $10$",
+        "任意質數"
+      ],
+      "tfStatement": "因為 $3.14159$ 是圓周率的近似值，所以 $3.14159$ 是一個無理數。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。圓周率 $\\pi$ 是無理數，但截斷後的 $3.14159$ 是「有限小數」，可寫成 $\\dfrac{314159}{100000}$，因此是有理數。"
+    }
+  },
+  {
+    "id": "m1-u01-05",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "有理數",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "專有名詞",
+    "name": "有理點",
+    "enName": "Rational Point",
+    "symbol": "P\\left(\\frac{q}{p}\\right)",
+    "statement": "在數線上，所有對應到有理數的點稱為有理點。",
+    "conditions": "任一有理數皆可在數線上唯一對應一個點，且可利用平行線截比例線段（相似三角形）以尺規作圖精準標定。",
+    "explanation": "即使有理點在數線上極為密集，它們仍無法填滿整條數線，數線上還存在大量對應到無理數的空隙（例如 $\\sqrt{2}$）。",
+    "example": "欲在數線上作 $\\dfrac{4}{3}$，可將線段長 $4$ 利用相似三角形三等分，即可標出坐標 $\\dfrac{4}{3}$ 的有理點。",
+    "pitfall": "容易誤以為「有理點密密麻麻」就等於「填滿整條數線」；實際上有理點並未填滿數線，必須補入無理點才構成完整實數線。",
+    "importance": 1,
+    "quiz": {
+      "mcqPrompt": "關於數線上的「有理點」，下列敘述何者正確？",
+      "mcqCorrect": "每個有理數都對應數線上唯一的有理點，但有理點並未填滿整條數線",
+      "mcqDistractors": [
+        "因為有理點很密集，所以所有有理點已填滿整條數線",
+        "只有整數與有限小數才能在數線上以尺規作圖標出",
+        "兩個相鄰有理點之間存在最小固定間距"
+      ],
+      "clozeTemplate": "以尺規作圖在數線上標定有理點 $\\dfrac{q}{p}$，核心是利用 {{blank}} 的邊長成比例性質將線段等分。",
+      "clozeAnswer": "相似三角形",
+      "clozeOptions": [
+        "相似三角形",
+        "全等三角形",
+        "圓周角定理",
+        "三角函數"
+      ],
+      "tfStatement": "由於任意兩個有理點之間都能再找到有理點，因此數線上所有的點都是有理點。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。例如邊長為 $1$ 的正方形對角線長 $\\sqrt{2}$ 對應於數線上的點就不是有理點。"
+    }
+  },
+  {
+    "id": "m1-u01-06",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "有理數",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "性質",
+    "name": "有理數的稠密性",
+    "enName": "Density of Rational Numbers",
+    "symbol": "a < \\frac{a+b}{2} < b",
+    "statement": "任意兩個相異的有理數之間，至少存在一個有理數；反覆應用此性質可知，兩相異有理數之間存在無窮多個有理數。",
+    "conditions": "兩有理數 $a, b$ 必須相異（$a \\neq b$）。",
+    "explanation": "最直接的構造方式是取兩數的算術平均數（中點）$\\dfrac{a+b}{2}$：若 $a < b$ 且均為有理數，則 $\\dfrac{a+b}{2}$ 必為有理數且滿足 $a < \\dfrac{a+b}{2} < b$。",
+    "example": "介於 $\\dfrac{1}{2}$ 與 $\\dfrac{2}{3}$ 之間，可取中點 $\\dfrac{\\frac{1}{2}+\\frac{2}{3}}{2} = \\dfrac{7}{12}$，繼續取中點可產生無窮多個有理數。",
+    "pitfall": "整數不具有稠密性（如 $1$ 與 $2$ 之間不存在其他整數），但有理數與無理數在實數線上皆具有稠密性。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "下列哪一句話正確描述「有理數的稠密性」？",
+      "mcqCorrect": "任意兩個相異有理數之間，至少存在一個（進而有無窮多個）有理數",
+      "mcqDistractors": [
+        "任意兩個相異整數之間，必存在至少一個整數",
+        "存在一個最接近 $0$ 的最小正有理數",
+        "有理數之間不存在任何無理數"
+      ],
+      "clozeTemplate": "若 $a < b$ 為兩相異有理數，則兩者之間必存在有理數，最常見的取法是其中點 {{blank}}。",
+      "clozeAnswer": "$\\dfrac{a+b}{2}$",
+      "clozeOptions": [
+        "$\\dfrac{a+b}{2}$",
+        "$\\sqrt{ab}$",
+        "$\\dfrac{b-a}{2}$",
+        "$a+b$"
+      ],
+      "tfStatement": "在 $\\dfrac{13}{21}$ 與 $\\dfrac{14}{21}$ 這兩個十分接近的分數之間，找不到其他有理數。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。依據有理數的稠密性，任兩相異有理數之間皆存在無窮多個有理數（例如 $\\dfrac{27}{42}$）。"
+    }
+  },
+  {
+    "id": "m1-u01-07",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "無理數與實數",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "定義",
+    "name": "無理數",
+    "enName": "Irrational Number",
+    "symbol": "\\mathbb{R} \\setminus \\mathbb{Q}",
+    "statement": "不能表示成兩整數之比 $\\dfrac{q}{p}$（$p, q$ 為整數且 $p \\neq 0$）的實數稱為無理數；以十進位小數表示時，無理數必為不循環的無限小數。",
+    "conditions": "必須在實數範圍內討論，且無法化為整數、有限小數或循環小數。",
+    "explanation": "數線上的實數不是有理數就是無理數，兩者互斥且聯集為全體實數。常見無理數包含 $\\sqrt{2}$、$\\sqrt{3}$、圓周率 $\\pi$ 等。",
+    "example": "$\\sqrt{2} = 1.41421356\\cdots$、$\\pi = 3.14159265\\cdots$、$0.1010010001\\cdots$ 皆為不循環的無限小數，均屬無理數。",
+    "pitfall": "帶根號的數不一定是無理數！例如 $\\sqrt{9} = 3$、$\\sqrt{0.25} = 0.5$ 都是有理數；反之不帶根號的數也可能是無理數（如 $\\pi$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於「無理數」的定義與特徵，下列何者正確？",
+      "mcqCorrect": "無法表成兩整數之比的實數，其小數表示必為不循環的無限小數",
+      "mcqDistractors": [
+        "所有帶有根號的數都是無理數",
+        "所有無限小數都是無理數",
+        "兩無理數相乘的結果必為無理數"
+      ],
+      "clozeTemplate": "將無理數以十進位小數展開時，它必定是 {{blank}}。",
+      "clozeAnswer": "不循環的無限小數",
+      "clozeOptions": [
+        "不循環的無限小數",
+        "循環的無限小數",
+        "極長的有限小數",
+        "無法用小數表示的數"
+      ],
+      "tfStatement": "所有帶有根號 $\\sqrt{\\phantom{x}}$ 的實數都是無理數。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。例如 $\\sqrt{4} = 2$、$\\sqrt{\\dfrac{9}{16}} = \\dfrac{3}{4}$ 皆帶有根號，但化簡後為有理數。"
+    }
+  },
+  {
+    "id": "m1-u01-08",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "無理數與實數",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "方法",
+    "name": "反證法（歸謬證法）",
+    "enName": "Proof by Contradiction",
+    "symbol": "\\neg P \\implies \\bot \\therefore P",
+    "statement": "為證明某命題成立，先假設「原命題的結論不成立」，再經由嚴謹邏輯推演導出與已知事實或假設相違背的矛盾，進而確定原結論必成立的證明方法。",
+    "conditions": "推論過程中每一步皆須嚴格無誤，且矛盾必須確實來自「結論不成立」之假設。",
+    "explanation": "高中數學首次正式運用反證法即在於證明「$\\sqrt{2}$ 是無理數」：假設 $\\sqrt{2}$ 可表為最簡分數 $\\dfrac{q}{p}$，卻推出更小正整數分母的等值分數（或推出 $p, q$ 皆為偶數），與最簡分數矛盾。",
+    "example": "證明 $3 + \\sqrt{2}$ 為無理數：假設 $3 + \\sqrt{2} = r$ 為有理數，則 $\\sqrt{2} = r - 3$ 亦為有理數，與「$\\sqrt{2}$ 是無理數」矛盾，故得證。",
+    "pitfall": "反證法不是「舉一個特例成立」，而是必須否定「整個結論」並導出邏輯矛盾。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "運用反證法證明「$\\sqrt{2}$ 為無理數」時，第一步的假設為何？",
+      "mcqCorrect": "假設 $\\sqrt{2}$ 是有理數，即可表為最簡分數 $\\dfrac{q}{p}$（$p, q$ 為正整數）",
+      "mcqDistractors": [
+        "假設 $\\sqrt{2}$ 是整數，並帶入數值檢驗",
+        "假設所有平方根都是無理數",
+        "假設 $\\sqrt{2}$ 的小數點後前一百位沒有循環"
+      ],
+      "clozeTemplate": "反證法的核心步驟是：先假設 {{blank}}，再透過嚴謹推理導出矛盾，從而確定原命題成立。",
+      "clozeAnswer": "結論不成立",
+      "clozeOptions": [
+        "結論不成立",
+        "前提條件不成立",
+        "結論已成立",
+        "僅考慮特例"
+      ],
+      "tfStatement": "若要以反證法證明「若 $a$ 為無理數，則 $2a$ 為無理數」，第一步應假設「$a$ 為有理數」。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。反證法要否定的是「結論」，因此應保留前提「$a$ 為無理數」，並假設結論不成立，即假設「$2a$ 為有理數」。"
+    }
+  },
+  {
+    "id": "m1-u01-09",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "無理數與實數",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "性質",
+    "name": "無理數係數為零的性質",
+    "enName": "Linear Independence over Rationals",
+    "symbol": "a + b\\sqrt{2} = 0 \\implies a = b = 0",
+    "statement": "設 $r$ 為任意無理數（例如 $\\sqrt{2}$）。若 $a, b$ 皆為有理數，且滿足 $a + br = 0$，則必有 $a = 0$ 且 $b = 0$。",
+    "conditions": "$a, b$ 必須都是「有理數」，且 $r$ 必須是「無理數」。",
+    "explanation": "推論同理可得：若 $a, b, c, d$ 皆為有理數，且 $a + b\\sqrt{2} = c + d\\sqrt{2}$，則「有理部分相等、無理係數相等」，即 $a = c$ 且 $b = d$。",
+    "example": "若 $a, b \\in \\mathbb{Q}$ 且 $(2a - b) + (a + b - 3)\\sqrt{2} = 0$，則必有 $2a - b = 0$ 且 $a + b - 3 = 0$，解得 $a = 1, b = 2$。",
+    "pitfall": "極常見考題陷阱！若題目只說「$a, b$ 為實數」，則 $a + b\\sqrt{2} = 0$ 無法推出 $a = b = 0$（反例：$a = \\sqrt{2}, b = -1$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "若已知 $a + b\\sqrt{2} = 0$，必須附加下列哪個前提條件，才能保證推出 $a = b = 0$？",
+      "mcqCorrect": "$a, b$ 均為有理數",
+      "mcqDistractors": [
+        "$a, b$ 均為實數",
+        "$a, b$ 均為非負實數",
+        "$a, b$ 均為無理數"
+      ],
+      "clozeTemplate": "若 {{blank}}，且 $a + b\\sqrt{2} = 0$，則必定有 $a = 0$ 且 $b = 0$。",
+      "clozeAnswer": "$a, b$ 為有理數",
+      "clozeOptions": [
+        "$a, b$ 為有理數",
+        "$a, b$ 為實數",
+        "$a, b$ 為正數",
+        "$a, b$ 為無理數"
+      ],
+      "tfStatement": "設 $a, b$ 為實數，若 $a + b\\sqrt{3} = 0$，則必有 $a = 0$ 且 $b = 0$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！題目給的是「實數」而非「有理數」；取 $a = \\sqrt{3}, b = -1$ 時，上式為 $0$ 但 $a, b$ 不為 $0$。"
+    }
+  },
+  {
+    "id": "m1-u01-10",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "無理數與實數",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "性質",
+    "name": "非完全平方數的平方根判定",
+    "enName": "Irrationality of Non-Square Roots",
+    "symbol": "\\sqrt{n} \\notin \\mathbb{Q}",
+    "statement": "對於任意正整數 $n$，若 $n$ 不是完全平方數，則 $\\sqrt{n}$ 必定為無理數。",
+    "conditions": "$n$ 須為正整數且不能寫成某整數的平方。",
+    "explanation": "反之，若正整數 $n$ 的平方根 $\\sqrt{n}$ 是有理數，則 $\\sqrt{n}$ 必然是整數（即 $n$ 為完全平方數），絕不會出現既約分母大於 $1$ 的分數。",
+    "example": "$\\sqrt{2}, \\sqrt{3}, \\sqrt{5}, \\sqrt{6}$ 皆為無理數；而 $\\sqrt{4}=2, \\sqrt{9}=3$ 為有理數。",
+    "pitfall": "若 $n$ 是分數或小數則不適用整數判斷法；例如 $0.25$ 不是整數，但 $\\sqrt{0.25} = 0.5$ 仍是有理數。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "關於正整數 $n$ 的正平方根 $\\sqrt{n}$，下列敘述何者正確？",
+      "mcqCorrect": "若 $n$ 不是完全平方數，則 $\\sqrt{n}$ 必為無理數",
+      "mcqDistractors": [
+        "當 $n$ 不是完全平方數時，$\\sqrt{n}$ 可能是有限小數",
+        "只有當 $n$ 是質數時，$\\sqrt{n}$ 才是無理數",
+        "$\\sqrt{n}$ 可能是循環小數"
+      ],
+      "clozeTemplate": "對任意正整數 $n$，當 $n$ 不是 {{blank}} 時，$\\sqrt{n}$ 必為無理數。",
+      "clozeAnswer": "完全平方數",
+      "clozeOptions": [
+        "完全平方數",
+        "偶數",
+        "質數",
+        "合數"
+      ],
+      "tfStatement": "只有當正整數 $n$ 為質數時，$\\sqrt{n}$ 才是無理數。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。例如 $6$ 是合數而非質數，但 $6$ 不是完全平方數，所以 $\\sqrt{6}$ 依然是無理數。"
+    }
+  },
+  {
+    "id": "m1-u01-11",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "無理數與實數",
+    "curriculumCodes": [
+      "N-10-1",
+      "N-10-5"
+    ],
+    "category": "方法",
+    "name": "十分逼近法與數值誤差",
+    "enName": "Decimal Approximation & Numerical Error",
+    "symbol": "1.414 < \\sqrt{2} < 1.415",
+    "statement": "透過逐次將區間十等分並比較平方大小，由整數位依序往十分位、百分位逼近無理數的近似值，稱為十分逼近法；使用計算機求得的無理數僅為有限位數的近似值，與精確值間必有誤差。",
+    "conditions": "符號「$\\approx$」表示近似等於；計算機螢幕位數有限，無法完整呈現不循環無限小數。",
+    "explanation": "因為對正數 $a < b \\iff a^2 < b^2$，我們能用有限小數的平方把 $\\sqrt{k}$ 夾在精度為 $10^{-m}$ 的區間內。若要求四捨五入到小數第 $m$ 位，必須多估計到第 $m+1$ 位。",
+    "example": "由 $1.41^2 = 1.9881 < 2 < 2.0164 = 1.42^2$ 得 $1.41 < \\sqrt{2} < 1.42$；再由 $1.414^2 < 2 < 1.415^2$ 確認四捨五入至百分位為 $1.41$。",
+    "pitfall": "若題目要求「四捨五入至小數第 2 位」，只算到 $1.41 < \\sqrt{2} < 1.42$ 還不夠，必須檢查 $1.415^2$ 才知道該捨去還是進位。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "關於使用計算機計算 $\\sqrt{2}$ 所顯示的數值 $1.414213562$，下列何者正確？",
+      "mcqCorrect": "此結果是有限小數的近似值，與真實的 $\\sqrt{2}$ 之間必然存在誤差",
+      "mcqDistractors": [
+        "此結果等於 $\\sqrt{2}$ 的精確值",
+        "將該數值平方後必定精確等於 $2$",
+        "計算機顯示結果證明 $\\sqrt{2}$ 是有理數"
+      ],
+      "clozeTemplate": "若想以十分逼近法將 $\\sqrt{3}$ 四捨五入求到小數點後第 $2$ 位，最少需判斷到小數點後第 {{blank}} 位（或比較中點平方）。",
+      "clozeAnswer": "$3$",
+      "clozeOptions": [
+        "$3$",
+        "$2$",
+        "$1$",
+        "$4$"
+      ],
+      "tfStatement": "若已知 $1.73 < \\sqrt{3} < 1.74$，即可直接斷定 $\\sqrt{3}$ 四捨五入到小數點後第二位是 $1.73$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。僅知在 $1.73$ 與 $1.74$ 之間無法判斷千分位是否大於等於 $5$，須再檢驗 $1.735^2 = 3.010225 > 3$ 才能確認為 $1.73$。"
+    }
+  },
+  {
+    "id": "m1-u01-12",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "無理數與實數",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "定義",
+    "name": "實數與實數系組成",
+    "enName": "Real Numbers",
+    "symbol": "\\mathbb{R} = \\mathbb{Q} \\cup \\mathbb{Q}'",
+    "statement": "有理數與無理數統稱為實數；全體實數與數線上的所有點形成一一對應關係。",
+    "conditions": "有理數與無理數沒有交集，且實數對四則運算（除數不為 $0$）具封閉性。",
+    "explanation": "實數系架構可分為兩大類：有理數（包含正整數、零、負整數、有限小數與循環小數）與無理數（不循環的無限小數）。",
+    "example": "$-3, 0, \\dfrac{2}{7}, 0.\\overline{5}, \\sqrt{2}, \\pi$ 皆屬於實數，都在數線上有唯一對應點。",
+    "pitfall": "需分清包含關係：正整數 $\\subset$ 整數 $\\subset$ 有理數 $\\subset$ 實數；無理數則與有理數完全互斥，不存在同時是有理數又是無理數的實數。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "下列關於實數系包含關係的敘述，何者正確？",
+      "mcqCorrect": "實數由互斥的有理數與無理數組成，且與數線上的點一一對應",
+      "mcqDistractors": [
+        "整數同時屬於有理數與無理數",
+        "循環小數屬於無理數的一部分",
+        "實數不包含 $0$ 與負數"
+      ],
+      "clozeTemplate": "全體實數是由有理數與 {{blank}} 共同組成，並與數線上的點一一對應。",
+      "clozeAnswer": "無理數",
+      "clozeOptions": [
+        "無理數",
+        "虛數",
+        "循環小數",
+        "正分數"
+      ],
+      "tfStatement": "每個實數都對應數線上唯一的點，且數線上每個點也都對應唯一的實數。",
+      "tfAnswer": true,
+      "tfReason": "正確！實數系具有完備性，與數線上的點恰好形成一一對應關係。"
+    }
+  },
+  {
+    "id": "m1-u01-13",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "無理數與實數",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "性質",
+    "name": "實數的運算性質與消去律",
+    "enName": "Algebraic Properties & Cancellation Law",
+    "symbol": "ac = bc \\land c \\neq 0 \\implies a = b",
+    "statement": "對任意實數 $a, b, c$，滿足交換律、結合律、分配律與消去律：若 $a+c = b+c$ 則 $a=b$；若 $ac = bc$ 且 $c \\neq 0$，則 $a=b$。",
+    "conditions": "乘法消去律必須嚴格滿足「$c \\neq 0$」。",
+    "explanation": "這四組性質構成實數代數推演的基石，特別是解方程式時移項與同除公因式，都必須檢查所除的因式是否可能為 $0$。",
+    "example": "解方程式 $x^2 = 2x$ 時，不可直接兩邊同除以 $x$ 得到 $x=2$，應移項為 $x(x-2)=0$，得 $x=0$ 或 $x=2$。",
+    "pitfall": "最常犯的錯是直接把 $ac = bc$ 兩邊消去 $c$ 而忘記 $c = 0$ 的解，導致漏根！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於實數的乘法消去律，下列哪個條件是不可或缺的？",
+      "mcqCorrect": "若 $ac = bc$ 且 $c \\neq 0$，則 $a = b$",
+      "mcqDistractors": [
+        "對任意實數 $a, b, c$，只要 $ac = bc$ 即可得 $a = b$",
+        "若 $ac = bc$ 且 $a \\neq 0$，則 $a = b$",
+        "僅在 $a, b, c$ 皆為正數時才成立"
+      ],
+      "clozeTemplate": "實數乘法消去律指出：若 $ac = bc$ 且 {{blank}}，則 $a = b$。",
+      "clozeAnswer": "$c \\neq 0$",
+      "clozeOptions": [
+        "$c \\neq 0$",
+        "$c > 0$",
+        "$a \\neq 0$",
+        "$b \\neq 0$"
+      ],
+      "tfStatement": "設 $a, b, c$ 為任意實數，若 $ac = bc$，則必定有 $a = b$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！當 $c = 0$ 時，$a \\cdot 0 = b \\cdot 0$ 恆成立，即使 $a \\neq b$（例如 $2 \\times 0 = 5 \\times 0$）。"
+    }
+  },
+  {
+    "id": "m1-u01-14",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "無理數與實數",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "性質",
+    "name": "實數的次序關係（三一律與不等量性質）",
+    "enName": "Order Properties of Real Numbers",
+    "symbol": "a < b,\\; a = b,\\; a > b",
+    "statement": "任意兩實數滿足：(1) 三一律：$a<b, a=b, a>b$ 恰一成立；(2) 遞移律：$a<b$ 且 $b<c \\Rightarrow a<c$；(3) 不等量加法：$a<b \\Rightarrow a+c<b+c$；(4) 不等量乘法：$a<b$ 時，若 $c>0$ 則 $ac<bc$，若 $c<0$ 則 $ac>bc$；(5) 平方非負：對任一實數 $a$，$a^2 \\ge 0$ 恆成立（等號僅在 $a=0$ 時成立）。",
+    "conditions": "僅實數滿足三一律與平方非負（日後學到的複數不具次序關係）；不等式兩邊同乘負數須改變不等號方向。",
+    "explanation": "數線上越往右邊的點所對應的實數越大。$a^2 \\ge 0$ 則是證明許多不等式（如算幾不等式、配方法求極值）的核心依據。",
+    "example": "若實數 $x, y$ 滿足 $(x-2)^2 + (y+1)^2 = 0$，因兩平方項皆 $\\ge 0$，必得 $x=2$ 且 $y=-1$。",
+    "pitfall": "不等式同乘一個未知數 $c$ 時，若不確定 $c$ 的正負號（或可能為 $0$），不可直接決定不等號方向！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於實數的次序關係，下列敘述何者「錯誤」？",
+      "mcqCorrect": "若 $a < b$ 且 $c$ 為任意實數，則 $ac < bc$",
+      "mcqDistractors": [
+        "任意兩實數 $a, b$ 在 $a<b$、$a=b$、$a>b$ 三式中恰有一式成立",
+        "對任意實數 $a$，$a^2 \\ge 0$ 恆成立，且 $a^2 = 0$ 僅在 $a=0$ 時成立",
+        "若 $a < b$ 且 $c < 0$，則 $ac > bc$"
+      ],
+      "clozeTemplate": "在實數次序關係中，若 $a < b$ 且 $c < 0$，則 $ac$ 與 $bc$ 的大小關係為 {{blank}}。",
+      "clozeAnswer": "$ac > bc$",
+      "clozeOptions": [
+        "$ac > bc$",
+        "$ac < bc$",
+        "$ac \\ge bc$",
+        "無法比較"
+      ],
+      "tfStatement": "設 $a, b$ 為實數，若 $a < b$，則 $a^2 < b^2$ 恆成立。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。若 $a, b$ 含負數則未必成立，例如 $-3 < 1$，但 $(-3)^2 = 9 > 1^2 = 1$；須限定 $0 \\le a < b$ 才成立。"
+    }
+  },
+  {
+    "id": "m1-u01-15",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "乘法公式",
+    "curriculumCodes": [
+      "A-10-1"
+    ],
+    "category": "公式",
+    "name": "三數和的平方公式",
+    "enName": "Square of a Trinomial",
+    "symbol": "(a+b+c)^2",
+    "statement": "對任意實數 $a, b, c$，皆滿足 $(a+b+c)^2 = a^2 + b^2 + c^2 + 2ab + 2bc + 2ca$。",
+    "conditions": "對任意實數 $a, b, c$ 皆恆成立；若其中含減號，可將減項視為加上負數代入。",
+    "explanation": "由分配律展開 $(a+b+c)(a+b+c)$ 即得，包含三個平方項與三組兩兩交乘的兩倍項。搭配 $(a\\pm b)^2$ 與平方差 $(a+b)(a-b)=a^2-b^2$ 是高中代數化簡的基本工具。",
+    "example": "$(a - 2b + 3c)^2 = a^2 + 4b^2 + 9c^2 - 4ab - 12bc + 6ca$。",
+    "pitfall": "展開時容易漏寫係數 $2$，或把 $(a-b+c)^2$ 的交乘項正負號弄錯（$2(a)(-b) = -2ab$、$2(-b)(c) = -2bc$、$2(c)(a) = +2ca$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "下列哪一項是 $(a+b+c)^2$ 的正確展開式？",
+      "mcqCorrect": "$a^2 + b^2 + c^2 + 2ab + 2bc + 2ca$",
+      "mcqDistractors": [
+        "$a^2 + b^2 + c^2 + ab + bc + ca$",
+        "$a^2 + b^2 + c^2 + 2abc$",
+        "$a^2 + b^2 + c^2 + 3ab + 3bc + 3ca$"
+      ],
+      "clozeTemplate": "$(a + b + c)^2 = a^2 + b^2 + c^2 +$ {{blank}}。",
+      "clozeAnswer": "$2ab + 2bc + 2ca$",
+      "clozeOptions": [
+        "$2ab + 2bc + 2ca$",
+        "$ab + bc + ca$",
+        "$2abc$",
+        "$3ab + 3bc + 3ca$"
+      ],
+      "tfStatement": "展開 $(a - b - c)^2$ 時，$bc$ 項的係數為 $-2$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。因為 $(-b)(-c) = +bc$，所以 $2(-b)(-c) = +2bc$，係數應為 $+2$。"
+    }
+  },
+  {
+    "id": "m1-u01-16",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "乘法公式",
+    "curriculumCodes": [
+      "A-10-1"
+    ],
+    "category": "公式",
+    "name": "和與差的立方公式",
+    "enName": "Cube of a Sum / Difference",
+    "symbol": "(a \\pm b)^3",
+    "statement": "對任意實數 $a, b$：(1) 和的立方：$(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$；(2) 差的立方：$(a-b)^3 = a^3 - 3a^2b + 3ab^2 - b^3$。",
+    "conditions": "對任意實數 $a, b$ 恆成立；亦可整理為 $(a+b)^3 = a^3 + b^3 + 3ab(a+b)$，常用於求值題。",
+    "explanation": "由 $(a+b)(a+b)^2$ 展開可得係數依序為 $1, 3, 3, 1$；差的立方將 $b$ 置換為 $-b$，正負號依序為「$+ , - , + , -$」。",
+    "example": "已知 $x + \\dfrac{1}{x} = 3$，可由 $\\left(x + \\dfrac{1}{x}\\right)^3 = x^3 + \\dfrac{1}{x^3} + 3\\left(x + \\dfrac{1}{x}\\right)$ 得 $x^3 + \\dfrac{1}{x^3} = 27 - 9 = 18$。",
+    "pitfall": "切勿誤記成 $(a+b)^3 = a^3 + b^3$！也常忘記 $(a-b)^3$ 中 $+3ab^2$ 的符號是「正號」。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "下列哪一項是差的立方公式 $(a-b)^3$ 的正確展開？",
+      "mcqCorrect": "$a^3 - 3a^2b + 3ab^2 - b^3$",
+      "mcqDistractors": [
+        "$a^3 - 3a^2b - 3ab^2 - b^3$",
+        "$a^3 - a^2b + ab^2 - b^3$",
+        "$a^3 - b^3$"
+      ],
+      "clozeTemplate": "$(a - b)^3 = a^3 - 3a^2b$ {{blank}} $- b^3$。",
+      "clozeAnswer": "$+ 3ab^2$",
+      "clozeOptions": [
+        "$+ 3ab^2$",
+        "$- 3ab^2$",
+        "$+ ab^2$",
+        "$+ 2ab^2$"
+      ],
+      "tfStatement": "對任意實數 $a, b$，恆有 $(a+b)^3 = a^3 + b^3 + 3ab(a+b)$。",
+      "tfAnswer": true,
+      "tfReason": "正確！將 $3a^2b + 3ab^2$ 提出公因式 $3ab$ 即得 $3ab(a+b)$，是非常實用的變形公式。"
+    }
+  },
+  {
+    "id": "m1-u01-17",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "乘法公式",
+    "curriculumCodes": [
+      "A-10-1"
+    ],
+    "category": "公式",
+    "name": "立方和與立方差公式",
+    "enName": "Sum and Difference of Cubes",
+    "symbol": "a^3 \\pm b^3",
+    "statement": "對任意實數 $a, b$：(1) 立方和：$a^3 + b^3 = (a+b)(a^2 - ab + b^2)$；(2) 立方差：$a^3 - b^3 = (a-b)(a^2 + ab + b^2)$。",
+    "conditions": "對任意實數 $a, b$ 恆成立；特別注意第二個括號中間項係數是 $\\mp 1$，而非 $\\mp 2$。",
+    "explanation": "記憶口訣：第一個括號與原式同號，第二個括號中間項與原式異號（且係數為 $1$，沒有 $2$）。常用於三次式因式分解與展開化簡。",
+    "example": "$8x^3 - 27 = (2x)^3 - 3^3 = (2x - 3)(4x^2 + 6x + 9)$。",
+    "pitfall": "極易把 $a^2 - ab + b^2$ 誤寫成完全平方式 $a^2 - 2ab + b^2$，多寫了係數 $2$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "下列何者為「立方和公式」$a^3 + b^3$ 的正確因式分解？",
+      "mcqCorrect": "$(a+b)(a^2 - ab + b^2)$",
+      "mcqDistractors": [
+        "$(a+b)(a^2 - 2ab + b^2)$",
+        "$(a+b)(a^2 + ab + b^2)$",
+        "$(a-b)(a^2 + ab + b^2)$"
+      ],
+      "clozeTemplate": "立方差公式為 $a^3 - b^3 = (a - b)($ {{blank}} $)$。",
+      "clozeAnswer": "$a^2 + ab + b^2$",
+      "clozeOptions": [
+        "$a^2 + ab + b^2$",
+        "$a^2 + 2ab + b^2$",
+        "$a^2 - ab + b^2$",
+        "$a^2 - 2ab + b^2$"
+      ],
+      "tfStatement": "因式分解 $x^3 + 8$ 的結果為 $(x + 2)(x^2 - 4x + 4)$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。由立方和公式應為 $(x + 2)(x^2 - 2x + 4)$，中間項係數為 $-ab = -2x$，而非 $-2ab$。"
+    }
+  },
+  {
+    "id": "m1-u01-18",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "根式與分式的運算",
+    "curriculumCodes": [
+      "A-10-1"
+    ],
+    "category": "定義",
+    "name": "平方根、根式與乘除運算性質",
+    "enName": "Square Root & Radical Properties",
+    "symbol": "\\sqrt{a}\\sqrt{b} = \\sqrt{ab}",
+    "statement": "給定非負實數 $a \\ge 0$，若實數 $x$ 滿足 $x^2 = a$，則稱 $x$ 為 $a$ 的平方根（其中非負者記為 $\\sqrt{a}$）。含根號的式子稱為根式；當 $a \\ge 0$ 且 $b \\ge 0$ 時，有 $\\sqrt{a}\\sqrt{b} = \\sqrt{ab}$；若再加 $b > 0$，則 $\\dfrac{\\sqrt{a}}{\\sqrt{b}} = \\sqrt{\\dfrac{a}{b}}$。此外，對任意實數 $x$，恆有 $\\sqrt{x^2} = |x|$。",
+    "conditions": "實數範圍內，根號內必須非負（$a \\ge 0, b \\ge 0$）；作除法時分母須嚴格大於 $0$（$b > 0$）。",
+    "explanation": "正數有正、負兩個平方根，但符號 $\\sqrt{a}$ 專指「非負平方根（算術平方根）」。因此 $\\sqrt{x^2}$ 不可直接寫成 $x$，必須加上絕對值 $|x|$。",
+    "example": "$\\sqrt{(\\sqrt{3} - \\sqrt{5})^2} = |\\sqrt{3} - \\sqrt{5}| = \\sqrt{5} - \\sqrt{3}$（因 $\\sqrt{3} < \\sqrt{5}$）。",
+    "pitfall": "兩大經典地雷：(1) 誤把 $\\sqrt{x^2}$ 直接寫成 $x$ 而忽略負數情況；(2) 誤把 $\\sqrt{a} + \\sqrt{b}$ 寫成 $\\sqrt{a+b}$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "對任意實數 $x$，化簡 $\\sqrt{x^2}$ 的正確結果為何？",
+      "mcqCorrect": "$|x|$",
+      "mcqDistractors": [
+        "$x$",
+        "$\\pm x$",
+        "$-x$"
+      ],
+      "clozeTemplate": "在實數範圍內，欲使 $\\dfrac{\\sqrt{a}}{\\sqrt{b}} = \\sqrt{\\dfrac{a}{b}}$ 成立，條件須滿足 {{blank}}。",
+      "clozeAnswer": "$a \\ge 0$ 且 $b > 0$",
+      "clozeOptions": [
+        "$a \\ge 0$ 且 $b > 0$",
+        "$a, b$ 為任意實數且 $b \\neq 0$",
+        "$a > 0$ 且 $b \\ge 0$",
+        "$a, b$ 同號且 $b \\neq 0$"
+      ],
+      "tfStatement": "化簡 $\\sqrt{(\\sqrt{3} - \\sqrt{5})^2}$ 的結果等於 $\\sqrt{3} - \\sqrt{5}$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！因為 $\\sqrt{3} - \\sqrt{5} < 0$，而根號值必非負，故應為 $|\\sqrt{3} - \\sqrt{5}| = \\sqrt{5} - \\sqrt{3}$。"
+    }
+  },
+  {
+    "id": "m1-u01-19",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "根式與分式的運算",
+    "curriculumCodes": [
+      "A-10-1"
+    ],
+    "category": "方法",
+    "name": "有理化分母",
+    "enName": "Rationalizing the Denominator",
+    "symbol": "\\frac{1}{\\sqrt{a}-\\sqrt{b}} = \\frac{\\sqrt{a}+\\sqrt{b}}{a-b}",
+    "statement": "透過分子、分母同乘適當的有理化因式，將分式分母中的根號消去、化為正整數（有理數）的化簡過程，稱為有理化分母。",
+    "conditions": "若分母為 $\\sqrt{a} \\pm \\sqrt{b}$（$a, b \\ge 0$ 且 $a \\neq b$），其有理化因式為共軛根式 $\\sqrt{a} \\mp \\sqrt{b}$。",
+    "explanation": "利用平方差公式 $(\\sqrt{a} - \\sqrt{b})(\\sqrt{a} + \\sqrt{b}) = a - b$，能快速消除分母的二次根號，方便做同類根式合併、比較大小或裂項對消。",
+    "example": "$\\dfrac{1}{\\sqrt{5} - \\sqrt{3}} = \\dfrac{\\sqrt{5} + \\sqrt{3}}{(\\sqrt{5})^2 - (\\sqrt{3})^2} = \\dfrac{\\sqrt{5} + \\sqrt{3}}{2}$。",
+    "pitfall": "分子分母必須「同時」乘上共軛根式，且要注意平方差展開後是 $a - b$ 還是 $\\sqrt{a}^2 - b^2$（如分母為 $2 - \\sqrt{3}$ 時，分母變成 $2^2 - (\\sqrt{3})^2 = 1$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "欲將 $\\dfrac{1}{\\sqrt{a} - \\sqrt{b}}$（$a > b > 0$）的分母有理化，分子與分母應同乘以下何式？",
+      "mcqCorrect": "$\\sqrt{a} + \\sqrt{b}$",
+      "mcqDistractors": [
+        "$\\sqrt{a} - \\sqrt{b}$",
+        "$a + b$",
+        "$\\sqrt{a+b}$"
+      ],
+      "clozeTemplate": "當 $a > b > 0$ 時，將 $\\dfrac{1}{\\sqrt{a} + \\sqrt{b}}$ 有理化分母後可得 {{blank}}。",
+      "clozeAnswer": "$\\dfrac{\\sqrt{a} - \\sqrt{b}}{a - b}$",
+      "clozeOptions": [
+        "$\\dfrac{\\sqrt{a} - \\sqrt{b}}{a - b}$",
+        "$\\dfrac{\\sqrt{a} + \\sqrt{b}}{a - b}$",
+        "$\\dfrac{\\sqrt{a} - \\sqrt{b}}{a + b}$",
+        "$\\dfrac{\\sqrt{a} - \\sqrt{b}}{a^2 - b^2}$"
+      ],
+      "tfStatement": "將 $\\dfrac{1}{2 + \\sqrt{3}}$ 有理化分母後，其結果等於 $2 - \\sqrt{3}$。",
+      "tfAnswer": true,
+      "tfReason": "正確。分子分母同乘 $2 - \\sqrt{3}$，分母為 $2^2 - (\\sqrt{3})^2 = 4 - 3 = 1$，故得 $2 - \\sqrt{3}$。"
+    }
+  },
+  {
+    "id": "m1-u01-20",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "根式與分式的運算",
+    "curriculumCodes": [
+      "A-10-1"
+    ],
+    "category": "公式",
+    "name": "雙重根式及其化簡公式",
+    "enName": "Nested Radical Simplification",
+    "symbol": "\\sqrt{(a+b) \\pm 2\\sqrt{ab}} = \\sqrt{a} \\pm \\sqrt{b}",
+    "statement": "根號內部仍含有根號的式子稱為雙重根式。當 $a \\ge b \\ge 0$ 時，有化簡公式：$\\sqrt{(a+b) + 2\\sqrt{ab}} = \\sqrt{a} + \\sqrt{b}$ 且 $\\sqrt{(a+b) - 2\\sqrt{ab}} = \\sqrt{a} - \\sqrt{b}$。",
+    "conditions": "兩大必要條件：(1) 內層根號前的係數必須先化為 $2$；(2) 做減法時必須確保 $a \\ge b \\ge 0$（大減小，保證開根號後非負）。",
+    "explanation": "原理是將根號內部配成完全平方式 $(\\sqrt{a} \\pm \\sqrt{b})^2 = (a+b) \\pm 2\\sqrt{ab}$。若內層係數不是 $2$（例如 $4\\sqrt{3}$ 或 $\\sqrt{28}$），須先將係數移進或提出根號使其變成 $2\\sqrt{\\phantom{x}}$。",
+    "example": "$\\sqrt{8 - 4\\sqrt{3}} = \\sqrt{8 - 2\\sqrt{12}} = \\sqrt{(6+2) - 2\\sqrt{6 \\times 2}} = \\sqrt{6} - \\sqrt{2}$。",
+    "pitfall": "若忘記確認 $a \\ge b$，可能算出負數（例如寫成 $\\sqrt{2} - \\sqrt{6}$）；另若內層根號前係數不是 $2$ 卻直接拆和與積，必會算錯！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "使用雙重根式公式 $\\sqrt{(a+b) - 2\\sqrt{ab}} = \\sqrt{a} - \\sqrt{b}$ 時，下列哪項條件必須成立？",
+      "mcqCorrect": "$a \\ge b \\ge 0$，且內層根號前的係數已調整為 $2$",
+      "mcqDistractors": [
+        "$a, b$ 為任意實數即可",
+        "只要 $a + b > 0$ 且 $ab > 0$，不須比較 $a, b$ 大小",
+        "內層根號前的係數必須為 $1$"
+      ],
+      "clozeTemplate": "設 $a \\ge b \\ge 0$，則雙重根式 $\\sqrt{(a+b) - 2\\sqrt{ab}}$ 可化簡為 {{blank}}。",
+      "clozeAnswer": "$\\sqrt{a} - \\sqrt{b}$",
+      "clozeOptions": [
+        "$\\sqrt{a} - \\sqrt{b}$",
+        "$\\sqrt{b} - \\sqrt{a}$",
+        "$a - b$",
+        "$\\sqrt{a-b}$"
+      ],
+      "tfStatement": "對任意正數 $a, b$，皆有 $\\sqrt{(a+b) - 2\\sqrt{ab}} = \\sqrt{a} - \\sqrt{b}$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！若 $a < b$，右式 $\\sqrt{a} - \\sqrt{b} < 0$，但左式恆非負；正確應為 $|\\sqrt{a} - \\sqrt{b}|$，或預先限定 $a \\ge b \\ge 0$。"
+    }
+  },
+  {
+    "id": "m1-u01-21",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "根式與分式的運算",
+    "curriculumCodes": [
+      "N-10-3"
+    ],
+    "category": "定理",
+    "name": "算幾不等式（算術與幾何平均數）",
+    "enName": "AM-GM Inequality",
+    "symbol": "\\frac{a+b}{2} \\ge \\sqrt{ab}",
+    "statement": "設 $a, b$ 為兩非負實數，稱 $\\dfrac{a+b}{2}$ 為算術平均數、$\\sqrt{ab}$ 為幾何平均數，且恆滿足算幾不等式：$\\dfrac{a+b}{2} \\ge \\sqrt{ab}$，等號成立的充要條件為 $a = b$。",
+    "conditions": "必須滿足「$a \\ge 0$ 且 $b \\ge 0$」（非負實數）；求極值時務必檢驗等號條件 $a = b$ 是否能在範圍內達成。",
+    "explanation": "代數證明為 $\\dfrac{a+b}{2} - \\sqrt{ab} = \\dfrac{(\\sqrt{a} - \\sqrt{b})^2}{2} \\ge 0$；幾何上則對應「半圓半徑 $\\ge$ 直徑分割點上的垂線段長」。常用於「定和求積最大」與「定積求和最小」。",
+    "example": "已知 $a, b > 0$ 且 $a + b = 6$，由 $\\dfrac{a+b}{2} \\ge \\sqrt{ab}$ 得 $3 \\ge \\sqrt{ab} \\Rightarrow ab \\le 9$，當 $a = b = 3$ 時 $ab$ 有最大值 $9$。",
+    "pitfall": "三大經典扣分點：(1) 忘記檢查參與的兩項是否均 $\\ge 0$；(2) 和或積不是定值就亂套；(3) 沒有驗證等號條件 $a=b$ 能否成立！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於算幾不等式 $\\dfrac{a+b}{2} \\ge \\sqrt{ab}$，下列敘述何者最完整且正確？",
+      "mcqCorrect": "當 $a, b \\ge 0$ 時恆成立，且等號成立若且唯若 $a = b$",
+      "mcqDistractors": [
+        "對任意實數 $a, b$ 皆恆成立",
+        "當 $a, b > 0$ 時成立，且等號成立於 $a + b = 0$",
+        "當 $a \\cdot b \\ge 0$（包含兩者皆負）時恆成立"
+      ],
+      "clozeTemplate": "設 $a, b$ 為非負實數，算幾不等式 $\\dfrac{a+b}{2} \\ge \\sqrt{ab}$ 中，等號成立的充要條件為 {{blank}}。",
+      "clozeAnswer": "$a = b$",
+      "clozeOptions": [
+        "$a = b$",
+        "$a + b = 1$",
+        "$ab = 1$",
+        "$a = 0$ 或 $b = 0$"
+      ],
+      "tfStatement": "只要 $ab \\ge 0$（例如 $a = -2, b = -8$），算幾不等式 $\\dfrac{a+b}{2} \\ge \\sqrt{ab}$ 依然成立。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！當 $a=-2, b=-8$ 時，$\\dfrac{a+b}{2} = -5$，而 $\\sqrt{ab} = \\sqrt{16} = 4$，此時 $-5 < 4$ 不成立；必須要求 $a \\ge 0$ 且 $b \\ge 0$。"
+    }
+  }
+]

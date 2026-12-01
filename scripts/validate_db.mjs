@@ -1,0 +1,153 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import katex from 'katex';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const DATA_ROOT = path.resolve(__dirname, '..', 'data');
+
+const BOOKS = [
+  { id: 'math1', dir: 'math1', merged: 'math1_all.json' },
+  { id: 'math_jia_1', dir: 'math_jia_1', merged: 'math_jia_1_all.json' }
+];
+
+const globalSeenIds = new Set();
+let totalFormulaCount = 0;
+let totalConcepts = 0;
+const errors = [];
+const dollarNames = [];
+
+function checkText(id, field, txt) {
+  if (typeof txt !== 'string' || !txt.trim()) {
+    errors.push({ id, field, reason: 'Empty or non-string' });
+    return;
+  }
+  const stripped = txt.replace(/\\\$/g, '');
+  const dollarCount = (stripped.match(/\$/g) || []).length;
+  if (dollarCount % 2 !== 0) {
+    errors.push({ id, field, reason: 'Unbalanced $ delimiters', sample: txt });
+  }
+  const re = /\$(?:\\.|[^$\\])+\$/g;
+  let match;
+  while ((match = re.exec(txt)) !== null) {
+    totalFormulaCount++;
+    try {
+      katex.renderToString(match[0].slice(1, -1), { throwOnError: true, strict: 'ignore' });
+    } catch (err) {
+      errors.push({ id, field, latex: match[0], reason: err.message });
+    }
+  }
+}
+
+for (const book of BOOKS) {
+  const bookDir = path.join(DATA_ROOT, book.dir);
+  const mergedOut = path.join(DATA_ROOT, book.merged);
+  const files = fs
+    .readdirSync(bookDir)
+    .filter((f) => f.endsWith('.json'))
+    .sort();
+
+  const bookConcepts = [];
+  let bookFormulaStart = totalFormulaCount;
+
+  for (const file of files) {
+    const fullPath = path.join(bookDir, file);
+    let items;
+    try {
+      items = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+    } catch (err) {
+      errors.push({ id: `${book.id}/${file}`, field: 'JSON', reason: err.message });
+      continue;
+    }
+
+    for (const item of items) {
+      if (globalSeenIds.has(item.id)) {
+        errors.push({ id: item.id, field: 'id', reason: `Duplicate id in ${book.id}/${file}` });
+      }
+      globalSeenIds.add(item.id);
+      bookConcepts.push(item);
+      totalConcepts++;
+
+      if (item.bookId !== book.id) {
+        errors.push({
+          id: item.id,
+          field: 'bookId',
+          reason: `Expected bookId "${book.id}", got "${item.bookId}"`
+        });
+      }
+
+      if (typeof item.name === 'string' && item.name.includes('$')) {
+        dollarNames.push({ id: item.id, name: item.name });
+        checkText(item.id, 'name', item.name);
+      }
+
+      totalFormulaCount++;
+      try {
+        katex.renderToString(item.symbol, { throwOnError: true, strict: 'ignore' });
+      } catch (err) {
+        errors.push({ id: item.id, field: 'symbol', latex: item.symbol, reason: err.message });
+      }
+
+      for (const f of ['statement', 'conditions', 'explanation', 'example', 'pitfall']) {
+        checkText(item.id, f, item[f]);
+      }
+      for (const f of [
+        'mcqPrompt',
+        'mcqCorrect',
+        'clozeTemplate',
+        'clozeAnswer',
+        'tfStatement',
+        'tfReason'
+      ]) {
+        checkText(item.id, `quiz.${f}`, item.quiz[f]);
+      }
+      if (!item.quiz.clozeTemplate.includes('{{blank}}')) {
+        errors.push({ id: item.id, field: 'quiz.clozeTemplate', reason: 'Missing {{blank}}' });
+      }
+      if (!item.quiz.clozeOptions.includes(item.quiz.clozeAnswer)) {
+        errors.push({
+          id: item.id,
+          field: 'quiz.clozeOptions',
+          reason: 'Answer missing from options'
+        });
+      }
+      if (typeof item.quiz.tfAnswer !== 'boolean') {
+        errors.push({ id: item.id, field: 'quiz.tfAnswer', reason: 'tfAnswer must be boolean' });
+      }
+      item.quiz.mcqDistractors.forEach((t, i) =>
+        checkText(item.id, `quiz.mcqDistractors[${i}]`, t)
+      );
+      item.quiz.clozeOptions.forEach((t, i) => checkText(item.id, `quiz.clozeOptions[${i}]`, t));
+    }
+  }
+
+  const bookFormulaCount = totalFormulaCount - bookFormulaStart;
+  console.log(
+    `[${book.id}] Unit files: ${files.length}, Concepts: ${bookConcepts.length}, KaTeX formulas: ${bookFormulaCount}`
+  );
+
+  if (errors.length === 0) {
+    fs.writeFileSync(mergedOut, JSON.stringify(bookConcepts, null, 2), 'utf8');
+    console.log(`  -> Merged written to ${mergedOut}`);
+  }
+}
+
+// 驗證 curriculum_108_hs.json JSON 格式
+try {
+  JSON.parse(fs.readFileSync(path.join(DATA_ROOT, 'curriculum_108_hs.json'), 'utf8'));
+} catch (err) {
+  errors.push({ id: 'curriculum_108_hs.json', field: 'JSON', reason: err.message });
+}
+
+console.log(
+  `TOTAL: Concepts: ${totalConcepts}, Verified KaTeX formulas: ${totalFormulaCount}, Errors: ${errors.length}`
+);
+if (dollarNames.length > 0) {
+  console.log(`Names containing $ (${dollarNames.length}):`, dollarNames);
+}
+
+if (errors.length > 0) {
+  console.error(JSON.stringify(errors, null, 2));
+  process.exit(1);
+}

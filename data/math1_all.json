@@ -1,0 +1,4363 @@
+[
+  {
+    "id": "m1-u01-01",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "有理數",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "定義",
+    "name": "有理數",
+    "enName": "Rational Number",
+    "symbol": "\\mathbb{Q}",
+    "statement": "凡是能表成兩整數之比 $\\dfrac{q}{p}$（其中 $p, q$ 為整數，且 $p \\neq 0$）的數，均稱為有理數。",
+    "conditions": "$p, q \\in \\mathbb{Z}$（兩者皆須為整數），且分母 $p \\neq 0$。",
+    "explanation": "有理數的表現方式並不唯一（可透過約分與擴分改寫，如 $\\dfrac{1}{3} = \\dfrac{2}{6}$）。所有整數 $n$ 皆可寫成 $\\dfrac{n}{1}$，因此整數都是有理數。",
+    "example": "例如 $-7 = \\dfrac{-7}{1}$、$0 = \\dfrac{0}{1}$、$0.45 = \\dfrac{9}{20}$、$0.\\overline{3} = \\dfrac{1}{3}$ 皆為有理數。",
+    "pitfall": "不可忽略「$p, q$ 皆為整數」的條件；若僅限制 $p, q$ 為實數，像 $\\dfrac{\\sqrt{2}}{1}$ 並不屬於有理數。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "下列哪一項是「有理數」的嚴謹定義？",
+      "mcqCorrect": "能表示為 $\\dfrac{q}{p}$，其中 $p, q$ 為整數且 $p \\neq 0$ 的數",
+      "mcqDistractors": [
+        "能表示為 $\\dfrac{q}{p}$，其中 $p, q$ 為任意實數且 $p \\neq 0$ 的數",
+        "只能表示為整數或有限小數的數，不包含無限小數",
+        "能表示為最簡分數且分子、分母皆為正整數的數"
+      ],
+      "clozeTemplate": "凡可表成 $\\dfrac{q}{p}$ 的數，當 $p, q$ 為整數且滿足 {{blank}} 時，即稱為有理數。",
+      "clozeAnswer": "$p \\neq 0$",
+      "clozeOptions": [
+        "$p \\neq 0$",
+        "$p > 0$",
+        "$q \\neq 0$",
+        "$p \\neq q$"
+      ],
+      "tfStatement": "凡是能寫成 $\\dfrac{q}{p}$（$p, q$ 為實數且 $p \\neq 0$）形式的數，皆稱為有理數。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。必須限定 $p, q$ 為「整數」而非實數，例如 $\\dfrac{\\pi}{2}$ 或 $\\dfrac{\\sqrt{3}}{1}$ 都不是有理數。"
+    }
+  },
+  {
+    "id": "m1-u01-02",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "有理數",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "性質",
+    "name": "有理數的四則封閉性",
+    "enName": "Closure of Rational Numbers",
+    "symbol": "a \\pm b,\\; ab,\\; \\frac{a}{b} \\in \\mathbb{Q}",
+    "statement": "任意兩個有理數經過加、減、乘、除（除數不得為 $0$）運算後，其結果必定仍為有理數。",
+    "conditions": "進行除法運算時，除數必須不為 $0$。",
+    "explanation": "此性質稱為有理數對四則運算的封閉性，常在反證法中被用來推論「某數與有理數運算後仍應為有理數」，進而產生矛盾。",
+    "example": "若 $a = \\dfrac{2}{3}$、$b = -\\dfrac{5}{4}$，則 $a+b = -\\dfrac{7}{12}$、$a \\div b = -\\dfrac{8}{15}$ 皆仍是有理數。",
+    "pitfall": "無理數對四則運算「不具」封閉性！例如 $\\sqrt{2} + (-\\sqrt{2}) = 0$ 與 $\\sqrt{2} \\times \\sqrt{2} = 2$，結果反而變成有理數。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於有理數與無理數的四則運算封閉性，下列何者正確？",
+      "mcqCorrect": "兩有理數作加、減、乘、除（除數非零）後必仍為有理數",
+      "mcqDistractors": [
+        "兩無理數相加、相乘的結果必定仍為無理數",
+        "任意兩有理數相除，不論除數為何，結果皆為有理數",
+        "有理數與無理數相乘的結果必定是無理數"
+      ],
+      "clozeTemplate": "任意兩個有理數作加、減、乘、除運算，只要 {{blank}}，運算結果必定仍為有理數。",
+      "clozeAnswer": "除數不為 $0$",
+      "clozeOptions": [
+        "除數不為 $0$",
+        "兩數皆為正數",
+        "兩數不相等",
+        "被除數不為 $0$"
+      ],
+      "tfStatement": "一個有理數乘上一個無理數，其乘積必定是無理數。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。若該有理數為 $0$，則 $0 \\times \\sqrt{2} = 0$ 為有理數。必須限定「非零有理數」乘以無理數才必為無理數。"
+    }
+  },
+  {
+    "id": "m1-u01-03",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "有理數",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "專有名詞",
+    "name": "循環小數與循環節",
+    "enName": "Repeating Decimal & Repetend",
+    "symbol": "0.\\overline{ab}",
+    "statement": "小數點後某一段數字依序不斷重複出現的無限小數稱為循環小數；重複出現的那一段數字稱為循環節，記法為在循環節上方加一橫線。",
+    "conditions": "循環節僅取小數點後最短的重複區段。",
+    "explanation": "將分數 $\\dfrac{q}{p}$ 進行直式除法時，每次餘數只可能落在 $0, 1, 2, \\dots, p-1$ 之中；若無法除盡，至多經過 $p-1$ 步餘數就會重複，因此必定形成循環小數。",
+    "example": "$\\dfrac{3}{11} = 0.272727\\cdots = 0.\\overline{27}$，其循環節為 $27$；又 $1.2\\overline{5} = \\dfrac{125 - 12}{90} = \\dfrac{113}{90}$。",
+    "pitfall": "注意 $0.\\overline{9} = \\dfrac{9}{9} = 1$；另外 $0.\\overline{4} + 0.\\overline{6} = \\dfrac{4}{9} + \\dfrac{6}{9} = \\dfrac{10}{9} = 1.\\overline{1}$，並不等於 $1$！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "為何一個分數在直式除法中若無法除盡，就一定會變成循環小數？",
+      "mcqCorrect": "因為除以正整數 $p$ 時，非零餘數只有 $1$ 到 $p-1$ 有限種，必會重複",
+      "mcqDistractors": [
+        "因為所有無限小數都是循環小數",
+        "因為分母必定可以擴分為 $10$ 的次方",
+        "因為分子每次補零後商數都會遞增"
+      ],
+      "clozeTemplate": "將循環小數 $0.\\overline{a_1 a_2}$ 化為分數時，其值等於 $\\dfrac{10a_1 + a_2}{\\text{?}}$，分母應為 {{blank}}。",
+      "clozeAnswer": "$99$",
+      "clozeOptions": [
+        "$99$",
+        "$100$",
+        "$90$",
+        "$9$"
+      ],
+      "tfStatement": "循環小數 $0.\\overline{4} + 0.\\overline{6}$ 的運算結果恰好等於 $1$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。$0.\\overline{4} = \\dfrac{4}{9}$、$0.\\overline{6} = \\dfrac{6}{9}$，兩者相加為 $\\dfrac{10}{9} = 1.\\overline{1} > 1$。"
+    }
+  },
+  {
+    "id": "m1-u01-04",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "有理數",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "性質",
+    "name": "有理數的十進位特徵",
+    "enName": "Decimal Characterization of Rationals",
+    "symbol": "\\mathbb{Q} \\iff \\text{整數 / 有限小數 / 循環小數}",
+    "statement": "一個實數為有理數，若且唯若它可以表示為整數、有限小數或循環小數。",
+    "conditions": "最簡分數 $\\dfrac{q}{p}$（$p > 0$）可化為有限小數的充要條件為：分母 $p$ 的質因數只含 $2$ 或 $5$。",
+    "explanation": "有理數和「整數、有限小數、循環小數」是完全等價的集合。反向來說，任何有限小數與循環小數也都一定能化成分數形式。",
+    "example": "$\\dfrac{7}{40} = \\dfrac{7}{2^3 \\times 5} = 0.175$（有限小數）；$\\dfrac{5}{6} = 0.8\\overline{3}$（因分母含質因數 $3$，為循環小數）。",
+    "pitfall": "判斷是否為有限小數前，務必先約分為「最簡分數」！例如 $\\dfrac{3}{12} = \\dfrac{1}{4} = 0.25$ 雖然原本分母 $12$ 含質因數 $3$，約分後其實是有限小數。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "下列哪一項完整且精確地描述了有理數的小數表示法特徵？",
+      "mcqCorrect": "有理數恰包含整數、有限小數與循環小數",
+      "mcqDistractors": [
+        "有理數僅包含整數與有限小數",
+        "只有分母為 $2$ 或 $5$ 的倍數之分數才是有理數",
+        "所有無限小數皆不屬於有理數"
+      ],
+      "clozeTemplate": "最簡分數 $\\dfrac{q}{p}$（$p>0$）可化為有限小數的充要條件是：分母 $p$ 的質因數只能包含 {{blank}}。",
+      "clozeAnswer": "$2$ 或 $5$",
+      "clozeOptions": [
+        "$2$ 或 $5$",
+        "$2$ 或 $3$",
+        "$5$ 或 $10$",
+        "任意質數"
+      ],
+      "tfStatement": "因為 $3.14159$ 是圓周率的近似值，所以 $3.14159$ 是一個無理數。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。圓周率 $\\pi$ 是無理數，但截斷後的 $3.14159$ 是「有限小數」，可寫成 $\\dfrac{314159}{100000}$，因此是有理數。"
+    }
+  },
+  {
+    "id": "m1-u01-05",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "有理數",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "專有名詞",
+    "name": "有理點",
+    "enName": "Rational Point",
+    "symbol": "P\\left(\\frac{q}{p}\\right)",
+    "statement": "在數線上，所有對應到有理數的點稱為有理點。",
+    "conditions": "任一有理數皆可在數線上唯一對應一個點，且可利用平行線截比例線段（相似三角形）以尺規作圖精準標定。",
+    "explanation": "即使有理點在數線上極為密集，它們仍無法填滿整條數線，數線上還存在大量對應到無理數的空隙（例如 $\\sqrt{2}$）。",
+    "example": "欲在數線上作 $\\dfrac{4}{3}$，可將線段長 $4$ 利用相似三角形三等分，即可標出坐標 $\\dfrac{4}{3}$ 的有理點。",
+    "pitfall": "容易誤以為「有理點密密麻麻」就等於「填滿整條數線」；實際上有理點並未填滿數線，必須補入無理點才構成完整實數線。",
+    "importance": 1,
+    "quiz": {
+      "mcqPrompt": "關於數線上的「有理點」，下列敘述何者正確？",
+      "mcqCorrect": "每個有理數都對應數線上唯一的有理點，但有理點並未填滿整條數線",
+      "mcqDistractors": [
+        "因為有理點很密集，所以所有有理點已填滿整條數線",
+        "只有整數與有限小數才能在數線上以尺規作圖標出",
+        "兩個相鄰有理點之間存在最小固定間距"
+      ],
+      "clozeTemplate": "以尺規作圖在數線上標定有理點 $\\dfrac{q}{p}$，核心是利用 {{blank}} 的邊長成比例性質將線段等分。",
+      "clozeAnswer": "相似三角形",
+      "clozeOptions": [
+        "相似三角形",
+        "全等三角形",
+        "圓周角定理",
+        "三角函數"
+      ],
+      "tfStatement": "由於任意兩個有理點之間都能再找到有理點，因此數線上所有的點都是有理點。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。例如邊長為 $1$ 的正方形對角線長 $\\sqrt{2}$ 對應於數線上的點就不是有理點。"
+    }
+  },
+  {
+    "id": "m1-u01-06",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "有理數",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "性質",
+    "name": "有理數的稠密性",
+    "enName": "Density of Rational Numbers",
+    "symbol": "a < \\frac{a+b}{2} < b",
+    "statement": "任意兩個相異的有理數之間，至少存在一個有理數；反覆應用此性質可知，兩相異有理數之間存在無窮多個有理數。",
+    "conditions": "兩有理數 $a, b$ 必須相異（$a \\neq b$）。",
+    "explanation": "最直接的構造方式是取兩數的算術平均數（中點）$\\dfrac{a+b}{2}$：若 $a < b$ 且均為有理數，則 $\\dfrac{a+b}{2}$ 必為有理數且滿足 $a < \\dfrac{a+b}{2} < b$。",
+    "example": "介於 $\\dfrac{1}{2}$ 與 $\\dfrac{2}{3}$ 之間，可取中點 $\\dfrac{\\frac{1}{2}+\\frac{2}{3}}{2} = \\dfrac{7}{12}$，繼續取中點可產生無窮多個有理數。",
+    "pitfall": "整數不具有稠密性（如 $1$ 與 $2$ 之間不存在其他整數），但有理數與無理數在實數線上皆具有稠密性。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "下列哪一句話正確描述「有理數的稠密性」？",
+      "mcqCorrect": "任意兩個相異有理數之間，至少存在一個（進而有無窮多個）有理數",
+      "mcqDistractors": [
+        "任意兩個相異整數之間，必存在至少一個整數",
+        "存在一個最接近 $0$ 的最小正有理數",
+        "有理數之間不存在任何無理數"
+      ],
+      "clozeTemplate": "若 $a < b$ 為兩相異有理數，則兩者之間必存在有理數，最常見的取法是其中點 {{blank}}。",
+      "clozeAnswer": "$\\dfrac{a+b}{2}$",
+      "clozeOptions": [
+        "$\\dfrac{a+b}{2}$",
+        "$\\sqrt{ab}$",
+        "$\\dfrac{b-a}{2}$",
+        "$a+b$"
+      ],
+      "tfStatement": "在 $\\dfrac{13}{21}$ 與 $\\dfrac{14}{21}$ 這兩個十分接近的分數之間，找不到其他有理數。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。依據有理數的稠密性，任兩相異有理數之間皆存在無窮多個有理數（例如 $\\dfrac{27}{42}$）。"
+    }
+  },
+  {
+    "id": "m1-u01-07",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "無理數與實數",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "定義",
+    "name": "無理數",
+    "enName": "Irrational Number",
+    "symbol": "\\mathbb{R} \\setminus \\mathbb{Q}",
+    "statement": "不能表示成兩整數之比 $\\dfrac{q}{p}$（$p, q$ 為整數且 $p \\neq 0$）的實數稱為無理數；以十進位小數表示時，無理數必為不循環的無限小數。",
+    "conditions": "必須在實數範圍內討論，且無法化為整數、有限小數或循環小數。",
+    "explanation": "數線上的實數不是有理數就是無理數，兩者互斥且聯集為全體實數。常見無理數包含 $\\sqrt{2}$、$\\sqrt{3}$、圓周率 $\\pi$ 等。",
+    "example": "$\\sqrt{2} = 1.41421356\\cdots$、$\\pi = 3.14159265\\cdots$、$0.1010010001\\cdots$ 皆為不循環的無限小數，均屬無理數。",
+    "pitfall": "帶根號的數不一定是無理數！例如 $\\sqrt{9} = 3$、$\\sqrt{0.25} = 0.5$ 都是有理數；反之不帶根號的數也可能是無理數（如 $\\pi$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於「無理數」的定義與特徵，下列何者正確？",
+      "mcqCorrect": "無法表成兩整數之比的實數，其小數表示必為不循環的無限小數",
+      "mcqDistractors": [
+        "所有帶有根號的數都是無理數",
+        "所有無限小數都是無理數",
+        "兩無理數相乘的結果必為無理數"
+      ],
+      "clozeTemplate": "將無理數以十進位小數展開時，它必定是 {{blank}}。",
+      "clozeAnswer": "不循環的無限小數",
+      "clozeOptions": [
+        "不循環的無限小數",
+        "循環的無限小數",
+        "極長的有限小數",
+        "無法用小數表示的數"
+      ],
+      "tfStatement": "所有帶有根號 $\\sqrt{\\phantom{x}}$ 的實數都是無理數。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。例如 $\\sqrt{4} = 2$、$\\sqrt{\\dfrac{9}{16}} = \\dfrac{3}{4}$ 皆帶有根號，但化簡後為有理數。"
+    }
+  },
+  {
+    "id": "m1-u01-08",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "無理數與實數",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "方法",
+    "name": "反證法（歸謬證法）",
+    "enName": "Proof by Contradiction",
+    "symbol": "\\neg P \\implies \\bot \\therefore P",
+    "statement": "為證明某命題成立，先假設「原命題的結論不成立」，再經由嚴謹邏輯推演導出與已知事實或假設相違背的矛盾，進而確定原結論必成立的證明方法。",
+    "conditions": "推論過程中每一步皆須嚴格無誤，且矛盾必須確實來自「結論不成立」之假設。",
+    "explanation": "高中數學首次正式運用反證法即在於證明「$\\sqrt{2}$ 是無理數」：假設 $\\sqrt{2}$ 可表為最簡分數 $\\dfrac{q}{p}$，卻推出更小正整數分母的等值分數（或推出 $p, q$ 皆為偶數），與最簡分數矛盾。",
+    "example": "證明 $3 + \\sqrt{2}$ 為無理數：假設 $3 + \\sqrt{2} = r$ 為有理數，則 $\\sqrt{2} = r - 3$ 亦為有理數，與「$\\sqrt{2}$ 是無理數」矛盾，故得證。",
+    "pitfall": "反證法不是「舉一個特例成立」，而是必須否定「整個結論」並導出邏輯矛盾。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "運用反證法證明「$\\sqrt{2}$ 為無理數」時，第一步的假設為何？",
+      "mcqCorrect": "假設 $\\sqrt{2}$ 是有理數，即可表為最簡分數 $\\dfrac{q}{p}$（$p, q$ 為正整數）",
+      "mcqDistractors": [
+        "假設 $\\sqrt{2}$ 是整數，並帶入數值檢驗",
+        "假設所有平方根都是無理數",
+        "假設 $\\sqrt{2}$ 的小數點後前一百位沒有循環"
+      ],
+      "clozeTemplate": "反證法的核心步驟是：先假設 {{blank}}，再透過嚴謹推理導出矛盾，從而確定原命題成立。",
+      "clozeAnswer": "結論不成立",
+      "clozeOptions": [
+        "結論不成立",
+        "前提條件不成立",
+        "結論已成立",
+        "僅考慮特例"
+      ],
+      "tfStatement": "若要以反證法證明「若 $a$ 為無理數，則 $2a$ 為無理數」，第一步應假設「$a$ 為有理數」。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。反證法要否定的是「結論」，因此應保留前提「$a$ 為無理數」，並假設結論不成立，即假設「$2a$ 為有理數」。"
+    }
+  },
+  {
+    "id": "m1-u01-09",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "無理數與實數",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "性質",
+    "name": "無理數係數為零的性質",
+    "enName": "Linear Independence over Rationals",
+    "symbol": "a + b\\sqrt{2} = 0 \\implies a = b = 0",
+    "statement": "設 $r$ 為任意無理數（例如 $\\sqrt{2}$）。若 $a, b$ 皆為有理數，且滿足 $a + br = 0$，則必有 $a = 0$ 且 $b = 0$。",
+    "conditions": "$a, b$ 必須都是「有理數」，且 $r$ 必須是「無理數」。",
+    "explanation": "推論同理可得：若 $a, b, c, d$ 皆為有理數，且 $a + b\\sqrt{2} = c + d\\sqrt{2}$，則「有理部分相等、無理係數相等」，即 $a = c$ 且 $b = d$。",
+    "example": "若 $a, b \\in \\mathbb{Q}$ 且 $(2a - b) + (a + b - 3)\\sqrt{2} = 0$，則必有 $2a - b = 0$ 且 $a + b - 3 = 0$，解得 $a = 1, b = 2$。",
+    "pitfall": "極常見考題陷阱！若題目只說「$a, b$ 為實數」，則 $a + b\\sqrt{2} = 0$ 無法推出 $a = b = 0$（反例：$a = \\sqrt{2}, b = -1$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "若已知 $a + b\\sqrt{2} = 0$，必須附加下列哪個前提條件，才能保證推出 $a = b = 0$？",
+      "mcqCorrect": "$a, b$ 均為有理數",
+      "mcqDistractors": [
+        "$a, b$ 均為實數",
+        "$a, b$ 均為非負實數",
+        "$a, b$ 均為無理數"
+      ],
+      "clozeTemplate": "若 {{blank}}，且 $a + b\\sqrt{2} = 0$，則必定有 $a = 0$ 且 $b = 0$。",
+      "clozeAnswer": "$a, b$ 為有理數",
+      "clozeOptions": [
+        "$a, b$ 為有理數",
+        "$a, b$ 為實數",
+        "$a, b$ 為正數",
+        "$a, b$ 為無理數"
+      ],
+      "tfStatement": "設 $a, b$ 為實數，若 $a + b\\sqrt{3} = 0$，則必有 $a = 0$ 且 $b = 0$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！題目給的是「實數」而非「有理數」；取 $a = \\sqrt{3}, b = -1$ 時，上式為 $0$ 但 $a, b$ 不為 $0$。"
+    }
+  },
+  {
+    "id": "m1-u01-10",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "無理數與實數",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "性質",
+    "name": "非完全平方數的平方根判定",
+    "enName": "Irrationality of Non-Square Roots",
+    "symbol": "\\sqrt{n} \\notin \\mathbb{Q}",
+    "statement": "對於任意正整數 $n$，若 $n$ 不是完全平方數，則 $\\sqrt{n}$ 必定為無理數。",
+    "conditions": "$n$ 須為正整數且不能寫成某整數的平方。",
+    "explanation": "反之，若正整數 $n$ 的平方根 $\\sqrt{n}$ 是有理數，則 $\\sqrt{n}$ 必然是整數（即 $n$ 為完全平方數），絕不會出現既約分母大於 $1$ 的分數。",
+    "example": "$\\sqrt{2}, \\sqrt{3}, \\sqrt{5}, \\sqrt{6}$ 皆為無理數；而 $\\sqrt{4}=2, \\sqrt{9}=3$ 為有理數。",
+    "pitfall": "若 $n$ 是分數或小數則不適用整數判斷法；例如 $0.25$ 不是整數，但 $\\sqrt{0.25} = 0.5$ 仍是有理數。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "關於正整數 $n$ 的正平方根 $\\sqrt{n}$，下列敘述何者正確？",
+      "mcqCorrect": "若 $n$ 不是完全平方數，則 $\\sqrt{n}$ 必為無理數",
+      "mcqDistractors": [
+        "當 $n$ 不是完全平方數時，$\\sqrt{n}$ 可能是有限小數",
+        "只有當 $n$ 是質數時，$\\sqrt{n}$ 才是無理數",
+        "$\\sqrt{n}$ 可能是循環小數"
+      ],
+      "clozeTemplate": "對任意正整數 $n$，當 $n$ 不是 {{blank}} 時，$\\sqrt{n}$ 必為無理數。",
+      "clozeAnswer": "完全平方數",
+      "clozeOptions": [
+        "完全平方數",
+        "偶數",
+        "質數",
+        "合數"
+      ],
+      "tfStatement": "只有當正整數 $n$ 為質數時，$\\sqrt{n}$ 才是無理數。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。例如 $6$ 是合數而非質數，但 $6$ 不是完全平方數，所以 $\\sqrt{6}$ 依然是無理數。"
+    }
+  },
+  {
+    "id": "m1-u01-11",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "無理數與實數",
+    "curriculumCodes": [
+      "N-10-1",
+      "N-10-5"
+    ],
+    "category": "方法",
+    "name": "十分逼近法與數值誤差",
+    "enName": "Decimal Approximation & Numerical Error",
+    "symbol": "1.414 < \\sqrt{2} < 1.415",
+    "statement": "透過逐次將區間十等分並比較平方大小，由整數位依序往十分位、百分位逼近無理數的近似值，稱為十分逼近法；使用計算機求得的無理數僅為有限位數的近似值，與精確值間必有誤差。",
+    "conditions": "符號「$\\approx$」表示近似等於；計算機螢幕位數有限，無法完整呈現不循環無限小數。",
+    "explanation": "因為對正數 $a < b \\iff a^2 < b^2$，我們能用有限小數的平方把 $\\sqrt{k}$ 夾在精度為 $10^{-m}$ 的區間內。若要求四捨五入到小數第 $m$ 位，必須多估計到第 $m+1$ 位。",
+    "example": "由 $1.41^2 = 1.9881 < 2 < 2.0164 = 1.42^2$ 得 $1.41 < \\sqrt{2} < 1.42$；再由 $1.414^2 < 2 < 1.415^2$ 確認四捨五入至百分位為 $1.41$。",
+    "pitfall": "若題目要求「四捨五入至小數第 2 位」，只算到 $1.41 < \\sqrt{2} < 1.42$ 還不夠，必須檢查 $1.415^2$ 才知道該捨去還是進位。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "關於使用計算機計算 $\\sqrt{2}$ 所顯示的數值 $1.414213562$，下列何者正確？",
+      "mcqCorrect": "此結果是有限小數的近似值，與真實的 $\\sqrt{2}$ 之間必然存在誤差",
+      "mcqDistractors": [
+        "此結果等於 $\\sqrt{2}$ 的精確值",
+        "將該數值平方後必定精確等於 $2$",
+        "計算機顯示結果證明 $\\sqrt{2}$ 是有理數"
+      ],
+      "clozeTemplate": "若想以十分逼近法將 $\\sqrt{3}$ 四捨五入求到小數點後第 $2$ 位，最少需判斷到小數點後第 {{blank}} 位（或比較中點平方）。",
+      "clozeAnswer": "$3$",
+      "clozeOptions": [
+        "$3$",
+        "$2$",
+        "$1$",
+        "$4$"
+      ],
+      "tfStatement": "若已知 $1.73 < \\sqrt{3} < 1.74$，即可直接斷定 $\\sqrt{3}$ 四捨五入到小數點後第二位是 $1.73$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。僅知在 $1.73$ 與 $1.74$ 之間無法判斷千分位是否大於等於 $5$，須再檢驗 $1.735^2 = 3.010225 > 3$ 才能確認為 $1.73$。"
+    }
+  },
+  {
+    "id": "m1-u01-12",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "無理數與實數",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "定義",
+    "name": "實數與實數系組成",
+    "enName": "Real Numbers",
+    "symbol": "\\mathbb{R} = \\mathbb{Q} \\cup \\mathbb{Q}'",
+    "statement": "有理數與無理數統稱為實數；全體實數與數線上的所有點形成一一對應關係。",
+    "conditions": "有理數與無理數沒有交集，且實數對四則運算（除數不為 $0$）具封閉性。",
+    "explanation": "實數系架構可分為兩大類：有理數（包含正整數、零、負整數、有限小數與循環小數）與無理數（不循環的無限小數）。",
+    "example": "$-3, 0, \\dfrac{2}{7}, 0.\\overline{5}, \\sqrt{2}, \\pi$ 皆屬於實數，都在數線上有唯一對應點。",
+    "pitfall": "需分清包含關係：正整數 $\\subset$ 整數 $\\subset$ 有理數 $\\subset$ 實數；無理數則與有理數完全互斥，不存在同時是有理數又是無理數的實數。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "下列關於實數系包含關係的敘述，何者正確？",
+      "mcqCorrect": "實數由互斥的有理數與無理數組成，且與數線上的點一一對應",
+      "mcqDistractors": [
+        "整數同時屬於有理數與無理數",
+        "循環小數屬於無理數的一部分",
+        "實數不包含 $0$ 與負數"
+      ],
+      "clozeTemplate": "全體實數是由有理數與 {{blank}} 共同組成，並與數線上的點一一對應。",
+      "clozeAnswer": "無理數",
+      "clozeOptions": [
+        "無理數",
+        "虛數",
+        "循環小數",
+        "正分數"
+      ],
+      "tfStatement": "每個實數都對應數線上唯一的點，且數線上每個點也都對應唯一的實數。",
+      "tfAnswer": true,
+      "tfReason": "正確！實數系具有完備性，與數線上的點恰好形成一一對應關係。"
+    }
+  },
+  {
+    "id": "m1-u01-13",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "無理數與實數",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "性質",
+    "name": "實數的運算性質與消去律",
+    "enName": "Algebraic Properties & Cancellation Law",
+    "symbol": "ac = bc \\land c \\neq 0 \\implies a = b",
+    "statement": "對任意實數 $a, b, c$，滿足交換律、結合律、分配律與消去律：若 $a+c = b+c$ 則 $a=b$；若 $ac = bc$ 且 $c \\neq 0$，則 $a=b$。",
+    "conditions": "乘法消去律必須嚴格滿足「$c \\neq 0$」。",
+    "explanation": "這四組性質構成實數代數推演的基石，特別是解方程式時移項與同除公因式，都必須檢查所除的因式是否可能為 $0$。",
+    "example": "解方程式 $x^2 = 2x$ 時，不可直接兩邊同除以 $x$ 得到 $x=2$，應移項為 $x(x-2)=0$，得 $x=0$ 或 $x=2$。",
+    "pitfall": "最常犯的錯是直接把 $ac = bc$ 兩邊消去 $c$ 而忘記 $c = 0$ 的解，導致漏根！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於實數的乘法消去律，下列哪個條件是不可或缺的？",
+      "mcqCorrect": "若 $ac = bc$ 且 $c \\neq 0$，則 $a = b$",
+      "mcqDistractors": [
+        "對任意實數 $a, b, c$，只要 $ac = bc$ 即可得 $a = b$",
+        "若 $ac = bc$ 且 $a \\neq 0$，則 $a = b$",
+        "僅在 $a, b, c$ 皆為正數時才成立"
+      ],
+      "clozeTemplate": "實數乘法消去律指出：若 $ac = bc$ 且 {{blank}}，則 $a = b$。",
+      "clozeAnswer": "$c \\neq 0$",
+      "clozeOptions": [
+        "$c \\neq 0$",
+        "$c > 0$",
+        "$a \\neq 0$",
+        "$b \\neq 0$"
+      ],
+      "tfStatement": "設 $a, b, c$ 為任意實數，若 $ac = bc$，則必定有 $a = b$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！當 $c = 0$ 時，$a \\cdot 0 = b \\cdot 0$ 恆成立，即使 $a \\neq b$（例如 $2 \\times 0 = 5 \\times 0$）。"
+    }
+  },
+  {
+    "id": "m1-u01-14",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "無理數與實數",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "性質",
+    "name": "實數的次序關係（三一律與不等量性質）",
+    "enName": "Order Properties of Real Numbers",
+    "symbol": "a < b,\\; a = b,\\; a > b",
+    "statement": "任意兩實數滿足：(1) 三一律：$a<b, a=b, a>b$ 恰一成立；(2) 遞移律：$a<b$ 且 $b<c \\Rightarrow a<c$；(3) 不等量加法：$a<b \\Rightarrow a+c<b+c$；(4) 不等量乘法：$a<b$ 時，若 $c>0$ 則 $ac<bc$，若 $c<0$ 則 $ac>bc$；(5) 平方非負：對任一實數 $a$，$a^2 \\ge 0$ 恆成立（等號僅在 $a=0$ 時成立）。",
+    "conditions": "僅實數滿足三一律與平方非負（日後學到的複數不具次序關係）；不等式兩邊同乘負數須改變不等號方向。",
+    "explanation": "數線上越往右邊的點所對應的實數越大。$a^2 \\ge 0$ 則是證明許多不等式（如算幾不等式、配方法求極值）的核心依據。",
+    "example": "若實數 $x, y$ 滿足 $(x-2)^2 + (y+1)^2 = 0$，因兩平方項皆 $\\ge 0$，必得 $x=2$ 且 $y=-1$。",
+    "pitfall": "不等式同乘一個未知數 $c$ 時，若不確定 $c$ 的正負號（或可能為 $0$），不可直接決定不等號方向！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於實數的次序關係，下列敘述何者「錯誤」？",
+      "mcqCorrect": "若 $a < b$ 且 $c$ 為任意實數，則 $ac < bc$",
+      "mcqDistractors": [
+        "任意兩實數 $a, b$ 在 $a<b$、$a=b$、$a>b$ 三式中恰有一式成立",
+        "對任意實數 $a$，$a^2 \\ge 0$ 恆成立，且 $a^2 = 0$ 僅在 $a=0$ 時成立",
+        "若 $a < b$ 且 $c < 0$，則 $ac > bc$"
+      ],
+      "clozeTemplate": "在實數次序關係中，若 $a < b$ 且 $c < 0$，則 $ac$ 與 $bc$ 的大小關係為 {{blank}}。",
+      "clozeAnswer": "$ac > bc$",
+      "clozeOptions": [
+        "$ac > bc$",
+        "$ac < bc$",
+        "$ac \\ge bc$",
+        "無法比較"
+      ],
+      "tfStatement": "設 $a, b$ 為實數，若 $a < b$，則 $a^2 < b^2$ 恆成立。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。若 $a, b$ 含負數則未必成立，例如 $-3 < 1$，但 $(-3)^2 = 9 > 1^2 = 1$；須限定 $0 \\le a < b$ 才成立。"
+    }
+  },
+  {
+    "id": "m1-u01-15",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "乘法公式",
+    "curriculumCodes": [
+      "A-10-1"
+    ],
+    "category": "公式",
+    "name": "三數和的平方公式",
+    "enName": "Square of a Trinomial",
+    "symbol": "(a+b+c)^2",
+    "statement": "對任意實數 $a, b, c$，皆滿足 $(a+b+c)^2 = a^2 + b^2 + c^2 + 2ab + 2bc + 2ca$。",
+    "conditions": "對任意實數 $a, b, c$ 皆恆成立；若其中含減號，可將減項視為加上負數代入。",
+    "explanation": "由分配律展開 $(a+b+c)(a+b+c)$ 即得，包含三個平方項與三組兩兩交乘的兩倍項。搭配 $(a\\pm b)^2$ 與平方差 $(a+b)(a-b)=a^2-b^2$ 是高中代數化簡的基本工具。",
+    "example": "$(a - 2b + 3c)^2 = a^2 + 4b^2 + 9c^2 - 4ab - 12bc + 6ca$。",
+    "pitfall": "展開時容易漏寫係數 $2$，或把 $(a-b+c)^2$ 的交乘項正負號弄錯（$2(a)(-b) = -2ab$、$2(-b)(c) = -2bc$、$2(c)(a) = +2ca$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "下列哪一項是 $(a+b+c)^2$ 的正確展開式？",
+      "mcqCorrect": "$a^2 + b^2 + c^2 + 2ab + 2bc + 2ca$",
+      "mcqDistractors": [
+        "$a^2 + b^2 + c^2 + ab + bc + ca$",
+        "$a^2 + b^2 + c^2 + 2abc$",
+        "$a^2 + b^2 + c^2 + 3ab + 3bc + 3ca$"
+      ],
+      "clozeTemplate": "$(a + b + c)^2 = a^2 + b^2 + c^2 +$ {{blank}}。",
+      "clozeAnswer": "$2ab + 2bc + 2ca$",
+      "clozeOptions": [
+        "$2ab + 2bc + 2ca$",
+        "$ab + bc + ca$",
+        "$2abc$",
+        "$3ab + 3bc + 3ca$"
+      ],
+      "tfStatement": "展開 $(a - b - c)^2$ 時，$bc$ 項的係數為 $-2$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。因為 $(-b)(-c) = +bc$，所以 $2(-b)(-c) = +2bc$，係數應為 $+2$。"
+    }
+  },
+  {
+    "id": "m1-u01-16",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "乘法公式",
+    "curriculumCodes": [
+      "A-10-1"
+    ],
+    "category": "公式",
+    "name": "和與差的立方公式",
+    "enName": "Cube of a Sum / Difference",
+    "symbol": "(a \\pm b)^3",
+    "statement": "對任意實數 $a, b$：(1) 和的立方：$(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$；(2) 差的立方：$(a-b)^3 = a^3 - 3a^2b + 3ab^2 - b^3$。",
+    "conditions": "對任意實數 $a, b$ 恆成立；亦可整理為 $(a+b)^3 = a^3 + b^3 + 3ab(a+b)$，常用於求值題。",
+    "explanation": "由 $(a+b)(a+b)^2$ 展開可得係數依序為 $1, 3, 3, 1$；差的立方將 $b$ 置換為 $-b$，正負號依序為「$+ , - , + , -$」。",
+    "example": "已知 $x + \\dfrac{1}{x} = 3$，可由 $\\left(x + \\dfrac{1}{x}\\right)^3 = x^3 + \\dfrac{1}{x^3} + 3\\left(x + \\dfrac{1}{x}\\right)$ 得 $x^3 + \\dfrac{1}{x^3} = 27 - 9 = 18$。",
+    "pitfall": "切勿誤記成 $(a+b)^3 = a^3 + b^3$！也常忘記 $(a-b)^3$ 中 $+3ab^2$ 的符號是「正號」。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "下列哪一項是差的立方公式 $(a-b)^3$ 的正確展開？",
+      "mcqCorrect": "$a^3 - 3a^2b + 3ab^2 - b^3$",
+      "mcqDistractors": [
+        "$a^3 - 3a^2b - 3ab^2 - b^3$",
+        "$a^3 - a^2b + ab^2 - b^3$",
+        "$a^3 - b^3$"
+      ],
+      "clozeTemplate": "$(a - b)^3 = a^3 - 3a^2b$ {{blank}} $- b^3$。",
+      "clozeAnswer": "$+ 3ab^2$",
+      "clozeOptions": [
+        "$+ 3ab^2$",
+        "$- 3ab^2$",
+        "$+ ab^2$",
+        "$+ 2ab^2$"
+      ],
+      "tfStatement": "對任意實數 $a, b$，恆有 $(a+b)^3 = a^3 + b^3 + 3ab(a+b)$。",
+      "tfAnswer": true,
+      "tfReason": "正確！將 $3a^2b + 3ab^2$ 提出公因式 $3ab$ 即得 $3ab(a+b)$，是非常實用的變形公式。"
+    }
+  },
+  {
+    "id": "m1-u01-17",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "乘法公式",
+    "curriculumCodes": [
+      "A-10-1"
+    ],
+    "category": "公式",
+    "name": "立方和與立方差公式",
+    "enName": "Sum and Difference of Cubes",
+    "symbol": "a^3 \\pm b^3",
+    "statement": "對任意實數 $a, b$：(1) 立方和：$a^3 + b^3 = (a+b)(a^2 - ab + b^2)$；(2) 立方差：$a^3 - b^3 = (a-b)(a^2 + ab + b^2)$。",
+    "conditions": "對任意實數 $a, b$ 恆成立；特別注意第二個括號中間項係數是 $\\mp 1$，而非 $\\mp 2$。",
+    "explanation": "記憶口訣：第一個括號與原式同號，第二個括號中間項與原式異號（且係數為 $1$，沒有 $2$）。常用於三次式因式分解與展開化簡。",
+    "example": "$8x^3 - 27 = (2x)^3 - 3^3 = (2x - 3)(4x^2 + 6x + 9)$。",
+    "pitfall": "極易把 $a^2 - ab + b^2$ 誤寫成完全平方式 $a^2 - 2ab + b^2$，多寫了係數 $2$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "下列何者為「立方和公式」$a^3 + b^3$ 的正確因式分解？",
+      "mcqCorrect": "$(a+b)(a^2 - ab + b^2)$",
+      "mcqDistractors": [
+        "$(a+b)(a^2 - 2ab + b^2)$",
+        "$(a+b)(a^2 + ab + b^2)$",
+        "$(a-b)(a^2 + ab + b^2)$"
+      ],
+      "clozeTemplate": "立方差公式為 $a^3 - b^3 = (a - b)($ {{blank}} $)$。",
+      "clozeAnswer": "$a^2 + ab + b^2$",
+      "clozeOptions": [
+        "$a^2 + ab + b^2$",
+        "$a^2 + 2ab + b^2$",
+        "$a^2 - ab + b^2$",
+        "$a^2 - 2ab + b^2$"
+      ],
+      "tfStatement": "因式分解 $x^3 + 8$ 的結果為 $(x + 2)(x^2 - 4x + 4)$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。由立方和公式應為 $(x + 2)(x^2 - 2x + 4)$，中間項係數為 $-ab = -2x$，而非 $-2ab$。"
+    }
+  },
+  {
+    "id": "m1-u01-18",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "根式與分式的運算",
+    "curriculumCodes": [
+      "A-10-1"
+    ],
+    "category": "定義",
+    "name": "平方根、根式與乘除運算性質",
+    "enName": "Square Root & Radical Properties",
+    "symbol": "\\sqrt{a}\\sqrt{b} = \\sqrt{ab}",
+    "statement": "給定非負實數 $a \\ge 0$，若實數 $x$ 滿足 $x^2 = a$，則稱 $x$ 為 $a$ 的平方根（其中非負者記為 $\\sqrt{a}$）。含根號的式子稱為根式；當 $a \\ge 0$ 且 $b \\ge 0$ 時，有 $\\sqrt{a}\\sqrt{b} = \\sqrt{ab}$；若再加 $b > 0$，則 $\\dfrac{\\sqrt{a}}{\\sqrt{b}} = \\sqrt{\\dfrac{a}{b}}$。此外，對任意實數 $x$，恆有 $\\sqrt{x^2} = |x|$。",
+    "conditions": "實數範圍內，根號內必須非負（$a \\ge 0, b \\ge 0$）；作除法時分母須嚴格大於 $0$（$b > 0$）。",
+    "explanation": "正數有正、負兩個平方根，但符號 $\\sqrt{a}$ 專指「非負平方根（算術平方根）」。因此 $\\sqrt{x^2}$ 不可直接寫成 $x$，必須加上絕對值 $|x|$。",
+    "example": "$\\sqrt{(\\sqrt{3} - \\sqrt{5})^2} = |\\sqrt{3} - \\sqrt{5}| = \\sqrt{5} - \\sqrt{3}$（因 $\\sqrt{3} < \\sqrt{5}$）。",
+    "pitfall": "兩大經典地雷：(1) 誤把 $\\sqrt{x^2}$ 直接寫成 $x$ 而忽略負數情況；(2) 誤把 $\\sqrt{a} + \\sqrt{b}$ 寫成 $\\sqrt{a+b}$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "對任意實數 $x$，化簡 $\\sqrt{x^2}$ 的正確結果為何？",
+      "mcqCorrect": "$|x|$",
+      "mcqDistractors": [
+        "$x$",
+        "$\\pm x$",
+        "$-x$"
+      ],
+      "clozeTemplate": "在實數範圍內，欲使 $\\dfrac{\\sqrt{a}}{\\sqrt{b}} = \\sqrt{\\dfrac{a}{b}}$ 成立，條件須滿足 {{blank}}。",
+      "clozeAnswer": "$a \\ge 0$ 且 $b > 0$",
+      "clozeOptions": [
+        "$a \\ge 0$ 且 $b > 0$",
+        "$a, b$ 為任意實數且 $b \\neq 0$",
+        "$a > 0$ 且 $b \\ge 0$",
+        "$a, b$ 同號且 $b \\neq 0$"
+      ],
+      "tfStatement": "化簡 $\\sqrt{(\\sqrt{3} - \\sqrt{5})^2}$ 的結果等於 $\\sqrt{3} - \\sqrt{5}$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！因為 $\\sqrt{3} - \\sqrt{5} < 0$，而根號值必非負，故應為 $|\\sqrt{3} - \\sqrt{5}| = \\sqrt{5} - \\sqrt{3}$。"
+    }
+  },
+  {
+    "id": "m1-u01-19",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "根式與分式的運算",
+    "curriculumCodes": [
+      "A-10-1"
+    ],
+    "category": "方法",
+    "name": "有理化分母",
+    "enName": "Rationalizing the Denominator",
+    "symbol": "\\frac{1}{\\sqrt{a}-\\sqrt{b}} = \\frac{\\sqrt{a}+\\sqrt{b}}{a-b}",
+    "statement": "透過分子、分母同乘適當的有理化因式，將分式分母中的根號消去、化為正整數（有理數）的化簡過程，稱為有理化分母。",
+    "conditions": "若分母為 $\\sqrt{a} \\pm \\sqrt{b}$（$a, b \\ge 0$ 且 $a \\neq b$），其有理化因式為共軛根式 $\\sqrt{a} \\mp \\sqrt{b}$。",
+    "explanation": "利用平方差公式 $(\\sqrt{a} - \\sqrt{b})(\\sqrt{a} + \\sqrt{b}) = a - b$，能快速消除分母的二次根號，方便做同類根式合併、比較大小或裂項對消。",
+    "example": "$\\dfrac{1}{\\sqrt{5} - \\sqrt{3}} = \\dfrac{\\sqrt{5} + \\sqrt{3}}{(\\sqrt{5})^2 - (\\sqrt{3})^2} = \\dfrac{\\sqrt{5} + \\sqrt{3}}{2}$。",
+    "pitfall": "分子分母必須「同時」乘上共軛根式，且要注意平方差展開後是 $a - b$ 還是 $\\sqrt{a}^2 - b^2$（如分母為 $2 - \\sqrt{3}$ 時，分母變成 $2^2 - (\\sqrt{3})^2 = 1$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "欲將 $\\dfrac{1}{\\sqrt{a} - \\sqrt{b}}$（$a > b > 0$）的分母有理化，分子與分母應同乘以下何式？",
+      "mcqCorrect": "$\\sqrt{a} + \\sqrt{b}$",
+      "mcqDistractors": [
+        "$\\sqrt{a} - \\sqrt{b}$",
+        "$a + b$",
+        "$\\sqrt{a+b}$"
+      ],
+      "clozeTemplate": "當 $a > b > 0$ 時，將 $\\dfrac{1}{\\sqrt{a} + \\sqrt{b}}$ 有理化分母後可得 {{blank}}。",
+      "clozeAnswer": "$\\dfrac{\\sqrt{a} - \\sqrt{b}}{a - b}$",
+      "clozeOptions": [
+        "$\\dfrac{\\sqrt{a} - \\sqrt{b}}{a - b}$",
+        "$\\dfrac{\\sqrt{a} + \\sqrt{b}}{a - b}$",
+        "$\\dfrac{\\sqrt{a} - \\sqrt{b}}{a + b}$",
+        "$\\dfrac{\\sqrt{a} - \\sqrt{b}}{a^2 - b^2}$"
+      ],
+      "tfStatement": "將 $\\dfrac{1}{2 + \\sqrt{3}}$ 有理化分母後，其結果等於 $2 - \\sqrt{3}$。",
+      "tfAnswer": true,
+      "tfReason": "正確。分子分母同乘 $2 - \\sqrt{3}$，分母為 $2^2 - (\\sqrt{3})^2 = 4 - 3 = 1$，故得 $2 - \\sqrt{3}$。"
+    }
+  },
+  {
+    "id": "m1-u01-20",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "根式與分式的運算",
+    "curriculumCodes": [
+      "A-10-1"
+    ],
+    "category": "公式",
+    "name": "雙重根式及其化簡公式",
+    "enName": "Nested Radical Simplification",
+    "symbol": "\\sqrt{(a+b) \\pm 2\\sqrt{ab}} = \\sqrt{a} \\pm \\sqrt{b}",
+    "statement": "根號內部仍含有根號的式子稱為雙重根式。當 $a \\ge b \\ge 0$ 時，有化簡公式：$\\sqrt{(a+b) + 2\\sqrt{ab}} = \\sqrt{a} + \\sqrt{b}$ 且 $\\sqrt{(a+b) - 2\\sqrt{ab}} = \\sqrt{a} - \\sqrt{b}$。",
+    "conditions": "兩大必要條件：(1) 內層根號前的係數必須先化為 $2$；(2) 做減法時必須確保 $a \\ge b \\ge 0$（大減小，保證開根號後非負）。",
+    "explanation": "原理是將根號內部配成完全平方式 $(\\sqrt{a} \\pm \\sqrt{b})^2 = (a+b) \\pm 2\\sqrt{ab}$。若內層係數不是 $2$（例如 $4\\sqrt{3}$ 或 $\\sqrt{28}$），須先將係數移進或提出根號使其變成 $2\\sqrt{\\phantom{x}}$。",
+    "example": "$\\sqrt{8 - 4\\sqrt{3}} = \\sqrt{8 - 2\\sqrt{12}} = \\sqrt{(6+2) - 2\\sqrt{6 \\times 2}} = \\sqrt{6} - \\sqrt{2}$。",
+    "pitfall": "若忘記確認 $a \\ge b$，可能算出負數（例如寫成 $\\sqrt{2} - \\sqrt{6}$）；另若內層根號前係數不是 $2$ 卻直接拆和與積，必會算錯！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "使用雙重根式公式 $\\sqrt{(a+b) - 2\\sqrt{ab}} = \\sqrt{a} - \\sqrt{b}$ 時，下列哪項條件必須成立？",
+      "mcqCorrect": "$a \\ge b \\ge 0$，且內層根號前的係數已調整為 $2$",
+      "mcqDistractors": [
+        "$a, b$ 為任意實數即可",
+        "只要 $a + b > 0$ 且 $ab > 0$，不須比較 $a, b$ 大小",
+        "內層根號前的係數必須為 $1$"
+      ],
+      "clozeTemplate": "設 $a \\ge b \\ge 0$，則雙重根式 $\\sqrt{(a+b) - 2\\sqrt{ab}}$ 可化簡為 {{blank}}。",
+      "clozeAnswer": "$\\sqrt{a} - \\sqrt{b}$",
+      "clozeOptions": [
+        "$\\sqrt{a} - \\sqrt{b}$",
+        "$\\sqrt{b} - \\sqrt{a}$",
+        "$a - b$",
+        "$\\sqrt{a-b}$"
+      ],
+      "tfStatement": "對任意正數 $a, b$，皆有 $\\sqrt{(a+b) - 2\\sqrt{ab}} = \\sqrt{a} - \\sqrt{b}$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！若 $a < b$，右式 $\\sqrt{a} - \\sqrt{b} < 0$，但左式恆非負；正確應為 $|\\sqrt{a} - \\sqrt{b}|$，或預先限定 $a \\ge b \\ge 0$。"
+    }
+  },
+  {
+    "id": "m1-u01-21",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 1,
+    "unitTitle": "實數",
+    "section": "根式與分式的運算",
+    "curriculumCodes": [
+      "N-10-3"
+    ],
+    "category": "定理",
+    "name": "算幾不等式（算術與幾何平均數）",
+    "enName": "AM-GM Inequality",
+    "symbol": "\\frac{a+b}{2} \\ge \\sqrt{ab}",
+    "statement": "設 $a, b$ 為兩非負實數，稱 $\\dfrac{a+b}{2}$ 為算術平均數、$\\sqrt{ab}$ 為幾何平均數，且恆滿足算幾不等式：$\\dfrac{a+b}{2} \\ge \\sqrt{ab}$，等號成立的充要條件為 $a = b$。",
+    "conditions": "必須滿足「$a \\ge 0$ 且 $b \\ge 0$」（非負實數）；求極值時務必檢驗等號條件 $a = b$ 是否能在範圍內達成。",
+    "explanation": "代數證明為 $\\dfrac{a+b}{2} - \\sqrt{ab} = \\dfrac{(\\sqrt{a} - \\sqrt{b})^2}{2} \\ge 0$；幾何上則對應「半圓半徑 $\\ge$ 直徑分割點上的垂線段長」。常用於「定和求積最大」與「定積求和最小」。",
+    "example": "已知 $a, b > 0$ 且 $a + b = 6$，由 $\\dfrac{a+b}{2} \\ge \\sqrt{ab}$ 得 $3 \\ge \\sqrt{ab} \\Rightarrow ab \\le 9$，當 $a = b = 3$ 時 $ab$ 有最大值 $9$。",
+    "pitfall": "三大經典扣分點：(1) 忘記檢查參與的兩項是否均 $\\ge 0$；(2) 和或積不是定值就亂套；(3) 沒有驗證等號條件 $a=b$ 能否成立！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於算幾不等式 $\\dfrac{a+b}{2} \\ge \\sqrt{ab}$，下列敘述何者最完整且正確？",
+      "mcqCorrect": "當 $a, b \\ge 0$ 時恆成立，且等號成立若且唯若 $a = b$",
+      "mcqDistractors": [
+        "對任意實數 $a, b$ 皆恆成立",
+        "當 $a, b > 0$ 時成立，且等號成立於 $a + b = 0$",
+        "當 $a \\cdot b \\ge 0$（包含兩者皆負）時恆成立"
+      ],
+      "clozeTemplate": "設 $a, b$ 為非負實數，算幾不等式 $\\dfrac{a+b}{2} \\ge \\sqrt{ab}$ 中，等號成立的充要條件為 {{blank}}。",
+      "clozeAnswer": "$a = b$",
+      "clozeOptions": [
+        "$a = b$",
+        "$a + b = 1$",
+        "$ab = 1$",
+        "$a = 0$ 或 $b = 0$"
+      ],
+      "tfStatement": "只要 $ab \\ge 0$（例如 $a = -2, b = -8$），算幾不等式 $\\dfrac{a+b}{2} \\ge \\sqrt{ab}$ 依然成立。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！當 $a=-2, b=-8$ 時，$\\dfrac{a+b}{2} = -5$，而 $\\sqrt{ab} = \\sqrt{16} = 4$，此時 $-5 < 4$ 不成立；必須要求 $a \\ge 0$ 且 $b \\ge 0$。"
+    }
+  },
+  {
+    "id": "m1-u02-01",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "絕對值",
+    "section": "數線上的分點公式",
+    "curriculumCodes": [
+      "F-10-1"
+    ],
+    "category": "公式",
+    "name": "數線上的分點公式（含中點公式）",
+    "enName": "Section Formula on Number Line",
+    "symbol": "x = \\frac{na + mb}{m + n}",
+    "statement": "設數線上兩點 $A(a)$、$B(b)$。若點 $P(x)$ 位於線段 $\\overline{AB}$ 上，且滿足 $\\overline{AP} : \\overline{BP} = m : n$（其中 $m, n > 0$），則 $P$ 點坐標為 $x = \\dfrac{na + mb}{m + n}$。特別地，當 $m = n$ 時得中點坐標 $\\dfrac{a+b}{2}$。",
+    "conditions": "點 $P$ 必須在線段 $\\overline{AB}$ 上（內分點），且比例 $m, n$ 皆為正數；不需限制 $a < b$ 或 $a > b$。",
+    "explanation": "記憶關鍵是「交叉相乘」：靠近 $A$ 的比例 $m$ 要乘對面的 $b$，靠近 $B$ 的比例 $n$ 要乘對面的 $a$。若求外分點，建議先畫數線確認哪一點在中間，再套用內分點公式，不易出錯。",
+    "example": "設 $A(-1), B(15)$，$P(x)$ 在 $\\overline{AB}$ 上且 $\\overline{AP}:\\overline{BP} = 3:5$，則 $x = \\dfrac{5(-1) + 3(15)}{3+5} = \\dfrac{40}{8} = 5$。",
+    "pitfall": "最常犯的錯是把分子的 $m, n$ 寫反（寫成 $\\dfrac{ma+nb}{m+n}$），或是沒看清楚題目說點在「線段 $\\overline{AB}$ 外」就直接套公式。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "數線上點 $P(x)$ 在 $\\overline{AB}$ 上，已知 $A(a), B(b)$ 且 $\\overline{AP}:\\overline{BP} = m:n$（$m,n>0$），則 $x$ 等於？",
+      "mcqCorrect": "$\\dfrac{na + mb}{m + n}$",
+      "mcqDistractors": [
+        "$\\dfrac{ma + nb}{m + n}$",
+        "$\\dfrac{na - mb}{m + n}$",
+        "$\\dfrac{a + b}{m + n}$"
+      ],
+      "clozeTemplate": "若點 $P(x)$ 在 $\\overline{AB}$ 上且 $\\overline{AP}:\\overline{BP} = m:n$（$m, n > 0$），則 $x =$ {{blank}}。",
+      "clozeAnswer": "$\\dfrac{na + mb}{m + n}$",
+      "clozeOptions": [
+        "$\\dfrac{na + mb}{m + n}$",
+        "$\\dfrac{ma + nb}{m + n}$",
+        "$\\dfrac{mb - na}{m - n}$",
+        "$\\dfrac{na + mb}{mn}$"
+      ],
+      "tfStatement": "分點公式 $x = \\dfrac{na+mb}{m+n}$ 只有在 $a < b$ 時才成立，當 $a > b$ 時分子須對調。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。無論 $a < b$ 或 $a > b$，只要點 $P$ 在 $\\overline{AB}$ 上且 $\\overline{AP}:\\overline{BP} = m:n$，公式 $x = \\dfrac{na+mb}{m+n}$ 均完全相同。"
+    }
+  },
+  {
+    "id": "m1-u02-02",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "絕對值",
+    "section": "數線上的分點公式",
+    "curriculumCodes": [
+      "F-10-1"
+    ],
+    "category": "性質",
+    "name": "分點公式的逆敘述與加權比較",
+    "enName": "Converse of Section Formula",
+    "symbol": "\\frac{na+mb}{m+n} \\in (a, b)",
+    "statement": "設 $A(a), B(b)$ 為數線上相異兩點，且 $m > 0, n > 0$。若點 $P$ 的坐標為 $x = \\dfrac{na+mb}{m+n}$，則 $P$ 必落於線段 $\\overline{AB}$ 之間，且滿足 $\\overline{AP}:\\overline{BP} = m:n$；當 $a < b$ 時，$b$ 的權重佔比愈大，數值愈靠近 $b$（愈大）。",
+    "conditions": "係數 $m, n$ 必須均為正數，且兩係數之和恰好等於分母。",
+    "explanation": "將 $x = \\dfrac{n}{m+n}a + \\dfrac{m}{m+n}b$ 視為 $a, b$ 的加權平均數，能瞬間在數線上標出相對位置並比較多組分式的大小。",
+    "example": "若 $a < b$，則 $\\dfrac{3a+b}{4} < \\dfrac{a+b}{2} < \\dfrac{a+3b}{4}$，因為 $b$ 的權重依序為 $\\dfrac{1}{4} < \\dfrac{1}{2} < \\dfrac{3}{4}$。",
+    "pitfall": "若題目給 $a < b$，別把「$a$ 的係數較大」誤當作「數值較大」；權重傾向較大端點 $b$ 時數值才越大！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "已知實數 $a < b$，關於數線上點 $P\\left(\\dfrac{2a + b}{3}\\right)$ 與 $Q\\left(\\dfrac{a + 2b}{3}\\right)$ 的位置關係，下列何者正確？",
+      "mcqCorrect": "$P$ 較靠近 $A(a)$，$Q$ 較靠近 $B(b)$，因此 $\\dfrac{2a+b}{3} < \\dfrac{a+2b}{3}$",
+      "mcqDistractors": [
+        "$P$ 較靠近 $B(b)$，因此 $\\dfrac{2a+b}{3} > \\dfrac{a+2b}{3}$",
+        "$\\overline{AP}:\\overline{BP} = 2:1$",
+        "$P, Q$ 都在線段 $\\overline{AB}$ 之外"
+      ],
+      "clozeTemplate": "已知 $A(a), B(b)$，若點 $P$ 的坐標為 $\\dfrac{a + 3b}{4}$，則 $\\overline{AP} : \\overline{BP} =$ {{blank}}。",
+      "clozeAnswer": "$3 : 1$",
+      "clozeOptions": [
+        "$3 : 1$",
+        "$1 : 3$",
+        "$1 : 4$",
+        "$3 : 4$"
+      ],
+      "tfStatement": "若 $a < b$，則 $\\dfrac{2a+b}{3} > \\dfrac{a+2b}{3}$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。因為 $a < b$，較大數 $b$ 的權重愈大數值愈大，故 $\\dfrac{2a+b}{3} < \\dfrac{a+2b}{3}$。"
+    }
+  },
+  {
+    "id": "m1-u02-03",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "絕對值",
+    "section": "含絕對值的一次方程式",
+    "curriculumCodes": [
+      "N-10-2"
+    ],
+    "category": "定義",
+    "name": "絕對值的幾何意義與代數定義",
+    "enName": "Geometric & Algebraic Definition of Absolute Value",
+    "symbol": "|x - a|",
+    "statement": "幾何上，$|x|$ 表示數線上點 $P(x)$ 與原點 $O(0)$ 的距離，$|x - a|$ 表示點 $P(x)$ 與點 $A(a)$ 的距離。代數上定義為分段函數：當 $x \\ge a$ 時 $|x - a| = x - a$；當 $x < a$ 時 $|x - a| = -(x - a)$。",
+    "conditions": "任何實數的絕對值皆恆大於或等於 $0$（非負性：$|x - a| \\ge 0$）。",
+    "explanation": "「代數看正負去符號，幾何看數線距離」是解所有絕對值問題的雙引擎。特別注意當寫作 $|x + c|$ 時，應改寫為 $|x - (-c)|$，幾何意義為「$x$ 與 $-c$ 的距離」。",
+    "example": "$|x + 4| = |x - (-4)|$ 代表數線上點 $x$ 與點 $-4$ 的距離。",
+    "pitfall": "看到 $|x + 4|$ 時，切勿誤以為是「$x$ 與 $4$ 的距離」；距離公式中間必須是「減號」，所以是與 $-4$ 的距離！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於絕對值符號 $|x + 4|$ 的幾何意義，下列何者正確？",
+      "mcqCorrect": "數線上點 $P(x)$ 與點 $B(-4)$ 之間的距離",
+      "mcqDistractors": [
+        "數線上點 $P(x)$ 與點 $B(4)$ 之間的距離",
+        "數線上點 $P(x)$ 到原點距離再加 $4$",
+        "數線上點 $P(x)$ 與點 $B(-4)$ 的坐標和"
+      ],
+      "clozeTemplate": "依據絕對值的代數定義，當 $x < a$ 時，$|x - a| =$ {{blank}}。",
+      "clozeAnswer": "$-(x - a)$",
+      "clozeOptions": [
+        "$-(x - a)$",
+        "$x - a$",
+        "$x + a$",
+        "$-x - a$"
+      ],
+      "tfStatement": "數線上點 $A(a)$ 與點 $B(-4)$ 的距離可以表示為 $|a + 4|$。",
+      "tfAnswer": true,
+      "tfReason": "正確！兩點距離為 $|a - (-4)| = |a + 4|$。"
+    }
+  },
+  {
+    "id": "m1-u02-04",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "絕對值",
+    "section": "含絕對值的一次方程式",
+    "curriculumCodes": [
+      "N-10-2"
+    ],
+    "category": "性質",
+    "name": "絕對值的乘法與對稱性質",
+    "enName": "Multiplicative & Symmetry Properties",
+    "symbol": "|ab| = |a||b|,\\; |a-b| = |b-a|",
+    "statement": "對任意實數 $a, b$，皆滿足：(1) 乘法性質：$|ab| = |a|\\,|b|$；(2) 對稱性質：$|-a| = |a|$，進而有 $|a - b| = |b - a|$。",
+    "conditions": "對任意實數 $a, b$ 皆恆成立；做商時須 $b \\neq 0$，有 $\\left|\\dfrac{a}{b}\\right| = \\dfrac{|a|}{|b|}$。",
+    "explanation": "解 $|2 - x| = 4$ 或 $|2x - 3| = 5$ 時，可先利用對稱性改為 $|x - 2| = 4$，或提出係數化為 $2\\left|x - \\dfrac{3}{2}\\right| = 5$，立刻銜接數線距離幾何解法。",
+    "example": "由 $|1 - x| = |-(x - 1)| = |x - 1|$，可知不等式 $|1 - x| \\le 3$ 與 $|x - 1| \\le 3$ 的解完全相同。",
+    "pitfall": "注意加法一般「沒有」$|a+b| = |a|+|b|$（僅在 $ab \\ge 0$ 時才相等，一般僅有三角不等式 $|a+b| \\le |a|+|b|$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "將 $|2x - 3| = 5$ 化為以距離解讀的標準型式，下列哪一個變形正確？",
+      "mcqCorrect": "$\\left|x - \\dfrac{3}{2}\\right| = \\dfrac{5}{2}$",
+      "mcqDistractors": [
+        "$|x - 3| = \\dfrac{5}{2}$",
+        "$\\left|x - \\dfrac{3}{2}\\right| = 5$",
+        "$|x - 3| = 10$"
+      ],
+      "clozeTemplate": "利用絕對值的乘法性質，對任意實數 $a, b$，恆有 $|ab| =$ {{blank}}。",
+      "clozeAnswer": "$|a|\\,|b|$",
+      "clozeOptions": [
+        "$|a|\\,|b|$",
+        "$ab$",
+        "$|a| + |b|$",
+        "$-|a|\\,|b|$"
+      ],
+      "tfStatement": "不等式 $|x - 1| \\le 3$ 與 $|1 - x| \\le 3$ 的解集合完全相同。",
+      "tfAnswer": true,
+      "tfReason": "正確！因為 $|1 - x| = |-(x - 1)| = |-1|\\,|x - 1| = |x - 1|$，兩式完全等價。"
+    }
+  },
+  {
+    "id": "m1-u02-05",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "絕對值",
+    "section": "含絕對值的一次方程式",
+    "curriculumCodes": [
+      "N-10-2"
+    ],
+    "category": "定理",
+    "name": "基本絕對值一次方程式",
+    "enName": "Basic Absolute Value Equation",
+    "symbol": "|x| = k \\iff x = \\pm k",
+    "statement": "設 $k$ 為正數（$k > 0$）。若 $|x| = k$，則 $x = k$ 或 $x = -k$；推而廣之，若 $|x - a| = k$，則 $x = a + k$ 或 $x = a - k$。",
+    "conditions": "必須確認常數 $k > 0$。若 $k = 0$，僅有一解 $x = a$；若 $k < 0$，因絕對值恆非負，方程式無實數解。",
+    "explanation": "幾何上即在數線上尋找與點 $a$ 距離恰為 $k$ 的兩個對稱點 $a + k$ 與 $a - k$。",
+    "example": "解 $|x - 1| = 2$，得 $x - 1 = \\pm 2$，故 $x = 3$ 或 $x = -1$。",
+    "pitfall": "當方程式右邊含有未知數（如 $|x + 3| = 2x$）時，去絕對值算出的解務必「帶回檢驗右邊是否 $\\ge 0$」，否則可能出現增根！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於方程式 $|x - a| = k$（$a, k$ 為實數）的解，下列何者「錯誤」？",
+      "mcqCorrect": "不論 $k$ 為何實數，此方程式恆有兩相異實數解 $a + k$ 與 $a - k$",
+      "mcqDistractors": [
+        "當 $k > 0$ 時，有兩解 $x = a + k$ 或 $a - k$",
+        "當 $k = 0$ 時，恰有一解 $x = a$",
+        "當 $k < 0$ 時，方程式無實數解"
+      ],
+      "clozeTemplate": "設 $k$ 為實數，若方程式 $|x - 2| = k$ 無實數解，則 $k$ 的範圍為 {{blank}}。",
+      "clozeAnswer": "$k < 0$",
+      "clozeOptions": [
+        "$k < 0$",
+        "$k \\le 0$",
+        "$k = 0$",
+        "$k > 0$"
+      ],
+      "tfStatement": "解方程式 $|x + 3| = 2x$ 時，只要直接解 $x + 3 = 2x$ 或 $x + 3 = -2x$，所得兩根 $3$ 與 $-1$ 皆為原方程式的解。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！將 $x = -1$ 代回原式得 $|2| = -2$ 不成立（因右式 $2x$ 必須 $\\ge 0$），故 $x = -1$ 為增根，正解僅 $x = 3$。"
+    }
+  },
+  {
+    "id": "m1-u02-06",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "絕對值",
+    "section": "含絕對值的一次方程式",
+    "curriculumCodes": [
+      "N-10-2"
+    ],
+    "category": "方法",
+    "name": "分段討論去絕對值法",
+    "enName": "Piecewise Case Analysis",
+    "symbol": "x < c_1,\\; c_1 \\le x < c_2,\\; x \\ge c_2",
+    "statement": "當方程式或不等式含多個絕對值、或絕對值外仍有未知數時，先找出各絕對值內式子等於 $0$ 的分界點，將數線切分成若干區間，在各區間內依正負號去除絕對值求解，最後檢驗解是否落於該討論區間並取聯集。",
+    "conditions": "每一段求得的解都必須與該段的「前提範圍」取交集（檢驗合不合理），最後再將所有區段的合法解合併（取聯集）。",
+    "explanation": "若有 $m$ 個相異分界點，會將數線分為 $m + 1$ 段，確保每一段中每個絕對值內部符號固定不變。",
+    "example": "解 $|x| + |x + 3| = 5$：分界點為 $-3$ 與 $0$，分為 $x < -3$、$-3 \\le x < 0$、$x \\ge 0$ 三段，分別解得 $x = -4$、無解、$x = 1$，合併得 $x = 1$ 或 $-4$。",
+    "pitfall": "最常見失誤是算完某一段的解後「忘記檢驗是否符合該段假設範圍」，以及分界點遺漏等號（建議固定寫成 $\\ge$ 與 $<$，避免漏點）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "使用分段討論法解 $|x| + |x + 3| = 5$ 時，數線應以哪些點作為分界點？",
+      "mcqCorrect": "$x = -3$ 與 $x = 0$，共將數線分為 $3$ 段",
+      "mcqDistractors": [
+        "$x = 3$ 與 $x = 5$，共將數線分為 $3$ 段",
+        "僅需以 $x = 0$ 為分界點分為 $2$ 段",
+        "$x = -3, 0, 5$，共將數線分為 $4$ 段"
+      ],
+      "clozeTemplate": "分段討論法在每個區間求得解之後，必須與該區間的前提範圍取 {{blank}} 檢驗，最後再將各區間的合格解合併。",
+      "clozeAnswer": "交集",
+      "clozeOptions": [
+        "交集",
+        "聯集",
+        "差集",
+        "補集"
+      ],
+      "tfStatement": "分段討論解不等式時，若在 $x \\ge 1$ 的區間內化簡求得 $x < 3$，則該區間的有效解為 $x < 3$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！必須與該段的前提 $x \\ge 1$ 取交集，因此該區間的有效解應為 $1 \\le x < 3$。"
+    }
+  },
+  {
+    "id": "m1-u02-07",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "絕對值",
+    "section": "含絕對值的一次不等式",
+    "curriculumCodes": [
+      "N-10-2"
+    ],
+    "category": "專有名詞",
+    "name": "區間記號、無限大與聯集符號",
+    "enName": "Interval Notation, Infinity & Union",
+    "symbol": "[a,b],\\; (a,b),\\; (-\\infty, a) \\cup [b, \\infty)",
+    "statement": "不等式的實數解範圍可用區間表示：方括號「$[$、$]$」表示包含端點，圓括號「$($、$)$」表示不包含端點；符號「$\\infty$」讀作無限大（無止境的概念，非實數），故 $\\infty$ 與 $-\\infty$ 端一律使用圓括號；符號「$\\cup$」讀作聯集，表示「或」。",
+    "conditions": "區間寫法必須「左端點小於右端點」；$\\pm\\infty$ 絕不可使用方括號。",
+    "explanation": "例如 $-2 \\le x \\le 2$ 記作閉區間 $[-2, 2]$；$1 < x \\le 5$ 記作半開區間 $(1, 5]$；$x < -2$ 或 $x > 2$ 記作 $(-\\infty, -2) \\cup (2, \\infty)$。",
+    "example": "滿足 $x \\ge 10$ 的所有實數以區間表示為 $[10, \\infty)$。",
+    "pitfall": "常見符號錯誤：(1) 寫成 $[10, \\infty]$（$\\infty$ 誤用方括號）；(2) 將「$x < -2$ 或 $x > 2$」寫成 $(2, -2)$ 或漏寫聯集符號 $\\cup$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "下列哪一個區間記號的寫法完全符合數學規範，且正確表示「$x \\le -3$ 或 $x > 5$」？",
+      "mcqCorrect": "$(-\\infty, -3] \\cup (5, \\infty)$",
+      "mcqDistractors": [
+        "$[-\\infty, -3] \\cup (5, \\infty]$",
+        "$(-\\infty, -3) \\cup [5, \\infty)$",
+        "$[-3, 5)$"
+      ],
+      "clozeTemplate": "因為 $\\infty$ 與 $-\\infty$ 代表無止境的概念而並非實數，所以在區間記號中它們的一端只能使用 {{blank}}。",
+      "clozeAnswer": "圓括號 $($ 或 $)$",
+      "clozeOptions": [
+        "圓括號 $($ 或 $)$",
+        "方括號 $[$ 或 $]$",
+        "大括號 $\\{$ 或 $\\}$",
+        "方括號與圓括號皆可"
+      ],
+      "tfStatement": "區間記號 $[10, \\infty]$ 用來表示所有滿足 $x \\ge 10$ 的實數。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。因為 $\\infty$ 不是實數，無法被「包含」，右端必須使用圓括號，正確應寫為 $[10, \\infty)$。"
+    }
+  },
+  {
+    "id": "m1-u02-08",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "絕對值",
+    "section": "含絕對值的一次不等式",
+    "curriculumCodes": [
+      "N-10-2"
+    ],
+    "category": "定理",
+    "name": "基本絕對值一次不等式的解",
+    "enName": "Basic Absolute Value Inequalities",
+    "symbol": "|x| \\le k \\iff -k \\le x \\le k",
+    "statement": "設 $k$ 為正數（$k > 0$）：(1) $|x| \\le k \\iff -k \\le x \\le k$，記作 $[-k, k]$；(2) $|x| < k \\iff -k < x < k$，記作 $(-k, k)$；(3) $|x| \\ge k \\iff x \\ge k$ 或 $x \\le -k$，記作 $(-\\infty, -k] \\cup [k, \\infty)$；(4) $|x| > k \\iff x > k$ 或 $x < -k$，記作 $(-\\infty, -k) \\cup (k, \\infty)$。",
+    "conditions": "必須注意前提「$k > 0$」。若 $k < 0$，則 $|x| < k$ 無解，而 $|x| > k$ 為任意實數 $(-\\infty, \\infty)$。",
+    "explanation": "口訣記憶：「小於夾中間，大於在兩邊」。配合距離概念，$|x - a| \\le k$ 表示與中心 $a$ 距離不超過 $k$，即 $a - k \\le x \\le a + k$。",
+    "example": "$|x - 1| \\le 2 \\iff -2 \\le x - 1 \\le 2 \\iff -1 \\le x \\le 3$，即 $[-1, 3]$。",
+    "pitfall": "忽略 $k \\le 0$ 的特例！例如題目問 $|x - 1| > -2$ 的解，誤套公式寫成兩邊，其實任何實數的絕對值都 $\\ge 0 > -2$，故解為全體實數！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設 $k > 0$，關於絕對值不等式 $|x| > k$ 的解集合，下列何者正確？",
+      "mcqCorrect": "$x > k$ 或 $x < -k$，以區間表示為 $(-\\infty, -k) \\cup (k, \\infty)$",
+      "mcqDistractors": [
+        "$-k < x < k$，以區間表示為 $(-k, k)$",
+        "$x > k$ 且 $x < -k$",
+        "$x \\ge k$ 或 $x \\le -k$"
+      ],
+      "clozeTemplate": "設 $k > 0$，不等式 $|x - a| \\le k$ 去掉絕對值後等價於 {{blank}}。",
+      "clozeAnswer": "$a - k \\le x \\le a + k$",
+      "clozeOptions": [
+        "$a - k \\le x \\le a + k$",
+        "$x \\le a - k$ 或 $x \\ge a + k$",
+        "$-k \\le x \\le k$",
+        "$a - k < x < a + k$"
+      ],
+      "tfStatement": "不等式 $|2x - 1| > -3$ 的解為無實數解。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！因為絕對值恆大於等於 $0$，必然大於 $-3$，所以此不等式的解為「任意實數」$(-\\infty, \\infty)$。"
+    }
+  },
+  {
+    "id": "m1-u02-09",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "絕對值",
+    "section": "含絕對值的一次不等式",
+    "curriculumCodes": [
+      "N-10-2"
+    ],
+    "category": "方法",
+    "name": "聯立絕對值不等式的解區間",
+    "enName": "System of Absolute Value Inequalities",
+    "symbol": "c \\le |ax+b| < d",
+    "statement": "聯立不等式（以及形如 $c \\le |ax+b| < d$ 的雙邊不等式）的解，為同時滿足所有個別不等式的實數，即數線上各解區間的重疊部分（交集）。",
+    "conditions": "須特別留意各端點是實心（含等號）或空心（不含等號），交集後的端點須兩者同時包含才用方括號。",
+    "explanation": "形如 $1 \\le |2x-1| < 5$ 可拆成兩條同時成立的條件：$|2x-1| \\ge 1$（往外兩側）與 $|2x-1| < 5$（夾在中間），於數線上畫圖取重疊即得兩段區間的聯集。",
+    "example": "解 $1 \\le |2x - 1| < 5$：由 $|2x-1| \\ge 1$ 得 $x \\le 0$ 或 $x \\ge 1$；由 $|2x-1| < 5$ 得 $-2 < x < 3$；取重疊得 $(-2, 0] \\cup [1, 3)$。",
+    "pitfall": "在解 $c \\le |x| < d$ 時常只取正側 $c \\le x < d$ 而忘記負側 $-d < x \\le -c$！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "雙邊絕對值不等式 $1 \\le |2x - 1| < 5$ 應如何轉化求解？",
+      "mcqCorrect": "拆為 $|2x - 1| \\ge 1$「且」$|2x - 1| < 5$，分別求解後取重疊（交集）區間",
+      "mcqDistractors": [
+        "拆為 $|2x - 1| \\ge 1$「或」$|2x - 1| < 5$，取兩者的聯集",
+        "直接去掉絕對值寫成 $1 \\le 2x - 1 < 5$ 即可",
+        "兩邊同時減 $1$ 再除以 $2$，僅得單一區間"
+      ],
+      "clozeTemplate": "若兩不等式的解分別為 $(-2, 3)$ 與 $(-\\infty, 0] \\cup [1, \\infty)$，則聯立後的共同解區間為 {{blank}}。",
+      "clozeAnswer": "$(-2, 0] \\cup [1, 3)$",
+      "clozeOptions": [
+        "$(-2, 0] \\cup [1, 3)$",
+        "$(-2, 0) \\cup (1, 3)$",
+        "$[-2, 0] \\cup [1, 3]$",
+        "$[0, 1]$"
+      ],
+      "tfStatement": "雙邊不等式 $2 \\le |x| < 5$ 的完整解區間僅為 $[2, 5)$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！負數側同樣滿足絕對值落在 $2$ 與 $5$ 之間，完整解應為 $(-5, -2] \\cup [2, 5)$。"
+    }
+  },
+  {
+    "id": "m1-u02-10",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 2,
+    "unitTitle": "絕對值",
+    "section": "含絕對值的一次不等式",
+    "curriculumCodes": [
+      "N-10-2"
+    ],
+    "category": "性質",
+    "name": "絕對值不等式的誤差範圍意涵",
+    "enName": "Error Tolerance Representation",
+    "symbol": "|x - a| \\le b \\iff x = a \\pm b",
+    "statement": "在工程、科學與日常標示中，若正常範圍為閉區間 $[m, M]$，令中心值（中點）$a = \\dfrac{M+m}{2}$、容許誤差（半寬）$b = \\dfrac{M-m}{2}$，則正常範圍可表為 $|x - a| \\le b$（即 $a \\pm b$）；超出正常範圍則表為 $|x - a| > b$。",
+    "conditions": "中心值 $a$ 為上下界之平均，誤差 $b > 0$ 為區間總寬度的一半。",
+    "explanation": "此關係完美結合了「中點公式」與「絕對值距離」：商品標示「$600\\text{ g} \\pm 3\\%$」代表實際重量 $x$ 與 $600$ 的誤差不超過 $18\\text{ g}$，即 $|x - 600| \\le 18$。",
+    "example": "正常體溫為 $35^\\circ\\text{C}$ 至 $38^\\circ\\text{C}$，中心值 $a = \\dfrac{35+38}{2} = 36.5$，半寬 $b = 1.5$，故發燒或失溫可表示為 $|x - 36.5| > 1.5$。",
+    "pitfall": "常誤把區間全寬 $M - m$ 當成 $b$，忘記除以 $2$！$b$ 是從中點往左右各延伸的距離（半寬）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "若某量測值 $x$ 的正常範圍為 $m \\le x \\le M$，改寫為絕對值不等式 $|x - a| \\le b$ 時，$a$ 與 $b$ 分別為何？",
+      "mcqCorrect": "$a = \\dfrac{M+m}{2}$，$b = \\dfrac{M-m}{2}$",
+      "mcqDistractors": [
+        "$a = \\dfrac{M-m}{2}$，$b = \\dfrac{M+m}{2}$",
+        "$a = \\dfrac{M+m}{2}$，$b = M - m$",
+        "$a = m$，$b = M - m$"
+      ],
+      "clozeTemplate": "若某包裝標示淨重為 $500\\text{ g} \\pm 4\\%$，以絕對值不等式表示合格重量 $x$（克）為 {{blank}}。",
+      "clozeAnswer": "$|x - 500| \\le 20$",
+      "clozeOptions": [
+        "$|x - 500| \\le 20$",
+        "$|x - 500| \\le 4$",
+        "$|x - 500| \\le 40$",
+        "$|x - 500| \\ge 20$"
+      ],
+      "tfStatement": "若正常範圍為 $37 \\le x \\le 41$，則該範圍可表示為 $|x - 39| \\le 4$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！中心值確實是 $39$，但半寬（容許誤差）應為 $\\dfrac{41 - 37}{2} = 2$，故正確為 $|x - 39| \\le 2$。"
+    }
+  },
+  {
+    "id": "m1-u03-01",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "指數",
+    "section": "正整數指數與指數律",
+    "curriculumCodes": [
+      "N-10-3"
+    ],
+    "category": "定義",
+    "name": "正整數指數（底數與指數）",
+    "enName": "Positive Integer Exponent",
+    "symbol": "a^n = \\underbrace{a \\cdot a \\cdots a}_{n\\text{ 個}}",
+    "statement": "設 $a$ 為實數、$n$ 為正整數，將 $a$ 自乘 $n$ 次的乘積記作 $a^n$，讀作「$a$ 的 $n$ 次方」，其中 $a$ 稱為底數，$n$ 稱為指數。",
+    "conditions": "$a$ 可為任意實數（包含 $0$ 與負數），$n$ 必須為正整數。",
+    "explanation": "正整數指數是最原始的連乘簡記；習慣上 $a^2$ 讀作 $a$ 的平方，$a^3$ 讀作 $a$ 的立方。",
+    "example": "$(-2)^4 = (-2)(-2)(-2)(-2) = 16$，而 $-2^4 = -(2^4) = -16$。",
+    "pitfall": "務必區分 $(-a)^n$ 與 $-a^n$！沒有括號時負號不在底數內，例如 $-3^2 = -9$ 而非 $9$。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "關於正整數指數記號 $-2^4$ 與 $(-2)^4$，下列何者正確？",
+      "mcqCorrect": "$-2^4 = -16$（底數為 $2$），而 $(-2)^4 = 16$（底數為 $-2$）",
+      "mcqDistractors": [
+        "兩者皆等於 $16$",
+        "兩者皆等於 $-16$",
+        "負數不可作為正整數指數的底數"
+      ],
+      "clozeTemplate": "在記號 $a^n$（$n$ 為正整數）中，$a$ 稱為 {{blank}}，$n$ 稱為指數。",
+      "clozeAnswer": "底數",
+      "clozeOptions": [
+        "底數",
+        "係數",
+        "真數",
+        "常數"
+      ],
+      "tfStatement": "當 $n$ 為正整數時，$0^n$ 沒有意義。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。當 $n$ 為「正整數」時，$0^n = 0 \\times \\cdots \\times 0 = 0$ 是有定義的；無定義的是 $0^0$ 與 $0^{-n}$。"
+    }
+  },
+  {
+    "id": "m1-u03-02",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "指數",
+    "section": "正整數指數與指數律",
+    "curriculumCodes": [
+      "N-10-3"
+    ],
+    "category": "公式",
+    "name": "正整數指數律",
+    "enName": "Laws of Positive Integer Exponents",
+    "symbol": "a^m a^n = a^{m+n},\\; (a^m)^n = a^{mn},\\; a^n b^n = (ab)^n",
+    "statement": "設 $a, b$ 為任意實數，$m, n$ 為正整數，則滿足三大指數律：(1) $a^m a^n = a^{m+n}$；(2) $(a^m)^n = a^{mn}$；(3) $a^n b^n = (ab)^n$。",
+    "conditions": "因為指數限為正整數，底數 $a, b$ 可以為任意實數（包含 $0$ 與負數）。",
+    "explanation": "三條規則皆直接源自實數乘法的交換律與結合律：同底相乘指數相加、次方再乘方指數相乘、同次方相乘可先底數相乘。",
+    "example": "$2^3 \\times 5^3 = (2 \\times 5)^3 = 10^3 = 1000$；$(3^2)^4 = 3^8$。",
+    "pitfall": "切勿把 $(a^m)^n$ 與 $a^{m^n}$ 混淆！例如 $(2^3)^2 = 2^6 = 64$，但 $2^{3^2} = 2^9 = 512$；另外也不可把 $a^m + a^n$ 寫成 $a^{m+n}$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "下列關於正整數指數運算的等式，何者恆成立？",
+      "mcqCorrect": "$(a^m)^n = a^{mn}$",
+      "mcqDistractors": [
+        "$a^m + a^n = a^{m+n}$",
+        "$a^m \\cdot a^n = a^{mn}$",
+        "$(a + b)^n = a^n + b^n$"
+      ],
+      "clozeTemplate": "若 $a, b$ 為實數且 $m, n$ 為正整數，則 $a^n b^n =$ {{blank}}。",
+      "clozeAnswer": "$(ab)^n$",
+      "clozeOptions": [
+        "$(ab)^n$",
+        "$(ab)^{2n}$",
+        "$a^n + b^n$",
+        "$(a+b)^n$"
+      ],
+      "tfStatement": "對所有正整數 $m, n$，$(2^3)^2$ 與 $2^{(3^2)}$ 的值相等。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。$(2^3)^2 = 2^{3 \\times 2} = 2^6 = 64$，而 $2^{(3^2)} = 2^9 = 512$，兩者不相等。"
+    }
+  },
+  {
+    "id": "m1-u03-03",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "指數",
+    "section": "整數指數與指數律",
+    "curriculumCodes": [
+      "N-10-3"
+    ],
+    "category": "定義",
+    "name": "零指數與負整數指數",
+    "enName": "Zero and Negative Integer Exponents",
+    "symbol": "a^0 = 1,\\; a^{-n} = \\frac{1}{a^n}",
+    "statement": "設 $a$ 為不為 $0$ 的實數（$a \\neq 0$），$n$ 為正整數，定義：(1) 零指數 $a^0 = 1$；(2) 負整數指數 $a^{-n} = \\dfrac{1}{a^n}$。",
+    "conditions": "底數必須滿足「$a \\neq 0$」；數學上不定義 $0^0$ 與 $0^{-n}$（分母不可為 $0$）。",
+    "explanation": "為了讓指數律 $a^m a^n = a^{m+n}$ 推廣至全體整數仍保持一致，必得 $a^0 = 1$（由 $a^0 a^n = a^n$）且 $a^{-n}$ 為 $a^n$ 的倒數（由 $a^{-n} a^n = a^0 = 1$）。",
+    "example": "$(-5)^0 = 1$；$2^{-3} = \\dfrac{1}{2^3} = \\dfrac{1}{8}$；$\\left(\\dfrac{2}{3}\\right)^{-2} = \\left(\\dfrac{3}{2}\\right)^2 = \\dfrac{9}{4}$。",
+    "pitfall": "兩大陷阱：(1) 誤以為 $0^0 = 1$；(2) 把負指數 $2^{-3}$ 誤當成負數 $-2^3 = -8$，其實負指數代表「取倒數」，底數為正時結果仍為正！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "定義零指數 $a^0 = 1$ 與負整數指數 $a^{-n} = \\dfrac{1}{a^n}$ 時，底數 $a$ 須滿足什麼條件？",
+      "mcqCorrect": "$a$ 為不為 $0$ 的實數（$a \\neq 0$）",
+      "mcqDistractors": [
+        "$a$ 可為包含 $0$ 在內的任意實數",
+        "$a$ 必須為正整數",
+        "$a$ 必須大於 $1$"
+      ],
+      "clozeTemplate": "當 $a \\neq 0$ 且 $n$ 為正整數時，負整數指數定義為 $a^{-n} =$ {{blank}}。",
+      "clozeAnswer": "$\\dfrac{1}{a^n}$",
+      "clozeOptions": [
+        "$\\dfrac{1}{a^n}$",
+        "$-a^n$",
+        "$\\sqrt[n]{a}$",
+        "$-\\dfrac{1}{a^n}$"
+      ],
+      "tfStatement": "對任意實數 $a$，恆有 $a^0 = 1$ 成立。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！必須排除 $a = 0$，因為 $0^0$ 在高中數學中沒有定義。"
+    }
+  },
+  {
+    "id": "m1-u03-04",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "指數",
+    "section": "整數指數與指數律",
+    "curriculumCodes": [
+      "N-10-3"
+    ],
+    "category": "公式",
+    "name": "整數指數律與同底相除",
+    "enName": "Laws of Integer Exponents",
+    "symbol": "\\frac{a^m}{a^n} = a^{m-n}",
+    "statement": "設 $a, b$ 為不為 $0$ 的實數，$m, n$ 為任意整數，則三條指數律 $a^m a^n = a^{m+n}$、$(a^m)^n = a^{mn}$、$a^n b^n = (ab)^n$ 皆成立，且同底相除滿足 $\\dfrac{a^m}{a^n} = a^{m-n}$。",
+    "conditions": "底數 $a, b$ 皆須不為 $0$（$a \\neq 0, b \\neq 0$），但允許為負實數。",
+    "explanation": "引進負整數指數後，除法 $\\dfrac{a^m}{a^n} = a^m \\cdot a^{-n} = a^{m-n}$ 不再需要區分 $m > n$ 或 $m < n$，統一成為一條公式。",
+    "example": "$\\dfrac{3^2}{3^5} = 3^{2-5} = 3^{-3} = \\dfrac{1}{27}$；$(-2)^{-2} \\times (-2)^5 = (-2)^3 = -8$。",
+    "pitfall": "做同底相除 $\\dfrac{a^m}{a^n} = a^{m-n}$ 時，若 $n$ 是負數務必小心「減負得正」，如 $\\dfrac{2^3}{2^{-2}} = 2^{3-(-2)} = 2^5$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "化簡 $\\dfrac{2^3}{2^{-4}}$ 的正確結果為何？",
+      "mcqCorrect": "$2^7$",
+      "mcqDistractors": [
+        "$2^{-1}$",
+        "$2^{-12}$",
+        "$2^1$"
+      ],
+      "clozeTemplate": "將指數律推廣至「任意整數指數」時，底數 $a, b$ 的限制條件須改為 {{blank}}。",
+      "clozeAnswer": "$a \\neq 0$ 且 $b \\neq 0$",
+      "clozeOptions": [
+        "$a \\neq 0$ 且 $b \\neq 0$",
+        "$a, b$ 為任意實數",
+        "$a > 1$ 且 $b > 1$",
+        "$a, b$ 為正整數"
+      ],
+      "tfStatement": "當 $a \\neq 0$ 時，對於任意整數 $m, n$，恆有 $\\dfrac{a^m}{a^n} = a^{m-n}$。",
+      "tfAnswer": true,
+      "tfReason": "正確！只要底數 $a \\neq 0$，不論 $m, n$ 是正整數、$0$ 或負整數，同底相除皆等於指數相減。"
+    }
+  },
+  {
+    "id": "m1-u03-05",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "指數",
+    "section": "有理數指數與指數律",
+    "curriculumCodes": [
+      "N-10-3"
+    ],
+    "category": "定義",
+    "name": "正 $n$ 次方根與有理數指數",
+    "enName": "Principal nth Root & Rational Exponent",
+    "symbol": "a^{\\frac{m}{n}} = (\\sqrt[n]{a})^m = \\sqrt[n]{a^m}",
+    "statement": "設 $a > 0$ 且 $n$ 為正整數，滿足 $x^n = a$ 的唯一正實數 $x$ 稱為 $a$ 的正 $n$ 次方根，記作 $\\sqrt[n]{a}$。進一步，設 $m$ 為整數、$n$ 為正整數，定義有理數指數：$a^{\\frac{1}{n}} = \\sqrt[n]{a}$，且 $a^{\\frac{m}{n}} = \\left(\\sqrt[n]{a}\\right)^m = \\sqrt[n]{a^m}$。",
+    "conditions": "有理數指數的底數必須嚴格限定為「正實數（$a > 0$）」！",
+    "explanation": "為何底數不可為負？若允許負底數使用有理數指數，會出現 $(-1)^{\\frac{1}{3}} = (-1)^{\\frac{2}{6}} = \\sqrt[6]{(-1)^2} = 1$ 的邏輯矛盾。因此在高中數學中，只要指數擴展到分數（有理數），底數一律限制 $a > 0$。",
+    "example": "$8^{\\frac{2}{3}} = (\\sqrt[3]{8})^2 = 2^2 = 4$；$5^{-\\frac{2}{3}} = \\dfrac{1}{5^{\\frac{2}{3}}} = \\dfrac{1}{\\sqrt[3]{25}}$。",
+    "pitfall": "三大經典錯誤：(1) 把 $2^{\\frac{1}{3}}$ 誤寫成 $\\dfrac{1}{2^3}$（分數指數是開方，負指數才是倒數）；(2) 忘記底數須 $a > 0$；(3) 算 $a^{\\frac{m}{n}}$ 時忘記分母 $n$ 是開幾次方、分子 $m$ 是幾次方。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於有理數指數的轉換，下列哪一個等式是正確的？",
+      "mcqCorrect": "$5^{-\\frac{2}{3}} = \\dfrac{1}{\\sqrt[3]{25}}$",
+      "mcqDistractors": [
+        "$2^{\\frac{1}{3}} = \\dfrac{1}{2^3}$",
+        "$5^{-\\frac{2}{3}} = -\\sqrt[3]{25}$",
+        "$2^{\\frac{3}{5}} = \\sqrt[3]{2^5}$"
+      ],
+      "clozeTemplate": "在有理數指數的定義 $a^{\\frac{m}{n}} = \\sqrt[n]{a^m}$（$m \\in \\mathbb{Z}, n \\in \\mathbb{N}$）中，底數 $a$ 必須滿足 {{blank}}。",
+      "clozeAnswer": "$a > 0$",
+      "clozeOptions": [
+        "$a > 0$",
+        "$a \\neq 0$",
+        "$a \\ge 0$",
+        "$a$ 為任意實數"
+      ],
+      "tfStatement": "化簡 $2^{\\frac{1}{3}}$ 的結果等於 $\\dfrac{1}{2^3} = \\dfrac{1}{8}$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！分數指數 $\\dfrac{1}{3}$ 代表開立方根，即 $2^{\\frac{1}{3}} = \\sqrt[3]{2}$；倒數 $\\dfrac{1}{2^3}$ 對應的是負指數 $2^{-3}$。"
+    }
+  },
+  {
+    "id": "m1-u03-06",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "指數",
+    "section": "有理數指數與指數律",
+    "curriculumCodes": [
+      "N-10-3"
+    ],
+    "category": "公式",
+    "name": "有理數指數律",
+    "enName": "Laws of Rational Exponents",
+    "symbol": "a^p a^q = a^{p+q},\\; (a^p)^q = a^{pq},\\; a^p b^p = (ab)^p",
+    "statement": "設 $a, b$ 為正實數（$a > 0, b > 0$），$p, q$ 為任意有理數，則三大指數律依然成立：(1) $a^p a^q = a^{p+q}$；(2) $(a^p)^q = a^{pq}$；(3) $a^p b^p = (ab)^p$。",
+    "conditions": "必須嚴格確認底數 $a > 0$ 且 $b > 0$，才能直接將有理數指數相乘或合併。",
+    "explanation": "此定律讓複雜的多重根式可以統一改寫為分數指數進行加減乘除運算，大幅簡化計算。",
+    "example": "$\\sqrt{2} \\cdot \\sqrt[3]{2} = 2^{\\frac{1}{2}} \\cdot 2^{\\frac{1}{3}} = 2^{\\frac{5}{6}}$；若 $x^{\\frac{3}{4}} = 8$（$x>0$），兩邊同取 $\\dfrac{4}{3}$ 次方得 $x = 8^{\\frac{4}{3}} = 16$。",
+    "pitfall": "若底數為負數不可套用 $(a^p)^q = a^{pq}$！例如 $((-2)^2)^{\\frac{1}{2}} = 4^{\\frac{1}{2}} = 2$，若直接把指數相乘會誤算成 $(-2)^1 = -2$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "為何式子 $\\left((-2)^2\\right)^{\\frac{1}{2}}$ 不可直接使用指數律算成 $(-2)^{2 \\times \\frac{1}{2}} = -2$？",
+      "mcqCorrect": "因為有理數指數律要求底數必須為正實數，此處底數 $-2 < 0$",
+      "mcqDistractors": [
+        "因為 $\\dfrac{1}{2}$ 不是有理數",
+        "因為指數律不適用於偶數次方",
+        "因為負數的平方為負數"
+      ],
+      "clozeTemplate": "若正數 $x$ 滿足 $x^{\\frac{3}{4}} = 27$，將等號兩邊同取 $\\dfrac{4}{3}$ 次方，可得 $x =$ {{blank}}。",
+      "clozeAnswer": "$81$",
+      "clozeOptions": [
+        "$81$",
+        "$36$",
+        "$9$",
+        "$243$"
+      ],
+      "tfStatement": "當 $a > 0$ 時，恆有 $\\sqrt[5]{a^3} = \\left(\\sqrt[5]{a}\\right)^3 = a^{\\frac{3}{5}}$。",
+      "tfAnswer": true,
+      "tfReason": "正確！只要底數 $a > 0$，先乘方再開方與先開方再乘方完全等價，皆等於 $a^{\\frac{3}{5}}$。"
+    }
+  },
+  {
+    "id": "m1-u03-07",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "指數",
+    "section": "實數指數與指數律",
+    "curriculumCodes": [
+      "N-10-3"
+    ],
+    "category": "定理",
+    "name": "實數指數與實數指數律",
+    "enName": "Real Exponents & Laws",
+    "symbol": "a^r a^s = a^{r+s},\\; (a^r)^s = a^{rs},\\; a^r b^r = (ab)^r",
+    "statement": "當底數 $a > 0$ 且指數為無理數 $r$ 時，可透過一連串逼近 $r$ 的有理數上下界夾擠，唯一確定 $a^r$ 的實數值。對任意正實數 $a, b > 0$ 及任意實數 $r, s$，三條指數律 $a^r a^s = a^{r+s}$、$(a^r)^s = a^{rs}$、$a^r b^r = (ab)^r$ 依然恆成立。",
+    "conditions": "底數 $a, b$ 必須皆為正實數（$a > 0, b > 0$），且 $a^r > 0$ 恆為正數。",
+    "explanation": "透過有理數逼近（例如以 $1.4 < \\sqrt{2} < 1.5$、$1.41 < \\sqrt{2} < 1.42$ 夾擠 $3^{\\sqrt{2}}$），我們將指數的定義完整擴充至整條實數線。",
+    "example": "$(3^{\\sqrt{2}})^{\\sqrt{8}} = 3^{\\sqrt{2} \\times \\sqrt{8}} = 3^4 = 81$。",
+    "pitfall": "實數指數恆為正數（對任意 $a > 0$ 與實數 $r$，$a^r > 0$），不會因指數 $r$ 為負或無理數而變成負數或 $0$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於實數指數 $a^r$（$a > 0, r \\in \\mathbb{R}$），下列敘述何者「錯誤」？",
+      "mcqCorrect": "當 $r$ 為負數時，$a^r$ 必定小於 $0$",
+      "mcqDistractors": [
+        "當 $r$ 為無理數時，可利用有理數上下界逼近唯一決定 $a^r$ 的值",
+        "對任意 $a, b > 0$ 與實數 $r, s$，皆滿足 $(a^r)^s = a^{rs}$",
+        "不論實數 $r$ 為正、負或 $0$，$a^r$ 恆大於 $0$"
+      ],
+      "clozeTemplate": "計算 $\\left(2^{\\sqrt{3}}\\right)^{\\sqrt{12}}$ 的精確值為 {{blank}}。",
+      "clozeAnswer": "$64$",
+      "clozeOptions": [
+        "$64$",
+        "$12$",
+        "$32$",
+        "$16$"
+      ],
+      "tfStatement": "因為 $\\sqrt{2}$ 是無理數，所以 $3^{\\sqrt{2}}$ 無法適用指數律 $(a^r)^s = a^{rs}$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。只要底數為正實數，三大指數律對「任意實數指數」（包含無理數）皆完全適用。"
+    }
+  },
+  {
+    "id": "m1-u03-08",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 3,
+    "unitTitle": "指數",
+    "section": "有理數指數與指數律",
+    "curriculumCodes": [
+      "N-10-3"
+    ],
+    "category": "方法",
+    "name": "互倒數指數的乘法公式求值法",
+    "enName": "Reciprocal Exponential Identities",
+    "symbol": "(a^r + a^{-r})^2 = a^{2r} + a^{-2r} + 2",
+    "statement": "對於正實數 $a > 0$ 與任意實數 $r$，因 $a^r \\cdot a^{-r} = 1$，搭配乘法公式可得常用恆等式：$(a^r \\pm a^{-r})^2 = a^{2r} + a^{-2r} \\pm 2$，以及 $(a^r + a^{-r})^3 = a^{3r} + a^{-3r} + 3(a^r + a^{-r})$。",
+    "conditions": "$a > 0$ 確保各項均恆正；特別是從 $(a^{\\frac{1}{2}} + a^{-\\frac{1}{2}})^2$ 開根號降次時，因兩項皆正故只取正平方根。",
+    "explanation": "此技巧能靈活在 $a^{\\frac{1}{2}} + a^{-\\frac{1}{2}}$、$a + a^{-1}$、$a^2 + a^{-2}$ 與 $a^3 + a^{-3}$ 之間進行升次或降次求值。",
+    "example": "若 $a > 0$ 且 $a + a^{-1} = 7$，則 $(a^{\\frac{1}{2}} + a^{-\\frac{1}{2}})^2 = a + a^{-1} + 2 = 9$；又因 $a^{\\frac{1}{2}} + a^{-\\frac{1}{2}} > 0$，故得 $a^{\\frac{1}{2}} + a^{-\\frac{1}{2}} = 3$。",
+    "pitfall": "若求的是差 $a^{\\frac{1}{2}} - a^{-\\frac{1}{2}}$，則開根號時可能是正也可能是負（取決於 $a > 1$ 或 $0 < a < 1$），不可盲目只取正值！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "已知 $a > 0$ 且 $a + a^{-1} = 14$，求 $a^{\\frac{1}{2}} + a^{-\\frac{1}{2}}$ 之值為何？",
+      "mcqCorrect": "$4$",
+      "mcqDistractors": [
+        "$\\pm 4$",
+        "$16$",
+        "$\\sqrt{14}$"
+      ],
+      "clozeTemplate": "對於正數 $a$，展開 $\\left(a^{\\frac{1}{2}} + a^{-\\frac{1}{2}}\\right)^2$ 可得 $a + a^{-1} +$ {{blank}}。",
+      "clozeAnswer": "$2$",
+      "clozeOptions": [
+        "$2$",
+        "$1$",
+        "$2a$",
+        "$0$"
+      ],
+      "tfStatement": "已知 $a > 0$ 且 $a + a^{-1} = 6$，則 $a^{\\frac{1}{2}} - a^{-\\frac{1}{2}}$ 必定等於 $+2$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。$(a^{\\frac{1}{2}} - a^{-\\frac{1}{2}})^2 = 6 - 2 = 4$，但因為未限定 $a \\ge 1$，故 $a^{\\frac{1}{2}} - a^{-\\frac{1}{2}}$ 應為 $\\pm 2$。"
+    }
+  },
+  {
+    "id": "m1-u04-01",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "科學記號與常用對數",
+    "section": "科學記號及其運算",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "定義",
+    "name": "科學記號表示法",
+    "enName": "Scientific Notation",
+    "symbol": "a = b \\times 10^n \\quad (1 \\le b < 10,\\; n \\in \\mathbb{Z})",
+    "statement": "任何一個正實數 $a$ 皆可唯一表成 $a = b \\times 10^n$ 的形式，其中 $1 \\le b < 10$ 且 $n$ 為整數，此表示法稱為 $a$ 的科學記號。",
+    "conditions": "必須同時滿足：(1) $a > 0$；(2) $1 \\le b < 10$（包含 $1$，嚴格小於 $10$）；(3) $n$ 為整數。",
+    "explanation": "科學記號能一眼看出極大數或極小數的「數量級（$10^n$）」與「首位數字大小（$b$）」。",
+    "example": "$0.00052 = 5.2 \\times 10^{-4}$；$300000000 = 3 \\times 10^8$。",
+    "pitfall": "寫成 $0.45 \\times 10^6$ 或 $10 \\times 10^5$ 都不合規範！係數 $b$ 不可小於 $1$，也不可等於或大於 $10$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "下列哪一項符合「科學記號」的標準定義？",
+      "mcqCorrect": "$1 \\times 10^{-5}$",
+      "mcqDistractors": [
+        "$10 \\times 10^4$",
+        "$0.85 \\times 10^7$",
+        "$3.2 \\times 10^{2.5}$"
+      ],
+      "clozeTemplate": "將正實數 $a$ 表為科學記號 $b \\times 10^n$（$n \\in \\mathbb{Z}$）時，係數 $b$ 必須滿足 {{blank}}。",
+      "clozeAnswer": "$1 \\le b < 10$",
+      "clozeOptions": [
+        "$1 \\le b < 10$",
+        "$1 < b \\le 10$",
+        "$0 < b < 10$",
+        "$1 \\le b \\le 10$"
+      ],
+      "tfStatement": "將 $10000$ 寫成 $10 \\times 10^3$ 是正確的科學記號表示法。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。科學記號規定 $1 \\le b < 10$，係數不得等於 $10$，正確應寫為 $1 \\times 10^4$。"
+    }
+  },
+  {
+    "id": "m1-u04-02",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "科學記號與常用對數",
+    "section": "科學記號及其運算",
+    "curriculumCodes": [
+      "N-10-1",
+      "N-10-5"
+    ],
+    "category": "專有名詞",
+    "name": "有效數字與有效位數",
+    "enName": "Significant Figures",
+    "symbol": "3.00 \\times 10^8 \\text{（3 位有效數字）}",
+    "statement": "從一個數左邊第一個非零數字起算，保留至指定精確位數的數字稱為有效數字，其總位數稱為有效位數；以科學記號表示時，小數點後末尾刻意保留的 $0$ 亦計入有效位數，不可任意省略。",
+    "conditions": "進行科學記號四則運算後，應依題目要求或原本精確度維持適當的有效位數。",
+    "explanation": "小數點後的末尾 $0$ 代表量測或四捨五入的精確度。例如 $299792458$ 取 $3$ 位有效數字進位為 $300000000$，必須記作 $3.00 \\times 10^8$ 以標明有 $3$ 位有效數字。",
+    "example": "$3.2100$ 有 $5$ 位有效數字；$3.30 \\times 10^8$ 有 $3$ 位有效數字；$3.3 \\times 10^8$ 僅有 $2$ 位有效數字。",
+    "pitfall": "切勿把 $3.00 \\times 10^8$ 隨手簡寫成 $3 \\times 10^8$，這會讓有效位數從 $3$ 位變成 $1$ 位！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "將 $299792458$ 四捨五入取 $3$ 位有效數字，並以科學記號表示，下列何者最精確？",
+      "mcqCorrect": "$3.00 \\times 10^8$",
+      "mcqDistractors": [
+        "$3 \\times 10^8$",
+        "$3.0 \\times 10^8$",
+        "$2.99 \\times 10^8$"
+      ],
+      "clozeTemplate": "數值 $3.2100$ 所代表的有效位數為 {{blank}} 位。",
+      "clozeAnswer": "$5$",
+      "clozeOptions": [
+        "$5$",
+        "$3$",
+        "$4$",
+        "$2$"
+      ],
+      "tfStatement": "在科學計數中，$3.2100$ 的有效位數為 $5$ 位。",
+      "tfAnswer": true,
+      "tfReason": "正確！從第一位非零數字 $3$ 開始，小數點後刻意寫出的末尾兩個 $0$ 代表精確度，皆屬於有效數字，共 $5$ 位。"
+    }
+  },
+  {
+    "id": "m1-u04-03",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "科學記號與常用對數",
+    "section": "科學記號及其運算",
+    "curriculumCodes": [
+      "N-10-1"
+    ],
+    "category": "方法",
+    "name": "科學記號的四則運算",
+    "enName": "Arithmetic with Scientific Notation",
+    "symbol": "(b_1 \\times 10^m)(b_2 \\times 10^n) = (b_1 b_2) \\times 10^{m+n}",
+    "statement": "科學記號作乘除法時，係數與 $10$ 的次方分別相乘除；作加減法時，須先將兩數化為相同的 $10$ 的次方，再將係數相加減；最後若係數不在 $[1, 10)$ 範圍內，應調整次方並取指定有效位數。",
+    "conditions": "加減法務必先對齊指數；乘除法最後別忘檢查係數是否大於等於 $10$ 或小於 $1$。",
+    "explanation": "例如加減時把較小的次方往較大的次方對齊（或反之），再用分配律合併係數。",
+    "example": "$(4 \\times 10^5) + (3 \\times 10^4) = (4 + 0.3) \\times 10^5 = 4.3 \\times 10^5$；$(5 \\times 10^3)(4 \\times 10^2) = 20 \\times 10^5 = 2 \\times 10^6$。",
+    "pitfall": "常忘記在加減法先對齊指數，直接把係數相加；或乘完得到 $12.5 \\times 10^5$ 卻忘記進位調整為 $1.25 \\times 10^6$。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "計算 $(6 \\times 10^5) + (5 \\times 10^5)$ 並以標準科學記號表示，結果為何？",
+      "mcqCorrect": "$1.1 \\times 10^6$",
+      "mcqDistractors": [
+        "$11 \\times 10^5$",
+        "$1.1 \\times 10^{10}$",
+        "$1.1 \\times 10^5$"
+      ],
+      "clozeTemplate": "進行兩個科學記號的加減運算時，第一步應先將兩數化為 {{blank}}，再將係數相加減。",
+      "clozeAnswer": "相同的 $10$ 的次方",
+      "clozeOptions": [
+        "相同的 $10$ 的次方",
+        "相同的係數",
+        "整數形式",
+        "對數形式"
+      ],
+      "tfStatement": "計算 $(2 \\times 10^3) + (3 \\times 10^4)$ 時，可直接算成 $(2 + 3) \\times 10^{3+4} = 5 \\times 10^7$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。加減法不可把指數相加，須先對齊為 $0.2 \\times 10^4 + 3 \\times 10^4 = 3.2 \\times 10^4$。"
+    }
+  },
+  {
+    "id": "m1-u04-04",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "科學記號與常用對數",
+    "section": "常用對數",
+    "curriculumCodes": [
+      "N-10-4"
+    ],
+    "category": "定義",
+    "name": "常用對數的定義",
+    "enName": "Common Logarithm",
+    "symbol": "b = 10^{\\log b} \\quad (b > 0)",
+    "statement": "設 $b > 0$。若實數 $a$ 滿足 $10^a = b$，則這個指數 $a$ 記作 $\\log b$，稱為 $b$ 的常用對數；換言之，對任意正數 $b$，恆滿足 $b = 10^{\\log b}$。",
+    "conditions": "真數 $b$ 必須嚴格為正數（$b > 0$），因為對任意實數 $a$，$10^a$ 恆大於 $0$。",
+    "explanation": "「$\\log b$」的直觀意義就是「$b$ 是 $10$ 的幾次方？」。此定義把乘法／次方的龐大數字轉換為指數尺度的實數。",
+    "example": "因為 $1000 = 10^3$，所以 $\\log 1000 = 3$；又對任意正數 $7$，恆有 $7 = 10^{\\log 7}$。",
+    "pitfall": "真數不可為 $0$ 或負數（$\\log 0$、$\\log(-5)$ 在實數中皆無意義）；但常用對數的值 $\\log b$ 本身可以是 $0$ 或負數（當 $0 < b < 1$ 時 $\\log b < 0$）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "根據常用對數的定義，對任意正數 $b$，下列哪一個恆等式正確？",
+      "mcqCorrect": "$b = 10^{\\log b}$",
+      "mcqDistractors": [
+        "$\\log b = 10^b$",
+        "$b^{10} = \\log b$",
+        "$10 = b^{\\log b}$"
+      ],
+      "clozeTemplate": "在常用對數 $\\log b$ 的定義中，真數 $b$ 必須滿足 {{blank}}。",
+      "clozeAnswer": "$b > 0$",
+      "clozeOptions": [
+        "$b > 0$",
+        "$b \\ge 0$",
+        "$b \\neq 0$",
+        "$b \\ge 1$"
+      ],
+      "tfStatement": "因為對數的真數必須為正數，所以常用對數 $\\log b$ 算出來的結果也一定大於 $0$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。當 $0 < b < 1$ 時，$\\log b < 0$（例如 $\\log 0.1 = -1$）；當 $b = 1$ 時 $\\log 1 = 0$。"
+    }
+  },
+  {
+    "id": "m1-u04-05",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "科學記號與常用對數",
+    "section": "常用對數",
+    "curriculumCodes": [
+      "N-10-4"
+    ],
+    "category": "性質",
+    "name": "常用對數的基本特值與指對轉換",
+    "enName": "Basic Values & Exponential Conversion",
+    "symbol": "\\log 10^k = k,\\; \\log 1 = 0,\\; \\log 10 = 1",
+    "statement": "對於任意實數 $k$，恆有 $\\log(10^k) = k$；特別地，$\\log 1 = 0$、$\\log 10 = 1$、$\\log 0.1 = -1$。若題目給定 $t = \\log b$，可立即轉回指數形式 $10^t = b$，再搭配指數律求解。",
+    "conditions": "轉換 $t = \\log b \\iff 10^t = b$ 時須保持 $b > 0$。",
+    "explanation": "108 課綱在高一階段著重「以 $10$ 為底」的定義與指數律連結，不急著背複雜對數律，遇到 $100^t$ 或 $10^{-t}$ 只要寫回 $10^t = b$ 就能輕鬆算出來。",
+    "example": "若 $t = \\log 3$，則 $10^t = 3$，故 $100^t = (10^t)^2 = 9$，$10^{-t} = \\dfrac{1}{3}$。",
+    "pitfall": "最常粗心把 $\\log 10$ 寫成 $2$ 或 $0$，記住 $10 = 10^1 \\Rightarrow \\log 10 = 1$，$1 = 10^0 \\Rightarrow \\log 1 = 0$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知 $t = \\log 5$，利用指對數轉換求 $100^t + 10^{-t}$ 之值為何？",
+      "mcqCorrect": "$25 + \\dfrac{1}{5} = \\dfrac{126}{5}$",
+      "mcqDistractors": [
+        "$10 - 5 = 5$",
+        "$50 - \\dfrac{1}{5}$",
+        "$25 - 5 = 20$"
+      ],
+      "clozeTemplate": "依據定義，$\\log 1 = 0$、$\\log 10 = 1$，而 $\\log 0.001 =$ {{blank}}。",
+      "clozeAnswer": "$-3$",
+      "clozeOptions": [
+        "$-3$",
+        "$-2$",
+        "$3$",
+        "$0.001$"
+      ],
+      "tfStatement": "因為 $10$ 是二位數，所以 $\\log 10 = 2$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！因為 $10 = 10^1$，所以 $\\log 10 = 1$（$\\log 100$ 才等於 $2$）。"
+    }
+  },
+  {
+    "id": "m1-u04-06",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "科學記號與常用對數",
+    "section": "常用對數",
+    "curriculumCodes": [
+      "N-10-4"
+    ],
+    "category": "定理",
+    "name": "以常用對數判定位數與小數首位",
+    "enName": "Digit Count & Leading Decimal Place",
+    "symbol": "n \\le \\log b < n+1 \\iff 10^n \\le b < 10^{n+1}",
+    "statement": "設正數 $b$ 的常用對數為 $\\log b$：(1) 若 $n \\le \\log b < n + 1$（$n$ 為非負整數），則 $10^n \\le b < 10^{n+1}$，故 $b$ 的整數部分為 $(n + 1)$ 位數；(2) 若 $-k \\le \\log b < -k + 1$（$k$ 為正整數），則 $10^{-k} \\le b < 10^{-k+1}$，故 $b$ 在小數點後第 $k$ 位開始出現不為 $0$ 的數字。",
+    "conditions": "必須將 $\\log b$ 夾在兩個連續整數之間，特別是負數時不可漏看「更小的負整數下界」！",
+    "explanation": "原理極度直觀：寫成 $b = 10^{\\log b}$ 直接跟 $10$ 的整數次方比較即可。例如 $\\log b = -2.5$ 滿足 $-3 < -2.5 < -2$，即 $0.001 < b < 0.01$，故小數點後第 $3$ 位開始不為 $0$。",
+    "example": "$10^{19.1}$ 介於 $10^{19}$ 與 $10^{20}$ 之間，因為 $10^{19}$ 是 $20$ 位數，所以 $10^{19.1}$ 的整數部分為 $20$ 位數。",
+    "pitfall": "兩大必考陷阱：(1) 正數時忘記「加 $1$」（把 $10^{19.1}$ 誤答 $19$ 位數）；(2) 負數時看錯下界（把 $\\log b = -2.5$ 誤答小數後第 $2$ 位，正確是 $-3 < -2.5 < -2$ 為第 $3$ 位）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知正數 $b$ 滿足 $\\log b = -2.5$，則 $b$ 在小數點後第幾位開始出現不為 $0$ 的數字？",
+      "mcqCorrect": "第 $3$ 位（因 $10^{-3} < b < 10^{-2}$）",
+      "mcqDistractors": [
+        "第 $2$ 位",
+        "第 $4$ 位",
+        "$b$ 是負數，無小數首位"
+      ],
+      "clozeTemplate": "若非負整數 $n$ 滿足 $n \\le \\log b < n + 1$，則正數 $b$ 的整數部分共有 {{blank}} 位數。",
+      "clozeAnswer": "$n + 1$",
+      "clozeOptions": [
+        "$n + 1$",
+        "$n$",
+        "$n - 1$",
+        "$10n$"
+      ],
+      "tfStatement": "正數 $10^{19.1}$ 的整數部分共有 $19$ 位數。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！因為 $10^{19} < 10^{19.1} < 10^{20}$，而 $10^{19}$ 是 $1$ 後面有 $19$ 個 $0$（共 $20$ 位數），故應為 $20$ 位數。"
+    }
+  },
+  {
+    "id": "m1-u04-07",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 4,
+    "unitTitle": "科學記號與常用對數",
+    "section": "常用對數",
+    "curriculumCodes": [
+      "N-10-4"
+    ],
+    "category": "方法",
+    "name": "以常用對數估算超大次方數",
+    "enName": "Estimating Large Powers via Common Log",
+    "symbol": "a^n = (10^{\\log a})^n = 10^{n \\log a}",
+    "statement": "欲估計極大次方數 $a^n$（$a > 0$）的位數與科學記號近似值，先將底數改寫為 $a = 10^{\\log a}$，利用指數律化為 $a^n = 10^{n \\log a}$；再將指數拆成「整數 $k$ 加純小數 $d$（$0 \\le d < 1$）」，即得 $a^n = 10^d \\times 10^k$。",
+    "conditions": "必須將 $n \\log a$ 拆成整數 $k$ 與非負純小數 $d$（$0 \\le d < 1$），才能確保 $1 \\le 10^d < 10$ 符合科學記號！",
+    "explanation": "此法連結了科學記號、指數律與常用對數，連天文等級的大數（如梅森質數 $2^n - 1$）都能瞬間估算位數與最高位數字。",
+    "example": "已知 $\\log 2 \\approx 0.3010$，則 $2^{100} \\approx 10^{30.10} = 10^{0.10} \\times 10^{30} \\approx 1.26 \\times 10^{30}$，為 $31$ 位數且最高位數字為 $1$。",
+    "pitfall": "若 $n \\log a$ 是負數（例如 $-4.3$），拆成 $10^d \\times 10^k$ 時必須寫成 $10^{0.7} \\times 10^{-5}$（借 $1$ 讓小數為正），不可寫成 $10^{-0.3} \\times 10^{-4}$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知 $\\log 2 \\approx 0.3010$，利用 $2^{10} = (10^{\\log 2})^{10} \\approx 10^{3.01}$，可推知 $2^{10}$ 是幾位數？",
+      "mcqCorrect": "$4$ 位數",
+      "mcqDistractors": [
+        "$3$ 位數",
+        "$10$ 位數",
+        "$5$ 位數"
+      ],
+      "clozeTemplate": "將 $a^n$（$a > 0$）改寫成以 $10$ 為底的次方以估計位數時，$a^n = (10^{\\log a})^n =$ {{blank}}。",
+      "clozeAnswer": "$10^{n \\log a}$",
+      "clozeOptions": [
+        "$10^{n \\log a}$",
+        "$10^{\\log a + n}$",
+        "$n \\cdot 10^{\\log a}$",
+        "$10^{(\\log a)^n}$"
+      ],
+      "tfStatement": "將 $10^{-4.3}$ 轉為標準科學記號形式時，應改寫為 $10^{0.7} \\times 10^{-5}$。",
+      "tfAnswer": true,
+      "tfReason": "正確！因為 $-4.3 = -5 + 0.7$，而 $1 \\le 10^{0.7} < 10$，恰好滿足科學記號係數介於 $1$ 與 $10$ 之間的要求。"
+    }
+  },
+  {
+    "id": "m1-u05-01",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "直線方程式",
+    "section": "直線的斜率",
+    "curriculumCodes": [
+      "G-10-2"
+    ],
+    "category": "定義",
+    "name": "直線的斜率定義與公式",
+    "enName": "Slope of a Line",
+    "symbol": "m = \\frac{y_2 - y_1}{x_2 - x_1} \\quad (x_1 \\neq x_2)",
+    "statement": "設 $A(x_1, y_1)$、$B(x_2, y_2)$ 為坐標平面上直線 $L$ 的相異兩點。若 $L$ 非鉛直線（$x_1 \\neq x_2$），則稱定值 $m = \\dfrac{y_2 - y_1}{x_2 - x_1}$ 為直線 $L$ 的斜率（即 $x$ 增加 $1$ 單位時 $y$ 的變化量）；若 $L$ 為鉛直線（$x_1 = x_2$），則不規定其斜率（無斜率）。",
+    "conditions": "必須滿足兩點相異且 $x_1 \\neq x_2$（非鉛直線）；分子與分母相減順序須一致。",
+    "explanation": "由相似三角形對應邊成比例可知，不論在同一直線上選取哪兩個相異點，算出的比值皆相同，故斜率是直線本身的不變特徵。",
+    "example": "通過 $A(1, 2)$ 與 $B(4, -4)$ 的直線斜率為 $m = \\dfrac{-4 - 2}{4 - 1} = -2$。",
+    "pitfall": "兩大錯誤：(1) 誤以為鉛直線的斜率為 $0$（水平線才是 $0$，鉛直線「無斜率」）；(2) 分子寫 $y_2 - y_1$、分母卻反過來寫成 $x_1 - x_2$ 導致正負號相反！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於坐標平面上直線的斜率，下列敘述何者正確？",
+      "mcqCorrect": "水平線的斜率為 $0$，而鉛直線不規定其斜率（無斜率）",
+      "mcqDistractors": [
+        "鉛直線的斜率為 $0$，而水平線沒有斜率",
+        "任意直線皆存在實數斜率 $m$",
+        "斜率等於兩點的 $x$ 變化量除以 $y$ 變化量"
+      ],
+      "clozeTemplate": "通過相異兩點 $(x_1, y_1)$ 與 $(x_2, y_2)$ 的直線，當滿足 {{blank}} 時，其斜率公式為 $m = \\dfrac{y_2 - y_1}{x_2 - x_1}$。",
+      "clozeAnswer": "$x_1 \\neq x_2$",
+      "clozeOptions": [
+        "$x_1 \\neq x_2$",
+        "$y_1 \\neq y_2$",
+        "$x_1 \\neq y_1$",
+        "$x_2 > x_1$"
+      ],
+      "tfStatement": "鉛直線 $x = 3$ 的斜率等於 $0$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！鉛直線的 $x$ 變化量為 $0$（分母為 $0$），故「沒有斜率」；斜率為 $0$ 的是水平線 $y = c$。"
+    }
+  },
+  {
+    "id": "m1-u05-02",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "直線方程式",
+    "section": "直線的斜率",
+    "curriculumCodes": [
+      "G-10-2"
+    ],
+    "category": "性質",
+    "name": "斜率的正負與傾斜程度",
+    "enName": "Sign & Steepness of Slope",
+    "symbol": "|m|\\text{ 愈大} \\iff \\text{直線愈陡峭}",
+    "statement": "由左往右觀察直線：(1) 上升的直線斜率 $m > 0$；(2) 下降的直線斜率 $m < 0$；(3) 水平直線斜率 $m = 0$；(4) 直線的傾斜（陡峭）程度愈大，其斜率的絕對值 $|m|$ 愈大。",
+    "conditions": "僅比較非鉛直線；負斜率直線愈陡峭，其 $m$ 值愈小（但 $|m|$ 愈大）。",
+    "explanation": "比較多條直線斜率大小時，先依「正（左下到右上）、$0$（水平）、負（左上到右下）」分群，再看陡峭度：正斜率越陡越大，負斜率越陡反而越小（越接近 $-\\infty$）。",
+    "example": "斜率 $-5$ 的直線比斜率 $2$ 的直線更陡峭（因 $|-5| = 5 > |2|$），但數值上 $-5 < 2$。",
+    "pitfall": "別把「直線愈陡」直接等同於「斜率 $m$ 愈大」！若兩條直線斜率皆為負，較陡的那條斜率數值其實比較小（例如 $-3 < -1$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "若直線 $L_1$ 的斜率為 $-4$，直線 $L_2$ 的斜率為 $2$，下列比較何者正確？",
+      "mcqCorrect": "$L_1$ 的傾斜程度較陡峭，因為 $|-4| > |2|$",
+      "mcqDistractors": [
+        "$L_2$ 的傾斜程度較陡峭，因為 $2 > -4$",
+        "$L_1$ 由左往右是上升的",
+        "無法由斜率比較兩直線的陡峭程度"
+      ],
+      "clozeTemplate": "坐標平面上非鉛直線的傾斜程度愈大，代表其斜率的 {{blank}} 愈大。",
+      "clozeAnswer": "絕對值 $|m|$",
+      "clozeOptions": [
+        "絕對值 $|m|$",
+        "數值 $m$",
+        "倒數 $\\dfrac{1}{m}$",
+        "相反數 $-m$"
+      ],
+      "tfStatement": "兩條由左往右皆下降的直線中，較陡峭的那一條斜率數值較大。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。下降直線斜率為負，較陡峭代表 $|m|$ 較大，因此負數數值反而較小（例如 $-5 < -1$）。"
+    }
+  },
+  {
+    "id": "m1-u05-03",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "直線方程式",
+    "section": "直線方程式",
+    "curriculumCodes": [
+      "G-10-2"
+    ],
+    "category": "公式",
+    "name": "點斜式與斜截式",
+    "enName": "Point-Slope & Slope-Intercept Forms",
+    "symbol": "y - y_0 = m(x - x_0),\\; y = mx + b",
+    "statement": "通過點 $A(x_0, y_0)$ 且斜率為 $m$ 的唯一非鉛直線方程式為「點斜式」：$y - y_0 = m(x - x_0)$；特別地，當已知點為 $y$ 軸交點 $(0, b)$ 時，整理得「斜截式」：$y = mx + b$（其中 $m$ 為斜率，$b$ 為 $y$ 截距）。",
+    "conditions": "兩者均僅能表示「非鉛直線」；若求過 $(x_0, y_0)$ 的直線問題，務必另外檢驗鉛直線 $x = x_0$ 是否符合條件。",
+    "explanation": "點斜式直接由斜率定義 $\\dfrac{y - y_0}{x - x_0} = m$ 移項而得，並自然包含點 $(x_0, y_0)$ 本身。",
+    "example": "過 $(2, -3)$ 且斜率為 $4$ 的直線為 $y - (-3) = 4(x - 2)$，整理得 $y = 4x - 11$。",
+    "pitfall": "在幾何求切線或特定距離直線時，設點斜式 $y - y_0 = m(x - x_0)$ 常會漏掉「無斜率的鉛直線 $x = x_0$」那條解！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "使用點斜式 $y - y_0 = m(x - x_0)$ 表示通過定點 $(x_0, y_0)$ 的直線時，哪一種直線無法被表示出來？",
+      "mcqCorrect": "鉛直線 $x = x_0$",
+      "mcqDistractors": [
+        "水平線 $y = y_0$",
+        "通過原點的直線",
+        "斜率為負數的直線"
+      ],
+      "clozeTemplate": "通過點 $(x_0, y_0)$ 且斜率為 $m$ 的直線，其點斜式方程式為 {{blank}}。",
+      "clozeAnswer": "$y - y_0 = m(x - x_0)$",
+      "clozeOptions": [
+        "$y - y_0 = m(x - x_0)$",
+        "$x - x_0 = m(y - y_0)$",
+        "$y + y_0 = m(x + x_0)$",
+        "$y = mx + y_0$"
+      ],
+      "tfStatement": "凡是通過定點 $(2, 5)$ 的所有直線，皆可表成 $y - 5 = m(x - 2)$（$m$ 為實數）。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！因為鉛直線 $x = 2$ 沒有斜率，無法寫成點斜式 $y - 5 = m(x - 2)$。"
+    }
+  },
+  {
+    "id": "m1-u05-04",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "直線方程式",
+    "section": "直線方程式",
+    "curriculumCodes": [
+      "G-10-2"
+    ],
+    "category": "定義",
+    "name": "$x$ 截距與 $y$ 截距",
+    "enName": "x-Intercept & y-Intercept",
+    "symbol": "(a, 0) \\implies x\\text{截距}=a,\\; (0, b) \\implies y\\text{截距}=b",
+    "statement": "當直線 $L$ 與 $x$ 軸恰交於一點 $(a, 0)$ 時，稱數值 $a$ 為 $L$ 的 $x$ 截距；當 $L$ 與 $y$ 軸恰交於一點 $(0, b)$ 時，稱數值 $b$ 為 $L$ 的 $y$ 截距。",
+    "conditions": "截距是交點的坐標值（可正、可負或為 $0$），並非距離；水平線沒有 $x$ 截距，鉛直線沒有 $y$ 截距。",
+    "explanation": "求 $x$ 截距時令 $y = 0$ 解 $x$；求 $y$ 截距時令 $x = 0$ 解 $y$。特別注意與坐標軸重合（$y=0$ 或 $x=0$）的直線有無限多交點，不算「恰交於一點」。",
+    "example": "直線 $2x - 3y = 6$ 與兩軸交於 $(3, 0)$ 與 $(0, -2)$，故 $x$ 截距為 $3$，$y$ 截距為 $-2$。",
+    "pitfall": "兩大經典地雷：(1) 把截距誤當距離而取正值（過 $(0, -2)$ 的非鉛直線，$y$ 截距是 $-2$ 不是 $2$）；(2) 忘記鉛直線 $x = 0$ 雖過 $(0, -2)$ 但沒有 $y$ 截距！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於直線截距的敘述，下列何者正確？",
+      "mcqCorrect": "截距可為正數、負數或 $0$；水平線沒有 $x$ 截距，鉛直線沒有 $y$ 截距",
+      "mcqDistractors": [
+        "截距代表原點到交點的距離，因此恆大於或等於 $0$",
+        "只要直線通過 $(0, -2)$，其 $y$ 截距必為 $-2$",
+        "所有直線皆同時具有 $x$ 截距與 $y$ 截距"
+      ],
+      "clozeTemplate": "直線 $3x + 2y + 6 = 0$ 的 $x$ 截距為 $-2$，其 $y$ 截距為 {{blank}}。",
+      "clozeAnswer": "$-3$",
+      "clozeOptions": [
+        "$-3$",
+        "$3$",
+        "$-6$",
+        "$6$"
+      ],
+      "tfStatement": "若直線 $L$ 通過點 $(0, -2)$，則 $L$ 的 $y$ 截距為 $2$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！截距不是距離而是坐標值，且須先確認 $L$ 非 $y$ 軸；即使非鉛直線，其 $y$ 截距也應為 $-2$ 而非 $2$。"
+    }
+  },
+  {
+    "id": "m1-u05-05",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "直線方程式",
+    "section": "直線方程式",
+    "curriculumCodes": [
+      "G-10-2"
+    ],
+    "category": "性質",
+    "name": "直線的一般式與斜率判別",
+    "enName": "General Form of a Line",
+    "symbol": "ax + by + c = 0 \\implies m = -\\frac{a}{b}\\; (b \\neq 0)",
+    "statement": "坐標平面上任意一條直線皆可寫成一般式 $ax + by + c = 0$（其中 $a, b$ 不全為 $0$）：當 $b \\neq 0$ 時，斜率為 $m = -\\dfrac{a}{b}$、$y$ 截距為 $-\\dfrac{c}{b}$；當 $b = 0$（必 $a \\neq 0$）時，為鉛直線 $x = -\\dfrac{c}{a}$（無斜率）。",
+    "conditions": "$a, b$ 不得同時為 $0$；使用 $m = -\\dfrac{a}{b}$ 前須確認 $b \\neq 0$。",
+    "explanation": "一般式是唯一能同時涵蓋「斜線、水平線與鉛直線」的統一表達形式。",
+    "example": "直線 $3x - 2y + 5 = 0$ 的斜率為 $m = -\\dfrac{3}{-2} = \\dfrac{3}{2}$。",
+    "pitfall": "讀一般式斜率時最常忘記公式裡的「負號」（誤寫成 $\\dfrac{a}{b}$），建議記住「移項讓 $y$ 單獨在等號一邊」即可避免出錯。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "直線 $2x + 5y - 10 = 0$ 的斜率與 $y$ 截距分別為何？",
+      "mcqCorrect": "斜率為 $-\\dfrac{2}{5}$，$y$ 截距為 $2$",
+      "mcqDistractors": [
+        "斜率為 $\\dfrac{2}{5}$，$y$ 截距為 $-2$",
+        "斜率為 $-\\dfrac{5}{2}$，$y$ 截距為 $2$",
+        "斜率為 $-\\dfrac{2}{5}$，$y$ 截距為 $-10$"
+      ],
+      "clozeTemplate": "一般式 $ax + by + c = 0$（$a, b$ 不全為 $0$）中，當 $b \\neq 0$ 時，此直線的斜率為 {{blank}}。",
+      "clozeAnswer": "$-\\dfrac{a}{b}$",
+      "clozeOptions": [
+        "$-\\dfrac{a}{b}$",
+        "$\\dfrac{a}{b}$",
+        "$-\\dfrac{b}{a}$",
+        "$-\\dfrac{c}{b}$"
+      ],
+      "tfStatement": "方程式 $ax + by + c = 0$ 在 $a, b$ 均為 $0$ 時，仍代表一條直線。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。若 $a = b = 0$，當 $c = 0$ 時表整個平面，當 $c \\neq 0$ 時無圖形，皆非直線；必須要求 $a, b$ 不全為 $0$。"
+    }
+  },
+  {
+    "id": "m1-u05-06",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "直線方程式",
+    "section": "直線的平移",
+    "curriculumCodes": [
+      "G-10-2"
+    ],
+    "category": "公式",
+    "name": "直線的平移公式",
+    "enName": "Translation of a Line",
+    "symbol": "a(x - h) + b(y - k) + c = 0",
+    "statement": "設 $h, k > 0$，將直線 $L: ax + by + c = 0$ 往右（左）平移 $h$ 單位，將方程式中的 $x$ 改為 $x - h$（$x + h$）；往上（下）平移 $k$ 單位，將 $y$ 改為 $y - k$（$y + k$）。平移前後直線的斜率保持不變。",
+    "conditions": "點平移是「右加左減、上加下減」，圖形方程式代換則相反，為「右減左加、上減下加」。",
+    "explanation": "背後原理為坐標反推：若 $L$ 往右移 $h$ 得新線 $L'$，則 $L'$ 上任一點 $(x, y)$ 往左退回 $h$ 的點 $(x - h, y)$ 必在原線 $L$ 上，故滿足 $a(x - h) + by + c = 0$。",
+    "example": "將 $2x - y + 1 = 0$ 向右平移 $3$ 單位、向下平移 $2$ 單位，得 $2(x - 3) - (y + 2) + 1 = 0$，即 $2x - y - 7 = 0$。",
+    "pitfall": "最容易把「點的平移」跟「方程式的平移」正負號搞反！右移 $h$ 是以 $(x - h)$ 代入 $x$，絕不是 $(x + h)$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "將直線 $3x + 2y - 4 = 0$ 向左平移 $2$ 單位、向上平移 $5$ 單位後，所得新直線方程式為何？",
+      "mcqCorrect": "$3(x + 2) + 2(y - 5) - 4 = 0$",
+      "mcqDistractors": [
+        "$3(x - 2) + 2(y + 5) - 4 = 0$",
+        "$3(x + 2) + 2(y + 5) - 4 = 0$",
+        "$3(x - 2) + 2(y - 5) - 4 = 0$"
+      ],
+      "clozeTemplate": "將直線 $ax + by + c = 0$ 往右平移 $h$ 單位（$h > 0$），應將原方程式中的 $x$ 替換為 {{blank}}。",
+      "clozeAnswer": "$x - h$",
+      "clozeOptions": [
+        "$x - h$",
+        "$x + h$",
+        "$hx$",
+        "$x - \\dfrac{h}{a}$"
+      ],
+      "tfStatement": "將直線 $y = 2x + 1$ 往右平移 $3$ 單位後，所得新直線為 $y = 2x + 4$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。往右平移 $3$ 單位須將 $x$ 替換為 $x - 3$，得 $y = 2(x - 3) + 1 = 2x - 5$。"
+    }
+  },
+  {
+    "id": "m1-u05-07",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "直線方程式",
+    "section": "直線的平行與垂直",
+    "curriculumCodes": [
+      "G-10-2"
+    ],
+    "category": "定理",
+    "name": "兩直線平行的斜率判定",
+    "enName": "Slope Condition for Parallel Lines",
+    "symbol": "L_1 \\parallel L_2 \\iff m_1 = m_2",
+    "statement": "設兩「相異」非鉛直線 $L_1, L_2$ 的斜率分別為 $m_1, m_2$，則 $L_1 \\parallel L_2$ 的充要條件為 $m_1 = m_2$。此外，兩條相異鉛直線亦互相平行。",
+    "conditions": "必須確認兩直線「相異」（不重合）！若斜率相等且常數項成同比例，則是兩線重合而非平行。",
+    "explanation": "一般式中，與 $ax + by + c = 0$ 平行的直線可直接假設為 $ax + by + k = 0$（$k \\neq c$），再代入已知點求 $k$。",
+    "example": "與 $3x - 4y + 5 = 0$ 平行且過 $(1, 2)$ 的直線為 $3x - 4y = 3(1) - 4(2) = -5$，即 $3x - 4y + 5 = 0$（重合！故無相異平行線，過點恰在原線上）。",
+    "pitfall": "求參數使兩線平行時，算出係數比例相等後「忘記排除重合情況」，這是最常被扣分的細節！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於平面上兩條非鉛直線 $L_1, L_2$（斜率為 $m_1, m_2$），下列何者正確？",
+      "mcqCorrect": "若 $L_1, L_2$ 為相異兩直線，則 $L_1 \\parallel L_2 \\iff m_1 = m_2$",
+      "mcqDistractors": [
+        "只要 $m_1 = m_2$，兩直線必定平行，不會重合",
+        "兩條平行線一定都具有斜率",
+        "若兩線平行，則它們的 $y$ 截距也必須相等"
+      ],
+      "clozeTemplate": "已知兩非鉛直線斜率相等（$m_1 = m_2$），則兩直線的關係可能是平行，也可能是 {{blank}}。",
+      "clozeAnswer": "重合",
+      "clozeOptions": [
+        "重合",
+        "垂直",
+        "恰交於一點",
+        "歪斜"
+      ],
+      "tfStatement": "任一個矩形的四個邊中，至少會有兩個邊所在的直線斜率相等。",
+      "tfAnswer": true,
+      "tfReason": "正確！矩形有兩組平行對邊，即使其中一組恰為無斜率的鉛直線，另一組必為水平線（斜率皆為 $0$），故恆至少兩邊斜率相等。"
+    }
+  },
+  {
+    "id": "m1-u05-08",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "直線方程式",
+    "section": "直線的平行與垂直",
+    "curriculumCodes": [
+      "G-10-2"
+    ],
+    "category": "定理",
+    "name": "兩直線垂直的斜率判定",
+    "enName": "Slope Condition for Perpendicular Lines",
+    "symbol": "L_1 \\perp L_2 \\iff m_1 m_2 = -1",
+    "statement": "設兩直線 $L_1, L_2$ 皆非鉛直線，其斜率為 $m_1, m_2$，則 $L_1 \\perp L_2$ 的充要條件為 $m_1 m_2 = -1$。若採一般式，與 $ax + by + c = 0$ 垂直的直線可一律設為 $bx - ay + k = 0$（涵蓋水平與鉛直）。",
+    "conditions": "使用 $m_1 m_2 = -1$ 時，須兩直線皆非鉛直線（亦即都不為水平線與鉛直線的組合）。",
+    "explanation": "記憶法：垂直斜率互為「負倒數」；一般式係數則是「交換 $a, b$ 並將其中一個變號」，且一般式設法 $bx - ay + k = 0$ 連水平配鉛直都完美適用！",
+    "example": "與 $2x + 3y - 1 = 0$ 垂直的直線可設為 $3x - 2y + k = 0$（兩者斜率積為 $\\left(-\\dfrac{2}{3}\\right)\\left(\\dfrac{3}{2}\\right) = -1$）。",
+    "pitfall": "切勿誤以為只把 $y$ 係數變號就會垂直！例如 $x + 2y + 3 = 0$ 與 $x - 2y + 3 = 0$ 的斜率積為 $-\\dfrac{1}{4} \\neq -1$，並不垂直。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "下列哪一條直線與 $x + 2y + 3 = 0$ 互相垂直？",
+      "mcqCorrect": "$2x - y + 5 = 0$",
+      "mcqDistractors": [
+        "$x - 2y + 3 = 0$",
+        "$2x + y - 3 = 0$",
+        "$x + 2y - 3 = 0$"
+      ],
+      "clozeTemplate": "兩條非鉛直線的斜率分別為 $m_1, m_2$，若兩直線互相垂直，則必滿足 {{blank}}。",
+      "clozeAnswer": "$m_1 m_2 = -1$",
+      "clozeOptions": [
+        "$m_1 m_2 = -1$",
+        "$m_1 m_2 = 1$",
+        "$m_1 + m_2 = 0$",
+        "$m_1 = -m_2$"
+      ],
+      "tfStatement": "坐標平面上任意兩條互相垂直的直線，其斜率乘積必等於 $-1$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！水平線（斜率 $0$）與鉛直線（無斜率）互相垂直，但無法適用 $m_1 m_2 = -1$。"
+    }
+  },
+  {
+    "id": "m1-u05-09",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "直線方程式",
+    "section": "直線的平行與垂直",
+    "curriculumCodes": [
+      "G-10-2"
+    ],
+    "category": "公式",
+    "name": "平面中點坐標公式與中垂線",
+    "enName": "Midpoint Formula & Perpendicular Bisector",
+    "symbol": "M = \\left(\\frac{x_1+x_2}{2},\\; \\frac{y_1+y_2}{2}\\right)",
+    "statement": "設坐標平面上相異兩點 $P(x_1, y_1)$、$Q(x_2, y_2)$，則線段 $\\overline{PQ}$ 的中點坐標為 $M\\left(\\dfrac{x_1+x_2}{2}, \\dfrac{y_1+y_2}{2}\\right)$。過中點 $M$ 且垂直於 $\\overline{PQ}$ 的直線稱為中垂線，中垂線上任意點到 $P, Q$ 兩端點等距離。",
+    "conditions": "對任意位置之相異兩點（含水平、鉛直線段）皆成立。",
+    "explanation": "求 $\\overline{PQ}$ 中垂線的標準步驟：(1) 算中點 $M$；(2) 求 $\\overline{PQ}$ 斜率並取負倒數；(3) 用點斜式寫出方程式（若 $\\overline{PQ}$ 為水平線，中垂線直接為鉛直線 $x = x_M$）。",
+    "example": "$P(1, 3), Q(5, -1)$ 的中點為 $M(3, 1)$，$\\overline{PQ}$ 斜率為 $-1$，故中垂線斜率為 $1$，方程式為 $y - 1 = 1(x - 3)$。",
+    "pitfall": "三角形的外心是三條「中垂線」的交點（到三頂點等距），不要跟中線交點（重心）混淆！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "欲求兩點 $A(2, 4)$ 與 $B(6, 4)$ 連線段的中垂線方程式，下列何者正確？",
+      "mcqCorrect": "$x = 4$",
+      "mcqDistractors": [
+        "$y = 4$",
+        "$y = x$",
+        "$x + y = 8$"
+      ],
+      "clozeTemplate": "坐標平面上兩點 $P(x_1, y_1)$ 與 $Q(x_2, y_2)$ 的中點坐標公式為 {{blank}}。",
+      "clozeAnswer": "$\\left(\\dfrac{x_1+x_2}{2}, \\dfrac{y_1+y_2}{2}\\right)$",
+      "clozeOptions": [
+        "$\\left(\\dfrac{x_1+x_2}{2}, \\dfrac{y_1+y_2}{2}\\right)$",
+        "$\\left(\\dfrac{x_2-x_1}{2}, \\dfrac{y_2-y_1}{2}\\right)$",
+        "$(x_1+x_2, y_1+y_2)$",
+        "$\\left(\\dfrac{x_1+y_1}{2}, \\dfrac{x_2+y_2}{2}\\right)$"
+      ],
+      "tfStatement": "線段 $\\overline{PQ}$ 的中垂線上任一點，到端點 $P$ 與端點 $Q$ 的距離必定相等。",
+      "tfAnswer": true,
+      "tfReason": "正確！到相異兩點等距離的所有點所構成的軌跡，正是該兩點連線段的中垂線。"
+    }
+  },
+  {
+    "id": "m1-u05-10",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "直線方程式",
+    "section": "直線的平行與垂直",
+    "curriculumCodes": [
+      "G-10-1",
+      "G-10-2"
+    ],
+    "category": "定義",
+    "name": "軸對稱與特殊對稱軸坐標公式",
+    "enName": "Axial Symmetry & Coordinate Reflections",
+    "symbol": "(x, y) \\xrightarrow{y=x} (y, x)",
+    "statement": "若直線 $L$ 恰好是線段 $\\overline{AB}$ 的中垂線，則稱 $A, B$ 對稱於直線 $L$（$L$ 為對稱軸）。常見特殊對稱軸：點 $(x, y)$ 對 $x$ 軸的對稱點為 $(x, -y)$；對 $y$ 軸為 $(-x, y)$；對直線 $y = x$ 為 $(y, x)$；對原點為 $(-x, -y)$。",
+    "conditions": "對一般直線 $L$ 求點 $A$ 的對稱點 $B$，須確保：(1) $\\overline{AB} \\perp L$；(2) $\\overline{AB}$ 中點（投影點／垂足）$M$ 落在 $L$ 上。",
+    "explanation": "求一般對稱點三步驟：先寫過 $A$ 且垂直 $L$ 的直線 $\\rightarrow$ 與 $L$ 解聯立得垂足 $M$ $\\rightarrow$ 用 $B = 2M - A$（中點公式）求出對稱點。",
+    "example": "點 $(2, -5)$ 對 $x$ 軸的對稱點為 $(2, 5)$；對 $y$ 軸為 $(-2, -5)$；對直線 $x - y = 0$ 為 $(-5, 2)$。",
+    "pitfall": "別把「對 $x$ 軸對稱」與「對 $y$ 軸對稱」搞反！對 $x$ 軸上下翻轉是「$y$ 變號」$(x, -y)$；對 $y$ 軸左右翻轉才是「$x$ 變號」$(-x, y)$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "點 $P(3, -7)$ 對於直線 $x - y = 0$ 的對稱點坐標為何？",
+      "mcqCorrect": "$(-7, 3)$",
+      "mcqDistractors": [
+        "$(3, 7)$",
+        "$(-3, 7)$",
+        "$(7, -3)$"
+      ],
+      "clozeTemplate": "坐標平面上點 $(x, y)$ 對於 $x$ 軸的對稱點坐標為 {{blank}}。",
+      "clozeAnswer": "$(x, -y)$",
+      "clozeOptions": [
+        "$(x, -y)$",
+        "$(-x, y)$",
+        "$(-x, -y)$",
+        "$(y, x)$"
+      ],
+      "tfStatement": "若 $B$ 是點 $A$ 對於直線 $L$ 的對稱點，則直線 $L$ 必為線段 $\\overline{AB}$ 的中垂線。",
+      "tfAnswer": true,
+      "tfReason": "正確！軸對稱的定義即為 $L$ 垂直平分 $\\overline{AB}$（特別當 $A$ 在 $L$ 上時對稱點為自己）。"
+    }
+  },
+  {
+    "id": "m1-u05-11",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "直線方程式",
+    "section": "點到直線的距離",
+    "curriculumCodes": [
+      "G-10-2"
+    ],
+    "category": "公式",
+    "name": "點到直線的距離公式",
+    "enName": "Distance from a Point to a Line",
+    "symbol": "d(P, L) = \\frac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}",
+    "statement": "坐標平面上點 $P(x_0, y_0)$ 到直線 $L: ax + by + c = 0$（$a, b$ 不全為 $0$）的垂直距離為 $d(P, L) = \\dfrac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}$。",
+    "conditions": "直線方程式必須先整理成「等號右邊為 $0$」的一般式 $ax + by + c = 0$，且分子須加絕對值。",
+    "explanation": "此公式對任意直線（包含水平線與鉛直線）皆成立；當 $P$ 恰在直線 $L$ 上時，分子為 $0$，距離自然等於 $0$。",
+    "example": "點 $(1, -2)$ 到直線 $3x + 4y - 5 = 0$ 的距離為 $\\dfrac{|3(1) + 4(-2) - 5|}{\\sqrt{3^2 + 4^2}} = \\dfrac{|-10|}{5} = 2$。",
+    "pitfall": "兩大粗心點：(1) 直線給成 $3x + 4y = 5$ 時沒把 $5$ 移項成 $-5$ 就直接代入；(2) 分母誤代成點坐標 $\\sqrt{x_0^2 + y_0^2}$ 而非直線係數 $\\sqrt{a^2 + b^2}$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "求點 $P(2, 1)$ 到直線 $L: 3x - 4y = 12$ 的距離，下列計算何者正確？",
+      "mcqCorrect": "$\\dfrac{|3(2) - 4(1) - 12|}{\\sqrt{3^2 + (-4)^2}} = 2$",
+      "mcqDistractors": [
+        "$\\dfrac{|3(2) - 4(1) + 12|}{\\sqrt{3^2 + (-4)^2}} = \\dfrac{14}{5}$",
+        "$\\dfrac{|3(2) - 4(1) - 12|}{\\sqrt{2^2 + 1^2}} = 2\\sqrt{5}$",
+        "$\\dfrac{3(2) - 4(1) - 12}{5} = -2$"
+      ],
+      "clozeTemplate": "點 $P(x_0, y_0)$ 到直線 $ax + by + c = 0$ 的距離公式為 $\\dfrac{|ax_0 + by_0 + c|}{\\text{?}}$，分母應為 {{blank}}。",
+      "clozeAnswer": "$\\sqrt{a^2 + b^2}$",
+      "clozeOptions": [
+        "$\\sqrt{a^2 + b^2}$",
+        "$a^2 + b^2$",
+        "$\\sqrt{x_0^2 + y_0^2}$",
+        "$|a| + |b|$"
+      ],
+      "tfStatement": "點到直線的距離公式 $\\dfrac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}$ 不適用於鉛直線與水平線。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！對鉛直線 $x - c = 0$（$a=1, b=0$）代入得 $|x_0 - c|$，對水平線亦完全適用。"
+    }
+  },
+  {
+    "id": "m1-u05-12",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "直線方程式",
+    "section": "點到直線的距離",
+    "curriculumCodes": [
+      "G-10-2"
+    ],
+    "category": "公式",
+    "name": "兩平行直線的距離公式",
+    "enName": "Distance Between Parallel Lines",
+    "symbol": "d(L_1, L_2) = \\frac{|c_1 - c_2|}{\\sqrt{a^2 + b^2}}",
+    "statement": "設兩平行直線的一般式已整理為相同的 $x, y$ 係數：$L_1: ax + by + c_1 = 0$ 與 $L_2: ax + by + c_2 = 0$，則兩平行線間的距離為 $d(L_1, L_2) = \\dfrac{|c_1 - c_2|}{\\sqrt{a^2 + b^2}}$。",
+    "conditions": "套用公式前，**務必先將兩直線的 $x$ 係數與 $y$ 係數調整至完全相同**（同倍數化簡或擴分），且常數項皆移至等號同側！",
+    "explanation": "由平行線距離處處相等，在 $L_1$ 上任取一點 $(x_0, y_0)$ 滿足 $ax_0 + by_0 = -c_1$，代入點到 $L_2$ 的距離公式即得。另與定直線平行且距離為 $d > 0$ 的直線恰有「兩條」（位於原直線兩側）。",
+    "example": "求 $3x + 4y + 11 = 0$ 與 $6x + 8y - 9 = 0$ 的距離：先將前式同乘 $2$ 化為 $6x + 8y + 22 = 0$，再算 $\\dfrac{|22 - (-9)|}{\\sqrt{6^2 + 8^2}} = \\dfrac{31}{10}$。",
+    "pitfall": "考場頭號殺手：兩平行線 $x, y$ 係數成倍數（如 $3x+4y$ 與 $6x+8y$）沒先化同係數就直接把常數項相減！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "求兩平行直線 $L_1: 3x - 4y + 2 = 0$ 與 $L_2: 6x - 8y - 1 = 0$ 的距離為何？",
+      "mcqCorrect": "$\\dfrac{|4 - (-1)|}{\\sqrt{6^2 + (-8)^2}} = \\dfrac{1}{2}$",
+      "mcqDistractors": [
+        "$\\dfrac{|2 - (-1)|}{\\sqrt{3^2 + (-4)^2}} = \\dfrac{3}{5}$",
+        "$\\dfrac{|2 - (-1)|}{\\sqrt{6^2 + (-8)^2}} = \\dfrac{3}{10}$",
+        "$\\dfrac{|4 + (-1)|}{10} = \\dfrac{3}{10}$"
+      ],
+      "clozeTemplate": "使用兩平行直線距離公式 $\\dfrac{|c_1 - c_2|}{\\sqrt{a^2 + b^2}}$ 前，必須先確認兩直線的 {{blank}} 完全相同。",
+      "clozeAnswer": "$x, y$ 項係數",
+      "clozeOptions": [
+        "$x, y$ 項係數",
+        "常數項",
+        "$x$ 截距",
+        "斜率符號而已"
+      ],
+      "tfStatement": "在平面上，與直線 $x + 2y - 5 = 0$ 平行且距離為 $5$ 的直線恰有兩條。",
+      "tfAnswer": true,
+      "tfReason": "正確！設平行線為 $x + 2y + c = 0$，解 $|c + 5| = 5\\sqrt{5}$ 得兩組常數項，幾何上即原直線兩側各一條。"
+    }
+  },
+  {
+    "id": "m1-u05-13",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 5,
+    "unitTitle": "直線方程式",
+    "section": "二元一次不等式",
+    "curriculumCodes": [
+      "G-10-2"
+    ],
+    "category": "方法",
+    "name": "二元一次不等式、半平面與同異側判定",
+    "enName": "Linear Inequalities & Half-Planes",
+    "symbol": "f(P)\\cdot f(Q) > 0 \\iff \\text{同側}",
+    "statement": "直線 $L: ax + by + c = 0$（$a, b$ 不全為 $0$）將平面分為 $L$ 本身與兩個「不含 $L$」的半平面。圖解時，含等號（$\\ge, \\le$）邊界畫實線、不含等號（$>, <$）畫虛線，並取不在 $L$ 上的測試點（常取原點）代入決定區域。令 $f(x, y) = ax + by + c$，若兩點滿足 $f(P)f(Q) > 0$ 則在 $L$ 同側；$f(P)f(Q) < 0$ 則在 $L$ 異側。",
+    "conditions": "測試點絕不可選在直線 $L$ 上（若 $L$ 過原點，須改選如 $(1, 0)$ 或 $(0, 1)$）；聯立不等式取各區域之交集，若兩邊界線至少一條為虛線則交點不屬於解。",
+    "explanation": "同一半平面內所有點代入 $ax + by + c$ 必恆為同號（全正或全負），因此只需測一點即可決定整片區域，也能秒殺「兩點在直線同側或異側」的判斷題。",
+    "example": "判斷 $A(1, 2)$ 與 $B(2, -1)$ 對 $x + y + 1 = 0$ 的位置：代入得 $4 > 0$ 與 $2 > 0$，兩者同號，故位於直線同一側。",
+    "pitfall": "兩大陷阱：(1) 誤以為「半平面」包含邊界直線 $L$；(2) 聯立不等式中，實線與虛線的交點並不在解區域內（須同時滿足所有不等式）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "令 $f(x, y) = x + y + 1$，關於點 $A(1, 2)$ 與點 $B(2, -1)$ 相對於直線 $x + y + 1 = 0$ 的位置，何者正確？",
+      "mcqCorrect": "因 $f(1, 2) = 4 > 0$ 且 $f(2, -1) = 2 > 0$ 兩者同號，故兩點位於直線同一側",
+      "mcqDistractors": [
+        "因 $y$ 坐標一正一負，故兩點位於直線相異兩側",
+        "因 $f(1, 2) \\neq f(2, -1)$，故兩點位於直線相異兩側",
+        "點 $B$ 落在直線上"
+      ],
+      "clozeTemplate": "聯立二元一次不等式的圖形解中，若邊界直線 $L_1$ 為實線、$L_2$ 為虛線，則兩直線的交點 {{blank}} 此聯立不等式的解。",
+      "clozeAnswer": "不屬於",
+      "clozeOptions": [
+        "不屬於",
+        "屬於",
+        "視象限而定",
+        "恆為原點"
+      ],
+      "tfStatement": "若直線 $L: ax + by + c = 0$ 通過原點，仍可直接把原點 $(0, 0)$ 當作測試點來判斷 $ax + by + c > 0$ 的解半平面。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。原點在直線上時，代入得 $0$ 無法判別正負側，必須改取不在直線上的點（如 $(1, 0)$ 或 $(0, 1)$）。"
+    }
+  },
+  {
+    "id": "m1-u06-01",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "圓方程式",
+    "section": "圓的標準式",
+    "curriculumCodes": [
+      "G-10-3"
+    ],
+    "category": "定義",
+    "name": "圓的定義與標準式",
+    "enName": "Standard Equation of a Circle",
+    "symbol": "(x - h)^2 + (y - k)^2 = r^2",
+    "statement": "平面上與一定點 $M(h, k)$（圓心）距離皆等於定值 $r > 0$（半徑）的所有點所成的圖形稱為圓，其標準式方程式為 $(x - h)^2 + (y - k)^2 = r^2$。",
+    "conditions": "半徑必須滿足 $r > 0$；等號右側的常數代表「半徑的平方 $r^2$」，而非半徑 $r$。",
+    "explanation": "直接由兩點距離公式 $\\sqrt{(x-h)^2+(y-k)^2} = r$ 兩邊平方得到。從標準式可瞬間讀出圓心 $(h, k)$ 與半徑 $r$。",
+    "example": "圓 $(x - 2)^2 + (y + 3)^2 = 5$ 的圓心為 $(2, -3)$，半徑為 $\\sqrt{5}$，所圍面積為 $\\pi r^2 = 5\\pi$。",
+    "pitfall": "兩大經典粗心陷阱：(1) 圓心坐標正負號看反（$(x-2)^2+(y+3)^2=2$ 的圓心是 $(2, -3)$ 在第四象限，不是 $(-2, 3)$）；(2) 把等號右側誤當半徑 $r$ 而非 $r^2$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於圓方程式 $(x - 2)^2 + (y + 3)^2 = 2$，下列敘述何者正確？",
+      "mcqCorrect": "圓心為 $(2, -3)$ 在第四象限，半徑為 $\\sqrt{2}$，面積為 $2\\pi$",
+      "mcqDistractors": [
+        "圓心為 $(-2, 3)$ 在第二象限，半徑為 $\\sqrt{2}$",
+        "圓心為 $(2, -3)$，半徑為 $2$，面積為 $4\\pi$",
+        "圓心為 $(-2, 3)$，面積為 $2\\pi$"
+      ],
+      "clozeTemplate": "以 $M(h, k)$ 為圓心、$r$（$r > 0$）為半徑的圓，其標準式為 $(x - h)^2 + (y - k)^2 =$ {{blank}}。",
+      "clozeAnswer": "$r^2$",
+      "clozeOptions": [
+        "$r^2$",
+        "$r$",
+        "$2r$",
+        "$\\sqrt{r}$"
+      ],
+      "tfStatement": "圓方程式 $x^2 + y^2 = 2$ 所圍成的圓面積等於 $2\\pi$。",
+      "tfAnswer": true,
+      "tfReason": "正確！等號右側即為 $r^2 = 2$（半徑 $r = \\sqrt{2}$），故圓面積 $\\pi r^2 = 2\\pi$。"
+    }
+  },
+  {
+    "id": "m1-u06-02",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "圓方程式",
+    "section": "圓的標準式",
+    "curriculumCodes": [
+      "G-10-3"
+    ],
+    "category": "方法",
+    "name": "由直徑兩端點或三點求圓方程式",
+    "enName": "Circle from Diameter Endpoints or Three Points",
+    "symbol": "M = \\left(\\frac{x_1+x_2}{2},\\; \\frac{y_1+y_2}{2}\\right),\\; r = \\frac{1}{2}\\overline{AB}",
+    "statement": "(1) 已知直徑兩端點 $A(x_1, y_1), B(x_2, y_2)$ 時，圓心 $M$ 為 $\\overline{AB}$ 中點，半徑為 $r = \\dfrac{1}{2}\\overline{AB}$；(2) 已知不共線三點求外接圓時，可取任兩條弦的中垂線交點得圓心（外心），再求圓心至任一頂點距離得半徑。",
+    "conditions": "三點決定一圓的前提為「三點不共線」；由直徑求圓時，別忘半徑是直徑長的一半（$r^2 = \\dfrac{1}{4}\\overline{AB}^2$）。",
+    "explanation": "求圓方程式的核心永遠是抓住兩個關鍵要素：「圓心 $(h, k)$」與「半徑 $r$」。",
+    "example": "以 $A(1, 2), B(5, 6)$ 為直徑兩端點，圓心為 $M(3, 4)$，半徑 $r = \\overline{MA} = \\sqrt{2^2 + 2^2} = \\sqrt{8}$，故圓為 $(x-3)^2 + (y-4)^2 = 8$。",
+    "pitfall": "算直徑兩端點時，常不小心直接把直徑長 $\\overline{AB}$ 當作半徑代入，忘記除以 $2$（或 $r^2$ 忘記除以 $4$）！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "已知 $A(0, 0)$ 與 $B(6, 8)$ 為圓 $C$ 的一條直徑兩端點，則圓 $C$ 的標準式為何？",
+      "mcqCorrect": "$(x - 3)^2 + (y - 4)^2 = 25$",
+      "mcqDistractors": [
+        "$(x - 3)^2 + (y - 4)^2 = 100$",
+        "$(x - 3)^2 + (y - 4)^2 = 5$",
+        "$(x - 6)^2 + (y - 8)^2 = 25$"
+      ],
+      "clozeTemplate": "已知不共線三點求外接圓的圓心時，在幾何上應求任意兩弦的 {{blank}} 之交點。",
+      "clozeAnswer": "中垂線",
+      "clozeOptions": [
+        "中垂線",
+        "中線",
+        "角平分線",
+        "高"
+      ],
+      "tfStatement": "坐標平面上任意三個相異點，必定恰能決定一個圓。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。必須附加前提「三點不共線」；若三點共線則無法形成任何圓。"
+    }
+  },
+  {
+    "id": "m1-u06-03",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "圓方程式",
+    "section": "圓的一般式",
+    "curriculumCodes": [
+      "G-10-3"
+    ],
+    "category": "定理",
+    "name": "圓的一般式與圖形判別式",
+    "enName": "General Form & Discriminant of a Circle",
+    "symbol": "x^2 + y^2 + dx + ey + f = 0,\\; D = d^2 + e^2 - 4f",
+    "statement": "任何圓皆可表為一般式 $x^2 + y^2 + dx + ey + f = 0$。配方後得 $\\left(x+\\dfrac{d}{2}\\right)^2 + \\left(y+\\dfrac{e}{2}\\right)^2 = \\dfrac{d^2+e^2-4f}{4}$，令 $D = d^2 + e^2 - 4f$：(1) $D > 0$ 表一圓，圓心 $\\left(-\\dfrac{d}{2}, -\\dfrac{e}{2}\\right)$、半徑 $\\dfrac{\\sqrt{D}}{2}$；(2) $D = 0$ 表一點 $\\left(-\\dfrac{d}{2}, -\\dfrac{e}{2}\\right)$；(3) $D < 0$ 無實數解（沒有圖形）。",
+    "conditions": "使用判別式 $D = d^2 + e^2 - 4f$ 前，必須先確認方程式中沒有 $xy$ 項，且 **$x^2$ 與 $y^2$ 的係數已化為 $1$**！",
+    "explanation": "這說明「圓必可寫成一般式」，但反向「形如一般式的二元二次方程式未必是圓」，必須透過配方或檢查 $D > 0$ 才能確認。",
+    "example": "方程式 $x^2 + y^2 - 2x + 4y + k = 0$ 配方為 $(x-1)^2 + (y+2)^2 = 5 - k$：當 $k < 5$ 為一圓、$k = 5$ 為一點 $(1, -2)$、$k > 5$ 無圖形。",
+    "pitfall": "兩大陷阱：(1) $x^2, y^2$ 係數是 $2$ 或 $9$ 時忘記先同除使其係數為 $1$ 就亂代 $D$；(2) 看到 $x^2 + y^2 + 5 = 0$ 就反射以為是圓（其實 $D = -20 < 0$ 無圖形）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於二元二次方程式 $x^2 + y^2 + dx + ey + f = 0$，令 $D = d^2 + e^2 - 4f$，下列何者正確？",
+      "mcqCorrect": "$D > 0$ 表一圓，$D = 0$ 表一點，$D < 0$ 沒有圖形",
+      "mcqDistractors": [
+        "不論 $d, e, f$ 為何實數，此方程式的圖形必為一圓",
+        "當 $D > 0$ 時，半徑為 $\\sqrt{D}$",
+        "當 $D = 0$ 時，圖形沒有任何實數點"
+      ],
+      "clozeTemplate": "欲使方程式 $x^2 + y^2 + dx + ey + f = 0$ 的圖形確實為一個圓，係數必須滿足 {{blank}}。",
+      "clozeAnswer": "$d^2 + e^2 - 4f > 0$",
+      "clozeOptions": [
+        "$d^2 + e^2 - 4f > 0$",
+        "$d^2 + e^2 - 4f \\ge 0$",
+        "$d^2 + e^2 - f > 0$",
+        "$f < 0$"
+      ],
+      "tfStatement": "方程式 $x^2 + y^2 + 5 = 0$ 的圖形是一個以原點為圓心、半徑為 $\\sqrt{5}$ 的圓。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！移項得 $x^2 + y^2 = -5$（$D = -20 < 0$），因實數平方和恆非負，故無實數解、沒有圖形。"
+    }
+  },
+  {
+    "id": "m1-u06-04",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "圓方程式",
+    "section": "圓的一般式",
+    "curriculumCodes": [
+      "G-10-3"
+    ],
+    "category": "專有名詞",
+    "name": "阿波羅尼斯圓",
+    "enName": "Circle of Apollonius",
+    "symbol": "\\overline{PA} = k\\overline{PB} \\quad (k > 0,\\; k \\neq 1)",
+    "statement": "在坐標平面上，與兩定點 $A, B$ 的距離比值恆為正數 $k$（即 $\\overline{PA} : \\overline{PB} = k : 1$）的所有動點 $P$，當 $k > 0$ 且 $k \\neq 1$ 時，其軌跡圖形必為一個圓，稱為阿波羅尼斯圓。",
+    "conditions": "必須滿足「$k > 0$ 且 $k \\neq 1$」；若 $k = 1$（即 $\\overline{PA} = \\overline{PB}$），軌跡退化為線段 $\\overline{AB}$ 的中垂線而非圓。",
+    "explanation": "將 $\\overline{PA}^2 = k^2 \\overline{PB}^2$ 展開後，因 $k^2 \\neq 1$，$x^2$ 與 $y^2$ 項同係數不消去，整理配方即可得標準圓方程式。",
+    "example": "動點 $P(x, y)$ 滿足到 $A(-1, 0)$ 距離是到 $B(2, 0)$ 距離的 $2$ 倍（$k = 2 \\neq 1$），平方化簡得 $(x-3)^2 + y^2 = 4$ 為一圓。",
+    "pitfall": "若題目有額外幾何限制（例如點 $P$ 須位於 $x$ 軸上方 $y > 0$），則軌跡僅為「上半圓且不含兩端點」，不可畫成整個圓！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "平面上給定相異兩點 $A, B$，若所有動點 $P$ 滿足 $\\overline{PA} = k\\overline{PB}$（$k > 0$），關於 $P$ 的軌跡圖形何者正確？",
+      "mcqCorrect": "當 $k \\neq 1$ 時為一圓（阿波羅尼斯圓）；當 $k = 1$ 時為 $\\overline{AB}$ 的中垂線",
+      "mcqDistractors": [
+        "對所有 $k > 0$（包含 $k = 1$）軌跡皆為一圓",
+        "當 $k > 1$ 時為一圓，當 $0 < k < 1$ 時無圖形",
+        "軌跡必為一條直線"
+      ],
+      "clozeTemplate": "平面上動點 $P$ 滿足 $\\overline{PA} = k\\overline{PB}$ 形成阿波羅尼斯圓的必要條件為 $k > 0$ 且 {{blank}}。",
+      "clozeAnswer": "$k \\neq 1$",
+      "clozeOptions": [
+        "$k \\neq 1$",
+        "$k > 1$",
+        "$k$ 為整數",
+        "$k = 1$"
+      ],
+      "tfStatement": "平面上到兩相異定點 $A, B$ 距離比為 $1 : 1$ 的所有點所成的圖形，稱為阿波羅尼斯圓。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。當比值 $k = 1$（即 $\\overline{PA} = \\overline{PB}$）時，軌跡是線段 $\\overline{AB}$ 的中垂線，並非圓。"
+    }
+  },
+  {
+    "id": "m1-u06-05",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "圓方程式",
+    "section": "點與圓的關係",
+    "curriculumCodes": [
+      "G-10-3"
+    ],
+    "category": "性質",
+    "name": "點與圓的位置關係及最值距離",
+    "enName": "Point-Circle Position & Extremal Distances",
+    "symbol": "\\max = \\overline{PM} + r,\\; \\min = |\\overline{PM} - r|",
+    "statement": "設圓 $C$ 圓心為 $M(h, k)$、半徑為 $r$，點 $P(x_0, y_0)$ 到圓心距離為 $\\overline{MP}$：(1) $\\overline{MP} < r$（圓內）；(2) $\\overline{MP} = r$（圓上）；(3) $\\overline{MP} > r$（圓外）。當 $P$ 不在圓上時，圓上各點到 $P$ 的最大距離為 $\\overline{PM} + r$，最小距離為 $|\\overline{PM} - r|$（兩最值點皆落在直線 $PM$ 與圓的交點上）。",
+    "conditions": "點 $P$ 在圓外時最小距離為 $\\overline{PM} - r$；點 $P$ 在圓內時最小距離為 $r - \\overline{PM}$，統寫為 $|\\overline{PM} - r|$。",
+    "explanation": "實作上判定點在圓內、圓上或圓外，可直接將點 $(x_0, y_0)$ 代入標準式左側與 $r^2$ 比較（或代入一般式左側與 $0$ 比較，須 $x^2, y^2$ 係數為 $+1$）。",
+    "example": "圓 $(x-1)^2 + (y-2)^2 = 2$（圓心 $(1,2), r=\\sqrt{2}$），原點 $(0,0)$ 代入得 $1 + 4 = 5 > 2$，故原點在圓外。",
+    "pitfall": "若 $P$ 在圓內（$\\overline{PM} < r$），求最近距離時別傻傻寫成 $\\overline{PM} - r$ 算出負數，應為 $r - \\overline{PM}$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設圓 $C$ 的圓心為 $M$、半徑為 $r = 5$，點 $P$ 滿足 $\\overline{PM} = 3$，則圓 $C$ 上各點與 $P$ 的最大與最小距離分別為何？",
+      "mcqCorrect": "最大距離為 $8$，最小距離為 $2$",
+      "mcqDistractors": [
+        "最大距離為 $5$，最小距離為 $3$",
+        "最大距離為 $8$，最小距離為 $0$",
+        "最大距離為 $15$，最小距離為 $2$"
+      ],
+      "clozeTemplate": "不在圓上的點 $P$ 到圓 $C$（圓心 $M$、半徑 $r$）上各點之最短距離通式為 {{blank}}。",
+      "clozeAnswer": "$|\\overline{PM} - r|$",
+      "clozeOptions": [
+        "$|\\overline{PM} - r|$",
+        "$\\overline{PM} + r$",
+        "$\\sqrt{\\overline{PM}^2 - r^2}$",
+        "$2r - \\overline{PM}$"
+      ],
+      "tfStatement": "原點 $(0, 0)$ 位於圓 $(x - 1)^2 + (y - 2)^2 = 2$ 的內部。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。原點到圓心 $(1, 2)$ 的距離為 $\\sqrt{1^2 + 2^2} = \\sqrt{5} > \\sqrt{2} = r$，故原點在圓的外部。"
+    }
+  },
+  {
+    "id": "m1-u06-06",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 6,
+    "unitTitle": "圓方程式",
+    "section": "點與圓的關係",
+    "curriculumCodes": [
+      "G-10-3"
+    ],
+    "category": "專有名詞",
+    "name": "莫爾圓（圓心在 $x$ 軸上的圓）",
+    "enName": "Mohr's Circle",
+    "symbol": "(x - h)^2 + y^2 = r^2",
+    "statement": "圓心位於 $x$ 軸上的圓（即標準式為 $(x - h)^2 + y^2 = r^2$，一般式缺少 $y$ 的一次項 $x^2 + y^2 + dx + f = 0$ 且 $d^2 - 4f > 0$）在工程力學中稱為莫爾圓。",
+    "conditions": "圓心的 $y$ 坐標必為 $0$，且圖形對稱於 $x$ 軸。",
+    "explanation": "莫爾圓廣泛應用於材料力學與建築結構的應力分析，透過圓上點的坐標範圍直觀讀出材料承受的正向與剪應力極值。",
+    "example": "圓 $(x - 3)^2 + y^2 = 16$ 的圓心 $(3, 0)$ 在 $x$ 軸上，即為一個莫爾圓。",
+    "pitfall": "若圓心在 $x$ 軸上，化為一般式 $x^2 + y^2 + dx + ey + f = 0$ 時必有 $e = 0$（沒有 $y$ 項），但不代表 $f = 0$！",
+    "importance": 1,
+    "quiz": {
+      "mcqPrompt": "若一圓為圓心落在 $x$ 軸上的「莫爾圓」，寫成一般式 $x^2 + y^2 + dx + ey + f = 0$ 時必滿足何條件？",
+      "mcqCorrect": "$e = 0$ 且 $d^2 - 4f > 0$",
+      "mcqDistractors": [
+        "$d = 0$ 且 $e^2 - 4f > 0$",
+        "$f = 0$ 且 $d^2 + e^2 > 0$",
+        "$d = e = 0$"
+      ],
+      "clozeTemplate": "圓心位於 $x$ 軸上的圓稱為莫爾圓，其標準式可寫為 {{blank}}（$r > 0$）。",
+      "clozeAnswer": "$(x - h)^2 + y^2 = r^2$",
+      "clozeOptions": [
+        "$(x - h)^2 + y^2 = r^2$",
+        "$x^2 + (y - k)^2 = r^2$",
+        "$x^2 + y^2 = h^2$",
+        "$(x - h)^2 + (y - h)^2 = r^2$"
+      ],
+      "tfStatement": "方程式 $x^2 + y^2 - 6x + 5 = 0$ 的圓心在 $x$ 軸上，且半徑為 $2$。",
+      "tfAnswer": true,
+      "tfReason": "正確！配方得 $(x - 3)^2 + y^2 = 4$，圓心為 $(3, 0)$ 位於 $x$ 軸上，半徑 $r = \\sqrt{4} = 2$。"
+    }
+  },
+  {
+    "id": "m1-u07-01",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "圓與直線的關係",
+    "section": "圓與直線關係的判定",
+    "curriculumCodes": [
+      "G-10-4"
+    ],
+    "category": "專有名詞",
+    "name": "圓與直線的三種位置關係（割線、切線、相離）",
+    "enName": "Secant, Tangent & Disjoint Line",
+    "symbol": "\\text{相割（2 交點）} / \\text{相切（1 交點）} / \\text{相離（0 交點）}",
+    "statement": "平面上一圓 $C$ 與一直線 $L$ 的交點個數恰有三種情形：(1) 交於相異兩點稱「相割」，$L$ 稱為割線；(2) 恰交於一點 $P$ 稱「相切」，$L$ 稱為切線、$P$ 稱為切點；(3) 不相交稱「相離」。",
+    "conditions": "圓與直線不可能交於三個或更多相異點（因聯立化簡為一元二次方程式，至多兩實根）。",
+    "explanation": "注意「過圓上一點」的直線不一定是切線——除了唯一一條切線外，其餘過該點的無窮多條直線皆為割線！",
+    "example": "圓 $x^2 + y^2 = 4$ 與直線 $x = 2$ 恰交於 $(2, 0)$ 一點，故 $x = 2$ 為切線、$(2, 0)$ 為切點。",
+    "pitfall": "常被「過圓上一點的直線必為切線」這句話騙倒！過圓上一點只有「唯一一條」是切線，其他全是割線。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "關於平面上一圓 $C$ 與通過圓上某一點 $P$ 的直線 $L$，下列敘述何者正確？",
+      "mcqCorrect": "過點 $P$ 的直線有無窮多條，其中恰有一條是切線，其餘皆為割線",
+      "mcqDistractors": [
+        "凡是通過圓上點 $P$ 的直線必為此圓的切線",
+        "過點 $P$ 可以作出兩條不同的切線",
+        "過點 $P$ 的直線有可能與圓 $C$ 不相交"
+      ],
+      "clozeTemplate": "當直線 $L$ 與圓 $C$ 恰交於兩相異點時，稱兩者相割，此時直線 $L$ 稱為圓 $C$ 的 {{blank}}。",
+      "clozeAnswer": "割線",
+      "clozeOptions": [
+        "割線",
+        "切線",
+        "弦",
+        "法線"
+      ],
+      "tfStatement": "過圓上某一點的直線必為此圓的切線。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！過圓上一點的切線恰有一條，其餘無窮多條過該點的直線都會與圓交於第二點，均為割線。"
+    }
+  },
+  {
+    "id": "m1-u07-02",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "圓與直線的關係",
+    "section": "圓與直線關係的判定",
+    "curriculumCodes": [
+      "G-10-4"
+    ],
+    "category": "定理",
+    "name": "圓與直線關係的代數判定法",
+    "enName": "Algebraic Test via Discriminant",
+    "symbol": "D = b^2 - 4ac \\; (>,\\; =,\\; < 0)",
+    "statement": "將圓與直線的聯立方程式以代入消去法化為一元二次方程式 $ax^2 + bx + c = 0$（$a \\neq 0$），令判別式 $D = b^2 - 4ac$：(1) $D > 0 \\iff$ 兩相異實根（相割）；(2) $D = 0 \\iff$ 重根（相切）；(3) $D < 0 \\iff$ 無實數解（相離）。",
+    "conditions": "若圓方程式含未知參數 $k$，除了檢驗聯立判別式 $D$ 外，**務必同步確認該圓本身存在**（一般式判別式 $d^2 + e^2 - 4f > 0$）！",
+    "explanation": "代數判定法可直接求出實際交點坐標（相割兩點或切點），但若只需判別位置關係或求參數範圍，通常幾何判定法計算更簡潔。",
+    "example": "聯立 $x^2 + y^2 = 5$ 與 $y = x + 3$，代入得 $2x^2 + 6x + 4 = 0$，判別式 $D = 36 - 32 = 4 > 0$，故相割於兩點。",
+    "pitfall": "若題目問「圓 $x^2 + y^2 - 2x + k = 0$ 與直線相離時 $k$ 的範圍」，只算 $D_{\\text{聯立}} < 0$ 常漏掉「圓本身須存在（$1 - k > 0 \\Rightarrow k < 1$）」這條隱藏上限！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "利用代數判定法將圓與直線聯立化為一元二次方程式後，若判別式 $D = 0$，代表什麼幾何意義？",
+      "mcqCorrect": "圓與直線恰交於一點（相切），且重根即為切點坐標",
+      "mcqDistractors": [
+        "圓與直線不相交（相離）",
+        "圓與直線交於相異兩點（相割）",
+        "該圓方程式本身退化為一點"
+      ],
+      "clozeTemplate": "在圓與直線的代數判定法中，若聯立消去後所得一元二次式的判別式滿足 {{blank}}，則圓與直線不相交。",
+      "clozeAnswer": "$D < 0$",
+      "clozeOptions": [
+        "$D < 0$",
+        "$D > 0$",
+        "$D = 0$",
+        "$D \\le 0$"
+      ],
+      "tfStatement": "求參數 $k$ 使圓 $x^2 + y^2 + k = 0$ 與直線 $L$ 不相交時，只要讓聯立二次方程式的判別式 $D < 0$ 即可，不必管 $k$ 是否使圓存在。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！題目已限定圖形為「圓」，因此除了聯立 $D < 0$ 外，還必須同時滿足 $k < 0$ 以確保 $x^2 + y^2 = -k$ 確實是一個圓。"
+    }
+  },
+  {
+    "id": "m1-u07-03",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "圓與直線的關係",
+    "section": "圓與直線關係的判定",
+    "curriculumCodes": [
+      "G-10-4"
+    ],
+    "category": "定理",
+    "name": "圓與直線關係的幾何判定法",
+    "enName": "Geometric Test via Distance d vs r",
+    "symbol": "d < r\\;(\\text{割}),\\; d = r\\;(\\text{切}),\\; d > r\\;(\\text{離})",
+    "statement": "設圓 $C$ 圓心為 $M(h, k)$、半徑為 $r > 0$，圓心到直線 $L: ax + by + c = 0$ 的距離為 $d = \\dfrac{|ah + bk + c|}{\\sqrt{a^2 + b^2}}$，則：(1) $d < r \\iff$ 相割；(2) $d = r \\iff$ 相切；(3) $d > r \\iff$ 相離。",
+    "conditions": "須先準確找出圓心 $(h, k)$ 與半徑 $r$（記得對標準式右側開根號！），再套用點到直線距離公式。",
+    "explanation": "幾何判定法計算量遠小於代數判定法，也是求切線方程式、弦長與最大／最小距離的核心工具。",
+    "example": "圓 $(x - 2)^2 + (y + 2)^2 = 4$ 圓心 $(2, -2)$、半徑 $r = 2$；圓心到 $x$ 軸距離 $|-2| = 2 = r$，到 $y$ 軸距離 $|2| = 2 = r$，故同時與兩坐標軸相切。",
+    "pitfall": "最常見失誤：把標準式右側的 $r^2$ 直接拿來當作 $r$ 跟 $d$ 比較（例如 $x^2 + y^2 = 25$ 半徑是 $5$，不是 $25$）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於圓 $C: (x - 2)^2 + (y + 2)^2 = 4$ 與兩坐標軸的位置關係，何者正確？",
+      "mcqCorrect": "圓心到 $x$ 軸與 $y$ 軸距離皆等於半徑 $2$，故與兩軸都相切",
+      "mcqDistractors": [
+        "因半徑為 $4$，故與 $x$ 軸、$y$ 軸都相割",
+        "僅與 $x$ 軸相切，與 $y$ 軸相離",
+        "與兩坐標軸皆不相交"
+      ],
+      "clozeTemplate": "設圓心 $M$ 到直線 $L$ 的距離為 $d$、圓半徑為 $r$，若 $L$ 與圓相割於兩相異點，必滿足 {{blank}}。",
+      "clozeAnswer": "$d < r$",
+      "clozeOptions": [
+        "$d < r$",
+        "$d > r$",
+        "$d = r$",
+        "$d \\le r$"
+      ],
+      "tfStatement": "若直線 $L$ 與圓 $C: x^2 + y^2 = 25$ 不相交，則原點到 $L$ 的距離必大於 $5$。",
+      "tfAnswer": true,
+      "tfReason": "正確！此圓圓心為原點、半徑 $r = \\sqrt{25} = 5$，由幾何判定法，不相交（相離）等價於 $d > 5$。"
+    }
+  },
+  {
+    "id": "m1-u07-04",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "圓與直線的關係",
+    "section": "圓與直線關係的判定",
+    "curriculumCodes": [
+      "G-10-4"
+    ],
+    "category": "公式",
+    "name": "圓的弦長公式與圓外直線最值距離",
+    "enName": "Chord Length & Extremal Distances to a Line",
+    "symbol": "\\overline{AB} = 2\\sqrt{r^2 - d^2}",
+    "statement": "(1) 當直線 $L$ 與圓 $C$（半徑 $r$）相割於 $A, B$ 兩點，且圓心到 $L$ 的弦心距為 $d$（$d < r$）時，由畢氏定理得弦長 $\\overline{AB} = 2\\sqrt{r^2 - d^2}$；(2) 當 $L$ 與圓 $C$ 相離（$d > r$）時，圓上各點到 $L$ 距離之最大值為 $d + r$、最小值為 $d - r$。",
+    "conditions": "弦長公式須滿足 $0 \\le d < r$（當 $d = 0$ 時弦即直徑，長為 $2r$）；另過圓內定點 $P$ 的所有弦中，最短弦必垂直於 $\\overline{PM}$。",
+    "explanation": "圓心至弦的垂線必垂直平分此弦，因此「半弦長、弦心距 $d$、半徑 $r$」構成直角三角形，不必辛苦算出兩交點坐標就能直接求出弦長！",
+    "example": "圓半徑 $r = 5$、圓心到割線距離 $d = 3$，則半弦長為 $\\sqrt{5^2 - 3^2} = 4$，整條弦長為 $2 \\times 4 = 8$。",
+    "pitfall": "算完 $\\sqrt{r^2 - d^2}$ 只是「半弦長」，交卷前務必檢查有沒有乘以 $2$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知圓 $C$ 的半徑為 $5$，直線 $L$ 與圓 $C$ 交於 $A, B$ 兩點，且圓心到 $L$ 的距離為 $3$，則弦長 $\\overline{AB}$ 為何？",
+      "mcqCorrect": "$8$",
+      "mcqDistractors": [
+        "$4$",
+        "$2\\sqrt{34}$",
+        "$16$"
+      ],
+      "clozeTemplate": "若圓半徑為 $r$、圓心到割線距離為 $d$（$d < r$），則所截弦長為 {{blank}}。",
+      "clozeAnswer": "$2\\sqrt{r^2 - d^2}$",
+      "clozeOptions": [
+        "$2\\sqrt{r^2 - d^2}$",
+        "$\\sqrt{r^2 - d^2}$",
+        "$2\\sqrt{r^2 + d^2}$",
+        "$2(r - d)$"
+      ],
+      "tfStatement": "過圓內一點 $P$（非圓心 $M$）的所有弦中，長度最短的弦必垂直於線段 $\\overline{PM}$。",
+      "tfAnswer": true,
+      "tfReason": "正確！弦心距 $d$ 愈大弦愈短，而過 $P$ 的弦心距最大不超過 $\\overline{PM}$，等號恰在弦垂直於 $\\overline{PM}$ 時成立。"
+    }
+  },
+  {
+    "id": "m1-u07-05",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "圓與直線的關係",
+    "section": "圓的切線",
+    "curriculumCodes": [
+      "G-10-4"
+    ],
+    "category": "方法",
+    "name": "過圓上一點與已知斜率求切線",
+    "enName": "Tangent at a Point on Circle & Given Slope",
+    "symbol": "\\overline{MP} \\perp L \\implies m_{MP} \\cdot m_L = -1",
+    "statement": "(1) 過圓上一點 $P$ 的切線恰有一條，利用「圓心 $M$ 與切點 $P$ 的連線垂直切線（$\\overline{MP} \\perp L$）」，求出斜率負倒數後代入點斜式即得（若 $\\overline{MP}$ 為水平／鉛直則切線為鉛直／水平）；(2) 給定任意實數斜率 $m_0$，必恰有「兩條互相平行」的切線，設 $y = m_0 x + k$ 並由 $d(M, L) = r$ 解出兩組 $k$。",
+    "conditions": "套用「垂直斜率法」前，必須先代入檢驗點 $P$ 確實「在圓上」（而非圓外）！",
+    "explanation": "這兩類是最標準的切線題型：已知切點看垂直，已知斜率看圓心距離 $d = r$。",
+    "example": "圓 $x^2 + y^2 = 5$ 上一點 $P(1, 2)$，因 $m_{OP} = 2$，故切線斜率為 $-\\dfrac{1}{2}$，方程式為 $y - 2 = -\\dfrac{1}{2}(x - 1)$，即 $x + 2y = 5$。",
+    "pitfall": "若題目給一點 $P$ 要你求切線，第一動作一定是把 $P$ 代回圓方程式判斷它在「圓上」還是「圓外」——若在圓外卻用垂直法會完全算錯！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "給定平面上任意一個圓 $C$，與任意給定的實數斜率 $m_0 = 100$，關於斜率為 $100$ 的切線條數何者正確？",
+      "mcqCorrect": "必恰有兩條互相平行的切線",
+      "mcqDistractors": [
+        "因斜率太大，可能不存在切線",
+        "恰有一條切線",
+        "視圓的半徑大小而定，可能為 $0$、$1$ 或 $2$ 條"
+      ],
+      "clozeTemplate": "已知 $P$ 為圓 $C$（圓心 $M$）上一點，求過 $P$ 的切線 $L$ 最關鍵的幾何性質是 $\\overline{MP}$ 與 $L$ 互相 {{blank}}。",
+      "clozeAnswer": "垂直",
+      "clozeOptions": [
+        "垂直",
+        "平行",
+        "重合",
+        "夾 $45^\\circ$ 角"
+      ],
+      "tfStatement": "給定坐標平面上任意一圓，必存在斜率為 $100$ 的直線與此圓相切。",
+      "tfAnswer": true,
+      "tfReason": "正確！對任意固定實數斜率 $m_0$，將斜率為 $m_0$ 的直線系平移靠近圓的兩側，必恰有兩條平行直線與圓相切。"
+    }
+  },
+  {
+    "id": "m1-u07-06",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 7,
+    "unitTitle": "圓與直線的關係",
+    "section": "圓的切線",
+    "curriculumCodes": [
+      "G-10-4"
+    ],
+    "category": "方法",
+    "name": "過圓外一點求切線（必檢驗鉛直切線）",
+    "enName": "Tangents from an External Point",
+    "symbol": "x = x_0 \\;\\text{與}\\; y - y_0 = m(x - x_0),\\; d(M, L) = r",
+    "statement": "過圓外一點 $P(x_0, y_0)$ 必可向圓作出「兩條」切線。因點斜式無法表示鉛直線，求解時務必分兩步驟：(1) 先檢驗鉛直線 $x = x_0$ 到圓心距離是否等於半徑 $r$；(2) 再設非鉛直切線 $y - y_0 = m(x - x_0)$，利用 $d(M, L) = r$ 平方求解 $m$。",
+    "conditions": "點 $P$ 必須位於圓外（$\\overline{PM} > r$）；當步驟 (2) 解 $m$ 時若 $m^2$ 項消去僅得一解，代表另一條切線正是鉛直線 $x = x_0$！",
+    "explanation": "過圓外一點向圓作切線，兩條切線段等長（皆為 $\\sqrt{\\overline{PM}^2 - r^2}$），而且幾何上必然存在兩條切線，不可能只有一條！",
+    "example": "過圓外一點 $(1, 3)$ 向圓 $x^2 + y^2 = 1$ 作切線：先驗 $x = 1$ 到原點距離恰為 $1 = r$（第一條切線）；再設點斜式由 $d = 1$ 僅得一斜率 $m = \\dfrac{4}{3}$（第二條切線 $4x - 3y + 5 = 0$）。",
+    "pitfall": "全高中解析幾何最高頻扣分點：設點斜式解出只有一個 $m$ 值就以為答案只有一條切線，漏掉「無斜率的鉛直切線 $x = x_0$」！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "求過圓外一點 $(1, 3)$ 且與圓 $x^2 + y^2 = 1$ 相切的直線時，設點斜式 $y - 3 = m(x - 1)$ 代入 $d = r$ 竟只解出一個 $m$ 值，原因為何？",
+      "mcqCorrect": "因為另一條切線為無斜率的鉛直線 $x = 1$",
+      "mcqDistractors": [
+        "因為點 $(1, 3)$ 其實在圓上，所以只有一條切線",
+        "因為該點到圓只能作一條切線",
+        "因為另一條切線是水平線 $y = 3$"
+      ],
+      "clozeTemplate": "過圓外一點 $P(x_0, y_0)$ 向圓作切線，必有 {{blank}} 條切線；使用點斜式前須特別檢驗鉛直線 $x = x_0$。",
+      "clozeAnswer": "$2$",
+      "clozeOptions": [
+        "$2$",
+        "$1$",
+        "$0$",
+        "無窮多"
+      ],
+      "tfStatement": "過點 $(1, 3)$ 且與圓 $x^2 + y^2 = 1$ 相切的直線必有兩條。",
+      "tfAnswer": true,
+      "tfReason": "正確！因 $(1, 3)$ 到圓心 $(0, 0)$ 距離 $\\sqrt{10} > 1$ 在圓外，故必有兩條切線（其中一條是鉛直線 $x = 1$）。"
+    }
+  },
+  {
+    "id": "m1-u08-01",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 8,
+    "unitTitle": "多項式的除法原理",
+    "section": "多項式的基本概念",
+    "curriculumCodes": [
+      "A-10-2"
+    ],
+    "category": "定義",
+    "name": "多項式的定義、次數與零多項式",
+    "enName": "Polynomial, Degree & Zero Polynomial",
+    "symbol": "f(x) = a_n x^n + \\cdots + a_1 x + a_0",
+    "statement": "形如 $a_n x^n + a_{n-1}x^{n-1} + \\cdots + a_1 x + a_0$（$n$ 為非負整數，係數皆為實數）的式子稱為 $x$ 的多項式。最高次「非零項」的次數記為 $\\deg f(x)$，其係數稱首項係數。常數多項式分為兩類：(1) 非零常數 $f(x) = a_0$（$a_0 \\neq 0$）為「零次多項式」（$\\deg f = 0$）；(2) $f(x) = 0$ 稱為「零多項式」，不規定其次數。",
+    "conditions": "變數 $x$ 的次方必為非負整數（不可在分母、根號或絕對值內）；特別區分「零次多項式」與「零多項式」。",
+    "explanation": "例如 $\\dfrac{1}{x}$、$\\sqrt{x}$、$|x|$ 都不是多項式。為何 $f(x) = 0$ 不定義次數？因為若給它次數 $0$，乘法次數公式 $\\deg(f \\cdot g) = \\deg f + \\deg g$ 會失效。",
+    "example": "$f(x) = 5$ 是零次多項式（$\\deg f = 0$）；$g(x) = 0$ 是零多項式（無次數）。",
+    "pitfall": "常混淆「零多項式（$f(x) = 0$，沒有次數）」與「零次多項式（$f(x) = c \\neq 0$，次數為 $0$）」！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於常數多項式 $f(x) = 0$ 與 $g(x) = -7$ 的次數，下列何者正確？",
+      "mcqCorrect": "$f(x) = 0$ 為零多項式（不規定次數），$g(x) = -7$ 為零次多項式（次數為 $0$）",
+      "mcqDistractors": [
+        "兩者的次數皆為 $0$",
+        "$f(x) = 0$ 的次數為 $0$，$g(x) = -7$ 的次數為 $1$",
+        "兩者皆不規定次數"
+      ],
+      "clozeTemplate": "多項式 $f(x) = a_n x^n + \\cdots + a_0$ 中，變數 $x$ 的所有次方必須為 {{blank}}，且 $x$ 不得出現於分母、根號或絕對值內。",
+      "clozeAnswer": "非負整數（正整數或 $0$）",
+      "clozeOptions": [
+        "非負整數（正整數或 $0$）",
+        "任意實數",
+        "正整數",
+        "任意整數"
+      ],
+      "tfStatement": "零多項式 $f(x) = 0$ 的次數等於 $0$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！零多項式 $f(x) = 0$「不規定其次數」；次數為 $0$ 的是「非零常數多項式（零次多項式）」。"
+    }
+  },
+  {
+    "id": "m1-u08-02",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 8,
+    "unitTitle": "多項式的除法原理",
+    "section": "多項式的基本概念",
+    "curriculumCodes": [
+      "A-10-2"
+    ],
+    "category": "定義",
+    "name": "多項式相等與比較係數／代值法",
+    "enName": "Equality of Polynomials",
+    "symbol": "f(x) = g(x) \\implies \\forall \\alpha,\\; f(\\alpha) = g(\\alpha)",
+    "statement": "兩多項式 $f(x)$ 與 $g(x)$ 的次數及所有同次項係數均完全相等時，稱兩多項式相等。此時無論 $x$ 代入任意實數 $\\alpha$，恆有 $f(\\alpha) = g(\\alpha)$。",
+    "conditions": "對「所有」實數 $\\alpha$ 皆成立（恆等式），而非僅對一兩個特定數成立。",
+    "explanation": "求恆等式中的未知係數有兩大法寶：(1) 展開比較同次項係數；(2) 代入巧妙數值（讓括號變 $0$ 的數值）快速解出未知數。",
+    "example": "若 $x^2 + 3x + 1 = a(x-1)^2 + b(x-1) + c$，代入 $x = 1$ 可瞬間得 $c = 5$，而不必先全部展開。",
+    "pitfall": "僅有少數點相等（如 $f(1) = g(1)$）不代表兩多項式相等！但若兩個不超過 $n$ 次的多項式在超過 $n$ 個相異點的值都相等，則兩多項式必恆等。",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "已知恆等式 $2x^2 - 5x + 4 = a(x - 1)^2 + b(x - 1) + c$ 對任意實數 $x$ 皆成立，最快求得常數 $c$ 的方式為何？",
+      "mcqCorrect": "直接代入 $x = 1$，得 $c = 2(1)^2 - 5(1) + 4 = 1$",
+      "mcqDistractors": [
+        "直接代入 $x = 0$，即可單獨解出 $c$",
+        "取 $x^2$ 的係數即為 $c$",
+        "無法以代入數值求解"
+      ],
+      "clozeTemplate": "兩個多項式相等的定義為：它們的 {{blank}} 以及各同次項的係數都完全相等。",
+      "clozeAnswer": "次數",
+      "clozeOptions": [
+        "次數",
+        "常數項",
+        "圖形截距",
+        "項數"
+      ],
+      "tfStatement": "若兩多項式 $f(x)$ 與 $g(x)$ 相等，則對於任意實數 $\\alpha$，皆滿足 $f(\\alpha) = g(\\alpha)$。",
+      "tfAnswer": true,
+      "tfReason": "正確！相等的兩多項式在代入任何實數時必產生相同的值，這正是代值法求未知係數的理論依據。"
+    }
+  },
+  {
+    "id": "m1-u08-03",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 8,
+    "unitTitle": "多項式的除法原理",
+    "section": "多項式的四則運算",
+    "curriculumCodes": [
+      "A-10-2"
+    ],
+    "category": "定理",
+    "name": "多項式的除法原理",
+    "enName": "Polynomial Division Algorithm",
+    "symbol": "f(x) = g(x)q(x) + r(x)",
+    "statement": "設 $f(x), g(x)$ 為多項式且 $g(x) \\neq 0$，則存在「唯一」一組多項式 $q(x)$（商式）與 $r(x)$（餘式），使得 $f(x) = g(x)q(x) + r(x)$，其中必須滿足 $r(x) = 0$ 或 $\\deg r(x) < \\deg g(x)$。",
+    "conditions": "兩大鐵律：(1) 除式 $g(x)$ 不可為零多項式；(2) 餘式 $r(x)$ 要嘛是 $0$，要嘛次數必須「嚴格小於」除式次數（$\\deg r < \\deg g$）。",
+    "explanation": "為何餘式條件要分開寫「$r(x) = 0$ 或 $\\deg r(x) < \\deg g(x)$」？正因為零多項式 $0$ 沒有次數，不能拿來跟 $\\deg g(x)$ 比大小！",
+    "example": "若 $f(x) = (x - 2)(x^5 + 2x - 1) + (x + 1)$，因 $x + 1$ 次數為 $1$ 不小於除式 $x - 2$ 的次數，故 $x + 1$ 不是餘式！須再除以 $x - 2$ 得餘式 $3$。",
+    "pitfall": "考題超級愛出「假餘式陷阱」：給 $f(x) = g(x)q(x) + h(x)$，但 $\\deg h(x) \\ge \\deg g(x)$，直接把 $h(x)$ 當餘式就中招了！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "若 $f(x) = (x - 2)(x^5 + 2x - 1) + (x + 1)$，則 $f(x)$ 除以 $x - 2$ 的正確餘式為何？",
+      "mcqCorrect": "$3$（因 $x + 1 = (x - 2) \\cdot 1 + 3$）",
+      "mcqDistractors": [
+        "$x + 1$",
+        "$1$",
+        "$-1$"
+      ],
+      "clozeTemplate": "除法原理 $f(x) = g(x)q(x) + r(x)$（$g(x) \\neq 0$）中，餘式 $r(x)$ 必須滿足 $r(x) = 0$ 或 {{blank}}。",
+      "clozeAnswer": "$\\deg r(x) < \\deg g(x)$",
+      "clozeOptions": [
+        "$\\deg r(x) < \\deg g(x)$",
+        "$\\deg r(x) \\le \\deg g(x)$",
+        "$\\deg r(x) < \\deg q(x)$",
+        "$\\deg r(x) < \\deg f(x)$"
+      ],
+      "tfStatement": "若 $f(x) = (x - 2)(x^5 + 2x - 1) + (x + 1)$，則 $f(x)$ 除以 $x - 2$ 的餘式為 $x + 1$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！除式 $x - 2$ 為一次式，餘式次數必須小於 $1$（常數），不能是一次式 $x + 1$；正確餘式為 $f(2) = 3$。"
+    }
+  },
+  {
+    "id": "m1-u08-04",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 8,
+    "unitTitle": "多項式的除法原理",
+    "section": "多項式的四則運算",
+    "curriculumCodes": [
+      "A-10-2"
+    ],
+    "category": "方法",
+    "name": "綜合除法與連續綜合除法（表為 $x - a$ 之多項式）",
+    "enName": "Synthetic Division & Taylor Shift",
+    "symbol": "f(x) = c_n(x-a)^n + \\cdots + c_1(x-a) + c_0",
+    "statement": "當除式為首項係數為 $1$ 的一次式 $x - a$ 時，可用綜合除法快速求商與餘：(1) 被除式依降冪排列，缺項必補 $0$；(2) 除式為 $x - a$ 時右側乘數寫 $a$；(3) 上下兩列相加。連續以 $a$ 作綜合除法，由內而外所得餘數即為 $f(x)$ 表成 $(x - a)$ 多項式的各項係數 $c_0, c_1, \\dots, c_n$。",
+    "conditions": "108 課綱之綜合除法僅針對除式「$x - a$」（一次項係數為 $1$）；若除式為 $x + 3$，右側乘數要寫 $-3$。",
+    "explanation": "連續綜合除法把多項式改寫為 $(x - a)$ 的冪次展開後，不僅能快速估算 $f(a + 0.001)$ 的近似值，更是單元 10「三次函數局部近似直線」與未來微積分的關鍵工具！",
+    "example": "將 $f(x) = x^3 - 3x^2 + 5x - 1$ 連續以 $1$ 做綜合除法，可表成 $(x-1)^3 + 2(x-1) + 2$，估計 $f(1.001) \\approx 2(0.001) + 2 = 2.002$。",
+    "pitfall": "三大常見計算錯：(1) 被除式有缺項卻忘記補 $0$；(2) 除以 $x + 3$ 時右側誤寫 $+3$；(3) 做運算時誤用長除法的「相減」而非綜合除法的「相加」！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "使用綜合除法計算 $(2x^3 - 5x + 1) \\div (x + 2)$ 時，第一列係數與右側乘數應如何書寫？",
+      "mcqCorrect": "第一列寫 $2,\\; 0,\\; -5,\\; 1$，右側乘數寫 $-2$，直行運算採相加",
+      "mcqDistractors": [
+        "第一列寫 $2,\\; -5,\\; 1$，右側乘數寫 $-2$",
+        "第一列寫 $2,\\; 0,\\; -5,\\; 1$，右側乘數寫 $+2$",
+        "第一列寫 $2,\\; 0,\\; -5,\\; 1$，右側乘數寫 $-2$，直行運算採相減"
+      ],
+      "clozeTemplate": "將多項式 $f(x)$ 連續除以 $(x - a)$ 作綜合除法時，第一層求出的餘數對應展開式 $c_n(x-a)^n + \\cdots + c_1(x-a) + c_0$ 中的 {{blank}}。",
+      "clozeAnswer": "常數項 $c_0$",
+      "clozeOptions": [
+        "常數項 $c_0$",
+        "首項係數 $c_n$",
+        "一次項係數 $c_1$",
+        "全部係數之和"
+      ],
+      "tfStatement": "使用綜合除法計算多項式除以 $x + 3$ 時，右側乘數應填入 $3$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。因為 $x + 3 = x - (-3)$，對應 $x - a$ 中的 $a = -3$，故右側乘數應填入 $-3$。"
+    }
+  },
+  {
+    "id": "m1-u08-05",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 8,
+    "unitTitle": "多項式的除法原理",
+    "section": "餘式定理",
+    "curriculumCodes": [
+      "A-10-2"
+    ],
+    "category": "定理",
+    "name": "餘式定理與除式倍數變化性質",
+    "enName": "Remainder Theorem",
+    "symbol": "f(x) \\div (ax - b) \\implies \\text{餘式 } r = f\\left(\\frac{b}{a}\\right)",
+    "statement": "多項式 $f(x)$ 除以一次多項式 $ax - b$（$a \\neq 0$）所得的餘式恰為常數 $f\\left(\\dfrac{b}{a}\\right)$。若將除式乘以非零常數 $k$（例如從 $x + 1$ 改為 $3x + 3$），則餘式維持不變，但商式會變為原來的 $\\dfrac{1}{k}$ 倍。",
+    "conditions": "僅適用於「一次除式」$ax - b$（$a \\neq 0$）；令除式等於 $0$ 解出 $x = \\dfrac{b}{a}$ 代入被除式即可得餘式。",
+    "explanation": "由除法原理 $f(x) = (ax - b)q(x) + r = k(ax - b)\\cdot\\left[\\dfrac{1}{k}q(x)\\right] + r$，一眼就能看清為何除式變 $k$ 倍時「餘式不變、商式變 $\\dfrac{1}{k}$ 倍」。另可逆用餘式定理，以綜合除法求高次多項式 $f(c)$ 的值！",
+    "example": "$f(x)$ 除以 $x + 1$ 與除以 $3x + 3$ 的餘式皆等於 $f(-1)$，但除以 $3x + 3$ 的商式只有原商式的 $\\dfrac{1}{3}$。",
+    "pitfall": "最經典是非題配對：除以 $x+1$ 與除以 $3x+3$，「餘式相同（○）」，但「商式相同（×）」！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設多項式 $f(x)$ 除以 $x + 1$ 的商式為 $q(x)$（$q(x) \\neq 0$）、餘式為 $r$，則 $f(x)$ 除以 $3x + 3$ 的商式與餘式分別為何？",
+      "mcqCorrect": "商式為 $\\dfrac{1}{3}q(x)$，餘式仍為 $r$",
+      "mcqDistractors": [
+        "商式為 $q(x)$，餘式仍為 $r$",
+        "商式為 $3q(x)$，餘式為 $3r$",
+        "商式為 $\\dfrac{1}{3}q(x)$，餘式為 $\\dfrac{1}{3}r$"
+      ],
+      "clozeTemplate": "依據餘式定理，多項式 $f(x)$ 除以一次式 $ax - b$（$a \\neq 0$）的餘式等於 {{blank}}。",
+      "clozeAnswer": "$f\\left(\\dfrac{b}{a}\\right)$",
+      "clozeOptions": [
+        "$f\\left(\\dfrac{b}{a}\\right)$",
+        "$f\\left(-\\dfrac{b}{a}\\right)$",
+        "$f(b)$",
+        "$a\\cdot f(b)$"
+      ],
+      "tfStatement": "對任意多項式 $f(x)$，$f(x)$ 除以 $x + 1$ 的餘式與 $f(x)$ 除以 $3x + 3$ 的餘式必定相同。",
+      "tfAnswer": true,
+      "tfReason": "正確！兩次除法的餘式均等於 $f(-1)$；只有商式會變成原來的 $\\dfrac{1}{3}$ 倍。"
+    }
+  },
+  {
+    "id": "m1-u08-06",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 8,
+    "unitTitle": "多項式的除法原理",
+    "section": "餘式定理",
+    "curriculumCodes": [
+      "A-10-2"
+    ],
+    "category": "方法",
+    "name": "除式為二次式的餘式求法",
+    "enName": "Remainder upon Quadratic Division",
+    "symbol": "f(x) = (x-a)(x-b)q(x) + (px + q)",
+    "statement": "已知 $f(x)$ 分別除以兩相異一次式 $(x - a)$ 與 $(x - b)$（$a \\neq b$）的餘式為 $f(a), f(b)$，欲求 $f(x)$ 除以二次式 $(x - a)(x - b)$ 的餘式時，設餘式為不超過一次的 $px + q$，由除法原理代入 $x = a$ 與 $x = b$ 解二元一次聯立方程式即得。",
+    "conditions": "必須確認除式為二次式（故餘式最多為一次式 $px + q$），且 $a \\neq b$ 才能構成兩條獨立方程式。",
+    "explanation": "因 $(x-a)(x-b)$ 在 $x=a$ 與 $x=b$ 時皆為 $0$，未知的商式 $q(x)$ 會自動消去，只剩下 $pa+q=f(a)$ 與 $pb+q=f(b)$。",
+    "example": "已知 $f(1) = 3$、$f(2) = 7$，設除以 $(x-1)(x-2)$ 的餘式為 $px + q$，得 $p+q=3, 2p+q=7 \\Rightarrow p=4, q=-1$，故餘式為 $4x - 1$。",
+    "pitfall": "不可把兩次餘式直接相乘！即 $f(x)$ 除以 $(x-a)(x-b)$ 的餘式「不等於」$f(a) \\cdot f(b)$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知多項式 $f(x)$ 滿足 $f(1) = 2$ 且 $f(3) = 8$，求 $f(x)$ 除以 $(x - 1)(x - 3)$ 的餘式為何？",
+      "mcqCorrect": "$3x - 1$",
+      "mcqDistractors": [
+        "$16$",
+        "$2x + 8$",
+        "$3x + 1$"
+      ],
+      "clozeTemplate": "求 $f(x)$ 除以二次式 $(x - a)(x - b)$（$a \\neq b$）的餘式時，因除式為二次式，應將餘式假設為 {{blank}}。",
+      "clozeAnswer": "$px + q$",
+      "clozeOptions": [
+        "$px + q$",
+        "常數 $r$",
+        "$px^2 + qx + r$",
+        "$f(a)f(b)$"
+      ],
+      "tfStatement": "若 $f(x)$ 除以 $x - 1$ 餘 $2$，除以 $x - 2$ 餘 $3$，則 $f(x)$ 除以 $(x - 1)(x - 2)$ 的餘式必為 $2 \\times 3 = 6$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！應設餘式為 $px + q$，代入得 $p+q=2$ 與 $2p+q=3$，解得餘式為 $x + 1$，絕非兩餘式相乘。"
+    }
+  },
+  {
+    "id": "m1-u08-07",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 8,
+    "unitTitle": "多項式的除法原理",
+    "section": "因式定理",
+    "curriculumCodes": [
+      "A-10-2"
+    ],
+    "category": "定理",
+    "name": "整除、因式與因式定理",
+    "enName": "Factor Theorem",
+    "symbol": "(ax - b) \\mid f(x) \\iff f\\left(\\frac{b}{a}\\right) = 0",
+    "statement": "當 $f(x)$ 除以非零多項式 $g(x)$ 的餘式為 $0$（即 $f(x) = g(x)q(x)$），稱 $g(x)$ 為 $f(x)$ 的因式。因式定理指出：一次多項式 $ax - b$（$a \\neq 0$）為 $f(x)$ 的因式，若且唯若 $f\\left(\\dfrac{b}{a}\\right) = 0$。此外，若 $g(x)$ 為 $f(x)$ 的因式，則其任意非零常數倍 $c\\cdot g(x)$（$c \\neq 0$）亦為 $f(x)$ 的因式。",
+    "conditions": "僅針對一次式 $ax - b$（$a \\neq 0$）；因式可任意乘上非零常數，仍具整除性。",
+    "explanation": "因式定理正是餘式定理在「餘式 $r = 0$」時的特例，同時建立了「多項式因式」與「方程式實根」的橋樑。",
+    "example": "檢驗 $f(x) = x^5 + 1$ 是否可被 $x + 1$ 整除：因 $f(-1) = (-1)^5 + 1 = 0$，由因式定理知 $x + 1$（以及 $2x + 2$、$-x - 1$ 等）皆為 $f(x)$ 的因式。",
+    "pitfall": "若 $2x - 1$ 是 $f(x)$ 的因式，別誤以為 $x - \\dfrac{1}{2}$ 或 $6x - 3$ 不是因式——在實係數多項式中，非零常數倍皆為等價因式！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知多項式 $f(x)$ 滿足 $f\\left(\\dfrac{1}{2}\\right) = 0$，則下列何者「不是」$f(x)$ 必然擁有的因式？",
+      "mcqCorrect": "$x + \\dfrac{1}{2}$",
+      "mcqDistractors": [
+        "$x - \\dfrac{1}{2}$",
+        "$2x - 1$",
+        "$6x - 3$"
+      ],
+      "clozeTemplate": "依據因式定理，一次式 $ax - b$（$a \\neq 0$）是多項式 $f(x)$ 的因式之充要條件為 {{blank}}。",
+      "clozeAnswer": "$f\\left(\\dfrac{b}{a}\\right) = 0$",
+      "clozeOptions": [
+        "$f\\left(\\dfrac{b}{a}\\right) = 0$",
+        "$f\\left(-\\dfrac{b}{a}\\right) = 0$",
+        "$f(b) = 0$",
+        "$f(a) = b$"
+      ],
+      "tfStatement": "多項式 $f(x) = x^5 + 1$ 可以被 $x + 1$ 整除。",
+      "tfAnswer": true,
+      "tfReason": "正確！代入 $x = -1$ 得 $f(-1) = (-1)^5 + 1 = 0$，依因式定理可知 $x + 1$ 必整除 $x^5 + 1$。"
+    }
+  },
+  {
+    "id": "m1-u08-08",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 8,
+    "unitTitle": "多項式的除法原理",
+    "section": "因式定理",
+    "curriculumCodes": [
+      "A-10-2"
+    ],
+    "category": "定理",
+    "name": "因式定理的推廣",
+    "enName": "Generalized Factor Theorem",
+    "symbol": "f(a_1) = \\cdots = f(a_n) = 0 \\implies \\prod_{i=1}^n (x - a_i) \\mid f(x)",
+    "statement": "若 $a_1, a_2, \\dots, a_n$ 是 $n$ 個「兩兩相異」的實數，且多項式 $f(x)$ 滿足 $f(a_1) = f(a_2) = \\cdots = f(a_n) = 0$，則乘積 $(x - a_1)(x - a_2)\\cdots(x - a_n)$ 必為 $f(x)$ 的因式。",
+    "conditions": "$a_1, a_2, \\dots, a_n$ 必須「彼此相異」！若其中有數值重複（例如 $a_1 = a_2$），無法單由 $f(a_1)=0$ 推出 $(x - a_1)^2$ 是因式。",
+    "explanation": "配合「因式的非零常數倍仍為因式」，此定理是「已知多項式次數與多個零點，反求整個多項式」的最強武器。",
+    "example": "已知三次多項式 $f(x)$ 滿足 $f(-1) = f\\left(\\dfrac{1}{2}\\right) = 0$，則 $(x+1)(2x-1)$ 必為因式，可直接設 $f(x) = (x+1)(2x-1)(ax+b)$。",
+    "pitfall": "若三次多項式 $f(x)$ 滿足 $f(1) = f(2) = f(3) = 5$（注意不是 $0$！），應構造 $g(x) = f(x) - 5$ 再套用推廣定理，設 $f(x) = a(x-1)(x-2)(x-3) + 5$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知多項式 $f(x)$ 滿足 $f(-1) = 0$ 且 $f\\left(\\dfrac{1}{2}\\right) = 0$，依據因式定理的推廣，下列何者必為 $f(x)$ 的因式？",
+      "mcqCorrect": "$(x + 1)(2x - 1)$",
+      "mcqDistractors": [
+        "$(x - 1)(2x + 1)$",
+        "$(x + 1)^2(2x - 1)$",
+        "$(x + 1)(x - 2)$"
+      ],
+      "clozeTemplate": "欲由 $f(a_1) = f(a_2) = \\cdots = f(a_n) = 0$ 推得 $(x-a_1)\\cdots(x-a_n)$ 為 $f(x)$ 的因式，前提為 $a_1, \\dots, a_n$ 必須 {{blank}}。",
+      "clozeAnswer": "兩兩相異（互不相同）",
+      "clozeOptions": [
+        "兩兩相異（互不相同）",
+        "皆為整數",
+        "皆為正數",
+        "依序遞增且為連續整數"
+      ],
+      "tfStatement": "若三次多項式 $f(x)$ 滿足 $f(1) = f(2) = f(3) = 4$，則 $f(x)$ 可設為 $a(x - 1)(x - 2)(x - 3) + 4$（$a \\neq 0$）。",
+      "tfAnswer": true,
+      "tfReason": "正確！令 $g(x) = f(x) - 4$，則 $g(1)=g(2)=g(3)=0$，故 $g(x) = a(x-1)(x-2)(x-3)$，移項即得。"
+    }
+  },
+  {
+    "id": "m1-u09-01",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 9,
+    "unitTitle": "一次與二次函數",
+    "section": "函數的概念",
+    "curriculumCodes": [
+      "F-10-1"
+    ],
+    "category": "定義",
+    "name": "函數的定義與圖形",
+    "enName": "Definition & Graph of a Function",
+    "symbol": "y = f(x)",
+    "statement": "設 $x, y$ 為兩變數，當給定任一自變數 $x$ 的值時，應變數 $y$ 的值皆隨之「唯一確定」，則稱 $y$ 是 $x$ 的函數，記作 $y = f(x)$。坐標平面上所有點 $(x, f(x))$ 所組成的集合稱為函數的圖形。",
+    "conditions": "「一對一」與「多對一」皆是函數，但「一對多」（同一個 $x$ 對應多個 $y$）不是函數！",
+    "explanation": "幾何上可用「鉛直線檢驗法」判別：任意鉛直線與函數圖形至多只交於一點（例如圓 $x^2 + y^2 = 1$ 不是 $x$ 的函數）。",
+    "example": "常數函數 $f(x) = 3$ 屬於多對一，仍是函數；但 $y^2 = x$（當 $x = 4$ 時 $y = \\pm 2$）則不是 $x$ 的函數。",
+    "pitfall": "常誤以為「兩個不同 $x$ 對應同一個 $y$」就不算函數——其實「多對一」完全合法，禁止的只有「一個 $x$ 對應多個 $y$」！",
+    "importance": 2,
+    "quiz": {
+      "mcqPrompt": "關於變數 $y$ 是否為 $x$ 的函數，下列敘述何者正確？",
+      "mcqCorrect": "每給定一個 $x$ 值，必須恰好唯一決定一個 $y$ 值；允許不同 $x$ 對應相同 $y$",
+      "mcqDistractors": [
+        "每個 $y$ 值也必須唯一對應回一個 $x$ 值",
+        "方程式 $x^2 + y^2 = 4$ 定義了 $y$ 是 $x$ 的函數",
+        "常數關係 $y = 5$ 不是函數"
+      ],
+      "clozeTemplate": "若每給定一個自變數 $x$ 的值，應變數 $y$ 的值都能 {{blank}}，則稱 $y$ 是 $x$ 的函數。",
+      "clozeAnswer": "唯一確定",
+      "clozeOptions": [
+        "唯一確定",
+        "嚴格遞增",
+        "大於零",
+        "互不重複"
+      ],
+      "tfStatement": "坐標平面上，任意一條鉛直線與一個函數 $y = f(x)$ 的圖形，至多只能有一個交點。",
+      "tfAnswer": true,
+      "tfReason": "正確！若某鉛直線 $x = c$ 與圖形交於兩點，代表同一個 $x = c$ 對應兩個不同 $y$ 值，違反函數唯一性。"
+    }
+  },
+  {
+    "id": "m1-u09-02",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 9,
+    "unitTitle": "一次與二次函數",
+    "section": "一次函數",
+    "curriculumCodes": [
+      "F-10-1"
+    ],
+    "category": "定義",
+    "name": "一次函數的圖形與變化率",
+    "enName": "Linear Function & Rate of Change",
+    "symbol": "f(x) = ax + b \\quad (a \\neq 0)",
+    "statement": "形如 $y = f(x) = ax + b$（$a \\neq 0$）的函數稱為一次函數，其圖形為斜率 $a$、$y$ 截距 $b$ 的直線：$a > 0$ 時由左往右上升（遞增）；$a < 0$ 時由左往右下降（遞減）。對任意兩點滿足 $f(x_2) - f(x_1) = a(x_2 - x_1)$。",
+    "conditions": "必須滿足「$a \\neq 0$」；若 $a = 0$ 則退化為常數函數 $f(x) = b$（水平線），不稱為一次函數。",
+    "explanation": "係數 $a$ 即為直線斜率，代表「$x$ 每增加 $1$ 單位，函數值改變 $a$ 單位」的恆定變化率。",
+    "example": "一次函數 $y = 2x + 3$ 的斜率為 $2$（由左往右上升）、$y$ 截距為 $3$；當 $x$ 增加 $4$ 時，$y$ 增加 $2 \\times 4 = 8$。",
+    "pitfall": "別把 $y = ax + b$ 中的斜率 $a$ 與 $y$ 截距 $b$ 看反！例如 $y = 2x + 3$ 的斜率是 $2$，不是 $3$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於一次函數 $y = f(x) = -3x + 5$ 的圖形特徵，下列何者正確？",
+      "mcqCorrect": "斜率為 $-3$、$y$ 截距為 $5$，且圖形由左往右下降",
+      "mcqDistractors": [
+        "斜率為 $5$、$y$ 截距為 $-3$",
+        "當 $x$ 增加 $2$ 單位時，$y$ 增加 $6$ 單位",
+        "圖形是一條水平直線"
+      ],
+      "clozeTemplate": "對於一次函數 $f(x) = ax + b$（$a \\neq 0$），任意兩點的函數值差滿足 $f(x_2) - f(x_1) =$ {{blank}}。",
+      "clozeAnswer": "$a(x_2 - x_1)$",
+      "clozeOptions": [
+        "$a(x_2 - x_1)$",
+        "$b(x_2 - x_1)$",
+        "$a(x_2 + x_1)$",
+        "$(a+b)(x_2 - x_1)$"
+      ],
+      "tfStatement": "一次函數 $y = 2x + 3$ 的圖形是一條斜率為 $3$ 的直線。",
+      "tfAnswer": false,
+      "tfReason": "錯誤。在 $y = ax + b$ 中，$x$ 項係數 $2$ 才是斜率，常數項 $3$ 是 $y$ 截距。"
+    }
+  },
+  {
+    "id": "m1-u09-03",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 9,
+    "unitTitle": "一次與二次函數",
+    "section": "一次函數",
+    "curriculumCodes": [
+      "F-10-1"
+    ],
+    "category": "定理",
+    "name": "一次函數的分點公式（線性內插原理）",
+    "enName": "Section Formula for Linear Functions",
+    "symbol": "f\\left(\\frac{nx_1 + mx_2}{m+n}\\right) = \\frac{nf(x_1) + mf(x_2)}{m+n}",
+    "statement": "設 $f(x)$ 為一次函數，若 $x$ 位於 $x_1$ 與 $x_2$ 之間且分割比例為 $m : n$（即 $x = \\dfrac{nx_1 + mx_2}{m+n}$，$m, n > 0$），則其函數值 $f(x)$ 亦以相同比例 $m : n$ 分割 $f(x_1)$ 與 $f(x_2)$，即 $f(x) = \\dfrac{nf(x_1) + mf(x_2)}{m+n}$。",
+    "conditions": "僅「一次函數（直線）」嚴格滿足此線性比例性質；二次或高次函數一般不成立。",
+    "explanation": "由平行線截比例線段性質可知，$x$ 軸上的分點比例會原封不動映射到 $y$ 軸的函數值上，這正是科學與查表「線性內插法」的數學基礎！",
+    "example": "已知一次函數滿足 $f(10) = 20$、$f(20) = 50$，因 $13$ 在 $10$ 與 $20$ 之間的比例為 $3 : 7$，故 $f(13) = \\dfrac{7(20) + 3(50)}{10} = 29$。",
+    "pitfall": "與數線分點公式相同，套用時務必「交叉相乘」（靠近 $x_1$ 的比例 $m$ 乘對面的 $f(x_2)$），別把 $m, n$ 乘反了！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "設 $f(x)$ 為一次函數，已知 $f(2) = 10$、$f(6) = 30$，利用分點公式求 $f(3)$ 的值為何？",
+      "mcqCorrect": "$15$（因 $3$ 分割 $[2, 6]$ 為 $1:3$，故 $\\dfrac{3 \\times 10 + 1 \\times 30}{4} = 15$）",
+      "mcqDistractors": [
+        "$25$",
+        "$20$",
+        "$12$"
+      ],
+      "clozeTemplate": "科學查表常用的「線性內插法」，背後的數學原理即是一次函數的 {{blank}}。",
+      "clozeAnswer": "分點公式",
+      "clozeOptions": [
+        "分點公式",
+        "餘式定理",
+        "算幾不等式",
+        "判別式"
+      ],
+      "tfStatement": "若 $f(x)$ 為一次函數，則對任意實數 $x_1, x_2$ 必有 $f\\left(\\dfrac{x_1+x_2}{2}\\right) = \\dfrac{f(x_1)+f(x_2)}{2}$。",
+      "tfAnswer": true,
+      "tfReason": "正確！取分點比例 $m = n = 1$（中點），一次函數中點的函數值恰等於兩端函數值的平均。"
+    }
+  },
+  {
+    "id": "m1-u09-04",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 9,
+    "unitTitle": "一次與二次函數",
+    "section": "二次函數",
+    "curriculumCodes": [
+      "F-10-1",
+      "G-10-1"
+    ],
+    "category": "性質",
+    "name": "二次函數 $y = ax^2$ 的圖形與對稱性",
+    "enName": "Parabola y = ax^2 & Symmetry",
+    "symbol": "y = ax^2 \\; (a \\neq 0),\\; f(-x) = f(x)",
+    "statement": "對 $y = ax^2$（$a \\neq 0$）：(1) 圖形為以原點 $(0,0)$ 為頂點、$y$ 軸為對稱軸的拋物線（滿足 $f(-x)=f(x)$）；(2) $a > 0$ 開口向上，$a < 0$ 開口向下，且 $|a|$ 愈大開口愈小（愈窄）；(3) $y = ax^2$ 與 $y = -ax^2$ 的圖形對稱於 $x$ 軸。",
+    "conditions": "必須 $a \\neq 0$；比較開口寬窄看的是「絕對值 $|a|$」而非 $a$ 本身的正負。",
+    "explanation": "凡滿足 $f(-x) = f(x)$ 的函數，其圖形必對稱於 $y$ 軸（偶函數幾何意義）；兩拋物線能透過平移完全重合的充要條件是「二次項係數 $a$ 相等」。",
+    "example": "$y = -5x^2$ 的開口比 $y = 2x^2$ 更小（更窄），因為 $|-5| = 5 > |2|$。",
+    "pitfall": "常誤記成「$|a|$ 愈大開口愈大」！記住 $y = 100x^2$ 漲得超快、圖形很尖很窄，所以 $|a|$ 愈大開口愈「小」！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於拋物線 $y = 2x^2$ 與 $y = -5x^2$ 的開口方向與大小比較，何者正確？",
+      "mcqCorrect": "$y = 2x^2$ 開口向上且較寬，$y = -5x^2$ 開口向下且開口較小（較窄）",
+      "mcqDistractors": [
+        "$y = -5x^2$ 的開口較寬，因為 $|-5| > |2|$",
+        "兩者皆開口向上，且對稱於 $x$ 軸",
+        "$y = 2x^2$ 可透過平移與 $y = -2x^2$ 完全重合"
+      ],
+      "clozeTemplate": "拋物線 $y = ax^2$（$a \\neq 0$）中，當 $|a|$ 的值愈大時，拋物線的開口愈 {{blank}}。",
+      "clozeAnswer": "小（窄）",
+      "clozeOptions": [
+        "小（窄）",
+        "大（寬）",
+        "偏右",
+        "偏上"
+      ],
+      "tfStatement": "將拋物線 $y = 2x^2$ 與 $y = -2x^2$ 繪於同一坐標平面，兩圖形對稱於 $x$ 軸。",
+      "tfAnswer": true,
+      "tfReason": "正確！點 $(\\alpha, 2\\alpha^2)$ 對於 $x$ 軸的對稱點恰為 $(\\alpha, -2\\alpha^2)$，故兩拋物線對稱於 $x$ 軸。"
+    }
+  },
+  {
+    "id": "m1-u09-05",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 9,
+    "unitTitle": "一次與二次函數",
+    "section": "二次函數",
+    "curriculumCodes": [
+      "F-10-1"
+    ],
+    "category": "公式",
+    "name": "二次函數的配方法、頂點與平移",
+    "enName": "Completing the Square, Vertex & Translation",
+    "symbol": "y = a(x - h)^2 + k,\\; h = -\\frac{b}{2a}",
+    "statement": "二次函數 $y = ax^2 + bx + c$（$a \\neq 0$）經配方法可化為標準式 $y = a(x - h)^2 + k$，其中頂點為 $(h, k) = \\left(-\\dfrac{b}{2a}, -\\dfrac{b^2 - 4ac}{4a}\\right)$，對稱軸為鉛直線 $x = -\\dfrac{b}{2a}$。其圖形可由 $y = ax^2$ 往右平移 $h$ 單位、往上平移 $k$ 單位得到。",
+    "conditions": "配方時先提出二次項係數 $a$（$a \\neq 0$）；左右平移遵循「右減左加」，上下平移遵循「上加下減（於等號右側 $+k$）」。",
+    "explanation": "看到 $y = (2x + 1)^2 + 3$ 時，可先提係數化為 $4\\left(x + \\dfrac{1}{2}\\right)^2 + 3$，直接令括號內 $2x + 1 = 0$ 即可快速找到對稱軸 $x = -\\dfrac{1}{2}$。",
+    "example": "將 $y = 2x^2$ 往左平移 $1$ 單位、向下平移 $3$ 單位，得到 $y = 2(x + 1)^2 - 3$，頂點為 $(-1, -3)$。",
+    "pitfall": "兩大陷阱：(1) 看到 $y = (2x+1)^2 + 3$ 忘記 $x$ 係數是 $2$，誤判對稱軸為 $x = -1$；(2) 左右平移記反（左移是 $x + h$，右移是 $x - h$）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "拋物線 $y = (2x + 1)^2 + 3$ 的對稱軸方程式為何？",
+      "mcqCorrect": "$2x + 1 = 0$（即 $x = -\\dfrac{1}{2}$）",
+      "mcqDistractors": [
+        "$x = -1$",
+        "$x = 1$",
+        "$x = 3$"
+      ],
+      "clozeTemplate": "二次函數 $y = ax^2 + bx + c$（$a \\neq 0$）的對稱軸為直線 {{blank}}。",
+      "clozeAnswer": "$x = -\\dfrac{b}{2a}$",
+      "clozeOptions": [
+        "$x = -\\dfrac{b}{2a}$",
+        "$x = \\dfrac{b}{2a}$",
+        "$x = -\\dfrac{b}{3a}$",
+        "$y = -\\dfrac{b}{2a}$"
+      ],
+      "tfStatement": "將拋物線 $y = 2x^2$ 往左平移 $1$ 單位，可得拋物線 $y = 2(x + 1)^2$。",
+      "tfAnswer": true,
+      "tfReason": "正確！向左平移 $1$ 單位是將 $x$ 替換為 $x - (-1) = x + 1$，故得 $y = 2(x + 1)^2$。"
+    }
+  },
+  {
+    "id": "m1-u09-06",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 9,
+    "unitTitle": "一次與二次函數",
+    "section": "二次函數",
+    "curriculumCodes": [
+      "F-10-1"
+    ],
+    "category": "方法",
+    "name": "閉區間上二次函數的最大值與最小值",
+    "enName": "Extrema of Quadratic Functions on Closed Intervals",
+    "symbol": "p \\le x \\le q \\implies \\text{檢驗頂點 } h \\in [p, q]",
+    "statement": "欲求二次函數 $f(x) = a(x - h)^2 + k$ 在有限閉區間 $p \\le x \\le q$ 上的最大值與最小值：(1) 先檢驗頂點橫坐標 $h$ 是否落在 $[p, q]$ 內；(2) 若 $h \\in [p, q]$，一極值在頂點 $x = h$，另一極值在離 $h$ 較遠的端點；(3) 若 $h \\notin [p, q]$，函數在 $[p, q]$ 上嚴格單調，最大與最小值必分別出現於兩端點 $f(p), f(q)$。",
+    "conditions": "全體實數上二次函數只有單邊極值（$a>0$ 只有最小值、$a<0$ 只有最大值）；但限制在閉區間 $[p, q]$ 時，最大值與最小值同時存在！",
+    "explanation": "養成「先配方找頂點 $\\rightarrow$ 畫簡圖標區間 $[p, q]$ $\\rightarrow$ 看距離對稱軸遠近」的習慣，閉區間極值題就能百發百中。",
+    "example": "求 $f(x) = -(x - 1)^2 + 5$ 在 $2 \\le x \\le 4$ 的極值：頂點 $x = 1$ 在區間左側且開口向下，故在 $[2, 4]$ 嚴格遞減，最大值為 $f(2) = 4$、最小值為 $f(4) = -4$。",
+    "pitfall": "最常秒錯的陷阱：沒看自變數範圍 $2 \\le x \\le 4$，直接把頂點高度 $5$ 寫成最大值！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在 $2 \\le x \\le 4$ 的範圍內，二次函數 $f(x) = -(x - 1)^2 + 5$ 的最大值為何？",
+      "mcqCorrect": "$f(2) = 4$",
+      "mcqDistractors": [
+        "$f(1) = 5$",
+        "$f(4) = -4$",
+        "沒有最大值"
+      ],
+      "clozeTemplate": "求二次函數 $f(x) = a(x - h)^2 + k$ 在閉區間 $[p, q]$ 的極值時，第一步必須先檢驗 {{blank}} 是否落在區間 $[p, q]$ 內。",
+      "clozeAnswer": "頂點橫坐標 $h$",
+      "clozeOptions": [
+        "頂點橫坐標 $h$",
+        "常數項 $k$",
+        "判別式 $D$",
+        "原點 $0$"
+      ],
+      "tfStatement": "在 $2 \\le x \\le 4$ 的範圍內，函數 $f(x) = -(x - 1)^2 + 5$ 的最大值為 $f(2)$。",
+      "tfAnswer": true,
+      "tfReason": "正確！頂點 $x = 1$ 不在 $[2, 4]$ 內，且開口向下使圖形在 $x \\ge 1$ 嚴格遞減，故最大值落在左端點 $x = 2$。"
+    }
+  },
+  {
+    "id": "m1-u09-07",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 9,
+    "unitTitle": "一次與二次函數",
+    "section": "二次函數",
+    "curriculumCodes": [
+      "F-10-1"
+    ],
+    "category": "定理",
+    "name": "二次函數與坐標軸的交點分類",
+    "enName": "Intercepts & Discriminant Classification",
+    "symbol": "D = b^2 - 4ac \\; (>,\\; =,\\; < 0)",
+    "statement": "設二次函數 $y = ax^2 + bx + c$（$a \\neq 0$），判別式 $D = b^2 - 4ac$：(1) 與 $y$ 軸恆恰有一個交點 $(0, c)$；(2) 與 $x$ 軸的交點數由 $D$ 決定：$D > 0$ 交於相異兩點、$D = 0$ 相切於一點（頂點在 $x$ 軸上）、$D < 0$ 不相交。",
+    "conditions": "必須 $a \\neq 0$；頂點縱坐標為 $-\\dfrac{D}{4a}$，因此 $D$ 的正負直接決定頂點在 $x$ 軸上方、上方相切還是下方。",
+    "explanation": "求與 $x$ 軸交點即解 $ax^2 + bx + c = 0$ 的實根，故一元二次方程式的判別式 $D$ 完美連結了代數實根個數與拋物線幾何位置。",
+    "example": "$y = x^2 - 2x + 3$ 的 $D = (-2)^2 - 4(1)(3) = -8 < 0$，與 $x$ 軸無交點，但與 $y$ 軸仍交於 $(0, 3)$。",
+    "pitfall": "別把 $x$ 軸與 $y$ 軸搞混：二次函數與 $y$ 軸「永遠恰有一交點」，與 $x$ 軸才有可能 $0$、$1$ 或 $2$ 個交點！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於二次函數 $y = ax^2 + bx + c$（$a \\neq 0$）與兩坐標軸的交點個數，何者正確？",
+      "mcqCorrect": "與 $y$ 軸恆恰有一交點 $(0, c)$；與 $x$ 軸可能有 $0$、$1$ 或 $2$ 個交點",
+      "mcqDistractors": [
+        "與 $x$ 軸恆恰有一交點；與 $y$ 軸可能無交點",
+        "當判別式 $D < 0$ 時，與兩坐標軸皆無交點",
+        "當判別式 $D = 0$ 時，圖形必通過原點"
+      ],
+      "clozeTemplate": "二次函數 $y = ax^2 + bx + c$（$a \\neq 0$）的圖形與 $x$ 軸相切（恰交於一點）的充要條件為判別式 {{blank}}。",
+      "clozeAnswer": "$D = b^2 - 4ac = 0$",
+      "clozeOptions": [
+        "$D = b^2 - 4ac = 0$",
+        "$D > 0$",
+        "$D < 0$",
+        "$c = 0$"
+      ],
+      "tfStatement": "任何二次函數的圖形與 $y$ 軸一定恰有一個交點，但與 $x$ 軸不一定有交點。",
+      "tfAnswer": true,
+      "tfReason": "正確！令 $x = 0$ 必得唯一交點 $(0, c)$；而當 $D < 0$ 時，拋物線完全在 $x$ 軸上方或下方，與 $x$ 軸沒有交點。"
+    }
+  },
+  {
+    "id": "m1-u09-08",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 9,
+    "unitTitle": "一次與二次函數",
+    "section": "二次函數",
+    "curriculumCodes": [
+      "F-10-1"
+    ],
+    "category": "定理",
+    "name": "二次函數恆正與恆負的充要條件",
+    "enName": "Always Positive / Negative Quadratics",
+    "symbol": "\\forall x,\\; ax^2+bx+c > 0 \\iff a > 0 \\land D < 0",
+    "statement": "設 $f(x) = ax^2 + bx + c$（$a \\neq 0$）為二次函數，判別式 $D = b^2 - 4ac$：(1) 對任意實數 $x$，$f(x) > 0$ 恆成立 $\\iff a > 0$ 且 $D < 0$；(2) 對任意實數 $x$，$f(x) < 0$ 恆成立 $\\iff a < 0$ 且 $D < 0$。（若改為 $\\ge 0$ 或 $\\le 0$，則判別式放寬為 $D \\le 0$。）",
+    "conditions": "重要細節：若題目只寫「多項式 $kx^2 + bx + c > 0$ 恆成立」而**未限定為二次函數**，必須額外討論 $k = 0$（退化為正的常數函數）是否也成立！",
+    "explanation": "恆正代表整條拋物線完全浮在 $x$ 軸上方（開口向上且與 $x$ 軸不相交）；恆負代表整條拋物線完全沉在 $x$ 軸下方（開口向下且與 $x$ 軸不相交）。",
+    "example": "欲使 $x^2 + kx + 4 > 0$ 對所有實數 $x$ 恆成立，因 $a = 1 > 0$，僅須 $D = k^2 - 16 < 0 \\implies -4 < k < 4$。",
+    "pitfall": "兩大極高頻陷阱：(1) 恆負時誤把判別式寫成 $D > 0$（恆正、恆負都是與 $x$ 軸不相交，所以**兩者皆須 $D < 0$**！）；(2) 題目含參數 $kx^2 + \\cdots$ 未言二次時忘記檢驗 $k = 0$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "對所有實數 $x$，二次函數 $ax^2 + bx + c < 0$（$a \\neq 0$）恆成立的充要條件為何？",
+      "mcqCorrect": "$a < 0$ 且 $D = b^2 - 4ac < 0$",
+      "mcqDistractors": [
+        "$a < 0$ 且 $D = b^2 - 4ac > 0$",
+        "$a > 0$ 且 $D = b^2 - 4ac < 0$",
+        "僅需 $D < 0$ 即可，不論 $a$ 正負"
+      ],
+      "clozeTemplate": "欲使二次函數 $ax^2 + bx + c \\ge 0$ 對任意實數 $x$ 恆成立，須滿足 $a > 0$ 且判別式 {{blank}}。",
+      "clozeAnswer": "$D \\le 0$",
+      "clozeOptions": [
+        "$D \\le 0$",
+        "$D < 0$",
+        "$D \\ge 0$",
+        "$D > 0$"
+      ],
+      "tfStatement": "若對所有實數 $x$，不等式 $kx^2 + 2kx + 3 > 0$ 恆成立，則 $k$ 的範圍為 $0 < k < 3$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！題目沒有說它是「二次函數」，當 $k = 0$ 時原式變成 $3 > 0$ 亦恆成立，故完整解應包含 $k = 0$，即 $0 \\le k < 3$。"
+    }
+  },
+  {
+    "id": "m1-u10-01",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 10,
+    "unitTitle": "三次函數的圖形特徵",
+    "section": "三次函數的圖形",
+    "curriculumCodes": [
+      "F-10-2",
+      "G-10-1"
+    ],
+    "category": "定義",
+    "name": "點對稱圖形、對稱中心與原點對稱條件",
+    "enName": "Point Symmetry & Odd Function Condition",
+    "symbol": "\\text{對稱原點} \\iff f(-x) = -f(x)",
+    "statement": "若圖形 $\\Gamma$ 上任一點 $P$ 對於定點 $O$ 的對稱點 $Q$（使 $O$ 為 $\\overline{PQ}$ 中點）亦在 $\\Gamma$ 上，則稱 $\\Gamma$ 為點對稱圖形、$O$ 為對稱中心（在微積分中亦稱反曲點）。函數 $y = f(x)$ 的圖形對稱於原點 $(0, 0)$ 的充要條件為 $f(-x) = -f(x)$。",
+    "conditions": "$f(-x) = -f(x)$ 僅檢驗「對稱中心恰好在原點 $(0, 0)$」的點對稱（奇函數）；一般三次函數雖皆為點對稱，但對稱中心不在原點時不滿足 $f(-x) = -f(x)$。",
+    "explanation": "形如 $y = ax^3$ 與 $y = ax^3 + px$（僅含奇次項）的函數皆滿足 $f(-x) = -f(x)$，故圖形皆通過原點且以原點為對稱中心。",
+    "example": "$f(x) = 2x^3 - 3x$ 滿足 $f(-x) = -2x^3 + 3x = -f(x)$，故對稱於原點；但 $g(x) = 2(x-4)^3 + 3(x-4) + 5$ 對稱中心在 $(4, 5)$，不滿足 $g(-x) = -g(x)$。",
+    "pitfall": "最常混淆「點對稱圖形」與「$f(-x) = -f(x)$」！所有三次函數都是點對稱，但只有對稱中心是原點 $(0,0)$ 的三次函數才滿足 $f(-x) = -f(x)$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於三次函數 $f(x) = 2(x - 4)^3 + 3(x - 4) + 5$，下列敘述何者正確？",
+      "mcqCorrect": "圖形為以 $(4, 5)$ 為對稱中心的點對稱圖形，但不滿足 $f(-x) = -f(x)$",
+      "mcqDistractors": [
+        "因為它是點對稱圖形，所以必滿足 $f(-x) = -f(x)$",
+        "圖形以直線 $x = 4$ 為對稱軸",
+        "圖形的對稱中心在 $(-4, 5)$"
+      ],
+      "clozeTemplate": "函數 $y = f(x)$ 的圖形對稱於「原點 $(0, 0)$」的充要條件為對所有 $x$ 恆滿足 {{blank}}。",
+      "clozeAnswer": "$f(-x) = -f(x)$",
+      "clozeOptions": [
+        "$f(-x) = -f(x)$",
+        "$f(-x) = f(x)$",
+        "$f(x) = -f(x)$",
+        "$f(0) = 0$"
+      ],
+      "tfStatement": "因為任何三次函數都是點對稱圖形，所以 $f(x) = 2(x - 4)^3 + 3(x - 4) + 5$ 必滿足 $f(-x) = -f(x)$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$f(-x) = -f(x)$ 只適用於對稱中心在原點 $(0, 0)$ 的函數；此函數對稱中心為 $(4, 5)$。"
+    }
+  },
+  {
+    "id": "m1-u10-02",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 10,
+    "unitTitle": "三次函數的圖形特徵",
+    "section": "三次函數的圖形",
+    "curriculumCodes": [
+      "F-10-2"
+    ],
+    "category": "性質",
+    "name": "三次函數 $y = ax^3 + px$ 的圖形分類",
+    "enName": "Graph Types of y = ax^3 + px",
+    "symbol": "ap \\ge 0\\;(\\text{單調無轉折}),\\; ap < 0\\;(\\text{有波峰與波谷})",
+    "statement": "對於標準原型三次函數 $y = ax^3 + px$（$a \\neq 0$）：(1) 當 $a, p$ 同號或 $p = 0$（$ap \\ge 0$）時，圖形單調遞增（$a>0$）或單調遞減（$a<0$），沒有轉折（無波峰、波谷），與 $x$ 軸僅交於原點；(2) 當 $a, p$ 異號（$ap < 0$）時，圖形具有波峰與波谷（先升後降再升，或先降後升再降），且與 $x$ 軸交於三點 $0$ 與 $\\pm\\sqrt{-\\dfrac{p}{a}}$。",
+    "conditions": "$a \\neq 0$；任何一般三次函數經配三次方平移回原點後，其「形狀（有沒有波峰波谷）」完全只取決於 $a$ 與 $p$ 的同異號！",
+    "explanation": "此外，兩三次函數圖形能經由平移完全重合的充要條件，是配成標準式 $a(x-h)^3 + p(x-h) + k$ 後，「$a$ 與 $p$ 兩者皆分別相等」（不能只看 $a$ 相等，這點與二次函數不同！）。",
+    "example": "$y = x^3 - 3x$ 因 $a = 1, p = -3$ 異號，故有轉折並與 $x$ 軸交於 $0, \\pm\\sqrt{3}$；而 $y = x^3 + 3x$ 同號，故一路嚴格遞增無轉折。",
+    "pitfall": "常拿二次函數經驗誤以為「只要首項係數 $a$ 相同，兩三次函數圖形就能透過平移重合」——錯！三次函數還必須一次項係數 $p$ 也相同才可平移重合！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於兩三次函數 $f(x) = a_1(x-h_1)^3 + p_1(x-h_1) + k_1$ 與 $g(x) = a_2(x-h_2)^3 + p_2(x-h_2) + k_2$，兩圖形能經由平移完全重合的充要條件為何？",
+      "mcqCorrect": "$a_1 = a_2$ 且 $p_1 = p_2$",
+      "mcqDistractors": [
+        "只要 $a_1 = a_2$ 即可",
+        "只要 $a_1 p_1$ 與 $a_2 p_2$ 同號即可",
+        "必須 $h_1 = h_2$ 且 $k_1 = k_2$"
+      ],
+      "clozeTemplate": "三次函數 $y = ax^3 + px$（$a \\neq 0$）的圖形會出現波峰與波谷（轉折）的充要條件為 {{blank}}。",
+      "clozeAnswer": "$a, p$ 異號（$ap < 0$）",
+      "clozeOptions": [
+        "$a, p$ 異號（$ap < 0$）",
+        "$a, p$ 同號（$ap > 0$）",
+        "$p = 0$",
+        "$a > 0$"
+      ],
+      "tfStatement": "函數 $y = x^3 + 2x$ 與 $y = x^3 - 2x$ 因為三次項係數皆為 $1$，所以兩者圖形可以經由平移完全重合。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！前者 $p = 2$（單調遞增無轉折），後者 $p = -2$（有波峰與波谷），形狀完全不同，無法平移重合。"
+    }
+  },
+  {
+    "id": "m1-u10-03",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 10,
+    "unitTitle": "三次函數的圖形特徵",
+    "section": "三次函數的圖形",
+    "curriculumCodes": [
+      "F-10-2"
+    ],
+    "category": "定理",
+    "name": "三次函數標準式、對稱中心與無極值性",
+    "enName": "Cubic Standard Form & Center of Symmetry",
+    "symbol": "y = a(x - h)^3 + p(x - h) + k,\\; h = -\\frac{b}{3a}",
+    "statement": "任意三次函數 $y = f(x) = ax^3 + bx^2 + cx + d$（$a \\neq 0$）皆可配三次方消去二次項，表為標準式 $y = a(x - h)^3 + p(x - h) + k$。其圖形必為點對稱曲線，對稱中心為 $(h, k) = \\left(-\\dfrac{b}{3a},\\; f\\left(-\\dfrac{b}{3a}\\right)\\right)$，且在全體實數上「既無最大值也無最小值」（至少與 $x$ 軸交於一點）。",
+    "conditions": "必須 $a \\neq 0$；分母是「$3a$」（切勿與二次函數頂點的 $-\\dfrac{b}{2a}$ 搞混！）。",
+    "explanation": "求標準式最快招：先用 $h = -\\dfrac{b}{3a}$ 算出對稱中心橫坐標，再直接對 $f(x)$ 以 $h$ 做連續綜合除法，保證二次項係數自動為 $0$，一次得到 $a, p, k$！",
+    "example": "$f(x) = x^3 - 3x^2 + 5x + 1$ 的對稱中心橫坐標 $h = -\\dfrac{-3}{3(1)} = 1$，$k = f(1) = 4$，故對稱中心為 $(1, 4)$。",
+    "pitfall": "兩大經典錯誤：(1) 把對稱中心公式背成 $-\\dfrac{b}{2a}$；(2) 把對稱中心縱坐標 $k$ 誤當作三次函數的最大值或最小值（三次函數全域無最大、最小值）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於三次函數 $f(x) = 2x^3 - 12x^2 + 25x - 7$，下列敘述何者正確？",
+      "mcqCorrect": "對稱中心橫坐標為 $h = -\\dfrac{-12}{3(2)} = 2$，且此函數無最大值也無最小值",
+      "mcqDistractors": [
+        "對稱中心橫坐標為 $h = -\\dfrac{-12}{2(2)} = 3$",
+        "此函數在 $x = 2$ 處取得最大值",
+        "此函數的圖形可能完全不與 $x$ 軸相交"
+      ],
+      "clozeTemplate": "一般三次函數 $f(x) = ax^3 + bx^2 + cx + d$（$a \\neq 0$）之對稱中心坐標為 $(h, k)$，其中 $h =$ {{blank}}。",
+      "clozeAnswer": "$-\\dfrac{b}{3a}$",
+      "clozeOptions": [
+        "$-\\dfrac{b}{3a}$",
+        "$-\\dfrac{b}{2a}$",
+        "$\\dfrac{b}{3a}$",
+        "$-\\dfrac{c}{3a}$"
+      ],
+      "tfStatement": "三次函數 $f(x) = 2(x - 4)^3 + 3(x - 4) + 5$ 的最大值等於 $5$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$(4, 5)$ 只是三次函數的對稱中心；任何三次函數在全體實數上皆既無最高點也無最低點，沒有最大值與最小值。"
+    }
+  },
+  {
+    "id": "m1-u10-04",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 10,
+    "unitTitle": "三次函數的圖形特徵",
+    "section": "三次函數的圖形",
+    "curriculumCodes": [
+      "F-10-2"
+    ],
+    "category": "性質",
+    "name": "三次函數對稱中心的中點性質",
+    "enName": "Midpoint Property of Cubic Symmetry Center",
+    "symbol": "x_1 + x_2 = 2h \\implies f(x_1) + f(x_2) = 2f(h)",
+    "statement": "若三次函數 $y = f(x)$ 的對稱中心為 $(h, k)$，則對任意滿足 $x_1 + x_2 = 2h$（即 $x_1, x_2$ 對稱於 $h$）的兩實數，其函數值必滿足 $\\dfrac{f(x_1) + f(x_2)}{2} = f(h) = k$（亦即 $f(h+t) + f(h-t) = 2k$）。",
+    "conditions": "兩點的橫坐標中點必須恰好等於對稱中心橫坐標 $h$。",
+    "explanation": "因標準式 $f(h + t) = at^3 + pt + k$ 與 $f(h - t) = -at^3 - pt + k$ 相加時，奇次項完全對消，恆得 $2k$！極適合處理對稱點求值與反求對稱中心題型。",
+    "example": "若三次函數以 $(2, 5)$ 為對稱中心，且 $f(0) = 1$，因 $0$ 與 $4$ 的中點為 $2$，立得 $f(4) = 2(5) - 1 = 9$。",
+    "pitfall": "別把三次函數的「點對稱 $f(h+t) + f(h-t) = 2k$」跟二次函數的「線對稱 $f(h+t) = f(h-t)$」混在一起！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知三次函數 $y = f(x)$ 的對稱中心為 $(3, 7)$，若 $f(1) = 4$，則 $f(5)$ 的值為何？",
+      "mcqCorrect": "$10$（由 $\\dfrac{f(1) + f(5)}{2} = 7$ 得之）",
+      "mcqDistractors": [
+        "$4$",
+        "$-4$",
+        "$14$"
+      ],
+      "clozeTemplate": "若三次函數 $f(x)$ 的對稱中心為 $(h, k)$，則對任意實數 $t$ 恆滿足 $f(h + t) + f(h - t) =$ {{blank}}。",
+      "clozeAnswer": "$2k$",
+      "clozeOptions": [
+        "$2k$",
+        "$0$",
+        "$k$",
+        "$2h$"
+      ],
+      "tfStatement": "若三次函數 $y = f(x)$ 的圖形以 $(h, k)$ 為對稱中心，則對所有 $t$ 必有 $f(h + t) = f(h - t)$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$f(h + t) = f(h - t)$ 是以 $x = h$ 為對稱軸的線對稱（如二次函數）；三次函數是點對稱，應滿足 $f(h + t) + f(h - t) = 2k$。"
+    }
+  },
+  {
+    "id": "m1-u10-05",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 10,
+    "unitTitle": "三次函數的圖形特徵",
+    "section": "廣域特徵與局部特徵",
+    "curriculumCodes": [
+      "F-10-2"
+    ],
+    "category": "定理",
+    "name": "三次函數的廣域特徵（大域特徵）",
+    "enName": "Global Behavior of Cubic Functions",
+    "symbol": "|x| \\text{ 很大} \\implies ax^3+bx^2+cx+d \\approx ax^3",
+    "statement": "在頗大的範圍內（當 $|x|$ 很大時），三次函數 $y = ax^3 + bx^2 + cx + d$（$a \\neq 0$）的圖形廣域特徵由「最高次項 $ax^3$」決定，整體走勢近似於曲線 $y = ax^3$。",
+    "conditions": "必須 $a \\neq 0$；當 $|x|$ 很大時，低次項相對於 $ax^3$ 的比例趨近於 $0$。",
+    "explanation": "提公因式寫成 $y = ax^3\\left(1 + \\dfrac{b}{ax} + \\dfrac{c}{ax^2} + \\dfrac{d}{ax^3}\\right)$，當 $|x|$ 愈大，括號內愈接近 $1$，所以從遠處拉遠看，圖形就長得像 $y = ax^3$！",
+    "example": "$y = 2x^3 - 10x^2 + 3x - 9$ 在 $|x|$ 很大時，其廣域圖形特徵近似於 $y = 2x^3$（右端往正無窮上升、左端往負無窮下降）。",
+    "pitfall": "廣域看「最高次項 $ax^3$」，局部看「$(x-h)$ 展開的低次項（一次＋常數）」，兩者千萬別背反！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "多項式函數 $y = -3x^3 + 50x^2 - 100x + 7$ 在 $|x|$ 很大時的廣域特徵，會近似於下列哪一條曲線？",
+      "mcqCorrect": "$y = -3x^3$",
+      "mcqDistractors": [
+        "$y = 50x^2$",
+        "$y = -100x + 7$",
+        "$y = x^3$"
+      ],
+      "clozeTemplate": "三次函數 $y = ax^3 + bx^2 + cx + d$（$a \\neq 0$）的廣域（大域）特徵由最高次項決定，近似於曲線 {{blank}}。",
+      "clozeAnswer": "$y = ax^3$",
+      "clozeOptions": [
+        "$y = ax^3$",
+        "$y = cx + d$",
+        "$y = ax^3 + bx^2$",
+        "$y = bx^2$"
+      ],
+      "tfStatement": "當 $|x|$ 很大時，$y = x^3 - 1000x^2$ 的廣域特徵主要由係數較大的 $-1000x^2$ 決定。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！不論低次項係數多大，當 $|x|$ 足夠大時，最高次項 $x^3$ 終究會主導整體趨勢，故廣域仍近似於 $y = x^3$。"
+    }
+  },
+  {
+    "id": "m1-u10-06",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 10,
+    "unitTitle": "三次函數的圖形特徵",
+    "section": "廣域特徵與局部特徵",
+    "curriculumCodes": [
+      "F-10-2"
+    ],
+    "category": "定理",
+    "name": "三次函數的局部特徵（一次近似直線）",
+    "enName": "Local Linear Approximation",
+    "symbol": "f(x) = a(x-h)^3 + b(x-h)^2 + c(x-h) + d \\implies y \\approx c(x-h) + d",
+    "statement": "若將三次多項式 $f(x)$ 表成 $(x - h)$ 的多項式 $f(x) = a(x - h)^3 + b(x - h)^2 + c(x - h) + d$，則函數 $y = f(x)$ 的圖形在 $x = h$ 附近的局部特徵近似於一次直線 $y = c(x - h) + d$。",
+    "conditions": "對「任意指定實數 $h$」皆適用（不必是對稱中心），關鍵是先用連續綜合除法把 $f(x)$ 改寫成 $(x - h)$ 的形式，再捨去 $(x - h)^2$ 以上的高次項！",
+    "explanation": "當 $|x - h|$ 極小（如 $0.001$）時，$(x-h)^2 = 10^{-6}$、$(x-h)^3 = 10^{-9}$ 微乎其微，因此把曲線放大看幾乎是一條直線，這條直線在微積分中正是該點的「切線」！",
+    "example": "$f(x) = 2(x - 4)^3 + 3(x - 4) + 5$ 在 $x = 4$ 附近的局部近似直線為 $y = 3(x - 4) + 5$（即 $y = 3x - 7$）。",
+    "pitfall": "讀出 $y = c(x - h) + d$ 時，最常粗心漏寫括號裡的 $-h$，誤寫成 $y = cx + d$！例如 $3(x - 4) + 5$ 展開是 $3x - 7$，絕不是 $3x + 5$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知 $f(x) = 2(x - 4)^3 - (x - 4)^2 + 3(x - 4) + 5$，則 $y = f(x)$ 在 $x = 4$ 附近的局部近似直線為何？",
+      "mcqCorrect": "$y = 3(x - 4) + 5$（即 $y = 3x - 7$）",
+      "mcqDistractors": [
+        "$y = 3x + 5$",
+        "$y = -(x - 4)^2 + 3(x - 4) + 5$",
+        "$y = 2(x - 4) + 5$"
+      ],
+      "clozeTemplate": "將 $f(x)$ 表為 $a(x - h)^3 + b(x - h)^2 + c(x - h) + d$ 後，函數圖形在 $x = h$ 附近局部近似於直線 {{blank}}。",
+      "clozeAnswer": "$y = c(x - h) + d$",
+      "clozeOptions": [
+        "$y = c(x - h) + d$",
+        "$y = cx + d$",
+        "$y = a(x - h) + d$",
+        "$y = b(x - h) + c$"
+      ],
+      "tfStatement": "局部觀察 $y = 2(x - 4)^3 + 3(x - 4) + 5$ 在 $x = 4$ 附近的圖形，會近似於直線 $y = 3(x - 4) + 5$。",
+      "tfAnswer": true,
+      "tfReason": "正確！當 $x$ 非常接近 $4$ 時，$(x - 4)^3$ 極小可忽略，局部近似即為一次項與常數項組成的直線 $y = 3(x - 4) + 5$。"
+    }
+  },
+  {
+    "id": "m1-u11-01",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 11,
+    "unitTitle": "多項式不等式",
+    "section": "多項式函數的圖形",
+    "curriculumCodes": [
+      "F-10-3"
+    ],
+    "category": "性質",
+    "name": "多項式函數圖形的三大基本性質",
+    "enName": "Key Properties of Polynomial Graphs",
+    "symbol": "a_n > 0 \\implies \\text{最右方上升},\\; a_n < 0 \\implies \\text{最右方下降}",
+    "statement": "對於 $n$ 次多項式函數 $y = f(x) = a_n x^n + \\cdots + a_0$（$n \\ge 1, a_n \\neq 0$）：(1) 圖形處處連續不斷；(2) 若 $f(x_0) = 0$，則 $(x_0, 0)$ 為圖形與 $x$ 軸的交點；(3) 領導係數 $a_n > 0$ 時圖形最右方必上升（$f(x) > 0$），$a_n < 0$ 時最右方必下降（$f(x) < 0$）。",
+    "conditions": "必須 $n \\ge 1$ 且領導係數 $a_n \\neq 0$；解 $f(x) > 0$ 即找出圖形位於 $x$ 軸「上方」的所有 $x$ 區間。",
+    "explanation": "「連續性」保證圖形只能在與 $x$ 軸的交點（實根）處改變正負號；「最右方由 $a_n$ 決定」則是繪製高次不等式正負區間示意圖的起手式！",
+    "example": "已知函數 $f(x) = -2(x-1)(x-3)(x-5)$，因領導係數 $-2 < 0$，當 $x > 5$（最右段）時圖形位於 $x$ 軸下方，$f(x) < 0$。",
+    "pitfall": "畫正負區間圖時，若忘記檢查最右方是否因領導係數為負（例如出現 $(1 - x)$ 因子）而變成「$-$」，整題正負號會全部顛倒！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於 $n$ 次多項式函數 $y = a_n x^n + \\cdots + a_0$（$n \\ge 1, a_n \\neq 0$）的圖形，何者「錯誤」？",
+      "mcqCorrect": "當 $a_n > 0$ 時，圖形的最左方也必定是上升的",
+      "mcqDistractors": [
+        "多項式函數的圖形都是連續不斷的曲線",
+        "若實數 $x_0$ 滿足 $f(x_0) = 0$，則點 $(x_0, 0)$ 是圖形與 $x$ 軸的交點",
+        "當 $a_n < 0$ 時，圖形的最右方必定是下降的"
+      ],
+      "clozeTemplate": "多項式函數 $f(x) = a_n x^n + \\cdots + a_0$（$n \\ge 1$）中，決定圖形「最右方上升或下降」的關鍵是 {{blank}} 的正負。",
+      "clozeAnswer": "領導係數 $a_n$",
+      "clozeOptions": [
+        "領導係數 $a_n$",
+        "常數項 $a_0$",
+        "次數 $n$",
+        "係數總和"
+      ],
+      "tfStatement": "解不等式 $f(x) > 0$ 在幾何上等價於尋找函數 $y = f(x)$ 的圖形嚴格位於 $x$ 軸上方的所有 $x$ 值範圍。",
+      "tfAnswer": true,
+      "tfReason": "正確！圖形在 $x$ 軸上方代表縱坐標 $y = f(x) > 0$，在 $x$ 軸下方代表 $f(x) < 0$，交於 $x$ 軸則為 $f(x) = 0$。"
+    }
+  },
+  {
+    "id": "m1-u11-02",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 11,
+    "unitTitle": "多項式不等式",
+    "section": "多項式不等式",
+    "curriculumCodes": [
+      "F-10-3"
+    ],
+    "category": "定理",
+    "name": "一元二次不等式的分類解法",
+    "enName": "Solving Quadratic Inequalities",
+    "symbol": "a(x-\\alpha)(x-\\beta) > 0 \\iff x < \\alpha \\text{ 或 } x > \\beta",
+    "statement": "先將二次不等式的領導係數調為 $a > 0$，設判別式 $D = b^2 - 4ac$：(1) $D > 0$（兩實根 $\\alpha < \\beta$）：$>0$ 取兩側（$x<\\alpha$ 或 $x>\\beta$），$<0$ 取中間（$\\alpha<x<\\beta$）；(2) $D = 0$（重根 $\\alpha$）：$>0$ 解為 $x \\neq \\alpha$，$\\ge 0$ 為全體實數，$\\le 0$ 僅 $x = \\alpha$ 一解，$<0$ 無解；(3) $D < 0$：$>0$ 或 $\\ge 0$ 為全體實數，$<0$ 或 $\\le 0$ 無實數解。",
+    "conditions": "套用「大於在兩邊、小於夾中間」口訣前，務必先確認領導係數「$a > 0$」（若 $a < 0$，同乘 $-1$ 並反轉不等號）！",
+    "explanation": "直接對應開口向上的拋物線與 $x$ 軸的三種位置關係，完全不用死背，畫一個拋物線草圖 3 秒內保證零出錯。",
+    "example": "$5(x + 4)^2 > 0$ 屬於 $D = 0$ 情形，因 $x = -4$ 時等於 $0$ 不合嚴格大於，故解為「$x \\neq -4$ 的所有實數」，即 $(-\\infty, -4) \\cup (-4, \\infty)$。",
+    "pitfall": "三大經典地雷：(1) 看到 $5(x+4)^2 > 0$ 誤答全體實數（漏扣 $x = -4$）；(2) 看到 $(x-3)(x-5) > 0$ 誤夾中間；(3) 忘記先把負的領導係數變正並反轉不等號！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於不等式 $5(x + 4)^2 > 0$ 與 $5(x + 4)^2 \\le 0$ 的實數解，下列何者正確？",
+      "mcqCorrect": "前者解為 $x \\neq -4$ 的所有實數；後者恰有一解 $x = -4$",
+      "mcqDistractors": [
+        "前者解為所有實數；後者無實數解",
+        "前者解為 $x > -4$；後者解為 $x \\le -4$",
+        "前者與後者皆無實數解"
+      ],
+      "clozeTemplate": "當 $a > 0$ 且判別式 $D = 0$（即 $a(x - \\alpha)^2$）時，不等式 $a(x - \\alpha)^2 \\le 0$ 的解為 {{blank}}。",
+      "clozeAnswer": "$x = \\alpha$（唯一實數解）",
+      "clozeOptions": [
+        "$x = \\alpha$（唯一實數解）",
+        "無實數解",
+        "所有實數",
+        "$x \\neq \\alpha$"
+      ],
+      "tfStatement": "不等式 $5(x + 4)^2 > 0$ 的解為所有實數。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！當 $x = -4$ 時左式等於 $0$，並不嚴格大於 $0$，因此正解須排除 $-4$（即 $x \\neq -4$）。"
+    }
+  },
+  {
+    "id": "m1-u11-03",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 11,
+    "unitTitle": "多項式不等式",
+    "section": "多項式不等式",
+    "curriculumCodes": [
+      "F-10-3"
+    ],
+    "category": "方法",
+    "name": "高次不等式的正負區間圖與「奇變偶不變」原則",
+    "enName": "Sign Chart Method (Odd-Cross / Even-Touch)",
+    "symbol": "\\text{最右為 } + \\;\\longrightarrow\\; \\text{奇次變號、偶次不變號}",
+    "statement": "解已分解之高次多項式不等式的標準流程：(1) 移項使右邊為 $0$，將各因式 $x$ 係數調正（乘 $-1$ 須反轉不等號），使領導係數 $> 0$；(2) 將所有相異實根標於數線，最右區間標記為「$+$」；(3) 由右往左依序經過實根 $r$：對應因式 $(x-r)^k$ 為「奇數次方」則變號（穿過 $x$ 軸），「偶數次方」則不變號（相切反彈）。",
+    "conditions": "必須先將重複實根合併寫成 $(x - r)^k$ 的次方形式，並確保領導係數已化為正數，最右段才是「$+$」！",
+    "explanation": "例如 $(1 - x)(x - 2) \\ge 0$ 先把 $(1 - x) = -(x - 1)$ 提出負號並反轉不等號，等價於 $(x - 1)(x - 2) \\le 0$，立刻套用標準正負區間圖！",
+    "example": "解 $(x - 1)^2(x - 3) > 0$：實根 $1$（偶次）、$3$（奇次）；由右往左符號為「$+$（$x>3$）、$-$（$1<x<3$）、$-$（$x<1$）」，故解為 $x > 3$。",
+    "pitfall": "若式子中有 $(1 - x)$ 或 $(2 - x)^3$ 等負領導係數因式，直接從右往左寫「$+,-,+,-$」必會全盤皆錯！一定要先統統整理成 $(x - r)$ 形式！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於不等式 $(x - 1)(x - 2) \\le 0$ 與 $(1 - x)(x - 2) \\ge 0$ 的解集合，下列何者正確？",
+      "mcqCorrect": "兩者完全等價，解集合皆為 $[1, 2]$",
+      "mcqDistractors": [
+        "兩者解集合互為補集",
+        "後者的解為 $(-\\infty, 1] \\cup [2, \\infty)$",
+        "後者無實數解"
+      ],
+      "clozeTemplate": "繪製高次不等式正負區間圖（已將領導係數化正）時，由最右段「$+$」往左經過因式 $(x - r)^k$ 的根 $r$，當 $k$ 為偶數時，左右兩區間的正負號 {{blank}}。",
+      "clozeAnswer": "維持同號（不變號）",
+      "clozeOptions": [
+        "維持同號（不變號）",
+        "相反（變號）",
+        "必同時為正",
+        "必同時為負"
+      ],
+      "tfStatement": "不等式 $(x - 1)(x - 2) \\le 0$ 與 $(1 - x)(x - 2) \\ge 0$ 具有完全相同的解。",
+      "tfAnswer": true,
+      "tfReason": "正確！因為 $(1 - x) = -(x - 1)$，將前式兩邊同乘 $-1$ 並把 $\\le$ 反轉為 $\\ge$ 即得後式，兩者完全等價。"
+    }
+  },
+  {
+    "id": "m1-u11-04",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 11,
+    "unitTitle": "多項式不等式",
+    "section": "多項式不等式",
+    "curriculumCodes": [
+      "F-10-3"
+    ],
+    "category": "性質",
+    "name": "恆正因式的剔除原則",
+    "enName": "Eliminating Strictly Positive Factors",
+    "symbol": "g(x) > 0 \\;\\forall x \\implies g(x)f(x) \\le 0 \\iff f(x) \\le 0",
+    "statement": "在多項式不等式中，若含有對所有實數 $x$ 均「嚴格恆正」的因式（例如滿足 $a > 0$ 且判別式 $D < 0$ 的二次因式 $ax^2 + bx + c$，或 $x^2 + 1$），可直接將該恆正因式剔除（兩邊同除之），不等號方向與解集合完全不變。",
+    "conditions": "必須確認該因式「嚴格大於 $0$（絕不會等於 $0$）」！若因式是 $(x - 1)^2$（僅 $\\ge 0$ 而可能等於 $0$），不可隨意剔除！",
+    "explanation": "因為恆正因式永為正數，乘上它不會改變正負號，也不會引入任何新的實根，剔除後可瞬間降次簡化問題。",
+    "example": "因 $x^2 + x + 1$ 滿足 $a=1>0$ 且 $D = 1 - 4 = -3 < 0$ 恆正，故 $(x^2 + x + 1)(x - 1)(x - 2) \\le 0$ 等價於 $(x - 1)(x - 2) \\le 0$。",
+    "pitfall": "最大禁忌：把「恆非負」因式 $(x - 2)^2$ 當成「恆正」因式直接消掉！$(x - 2)^2$ 在 $x = 2$ 時等於 $0$，隨手消掉會漏掉孤立解或忘記排除 $x = 2$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "解不等式 $(x^2 + 2x + 5)(x - 1)(x - 4) < 0$ 時，對因式 $(x^2 + 2x + 5)$ 的正確處理方式為何？",
+      "mcqCorrect": "因 $a = 1 > 0$ 且 $D = 4 - 20 = -16 < 0$ 恆正，可直接剔除化為 $(x - 1)(x - 4) < 0$",
+      "mcqDistractors": [
+        "因無法因式分解，故原不等式無解",
+        "剔除後必須將不等號反轉為 $>$",
+        "須將其視為偶次重根處理"
+      ],
+      "clozeTemplate": "高次不等式中，一個無法再分解的二次因式 $ax^2 + bx + c$ 可直接剔除且不改變不等號方向的條件是 $a > 0$ 且判別式 {{blank}}。",
+      "clozeAnswer": "$D < 0$",
+      "clozeOptions": [
+        "$D < 0$",
+        "$D \\le 0$",
+        "$D = 0$",
+        "$D > 0$"
+      ],
+      "tfStatement": "不等式 $(x - 1)(x - 2) \\le 0$ 與 $(x^2 + x + 1)(x - 1)(x - 2) \\le 0$ 有完全相同的解。",
+      "tfAnswer": true,
+      "tfReason": "正確！因為 $x^2 + x + 1$ 的 $a = 1 > 0$ 且 $D = 1^2 - 4(1)(1) = -3 < 0$ 恆正，乘上恆正因式不影響解集。"
+    }
+  },
+  {
+    "id": "m1-u11-05",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 11,
+    "unitTitle": "多項式不等式",
+    "section": "多項式不等式",
+    "curriculumCodes": [
+      "F-10-3"
+    ],
+    "category": "性質",
+    "name": "偶次重根的等號陷阱（孤立解與排除點）",
+    "enName": "Even-Multiplicity Root Edge Cases",
+    "symbol": "(x-1)(x-3)^2 \\le 0 \\iff x \\le 1 \\text{ 或 } x = 3",
+    "statement": "解含偶次重根因式 $(x - r)^{2m}$ 的高次不等式時，必須單獨檢驗 $x = r$（使原式為 $0$）：(1) 若原題為嚴格不等式（$>$ 或 $<$），即使 $r$ 兩側皆合，也必須**排除** $x = r$；(2) 若原題為非嚴格不等式（$\\ge$ 或 $\\le$），即使 $r$ 兩側皆不合，也必須**補回孤立解** $x = r$！",
+    "conditions": "每次寫完高次不等式區間後，務必對每一個「偶次重根」做最後的等號點檢！",
+    "explanation": "這兩條是學測與段考高次不等式最愛考的「失分魔王關」，正負區間圖能看出區間，但單點（空心洞／孤立實心點）全靠這條規則守住！",
+    "example": "(1) $(x - 1)^2(x - 3) < 0$ 解為 $x < 3$ 且 $x \\neq 1$（即 $(-\\infty, 1) \\cup (1, 3)$）；(2) $(x - 1)(x - 3)^2 \\le 0$ 解為 $x \\le 1$ 或 $x = 3$。",
+    "pitfall": "把 $(x - 1)^2(x - 3) < 0$ 寫成 $x < 3$（忘了挖掉 $x = 1$），或把 $(x - 1)(x - 3)^2 \\le 0$ 只寫成 $x \\le 1$（忘了補回孤立解 $x = 3$）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "不等式 $(x - 1)(x - 3)^2 \\le 0$ 的完整實數解為何？",
+      "mcqCorrect": "$x \\le 1$ 或 $x = 3$",
+      "mcqDistractors": [
+        "$x \\le 1$",
+        "$x < 1$ 或 $x = 3$",
+        "$1 \\le x \\le 3$"
+      ],
+      "clozeTemplate": "解嚴格不等式 $(x - 1)^2(x - 3) < 0$ 時，除了 $x < 3$ 之外，必須特別排除偶次重根 {{blank}}。",
+      "clozeAnswer": "$x = 1$",
+      "clozeOptions": [
+        "$x = 1$",
+        "$x = 3$",
+        "$x = 0$",
+        "不須排除任何點"
+      ],
+      "tfStatement": "不等式 $(x - 1)^2(x - 3) < 0$ 的解集合就是所有滿足 $x < 3$ 的實數。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！當 $x = 1$ 時原式等於 $0$，不滿足嚴格小於 $0$，故必須扣除 $x = 1$，正解為 $(-\\infty, 1) \\cup (1, 3)$。"
+    }
+  },
+  {
+    "id": "m1-u11-06",
+    "bookId": "math1",
+    "book": "數學 1",
+    "track": [
+      "必修"
+    ],
+    "unitNumber": 11,
+    "unitTitle": "多項式不等式",
+    "section": "多項式不等式",
+    "curriculumCodes": [
+      "F-10-3"
+    ],
+    "category": "方法",
+    "name": "含公因式不等式不可直接消去（移項提公因式法）",
+    "enName": "Never Cancel Variable Factors in Inequalities",
+    "symbol": "A(x)C(x) \\le B(x)C(x) \\iff [A(x)-B(x)]C(x) \\le 0",
+    "statement": "當不等式兩邊含有含未知數 $x$ 的公因式 $C(x)$ 時，絕對不可直接兩邊同除以 $C(x)$！正確作法是「全部移到同側、提出公因式 $C(x)$ 並化簡分解」，再以正負區間圖求解。",
+    "conditions": "唯有確認該因式對所有 $x$ 嚴格恆正（或嚴格恆負且同步反轉不等號）時才可消去；一般含 $x$ 公因式正負隨 $x$ 改變且可能為 $0$，禁止消去。",
+    "explanation": "直接除以含 $x$ 的式子會同時釀成兩個災難：(1) 遺失 $C(x) = 0$ 的根；(2) 當 $C(x) < 0$ 時忘記反轉不等號！",
+    "example": "解 $x^2(x - 1) \\le 2x(x - 1)$：切勿消去 $(x - 1)$，應移項為 $(x^2 - 2x)(x - 1) \\le 0 \\implies x(x - 1)(x - 2) \\le 0$，得 $x \\le 0$ 或 $1 \\le x \\le 2$。",
+    "pitfall": "直接把 $x(x - 2) \\le 3(x - 2)$ 兩邊劃掉 $(x - 2)$ 寫成 $x \\le 3$，會漏掉 $x < 2$ 時反轉號的區間而大錯特錯！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "欲解不等式 $x^2(x - 5) \\le (2x + 3)(x - 5)$，最正確的第一步操作為何？",
+      "mcqCorrect": "全部移項至左側並提出公因式 $(x - 5)$，化為 $(x^2 - 2x - 3)(x - 5) \\le 0$",
+      "mcqDistractors": [
+        "兩邊直接同除以 $(x - 5)$，化為 $x^2 \\le 2x + 3$",
+        "兩邊直接同乘 $(x - 5)$ 以消去負號",
+        "僅需假設 $x \\neq 5$ 後直接消去 $(x - 5)$"
+      ],
+      "clozeTemplate": "不等式兩邊含有未知數的公因式 $C(x)$ 時不可直接約去，正確步驟是先 {{blank}} 再提出公因式分解。",
+      "clozeAnswer": "移項使等號一側為 $0$",
+      "clozeOptions": [
+        "移項使等號一側為 $0$",
+        "兩邊平方",
+        "兩邊取對數",
+        "直接同除以 $C(x)$"
+      ],
+      "tfStatement": "解不等式 $x(x - 2) \\le 3(x - 2)$ 時，只要補上 $x = 2$，就可以直接把兩邊的 $(x - 2)$ 消去變成 $x \\le 3$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！因為當 $x < 2$ 時 $(x - 2) < 0$，消去負數會改變不等號方向；移項得 $(x - 3)(x - 2) \\le 0$，正解應為 $2 \\le x \\le 3$。"
+    }
+  }
+]

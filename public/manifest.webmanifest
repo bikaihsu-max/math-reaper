@@ -1,0 +1,9 @@
+{
+  "name": "死神數學｜108課綱高中數學觀念特訓",
+  "short_name": "死神數學",
+  "description": "專為高中生打造的108課綱數學定義、定理與專有名詞背誦測驗 App",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d1017",
+  "theme_color": "#0d1017"
+}

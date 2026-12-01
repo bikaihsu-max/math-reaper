@@ -1,0 +1,222 @@
+{
+  "version": "108-hs-math-v2",
+  "source": "十二年國民基本教育課程綱要－數學領域（普通型高中 10-12 年級）",
+  "books": [
+    {
+      "id": "math1",
+      "title": "數學 1",
+      "grade": "10年級（高一上）",
+      "track": "必修",
+      "status": "ready",
+      "units": [
+        { "unitNumber": 1, "title": "實數", "codes": ["N-10-1", "A-10-1", "N-10-3", "N-10-5"], "ready": true },
+        { "unitNumber": 2, "title": "絕對值", "codes": ["F-10-1", "N-10-2"], "ready": true },
+        { "unitNumber": 3, "title": "指數", "codes": ["N-10-3"], "ready": true },
+        { "unitNumber": 4, "title": "科學記號與常用對數", "codes": ["N-10-1", "N-10-4", "N-10-5"], "ready": true },
+        { "unitNumber": 5, "title": "直線方程式", "codes": ["G-10-1", "G-10-2"], "ready": true },
+        { "unitNumber": 6, "title": "圓方程式", "codes": ["G-10-3"], "ready": true },
+        { "unitNumber": 7, "title": "圓與直線的關係", "codes": ["G-10-4"], "ready": true },
+        { "unitNumber": 8, "title": "多項式的除法原理", "codes": ["A-10-2"], "ready": true },
+        { "unitNumber": 9, "title": "一次與二次函數", "codes": ["F-10-1", "G-10-1"], "ready": true },
+        { "unitNumber": 10, "title": "三次函數的圖形特徵", "codes": ["F-10-2", "G-10-1"], "ready": true },
+        { "unitNumber": 11, "title": "多項式不等式", "codes": ["F-10-3"], "ready": true }
+      ]
+    },
+    {
+      "id": "math_jia_1",
+      "title": "選修數學甲（上）",
+      "grade": "12年級（高三上）",
+      "track": "加深加廣選修",
+      "status": "ready",
+      "units": [
+        { "unitNumber": 1, "title": "數列的極限與無窮等比級數", "codes": ["N-12甲-1", "N-12甲-2"], "ready": true },
+        { "unitNumber": 2, "title": "函數與函數的極限", "codes": ["F-12甲-1", "F-12甲-2"], "ready": true },
+        { "unitNumber": 3, "title": "微分", "codes": ["F-12甲-3", "F-12甲-4"], "ready": true },
+        { "unitNumber": 4, "title": "函數性質的判定", "codes": ["F-12甲-4"], "ready": true },
+        { "unitNumber": 5, "title": "積分", "codes": ["F-12甲-5", "F-12甲-6"], "ready": true },
+        { "unitNumber": 6, "title": "積分的應用", "codes": ["F-12甲-7"], "ready": true }
+      ]
+    },
+    {
+      "id": "math2",
+      "title": "數學 2",
+      "grade": "10年級（高一下）",
+      "track": "必修",
+      "status": "planned",
+      "units": []
+    },
+    {
+      "id": "math3a",
+      "title": "數學 3A",
+      "grade": "11年級（高二上）",
+      "track": "必修 A 類",
+      "status": "planned",
+      "units": []
+    },
+    {
+      "id": "math3b",
+      "title": "數學 3B",
+      "grade": "11年級（高二上）",
+      "track": "必修 B 類",
+      "status": "planned",
+      "units": []
+    },
+    {
+      "id": "math4a",
+      "title": "數學 4A",
+      "grade": "11年級（高二下）",
+      "track": "必修 A 類",
+      "status": "planned",
+      "units": []
+    },
+    {
+      "id": "math4b",
+      "title": "數學 4B",
+      "grade": "11年級（高二下）",
+      "track": "必修 B 類",
+      "status": "planned",
+      "units": []
+    },
+    {
+      "id": "math_jia_2",
+      "title": "選修數學甲（下）",
+      "grade": "12年級（高三下）",
+      "track": "加深加廣選修",
+      "status": "planned",
+      "units": []
+    },
+    {
+      "id": "math_yi_1",
+      "title": "選修數學乙（上）",
+      "grade": "12年級（高三上）",
+      "track": "加深加廣選修",
+      "status": "planned",
+      "units": []
+    },
+    {
+      "id": "math_yi_2",
+      "title": "選修數學乙（下）",
+      "grade": "12年級（高三下）",
+      "track": "加深加廣選修",
+      "status": "planned",
+      "units": []
+    }
+  ],
+  "curriculumItems": {
+    "N-10-1": {
+      "title": "實數",
+      "description": "數線，十進制小數的意義，三一律，有理數的十進制小數特徵，無理數之十進制小數的估算（√2 為無理數的證明 ★），科學記號數字的運算。",
+      "performance": ["n-V-1"]
+    },
+    "N-10-2": {
+      "title": "絕對值",
+      "description": "絕對值方程式與不等式；連結誤差範圍意涵，引進實數區間符號、聯集與 ±∞ 符號。",
+      "performance": ["n-V-4"]
+    },
+    "N-10-3": {
+      "title": "指數與算幾不等式",
+      "description": "非負實數之小數或分數次方的意義，幾何平均數與算幾不等式，複習指數律，實數指數的意義，使用計算機的 x^y 鍵。",
+      "performance": ["n-V-1"]
+    },
+    "N-10-4": {
+      "title": "常用對數",
+      "description": "log 的意義，常用對數與科學記號連結，使用計算機的 10^x 鍵和 log 鍵，加強認識任意正數 a 皆可改寫成 10^(log a)。",
+      "performance": ["n-V-1"]
+    },
+    "N-10-5": {
+      "title": "數值計算的誤差",
+      "description": "認識計算機的有限性，可察覺誤差的發生並做適當有效位數的取捨。★＃",
+      "performance": ["n-V-2"]
+    },
+    "G-10-1": {
+      "title": "坐標圖形的對稱性",
+      "description": "坐標平面上，對 x 軸、對 y 軸、對 y = x 直線的對稱，對原點的對稱。＃",
+      "performance": ["g-V-2"]
+    },
+    "G-10-2": {
+      "title": "直線方程式",
+      "description": "斜率及其絕對值的意義，點斜式，點與直線之平移，平行線與垂直線的方程式，點到直線的距離，平行線的距離，二元一次不等式。",
+      "performance": ["g-V-4"]
+    },
+    "G-10-3": {
+      "title": "圓方程式",
+      "description": "圓的標準式（含一般式配方與點與圓的關係）。",
+      "performance": ["g-V-4"]
+    },
+    "G-10-4": {
+      "title": "直線與圓",
+      "description": "圓的切線，圓與直線關係的代數與幾何判定（不含兩圓關係）。",
+      "performance": ["g-V-4"]
+    },
+    "A-10-1": {
+      "title": "式的運算",
+      "description": "三次乘法公式，根式與分式的運算。",
+      "performance": ["a-V-1"]
+    },
+    "A-10-2": {
+      "title": "多項式之除法原理",
+      "description": "因式定理與餘式定理，多項式除以 (x - a) 之運算（綜合除法），並將其表為 (x - a) 之形式的多項式。",
+      "performance": ["a-V-2"]
+    },
+    "F-10-1": {
+      "title": "一次與二次函數",
+      "description": "從方程式到 f(x) 的形式轉換，一次函數圖形與斜率，數線上的分點公式與一次函數求值（線性內插），配方化標準式與閉區間極值應用。",
+      "performance": ["f-V-1", "a-V-1", "g-V-5"]
+    },
+    "F-10-2": {
+      "title": "三次函數的圖形特徵",
+      "description": "二次、三次函數圖形的對稱性，廣域（大域）特徵由最高次項決定，局部特徵於 x = h 附近近似一條直線。",
+      "performance": ["f-V-2", "a-V-1", "g-V-5"]
+    },
+    "F-10-3": {
+      "title": "多項式不等式",
+      "description": "解一次、二次或已分解之多項式不等式的解區間，連結多項式函數的圖形與區間符號。",
+      "performance": ["f-V-2", "a-V-4"]
+    },
+    "N-12甲-1": {
+      "title": "數列的極限",
+      "description": "數列的極限，極限的運算性質，夾擠定理。從連續複利認識常數 e（含牛頓求根法與勘根定理連結）。",
+      "performance": ["n-V-8", "n-V-2"]
+    },
+    "N-12甲-2": {
+      "title": "無窮等比級數",
+      "description": "無窮級數收斂與發散、無窮等比級數求和公式、循環小數與 Σ 符號。",
+      "performance": ["n-V-8"]
+    },
+    "F-12甲-1": {
+      "title": "函數（進階操作）",
+      "description": "對應關係，圖形的對稱關係（奇偶性），凹凸性的意義，反函數之數式演算與圖形對稱關係，合成函數。＃",
+      "performance": ["f-V-1", "g-V-2"]
+    },
+    "F-12甲-2": {
+      "title": "函數的極限",
+      "description": "認識函數的連續性與函數在實數 a 的極限，極限的運算性質，絕對值函數和分段定義函數，介值定理，夾擠定理。",
+      "performance": ["f-V-6", "n-V-2", "a-V-1"]
+    },
+    "F-12甲-3": {
+      "title": "微分",
+      "description": "導數與導函數的極限定義，切線與導數，多項式函數及簡單代數函數之導函數，微分基本公式及係數積和加減性質。",
+      "performance": ["f-V-6", "n-V-7", "a-V-2"]
+    },
+    "F-12甲-4": {
+      "title": "導函數與函數性質判定",
+      "description": "微分乘法律、除法律、連鎖律、高階導數、萊布尼茲符號；函數的單調性與凹凸性判定，一次估計，基本的最佳化問題，多項式泰勒展開式。",
+      "performance": ["f-V-7", "f-V-2"]
+    },
+    "F-12甲-5": {
+      "title": "黎曼和",
+      "description": "黎曼和（上和、下和與取樣分割）與定積分的連結。",
+      "performance": ["f-V-9", "n-V-8"]
+    },
+    "F-12甲-6": {
+      "title": "積分與微積分基本定理",
+      "description": "多項式函數的反導函數與不定積分；定積分在面積、位移、總變化量的意涵，微積分基本定理。",
+      "performance": ["f-V-8", "f-V-2"]
+    },
+    "F-12甲-7": {
+      "title": "積分的應用",
+      "description": "連續函數值的平均，兩曲線所圍面積，圓的面積，球的體積，切片積分法，旋轉體體積。",
+      "performance": ["f-V-9"]
+    }
+  }
+}
