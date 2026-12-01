@@ -1,0 +1,322 @@
+[
+  {
+    "id": "CON-11B-1-U05-01",
+    "bookId": "math3b",
+    "book": "數學 3B",
+    "track": ["數B"],
+    "unitNumber": 5,
+    "unitTitle": "對數函數",
+    "section": "甲、對數函數及其圖形",
+    "curriculumCodes": ["F-11B-2"],
+    "category": "定義",
+    "name": "對數函數的定義與圖形特徵",
+    "enName": "Definition & Graph Features of Logarithmic Functions",
+    "symbol": "f(x) = \\log_a x \\quad (a > 0,\\; a \\neq 1),\\quad \\text{定義域 } (0, \\infty),\\; \\text{值域 } \\mathbb{R}",
+    "statement": "設底數 $a > 0$ 且 $a \\neq 1$，對每個正實數 $x$ 對應到唯一實數 $\\log_a x$ 的函數 $f(x) = \\log_a x$ 稱為以 $a$ 為底的對數函數。其圖形具備四大基本特徵：(1) 定義域為正實數 $(0, \\infty)$，曲線完全位於 $y$ 軸右側；(2) 值域為全體實數 $\\mathbb{R}$；(3) 恆通過定點 $(1, 0)$；(4) 以 $y$ 軸（直線 $x = 0$）為鉛直漸近線。",
+    "conditions": "基本對數函數的真數 $x$ 必須嚴格大於 $0$，因此圖形絕不會跨過或觸碰 $y$ 軸；若是平移型 $y = \\log_a(x - h)$，則漸近線同步平移為鉛直線 $x = h$。",
+    "explanation": "把指數函數的「$x$ 和 $y$ 身分對調」，就立刻得到對數函數的所有特徵：定點從 $(0, 1)$ 變成 $(1, 0)$，漸近線從 $x$ 軸變成 $y$ 軸，定義域和值域也剛好對調！",
+    "example": "對函數 $f(x) = \\log_2 x$，代入 $x = \\dfrac{1}{4}, 1, 8$ 得函數值依序為 $-2, 0, 3$；圖形全在 $y$ 軸右側，恆過 $(1, 0)$ 與 $(2, 1)$，當 $x$ 由右側趨近 $0$ 時，$y$ 趨近負無窮大。",
+    "pitfall": "最常失分的兩處：(1) 將對數函數的定義域 $(0, \\infty)$ 與值域 $\\mathbb{R}$ 講反；(2) 誤以為 $\\log_2 x$ 的輸出值只能是正數（其實當 $0 < x < 1$ 時，$\\log_2 x < 0$，值域涵蓋所有正負實數與 $0$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "關於基本對數函數 $y = \\log_a x$（$a > 0$ 且 $a \\neq 1$）圖形的敘述，下列何者正確？",
+      "mcqCorrect": "圖形完全位於 $y$ 軸右側，恆通過 $(1, 0)$ 且以 $y$ 軸為漸近線",
+      "mcqDistractors": [
+        "圖形完全位於 $x$ 軸上方，恆通過 $(0, 1)$ 且以 $x$ 軸為漸近線",
+        "定義域為全體實數 $\\mathbb{R}$，值域為正實數 $(0, \\infty)$",
+        "圖形恆通過點 $(1, 1)$ 與原點 $(0, 0)$"
+      ],
+      "clozeTemplate": "設 $a > 0$ 且 $a \\neq 1$，對數函數 $y = \\log_a x$ 的圖形恆通過定點 $(1, 0)$，且以 {{blank}} 為其鉛直漸近線。",
+      "clozeAnswer": "$y$ 軸（$x = 0$）",
+      "clozeOptions": [
+        "$y$ 軸（$x = 0$）",
+        "$x$ 軸（$y = 0$）",
+        "直線 $x = 1$",
+        "直線 $y = x$"
+      ],
+      "tfStatement": "對數函數 $y = \\log_3 x$ 的值域為所有正實數 $(0, \\infty)$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！對數函數的「定義域」才是 $(0, \\infty)$，其「值域」為全體實數 $\\mathbb{R}$（例如 $\\log_3 \\dfrac{1}{9} = -2 < 0$）。"
+    }
+  },
+  {
+    "id": "CON-11B-1-U05-02",
+    "bookId": "math3b",
+    "book": "數學 3B",
+    "track": ["數B"],
+    "unitNumber": 5,
+    "unitTitle": "對數函數",
+    "section": "甲、對數函數及其圖形",
+    "curriculumCodes": ["F-11B-2"],
+    "category": "性質",
+    "name": "對數函數的單調性、對稱性與凹性",
+    "enName": "Monotonicity, Symmetry & Concavity of Logarithmic Functions",
+    "symbol": "\\log_{\\frac{1}{a}} x = -\\log_a x,\\quad a > 1 \\implies \\log_a\\left(\\frac{x_1+x_2}{2}\\right) > \\frac{\\log_a x_1 + \\log_a x_2}{2}",
+    "statement": "對數函數 $y = \\log_a x$ 的幾何形狀隨底數而變：(1) 單調性與凹性：當 $a > 1$ 時嚴格遞增且「凹口向下」，當 $0 < a < 1$ 時嚴格遞減且「凹口向上」；(2) 對稱性：$y = \\log_a x$ 與 $y = \\log_{\\frac{1}{a}} x = -\\log_a x$ 的圖形關於 $x$ 軸對稱；(3) 比較底數大小：作水平線 $y = 1$ 與各曲線交於點 $(a, 1)$，交點愈靠右者其底數愈大。",
+    "conditions": "注意對數函數的凹向會隨底數改變（$a > 1$ 凹口向下、$0 < a < 1$ 凹口向上），這與指數函數恆凹口向上不同！",
+    "explanation": "看圖比較對數底數大小的必殺技：畫一條水平線 $y = 1$ 橫切過去，每個交點的 $x$ 坐標就是該函數的底數 $a$（因 $\\log_a a = 1$），愈往右底數愈大！所以在 $x > 1$ 區域內，底數愈大的對數曲線反而趴得愈低。",
+    "example": "比較 $\\log_2 5$ 與 $\\log_3 5$ 的大小：水平線 $y = 1$ 交 $y = \\log_2 x$ 於 $(2, 1)$、交 $y = \\log_3 x$ 於 $(3, 1)$，因 $2 < 3$，在 $x > 1$ 時 $y = \\log_2 x$ 圖形位於 $y = \\log_3 x$ 上方，故 $\\log_2 5 > \\log_3 5$。",
+    "pitfall": "兩大必考地雷：(1) 誤把「底數愈大圖形愈高」的指數經驗照搬到對數（在 $x > 1$ 時，底數愈大對數值反而愈小，如 $\\log_2 8 = 3 > \\log_8 8 = 1$）；(2) 誤把 $y = \\log_a x$ 與 $y = \\log_{1/a} x$ 的對稱軸記成 $y$ 軸（實際是上下翻轉，對稱於 $x$ 軸！）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "在坐標平面上，將對數函數 $y = \\log_5 x$ 的圖形以 $x$ 軸為對稱軸作對稱翻轉，所得圖形對應的函數為何？",
+      "mcqCorrect": "$y = \\log_{\\frac{1}{5}} x$",
+      "mcqDistractors": [
+        "$y = \\log_5(-x)$",
+        "$y = 5^x$",
+        "$y = \\log_5(x - 1)$"
+      ],
+      "clozeTemplate": "在坐標平面上比較多個對數函數 $y = \\log_a x$ 的底數大小時，最直觀的方法是作水平線 {{blank}} 與各曲線相交，交點愈靠右者底數愈大。",
+      "clozeAnswer": "$y = 1$",
+      "clozeOptions": [
+        "$y = 1$",
+        "$x = 1$",
+        "$y = 0$",
+        "$y = -1$"
+      ],
+      "tfStatement": "當底數滿足 $a > 1$ 時，對數函數 $y = \\log_a x$ 的圖形嚴格遞增且凹口向下，因此對任意相異正實數 $x_1, x_2$ 恆有 $\\log_a\\left(\\dfrac{x_1+x_2}{2}\\right) > \\dfrac{\\log_a x_1 + \\log_a x_2}{2}$。",
+      "tfAnswer": true,
+      "tfReason": "正確！凹口向下意指曲線上任兩點連線段中點恆位於曲線下方，幾何上即對應此不等式（亦等價於算幾不等式兩邊取對數）。"
+    }
+  },
+  {
+    "id": "CON-11B-1-U05-03",
+    "bookId": "math3b",
+    "book": "數學 3B",
+    "track": ["數B"],
+    "unitNumber": 5,
+    "unitTitle": "對數函數",
+    "section": "甲、對數函數及其圖形",
+    "curriculumCodes": ["F-11B-2"],
+    "category": "性質",
+    "name": "指數函數與對數函數的對稱關係",
+    "enName": "Symmetry Between Exponential & Logarithmic Functions",
+    "symbol": "(p, q) \\in \\Gamma(y = a^x) \\iff (q, p) \\in \\Gamma(y = \\log_a x)",
+    "statement": "對於相同底數 $a$（$a > 0, a \\neq 1$），指數函數 $y = a^x$ 與對數函數 $y = \\log_a x$ 互為反函數，其圖形關於直線 $y = x$ 對稱：點 $(p, q)$ 落在 $y = a^x$ 圖形上的充要條件為其對稱點 $(q, p)$ 落在 $y = \\log_a x$ 圖形上。",
+    "conditions": "必須是「相同底數 $a$」的指數與對數函數才關於直線 $y = x$ 對稱；此對稱關係同時使兩者的定點 $(0, 1) \\leftrightarrow (1, 0)$、漸近線 $y = 0 \\leftrightarrow x = 0$ 及定義域與值域彼此互換。",
+    "explanation": "把紙沿著 $45^\\circ$ 斜線 $y = x$ 對摺，$y = a^x$ 和 $y = \\log_a x$ 就會嚴絲合縫完全疊在一起！所以題目給一個指數曲線上的點 $(p, q)$，只要直接把坐標對調成 $(q, p)$，就立刻得到對數曲線上的點。",
+    "example": "因點 $(3, 8)$ 在指數函數 $y = 2^x$ 的圖形上，將橫、縱坐標互換所得之點 $(8, 3)$ 必在對數函數 $y = \\log_2 x$ 的圖形上（檢驗：$\\log_2 8 = 3$ 成立）。",
+    "pitfall": "兩大常見盲點：(1) 誤以為 $y = a^x$ 與 $y = \\log_a x$ 永遠不相交（當 $0 < a < 1$ 時兩曲線必在直線 $y = x$ 上交於一點；甚至當 $1 < a < e^{1/e} \\approx 1.44$ 時也會相交！）；(2) 將對稱於 $y = x$ 誤記為對稱於原點 $(0, 0)$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知點 $P(2, 9)$ 落在指數函數 $y = a^x$ 的圖形上，則下列哪一點必定落在同底對數函數 $y = \\log_a x$ 的圖形上？",
+      "mcqCorrect": "$(9, 2)$",
+      "mcqDistractors": [
+        "$(-2, 9)$",
+        "$(2, -9)$",
+        "$\\left(2, \\dfrac{1}{9}\\right)$"
+      ],
+      "clozeTemplate": "同底的指數函數 $y = a^x$ 與對數函數 $y = \\log_a x$ 互為反函數，因此兩者的圖形互相對稱於直線 {{blank}}。",
+      "clozeAnswer": "$y = x$",
+      "clozeOptions": [
+        "$y = x$",
+        "$y = -x$",
+        "$x = 0$",
+        "$y = 0$"
+      ],
+      "tfStatement": "指數函數 $y = 3^x$ 與對數函數 $y = \\log_3 x$ 的圖形互相對稱於直線 $y = x$，且兩函數的定義域與值域恰好彼此互換。",
+      "tfAnswer": true,
+      "tfReason": "正確！$y = 3^x$ 定義域 $\\mathbb{R}$、值域 $(0, \\infty)$；$y = \\log_3 x$ 定義域 $(0, \\infty)$、值域 $\\mathbb{R}$，且圖形對稱於 $y = x$。"
+    }
+  },
+  {
+    "id": "CON-11B-1-U05-04",
+    "bookId": "math3b",
+    "book": "數學 3B",
+    "track": ["數B"],
+    "unitNumber": 5,
+    "unitTitle": "對數函數",
+    "section": "甲、對數函數及其圖形",
+    "curriculumCodes": ["F-11B-2"],
+    "category": "定義",
+    "name": "自然對數與自然對數函數 $y = \\ln x$",
+    "enName": "Natural Logarithm & Natural Logarithmic Function",
+    "symbol": "\\ln x = \\log_e x,\\quad \\ln 1 = 0,\\; \\ln e = 1,\\; \\ln(e^k) = k,\\; e^{\\ln x} = x",
+    "statement": "以歐拉數 $e \\approx 2.71828$ 為底的對數稱為自然對數，記作 $\\ln x = \\log_e x$，滿足基本值 $\\ln 1 = 0$、$\\ln e = 1$、$\\ln(e^k) = k$ 與 $e^{\\ln x} = x$（$x > 0$）。函數 $y = \\ln x$ 稱為自然對數函數，其定義域為 $(0, \\infty)$、值域為 $\\mathbb{R}$、嚴格遞增且凹口向下、恆過 $(1, 0)$ 與 $(e, 1)$，圖形與自然指數函數 $y = e^x$ 關於直線 $y = x$ 對稱。",
+    "conditions": "自然對數與一般對數共享完全相同的加減、次方與換底運算律：$\\ln(rs) = \\ln r + \\ln s$、$\\ln\\left(\\dfrac{r}{s}\\right) = \\ln r - \\ln s$、$\\ln(r^t) = t\\ln r$（$r, s > 0$）。",
+    "explanation": "$\\ln x$ 的 `ln` 其實就是拉丁文「自然對數」的縮寫！它跟一般對數毫無差別，只是底數固定成 $e \\approx 2.718$；因此看到 $e$ 的次方時，只要兩邊取 $\\ln$ 就能瞬間把指數解放出來！",
+    "example": "化簡數值 $\\ln(e^5) - 2\\ln\\sqrt{e} + e^{\\ln 4}$：利用 $\\ln(e^k) = k$ 與 $e^{\\ln x} = x$，得 $5 - 2 \\cdot \\dfrac{1}{2} + 4 = 5 - 1 + 4 = 8$。",
+    "pitfall": "數 B 獨有陷阱：比較 $y = \\ln x$（底數 $e \\approx 2.718$）與 $y = \\log x$（底數 $10$）在 $x > 1$ 的高低時，因對數在 $x > 1$ 時「底數愈小、數值愈大」，故 $\\ln x > \\log x$（例如 $\\ln 10 \\approx 2.303 > \\log 10 = 1$），千萬別以為 $e < 10$ 就判成 $\\ln x$ 在下方！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "化簡數值 $\\ln(e^3) + \\ln\\left(\\dfrac{1}{e}\\right) + e^{\\ln 5}$ 的結果為何？",
+      "mcqCorrect": "$7$",
+      "mcqDistractors": [
+        "$9$",
+        "$8$",
+        "$5 + e^2$"
+      ],
+      "clozeTemplate": "自然對數函數 $y = \\ln x$ 是以歐拉數 $e$ 為底的對數函數，其圖形除了恆過 $(1, 0)$ 與 $(e, 1)$ 外，也與函數 {{blank}} 的圖形關於直線 $y = x$ 對稱。",
+      "clozeAnswer": "$y = e^x$",
+      "clozeOptions": [
+        "$y = e^x$",
+        "$y = 10^x$",
+        "$y = \\log x$",
+        "$y = e^{-x}$"
+      ],
+      "tfStatement": "因為歐拉數 $e \\approx 2.718 < 10$，所以在 $x > 1$ 的區間內，自然對數函數 $y = \\ln x$ 的圖形恆位於常用對數函數 $y = \\log x$ 的圖形下方。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！當 $x > 1$ 時，對數底數愈小其函數值愈大；因 $e < 10$，在 $x > 1$ 時恆有 $\\ln x > \\log x$，$y = \\ln x$ 位於上方。"
+    }
+  },
+  {
+    "id": "CON-11B-1-U05-05",
+    "bookId": "math3b",
+    "book": "數學 3B",
+    "track": ["數B"],
+    "unitNumber": 5,
+    "unitTitle": "對數函數",
+    "section": "乙、對數函數的應用",
+    "curriculumCodes": ["F-11B-2"],
+    "category": "方法",
+    "name": "對數方程式的解法與真數大於零驗根",
+    "enName": "Solving Logarithmic Equations & Extraneous Root Check",
+    "symbol": "\\log_a f(x) = \\log_a g(x) \\implies f(x) = g(x) \\; \\text{且須檢驗 } f(x) > 0,\\; g(x) > 0",
+    "statement": "解對數方程式的標準三步驟為：(1) 標註定義域：列出原方程式中所有真數大於 $0$（與底數大於 $0$ 且不等於 $1$）的條件；(2) 化簡求解：利用對數運算律化為同底 $\\log_a f(x) = \\log_a g(x) \\implies f(x) = g(x)$，或令 $t = \\log_a x$ 換元求解；(3) 驗根除增根：將解出的每個候選根代回「原方程式」，凡不滿足真數大於 $0$ 者皆為增根，必須捨去。",
+    "conditions": "將 $\\log_a f(x) + \\log_a g(x)$ 合併成 $\\log_a[f(x)g(x)]$ 時，定義域會擴大（容納了兩者同時為負的情形），這正是產生「增根」的元凶，因此驗根不可省略！",
+    "explanation": "把對數合併就像把兩個負數相乘變成正數一樣，會不小心讓原本不合法的負根偷渡進來！養成「先寫真數 $> 0$，解完再抓小偷（驗根）」的好習慣，分數就不會白白飛走。",
+    "example": "解方程式 $\\log_2(x - 1) + \\log_2(x - 3) = 3$：合併得 $\\log_2[(x - 1)(x - 3)] = \\log_2 8 \\implies x^2 - 4x + 3 = 8 \\implies (x - 5)(x + 1) = 0$，得 $x = 5$ 或 $x = -1$。代回原式檢查真數：$x = -1$ 使 $x - 1 = -2 < 0$（不合捨去），$x = 5$ 使真數分別為 $4, 2$ 皆大於 $0$，故唯一實數解為 $x = 5$。",
+    "pitfall": "段考第一名殺手題：解完二次方程式得兩根就直接全寫作答案，忘記代回原式檢查真數！另外注意 $\\log(x^2) = 2$ 的解是 $x = \\pm 10$，但 $2\\log x = 2$ 的解只有 $x = 10$，兩式並不完全等價！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "對數方程式 $\\log_3 x + \\log_3(x - 2) = 1$ 的實數解為何？",
+      "mcqCorrect": "$x = 3$",
+      "mcqDistractors": [
+        "$x = 3$ 或 $x = -1$",
+        "$x = 1$",
+        "無實數解"
+      ],
+      "clozeTemplate": "解對數方程式 $\\log_a f(x) + \\log_a g(x) = c$ 時，將兩對數合併求解後，務必將所得數值代回原方程式檢驗所有真數皆滿足 {{blank}}，以排除增根。",
+      "clozeAnswer": "大於 $0$",
+      "clozeOptions": [
+        "大於 $0$",
+        "大於或等於 $0$",
+        "不等於 $1$",
+        "大於 $1$"
+      ],
+      "tfStatement": "解方程式 $\\log(x^2) = 2$ 與解方程式 $2\\log x = 2$ 所得的實數解集合完全相同。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！$\\log(x^2) = 2$ 的定義域為 $x \\neq 0$，解得 $x = 10$ 或 $x = -10$；但 $2\\log x = 2$ 要求真數 $x > 0$，僅有 $x = 10$。"
+    }
+  },
+  {
+    "id": "CON-11B-1-U05-06",
+    "bookId": "math3b",
+    "book": "數學 3B",
+    "track": ["數B"],
+    "unitNumber": 5,
+    "unitTitle": "對數函數",
+    "section": "乙、對數函數的應用",
+    "curriculumCodes": ["F-11B-2"],
+    "category": "方法",
+    "name": "對數不等式的解法",
+    "enName": "Solving Logarithmic Inequalities",
+    "symbol": "\\begin{cases} f(x) > 0,\\; g(x) > 0 \\\\ f(x) > g(x) \\; (a > 1) \\text{ 或 } f(x) < g(x) \\; (0 < a < 1) \\end{cases}",
+    "statement": "解同底對數不等式 $\\log_a f(x) > \\log_a g(x)$ 必須同時執行兩道關卡並取交集：(1) 定義域關卡：原不等式中出現的所有真數皆須嚴格大於零（$f(x) > 0$ 且 $g(x) > 0$）；(2) 單調性關卡：當 $a > 1$ 時去掉對數維持方向得 $f(x) > g(x)$；當 $0 < a < 1$ 時去掉對數不等號反向得 $f(x) < g(x)$。",
+    "conditions": "若是與常數 $c$ 比較（如 $\\log_a f(x) \\ge c$），可先將常數改寫為同底對數 $c = \\log_a(a^c)$ 再去對數，仍絕不可省略 $f(x) > 0$ 的下界條件！",
+    "explanation": "解對數不等式記得「雙重保險」：第一層保險檢查「底數有沒有小於 $1$ 要變號」，第二層保險永遠補上「真數 $> 0$ 畫邊界」，少任何一層都會掉進考題陷阱！",
+    "example": "解不等式 $\\log_{\\frac{1}{2}}(2x - 3) > -1$：(1) 真數限制 $2x - 3 > 0 \\implies x > \\dfrac{3}{2}$；(2) 將 $-1$ 改寫為 $\\log_{\\frac{1}{2}} 2$，因底數 $0 < \\dfrac{1}{2} < 1$ 不等號反向得 $2x - 3 < 2 \\implies x < \\dfrac{5}{2}$；(3) 取交集得解為 $\\dfrac{3}{2} < x < \\dfrac{5}{2}$。",
+    "pitfall": "最常見的雙殺陷阱：解 $\\log_{\\frac{1}{3}}(x - 2) \\ge -2$ 時，就算記得反向算出 $x \\le 11$，卻忘記與真數限制 $x - 2 > 0$ 取交集，導致寫出錯誤的 $x \\le 11$（正確應為 $2 < x \\le 11$）！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "對數不等式 $\\log_{\\frac{1}{3}}(x - 2) \\ge -2$ 的實數解範圍為何？",
+      "mcqCorrect": "$2 < x \\le 11$",
+      "mcqDistractors": [
+        "$x \\le 11$",
+        "$x \\ge 11$",
+        "$2 < x \\le \\dfrac{19}{9}$"
+      ],
+      "clozeTemplate": "解對數不等式 $\\log_a f(x) < c$（$0 < a < 1$）時，除了去掉對數並將不等號反向得 $f(x) > a^c$ 外，若反向為 $f(x) < a^c$ 的情形更務必同時與 {{blank}} 取交集。",
+      "clozeAnswer": "$f(x) > 0$",
+      "clozeOptions": [
+        "$f(x) > 0$",
+        "$f(x) \\ge 0$",
+        "$f(x) > 1$",
+        "$f(x) \\neq 1$"
+      ],
+      "tfStatement": "解對數不等式 $\\log_{\\frac{1}{2}}(x - 1) > 0$ 時，因 $0 = \\log_{\\frac{1}{2}} 1$ 且底數小於 $1$，故只需解 $x - 1 < 1$ 得 $x < 2$ 即為完整解。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！漏掉了真數大於零的條件 $x - 1 > 0$（即 $x > 1$），取交集後的完整解應為 $1 < x < 2$。"
+    }
+  },
+  {
+    "id": "CON-11B-1-U05-07",
+    "bookId": "math3b",
+    "book": "數學 3B",
+    "track": ["數B"],
+    "unitNumber": 5,
+    "unitTitle": "對數函數",
+    "section": "乙、對數函數的應用",
+    "curriculumCodes": ["F-11B-2"],
+    "category": "方法",
+    "name": "利用常用對數解複利倍增與成長門檻問題",
+    "enName": "Solving Compounding & Threshold Problems via Common Logarithms",
+    "symbol": "(1 + r)^n \\ge M \\iff n \\ge \\frac{\\log M}{\\log(1+r)} \\; (r > 0)",
+    "statement": "在複利投資翻倍、人口突破門檻或過濾膜衰減至指定比例等指數模型中，當未知期數（或張數）$n$ 位於指數位置時（形如 $b^n \\ge M$ 或 $b^n \\le M$），可將不等式兩邊同取常用對數 $\\log$，利用 $\\log(b^n) = n\\log b$ 將 $n$ 降回一次式求解。因題目多求「至少需要幾期（整數）」，解出 $n$ 的下界小數值後須無條件進位取最小整數。",
+    "conditions": "除以 $\\log b$ 時務必先判斷其正負號：成長模型 $b > 1$ 時 $\\log b > 0$，不等號不變；衰退模型 $0 < b < 1$ 時 $\\log b < 0$，兩邊同除負數時不等號必須反向！",
+    "explanation": "看到未知數卡在指數頭上拿不下來？拿出「常用對數 $\\log$」往兩邊一敲，指數立刻掉下來變成乘法，接下來只是小學生除法，最後記得「至少幾期要無條件進位」就收工！",
+    "example": "本金以年利率 $10\\%$ 複利計息，最少存滿幾年本利和會超過本金的 $2$ 倍（已知 $\\log 2 \\approx 0.3010$、$\\log 1.1 \\approx 0.0414$）？列式 $(1.1)^n > 2$，取 $\\log$ 得 $n\\log 1.1 > \\log 2 \\implies n > \\dfrac{0.3010}{0.0414} \\approx 7.27$，故最少需存滿 $8$ 年。",
+    "pitfall": "三大考場失分陷阱：(1) 衰退問題（如 $(0.8)^n \\le 0.5$）同除以負值 $\\log 0.8$ 時忘記將不等號反向；(2) 算出 $n > 7.27$ 卻用四捨五入答 $7$ 年（$7$ 年根本還沒達標，必須進位為 $8$ 年！）；(3) 忘記 $\\log 0.8 = 3\\log 2 - 1$ 的換算技巧。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "某種隔音濾膜每加裝 $1$ 片可使噪音強度降為原來的 $80\\%$。若欲使噪音強度降至原來的 $50\\%$ 以下，至少需加裝幾片？（已知 $\\log 2 \\approx 0.3010$）",
+      "mcqCorrect": "$4$ 片",
+      "mcqDistractors": [
+        "$3$ 片",
+        "$5$ 片",
+        "$2$ 片"
+      ],
+      "clozeTemplate": "若本金以年利率 $r > 0$ 複利計息，欲使本利和達到本金的 $M$ 倍（$(1+r)^n \\ge M$），將兩邊取常用對數後可得期數 $n$ 須滿足 $n \\ge $ {{blank}}。",
+      "clozeAnswer": "$\\dfrac{\\log M}{\\log(1+r)}$",
+      "clozeOptions": [
+        "$\\dfrac{\\log M}{\\log(1+r)}$",
+        "$\\log\\left(\\dfrac{M}{1+r}\\right)$",
+        "$\\dfrac{\\log(1+r)}{\\log M}$",
+        "$\\log M - \\log(1+r)$"
+      ],
+      "tfStatement": "解衰退門檻不等式 $(0.7)^n \\le 0.1$ 時，兩邊取常用對數得 $n\\log(0.7) \\le -1$，接著將兩邊同除以 $\\log(0.7)$ 時，因 $\\log(0.7) < 0$，不等號方向必須反向。",
+      "tfAnswer": true,
+      "tfReason": "正確！因 $0 < 0.7 < 1$ 故 $\\log(0.7) < 0$，不等式兩邊同除負數須反向為 $n \\ge \\dfrac{-1}{\\log(0.7)}$。"
+    }
+  },
+  {
+    "id": "CON-11B-1-U05-08",
+    "bookId": "math3b",
+    "book": "數學 3B",
+    "track": ["數B"],
+    "unitNumber": 5,
+    "unitTitle": "對數函數",
+    "section": "乙、對數函數的應用",
+    "curriculumCodes": ["F-11B-2"],
+    "category": "方法",
+    "name": "運用自然對數 $\\ln$ 解連續複利與衰減時間問題",
+    "enName": "Solving Continuous Growth & Decay Time via Natural Logarithm",
+    "symbol": "P e^{rt} = M \\iff t = \\frac{1}{r}\\ln\\left(\\frac{M}{P}\\right),\\quad t_{\\text{翻倍}} = \\frac{\\ln 2}{r} \\approx \\frac{0.693}{r}",
+    "statement": "在連續複利模型 $M = P e^{rt}$（$r > 0$）或連續衰減模型 $N(t) = N_0 e^{-kt}$（$k > 0$）中，欲反求達到目標量所需的時間 $t$ 時，先將兩邊除以初始值化為 $e^{rt} = \\dfrac{M}{P}$，再兩邊同取自然對數 $\\ln$，利用 $\\ln(e^{rt}) = rt$ 直接解得 $t = \\dfrac{1}{r}\\ln\\left(\\dfrac{M}{P}\\right)$。特別地，連續複利資金翻倍（$M = 2P$）所需時間為 $t = \\dfrac{\\ln 2}{r} \\approx \\dfrac{0.693}{r}$。",
+    "conditions": "取自然對數前必須先把係數 $P$ 除到另一邊，讓等號一側只剩下純粹的 $e^{rt}$；注意 $\\ln 2 \\approx 0.693$，這也是金融理財「$70$ 法則」（翻倍年數約為 $70$ 除以年利率百分比數值）的數學來源！",
+    "explanation": "碰到 $e^{rt}$ 這個主角時，不用再找常用對數 $\\log$ 繞遠路了，直接派它的專屬剋星 $\\ln$ 出場，一招把 $e$ 消掉直接算出時間 $t$！",
+    "example": "本金以年利率 $6\\%$ 採連續複利計息，欲使本利和增為原本的 $2$ 倍，由 $Pe^{0.06t} = 2P \\implies e^{0.06t} = 2$，兩邊取自然對數得 $0.06t = \\ln 2 \\approx 0.693 \\implies t = \\dfrac{0.693}{0.06} = 11.55$ 年。",
+    "pitfall": "三大常見錯誤：(1) 忘記先把本金 $P$ 約掉就直接取 $\\ln$ 而錯寫成 $P \\cdot rt = \\ln M$；(2) 把 $\\ln 2 \\approx 0.693$ 與常用對數 $\\log 2 \\approx 0.301$ 數值背混；(3) 連續衰減模型 $e^{-kt} = \\dfrac{1}{2}$ 取 $\\ln$ 後漏掉負號，算成負的時間。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "某放射性物質的剩餘質量隨時間 $t$（年）的連續衰減模型為 $N(t) = N_0 e^{-0.05t}$。已知 $\\ln 2 \\approx 0.693$，則該物質質量衰減至初始值一半所需的時間（半衰期）最接近幾年？",
+      "mcqCorrect": "$13.9$ 年",
+      "mcqDistractors": [
+        "$10.0$ 年",
+        "$6.9$ 年",
+        "$20.0$ 年"
+      ],
+      "clozeTemplate": "在連續複利模型 $S = Pe^{rt}$（$r > 0$）中，欲使本利和增為原本的 $2$ 倍，兩邊同取自然對數可求得翻倍時間為 $t = $ {{blank}}。",
+      "clozeAnswer": "$\\dfrac{\\ln 2}{r}$",
+      "clozeOptions": [
+        "$\\dfrac{\\ln 2}{r}$",
+        "$\\dfrac{\\log 2}{r}$",
+        "$\\dfrac{2}{r}$",
+        "$r \\ln 2$"
+      ],
+      "tfStatement": "在連續複利模型 $S = Pe^{rt}$（$r > 0$）中，不論初始本金 $P$ 是多少，資金翻倍成為 $2P$ 所需的時間皆為定值 $\\dfrac{\\ln 2}{r}$，與本金 $P$ 的大小無關。",
+      "tfAnswer": true,
+      "tfReason": "正確！由 $Pe^{rt} = 2P$ 兩邊同除以 $P > 0$ 得 $e^{rt} = 2$，本金 $P$ 直接消去，故翻倍時間恆為 $\\dfrac{\\ln 2}{r}$。"
+    }
+  }
+]

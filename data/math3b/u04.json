@@ -1,0 +1,322 @@
+[
+  {
+    "id": "CON-11B-1-U04-01",
+    "bookId": "math3b",
+    "book": "數學 3B",
+    "track": ["數B"],
+    "unitNumber": 4,
+    "unitTitle": "對數",
+    "section": "甲、對數",
+    "curriculumCodes": ["F-11B-2"],
+    "category": "定義",
+    "name": "對數的定義與指對數互換",
+    "enName": "Definition of Logarithm & Exponential-Logarithmic Conversion",
+    "symbol": "a^x = b \\iff x = \\log_a b \\quad (a > 0,\\; a \\neq 1,\\; b > 0),\\quad \\log b = \\log_{10} b",
+    "statement": "設 $a > 0$、$a \\neq 1$ 且 $b > 0$，若實數 $x$ 滿足指數式 $a^x = b$，則稱 $x$ 為「以 $a$ 為底、$b$ 的對數」，記作 $x = \\log_a b$，其中 $a$ 稱為底數、$b$ 稱為真數。特別地，以 $10$ 為底的對數稱為常用對數，習慣省略底數 $10$ 而簡記為 $\\log b$。",
+    "conditions": "指對數互換 $a^x = b \\iff x = \\log_a b$ 僅在 $a > 0, a \\neq 1$ 且 $b > 0$ 時成立；結果 $x = \\log_a b$ 本身可以是正數、負數或 $0$。",
+    "explanation": "對數其實就是「在問指數是多少」：看到 $\\log_2 8$ 就在心裡默念「$2$ 的幾次方會等於 $8$？」答案是 $3$！指對數互換時口訣是「底數永遠站最底，剩下兩個互換位置」。",
+    "example": "因 $2^5 = 32$，故 $\\log_2 32 = 5$；因 $10^{-3} = 0.001$，故常用對數 $\\log 0.001 = -3$；若已知 $\\log_3 x = 4$，直接改寫為指數式即得 $x = 3^4 = 81$。",
+    "pitfall": "初學三大失誤：(1) 把 $\\log_2 8$ 錯算成 $8 \\div 2 = 4$；(2) 把 $\\log_a b = x$ 誤換成 $x^a = b$（忘記底數 $a$ 永遠當底數）；(3) 誤以為沒有寫底數的 $\\log 100$ 代表以 $2$ 或 $e$ 為底（高中數學中無底數的 $\\log$ 一律代表以 $10$ 為底）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知實數 $x$ 滿足對數式 $\\log_4 x = -\\dfrac{3}{2}$，則 $x$ 之值為何？",
+      "mcqCorrect": "$\\dfrac{1}{8}$",
+      "mcqDistractors": [
+        "$-\\dfrac{1}{8}$",
+        "$-6$",
+        "$8$"
+      ],
+      "clozeTemplate": "將指數等式 $a^x = b$（$a > 0, a \\neq 1, b > 0$）改寫為對數形式時，可得 $x = $ {{blank}}。",
+      "clozeAnswer": "$\\log_a b$",
+      "clozeOptions": [
+        "$\\log_a b$",
+        "$\\log_b a$",
+        "$\\log_x b$",
+        "$\\log_{10}(ab)$"
+      ],
+      "tfStatement": "因為 $\\log 1000 = 3$ 且 $\\log 10 = 1$，所以常用對數 $\\log 0$ 的值等於 $1$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！對任意實數 $x$ 恆有 $10^x > 0$，不可能等於 $0$，故 $\\log 0$ 無意義；等於 $0$ 的應是 $\\log 1 = 0$。"
+    }
+  },
+  {
+    "id": "CON-11B-1-U04-02",
+    "bookId": "math3b",
+    "book": "數學 3B",
+    "track": ["數B"],
+    "unitNumber": 4,
+    "unitTitle": "對數",
+    "section": "甲、對數",
+    "curriculumCodes": ["F-11B-2"],
+    "category": "性質",
+    "name": "對數有意義的條件",
+    "enName": "Existence Conditions of Logarithms",
+    "symbol": "\\log_a b \\text{ 有意義} \\iff a > 0,\\; a \\neq 1,\\; b > 0",
+    "statement": "對數式 $\\log_a b$ 在實數範圍內有意義的充要條件為三個條件同時成立：(1) 底數大於零（$a > 0$）；(2) 底數不等於一（$a \\neq 1$）；(3) 真數大於零（$b > 0$）。",
+    "conditions": "三個條件必須「同時滿足」（取交集），缺一不可；特別注意真數 $b$ 可以等於 $1$（此時 $\\log_a 1 = 0$），限制不等於 $1$ 的是底數 $a$ 而非真數 $b$。",
+    "explanation": "為什麼底數不能是 $1$？因為 $1^x = 1$ 無論 $x$ 代什麼都成立，無法決定唯一的指數（而 $1^x = 5$ 又無解）！為什麼真數必須大於 $0$？因為正底數的任意次方永遠大於 $0$，不可能算出 $0$ 或負數。",
+    "example": "求使 $\\log_{x-2}(7 - x)$ 有意義的實數 $x$ 範圍：須同時滿足底數 $x - 2 > 0$（$x > 2$）、底數 $x - 2 \\neq 1$（$x \\neq 3$）與真數 $7 - x > 0$（$x < 7$），取交集得 $2 < x < 7$ 且 $x \\neq 3$。",
+    "pitfall": "段考最高頻扣分點：求解「使 $\\log_{x-1}(5-x)$ 有意義的範圍」時，記得 $x - 1 > 0$ 與 $5 - x > 0$，卻常常漏掉「底數 $x - 1 \\neq 1$（即 $x \\neq 2$）」而多算了一個不合的數！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "使對數式 $\\log_{x-1}(5 - x)$ 有意義的整數 $x$ 共有幾個？",
+      "mcqCorrect": "$2$ 個",
+      "mcqDistractors": [
+        "$3$ 個",
+        "$4$ 個",
+        "$1$ 個"
+      ],
+      "clozeTemplate": "若對數式 $\\log_a b$ 有意義，則底數 $a$ 與真數 $b$ 必須同時滿足條件 {{blank}}。",
+      "clozeAnswer": "$a > 0, a \\neq 1$ 且 $b > 0$",
+      "clozeOptions": [
+        "$a > 0, a \\neq 1$ 且 $b > 0$",
+        "$a > 0$ 且 $b > 0, b \\neq 1$",
+        "$a \\neq 0$ 且 $b > 0$",
+        "$a > 1$ 且 $b > 0$"
+      ],
+      "tfStatement": "當 $x = 1$ 時，即使真數與底數都是 $1$，對數式 $\\log_x 1$ 仍因底數等於 $1$ 而屬於無意義的式子。",
+      "tfAnswer": true,
+      "tfReason": "正確！底數不可等於 $1$ 是對數定義的硬性條件（因 $1^k = 1$ 無法決定唯一的指數 $k$），故 $\\log_1 1$ 無意義。"
+    }
+  },
+  {
+    "id": "CON-11B-1-U04-03",
+    "bookId": "math3b",
+    "book": "數學 3B",
+    "track": ["數B"],
+    "unitNumber": 4,
+    "unitTitle": "對數",
+    "section": "甲、對數",
+    "curriculumCodes": ["F-11B-2"],
+    "category": "公式",
+    "name": "對數基本恆等式",
+    "enName": "Fundamental Logarithmic Identities",
+    "symbol": "\\log_a 1 = 0,\\quad \\log_a a = 1,\\quad \\log_a (a^r) = r,\\quad a^{\\log_a b} = b",
+    "statement": "設 $a > 0$ 且 $a \\neq 1$，由對數定義可直接導出四條基本恆等式：(1) $\\log_a 1 = 0$（因 $a^0 = 1$）；(2) $\\log_a a = 1$（因 $a^1 = a$）；(3) 對任意實數 $r$，$\\log_a(a^r) = r$；(4) 對任意正實數 $b > 0$，$a^{\\log_a b} = b$。",
+    "conditions": "特別留意 $a^{\\log_a b} = b$ 僅在真數 $b > 0$ 時成立；而 $\\log_a(a^r) = r$ 對任意實數 $r \\in \\mathbb{R}$ 皆成立。",
+    "explanation": "把「以 $a$ 為底取指數」和「以 $a$ 為底取對數」想像成彼此的解鎖鑰匙：只要兩者底數完全相同，套在一起就像按了「還原鍵」，會直接互相抵銷露出裡面的主角！",
+    "example": "計算 $5^{\\log_5 7} + \\log_3 81 - \\log_7 1 = 7 + \\log_3(3^4) - 0 = 7 + 4 = 11$；又 $9^{\\log_3 5} = (3^2)^{\\log_3 5} = (3^{\\log_3 5})^2 = 5^2 = 25$。",
+    "pitfall": "遇見 $4^{\\log_2 3}$ 時底數 $4$ 與 $2$ 不同，千萬別直接把對數消掉寫成 $3$！應先將底數化同：$4^{\\log_2 3} = (2^2)^{\\log_2 3} = (2^{\\log_2 3})^2 = 3^2 = 9$。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "化簡數值 $4^{\\log_2 3} + \\log_5 \\dfrac{1}{25}$ 的結果為何？",
+      "mcqCorrect": "$7$",
+      "mcqDistractors": [
+        "$1$",
+        "$4$",
+        "$11$"
+      ],
+      "clozeTemplate": "設 $a > 0, a \\neq 1$ 且 $b > 0$，利用指數與對數互為逆運算的性質，化簡 $a^{\\log_a b}$ 的結果恆等於 {{blank}}。",
+      "clozeAnswer": "$b$",
+      "clozeOptions": [
+        "$b$",
+        "$a$",
+        "$\\log_a b$",
+        "$1$"
+      ],
+      "tfStatement": "對於任意正實數 $a \\neq 1$ 與任意實數 $b$，恆等式 $a^{\\log_a b} = b$ 皆無條件成立。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！必須附加真數大於零的條件 $b > 0$；若 $b \\le 0$，則 $\\log_a b$ 本身即無意義。"
+    }
+  },
+  {
+    "id": "CON-11B-1-U04-04",
+    "bookId": "math3b",
+    "book": "數學 3B",
+    "track": ["數B"],
+    "unitNumber": 4,
+    "unitTitle": "對數",
+    "section": "乙、對數的運算性質",
+    "curriculumCodes": ["F-11B-2"],
+    "category": "公式",
+    "name": "對數的積與商運算性質",
+    "enName": "Product & Quotient Rules of Logarithms",
+    "symbol": "\\log_a(rs) = \\log_a r + \\log_a s,\\quad \\log_a\\left(\\frac{r}{s}\\right) = \\log_a r - \\log_a s",
+    "statement": "設底數 $a > 0, a \\neq 1$，且兩真數滿足 $r > 0, s > 0$，則同底對數滿足「化乘為加、化除為減」兩大運算律：(1) 積的對數等於對數之和：$\\log_a(rs) = \\log_a r + \\log_a s$；(2) 商的對數等於對數之差：$\\log_a\\left(\\dfrac{r}{s}\\right) = \\log_a r - \\log_a s$。",
+    "conditions": "使用時必須確認兩點：(1) 合併的對數必須「底數相同」；(2) 拆開後的每個真數 $r, s$ 必須個別皆大於 $0$（例如 $\\log_2[(-2)(-4)]$ 不可拆成 $\\log_2(-2) + \\log_2(-4)$）。",
+    "explanation": "這其實就是指數律「同底相乘，指數相加」（$a^x \\cdot a^y = a^{x+y}$）的對數版本！過去天文學家就是靠這個性質，把可怕的大數乘除法變成輕鬆的加減法。",
+    "example": "計算 $\\log_6 18 + \\log_6 2 = \\log_6(18 \\times 2) = \\log_6 36 = 2$；計算 $\\log_2 40 - \\log_2 5 = \\log_2\\left(\\dfrac{40}{5}\\right) = \\log_2 8 = 3$。",
+    "pitfall": "高中數學最致命的三個假公式，絕對禁止使用：(1) $\\log_a(r + s) \\neq \\log_a r + \\log_a s$；(2) $\\log_a(rs) \\neq (\\log_a r)(\\log_a s)$；(3) $\\dfrac{\\log_a r}{\\log_a s} \\neq \\log_a r - \\log_a s$！口訣記牢：「真數乘除換外頭加減，外頭乘除不能亂合併」。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "利用對數的積與商運算性質，計算 $\\log 25 + \\log 40 - \\log 10$ 之值為何？",
+      "mcqCorrect": "$2$",
+      "mcqDistractors": [
+        "$1$",
+        "$3$",
+        "$100$"
+      ],
+      "clozeTemplate": "設 $a > 0, a \\neq 1$ 且 $r, s > 0$，則同底對數相減 $\\log_a r - \\log_a s$ 可合併改寫為 {{blank}}。",
+      "clozeAnswer": "$\\log_a\\left(\\dfrac{r}{s}\\right)$",
+      "clozeOptions": [
+        "$\\log_a\\left(\\dfrac{r}{s}\\right)$",
+        "$\\log_a(r - s)$",
+        "$\\dfrac{\\log_a r}{\\log_a s}$",
+        "$\\log_a(rs)$"
+      ],
+      "tfStatement": "對任意正實數 $r, s$ 與合法底數 $a$，恆有 $\\log_a(r + s) = \\log_a r \\cdot \\log_a s$。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！對數沒有真數相加的展開公式；正確的運算性質是「真數相乘等於對數相加」，即 $\\log_a(rs) = \\log_a r + \\log_a s$。"
+    }
+  },
+  {
+    "id": "CON-11B-1-U04-05",
+    "bookId": "math3b",
+    "book": "數學 3B",
+    "track": ["數B"],
+    "unitNumber": 4,
+    "unitTitle": "對數",
+    "section": "乙、對數的運算性質",
+    "curriculumCodes": ["F-11B-2"],
+    "category": "公式",
+    "name": "對數的次方提出律",
+    "enName": "Power Rule of Logarithms",
+    "symbol": "\\log_a(r^t) = t \\log_a r,\\quad \\log_{a^m}(b^n) = \\frac{n}{m}\\log_a b",
+    "statement": "設 $a > 0, a \\neq 1$ 且真數 $r, b > 0$，則：(1) 真數的次方可直接提出至對數前方相乘：$\\log_a(r^t) = t\\log_a r$（$t \\in \\mathbb{R}$）；(2) 當底數與真數皆含次方時，真數的次方提出至分子、底數的次方提出至分母：$\\log_{a^m}(b^n) = \\dfrac{n}{m}\\log_a b$（$m \\neq 0$）。",
+    "conditions": "使用 $\\log_a(r^t) = t\\log_a r$ 須確保 $r > 0$；若題目出現 $\\log_a(x^2)$ 而 $x$ 正負未知，提出偶次方後應加上絕對值寫作 $2\\log_a|x|$。",
+    "explanation": "超好記口訣：「樓上（真數）次方搬到分子，樓下（底數）次方搬到分母」！例如遇到 $\\log_8 16$，寫成 $\\log_{2^3}(2^4)$，馬上把 $4$ 搬分子、$3$ 搬分母，一秒算出 $\\dfrac{4}{3}$。",
+    "example": "計算 $\\log_8 16 = \\log_{2^3}(2^4) = \\dfrac{4}{3}\\log_2 2 = \\dfrac{4}{3}$；計算 $\\log_{\\sqrt{3}} 27 = \\log_{3^{1/2}}(3^3) = \\dfrac{3}{1/2}\\log_3 3 = 6$。",
+    "pitfall": "兩大高頻扣分點：(1) 把 $(\\log_a r)^2$ 與 $\\log_a(r^2)$ 混為一談（只有真數的次方才能提出，整個對數的平方不能提出變成 $2\\log_a r$！）；(2) 將底數次方提出時忘記放在分母，把 $\\log_9 3$ 錯算成 $2$（正確應為 $\\dfrac{1}{2}$）。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "化簡數值 $\\log_9 27 + \\log_{16} 8$ 的結果為何？",
+      "mcqCorrect": "$\\dfrac{9}{4}$",
+      "mcqDistractors": [
+        "$\\dfrac{3}{2}$",
+        "$\\dfrac{7}{4}$",
+        "$\\dfrac{13}{6}$"
+      ],
+      "clozeTemplate": "設 $a > 0, a \\neq 1$、$b > 0$ 且 $m \\neq 0$，將底數與真數的次方同時提出後，可得 $\\log_{a^m}(b^n) = $ {{blank}} $\\cdot \\log_a b$。",
+      "clozeAnswer": "$\\dfrac{n}{m}$",
+      "clozeOptions": [
+        "$\\dfrac{n}{m}$",
+        "$\\dfrac{m}{n}$",
+        "$mn$",
+        "$n - m$"
+      ],
+      "tfStatement": "當 $a > 0, a \\neq 1$ 且 $b > 0$ 時，底數的次方提出至對數外須置於分母，因此 $\\log_{a^2} b = \\dfrac{1}{2}\\log_a b$。",
+      "tfAnswer": true,
+      "tfReason": "正確！依底數與真數次方提出律，$\\log_{a^2}(b^1) = \\dfrac{1}{2}\\log_a b$。"
+    }
+  },
+  {
+    "id": "CON-11B-1-U04-06",
+    "bookId": "math3b",
+    "book": "數學 3B",
+    "track": ["數B"],
+    "unitNumber": 4,
+    "unitTitle": "對數",
+    "section": "乙、對數的運算性質",
+    "curriculumCodes": ["F-11B-2"],
+    "category": "公式",
+    "name": "換底公式與化歸常用對數",
+    "enName": "Change of Base Formula",
+    "symbol": "\\log_a b = \\frac{\\log_c b}{\\log_c a} = \\frac{\\log b}{\\log a},\\quad \\log_a b \\cdot \\log_b a = 1",
+    "statement": "設 $a, b, c > 0$ 且 $a \\neq 1, c \\neq 1$，則任意底數的對數皆可更換為新底數 $c$ 的兩對數之商：$\\log_a b = \\dfrac{\\log_c b}{\\log_c a}$。特別取 $c = 10$ 可化歸為常用對數 $\\log_a b = \\dfrac{\\log b}{\\log a}$，藉此搭配計算機 `log` 鍵求任意底對數的近似值；亦推得倒數性質 $\\log_a b \\cdot \\log_b a = 1$（$b \\neq 1$）與連鎖相消 $\\log_a b \\cdot \\log_b c = \\log_a c$。",
+    "conditions": "新底數 $c$ 必須滿足 $c > 0$ 且 $c \\neq 1$；套用倒數關係 $\\log_a b = \\dfrac{1}{\\log_b a}$ 時，須額外確認 $b \\neq 1$。",
+    "explanation": "換底公式超直觀：「原本在上面的真數 $b$ 留分子，原本在下面的底數 $a$ 留分母」，外頭套上任何你喜歡的新底數（最常用 $10$ 或 $e$）就行！遇到一連串不同底對數相乘時，全部換成常用對數就能像骨牌一樣分子分母約光光。",
+    "example": "已知 $\\log 2 \\approx 0.3010$、$\\log 3 \\approx 0.4771$，由換底公式得 $\\log_2 3 = \\dfrac{\\log 3}{\\log 2} \\approx \\dfrac{0.4771}{0.3010} \\approx 1.585$；又 $\\log_2 5 \\cdot \\log_5 8 = \\dfrac{\\log 5}{\\log 2} \\cdot \\dfrac{\\log 8}{\\log 5} = \\dfrac{\\log 8}{\\log 2} = \\log_2 8 = 3$。",
+    "pitfall": "兩大易犯錯誤：(1) 分子分母寫反，把 $\\log_2 3$ 錯寫成 $\\dfrac{\\log 2}{\\log 3}$；(2) 把換底公式跟商的對數搞混，誤將 $\\dfrac{\\log 3}{\\log 2}$ 寫成 $\\log\\left(\\dfrac{3}{2}\\right)$！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "利用換底公式計算乘積 $\\log_3 4 \\cdot \\log_4 5 \\cdot \\log_5 27$ 之值為何？",
+      "mcqCorrect": "$3$",
+      "mcqDistractors": [
+        "$9$",
+        "$4$",
+        "$1$"
+      ],
+      "clozeTemplate": "依據換底公式，若 $a > 0, a \\neq 1$ 且 $b > 0$，可將 $\\log_a b$ 化歸為常用對數的比值 {{blank}}。",
+      "clozeAnswer": "$\\dfrac{\\log b}{\\log a}$",
+      "clozeOptions": [
+        "$\\dfrac{\\log b}{\\log a}$",
+        "$\\dfrac{\\log a}{\\log b}$",
+        "$\\log\\left(\\dfrac{b}{a}\\right)$",
+        "$\\log b - \\log a$"
+      ],
+      "tfStatement": "使用僅內建常用對數按鍵 `log` 的工程計算機估算 $\\log_5 20$ 時，可依換底公式計算 $\\dfrac{\\log 20}{\\log 5}$ 來取得正確近似值。",
+      "tfAnswer": true,
+      "tfReason": "正確！由換底公式 $\\log_5 20 = \\dfrac{\\log_{10} 20}{\\log_{10} 5} = \\dfrac{\\log 20}{\\log 5}$。"
+    }
+  },
+  {
+    "id": "CON-11B-1-U04-07",
+    "bookId": "math3b",
+    "book": "數學 3B",
+    "track": ["數B"],
+    "unitNumber": 4,
+    "unitTitle": "對數",
+    "section": "乙、對數的運算性質",
+    "curriculumCodes": ["F-11B-2"],
+    "category": "方法",
+    "name": "常用對數與科學記號的位數及數量級判定",
+    "enName": "Digits & Order of Magnitude via Common Logarithms",
+    "symbol": "x = a \\times 10^n \\; (1 \\le a < 10,\\; n \\in \\mathbb{Z}) \\iff \\log x = n + \\log a \\; (0 \\le \\log a < 1)",
+    "statement": "任何正實數 $x$ 皆可唯一表為科學記號 $x = a \\times 10^n$（其中 $1 \\le a < 10$，$n \\in \\mathbb{Z}$），兩邊取常用對數得 $\\log x = n + \\log a$（其中 $0 \\le \\log a < 1$）。由此可立即判定 $x$ 的規模與位數：(1) 若 $n \\ge 0$，則 $x$ 的整數部分為 $(n + 1)$ 位數；(2) 若 $n < 0$，則 $x$ 在小數點後第 $|n|$ 位開始出現第一個非零數字；(3) 由小數部分 $\\log a$ 落在哪兩個相鄰整數對數（$\\log k \\le \\log a < \\log(k+1)$）之間，可精準判定 $x$ 的最高位非零數字為 $k$。",
+    "conditions": "進行分解 $\\log x = n + \\log a$ 時，小數部分 $\\log a$ 必須嚴格落在 $[0, 1)$ 內（大於或等於 $0$ 且小於 $1$）；若 $\\log x$ 為負數，務必調整使小數部分為正！",
+    "explanation": "把 $\\log x$ 拆成「整數 $n$」加上「介於 $0$ 與 $1$ 的正小數 $\\log a$」：整數 $n$ 負責管數量級（$10^n$ 是幾位數或小數第幾位），正小數 $\\log a$ 負責管長相（最高位數字是 $1$ 到 $9$ 哪一個）！",
+    "example": "已知 $\\log 2 \\approx 0.3010$，判定 $2^{20}$ 的位數與最高位數字：$\\log(2^{20}) = 20\\log 2 \\approx 6.020 = 6 + 0.020$，故 $2^{20} \\approx 10^{0.020} \\times 10^6$，為 $6 + 1 = 7$ 位數；又 $0 = \\log 1 < 0.020 < \\log 2$，故最高位數字為 $1$（實際 $2^{20} = 1048576$）。",
+    "pitfall": "學測經典死神陷阱：看到 $\\log x = -3.4$ 時，千萬不可說 $n = -3$ 而在小數點後第 $3$ 位出現非零數字！正確拆法應為 $-3.4 = -4 + 0.6$，即 $x = 10^{0.6} \\times 10^{-4}$，故是在小數點後第 $4$ 位開始出現非零數字！",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "已知 $\\log 3 \\approx 0.4771$，利用常用對數判斷正整數 $3^{10}$ 是幾位數？",
+      "mcqCorrect": "$5$ 位數",
+      "mcqDistractors": [
+        "$4$ 位數",
+        "$6$ 位數",
+        "$10$ 位數"
+      ],
+      "clozeTemplate": "若正實數 $x$ 滿足常用對數 $\\log x = 7.65$，則將 $x$ 寫成十進位小數時，其整數部分共有 {{blank}} 位數。",
+      "clozeAnswer": "$8$",
+      "clozeOptions": [
+        "$8$",
+        "$7$",
+        "$6$",
+        "$9$"
+      ],
+      "tfStatement": "若正實數 $x$ 滿足 $\\log x = -3.4$，則將 $x$ 化為小數時，是在小數點後第 $3$ 位開始出現第一個非零數字。",
+      "tfAnswer": false,
+      "tfReason": "錯誤！須將小數部分改寫為非負值：$-3.4 = -4 + 0.6$，得 $x = 10^{0.6} \\times 10^{-4}$，故是在小數點後第 $4$ 位才出現第一個非零數字。"
+    }
+  },
+  {
+    "id": "CON-11B-1-U04-08",
+    "bookId": "math3b",
+    "book": "數學 3B",
+    "track": ["數B"],
+    "unitNumber": 4,
+    "unitTitle": "對數",
+    "section": "乙、對數的運算性質",
+    "curriculumCodes": ["F-11B-2"],
+    "category": "方法",
+    "name": "對數在生活科學尺度的應用",
+    "enName": "Logarithmic Scales in Science & Daily Life",
+    "symbol": "L = 10\\log\\left(\\frac{I}{I_0}\\right),\\quad \\frac{E_2}{E_1} = 10^{1.5(M_2 - M_1)}",
+    "statement": "當自然界物理量橫跨數個至數十個數量級時，科學界常採用「對數尺度」將倍率變化轉為加減刻畫：(1) 音量分貝：$L = 10\\log\\left(\\dfrac{I}{I_0}\\right)$（分貝每增 $10\\text{ dB}$，聲音強度增為 $10$ 倍）；(2) 芮氏地震規模：能量 $E$ 與規模 $M$ 滿足 $\\log E = 11.8 + 1.5M$，兩地震規模相差 $\\Delta M$ 時，釋放能量比值為 $10^{1.5\\Delta M}$；(3) 海嘯規模與酸鹼值 $\\text{pH} = -\\log[\\text{H}^+]$ 亦採相同對數分級概念，尺度每增減定值對應物理量成固定倍數縮放。",
+    "conditions": "處理兩情境比較時，可將兩式直接相減消去基準常數（如 $I_0$ 或 $11.8$）：$L_2 - L_1 = 10\\log\\left(\\dfrac{I_2}{I_1}\\right)$、$\\log\\left(\\dfrac{E_2}{E_1}\\right) = 1.5(M_2 - M_1)$。",
+    "explanation": "看到「對數尺度」記住一個黃金心法：尺規上用「加的」，真實物理強度是用「乘的」！所以兩台一樣吵的機器並排運作時，聲音強度變 $2$ 倍，分貝絕對不會變 $2$ 倍，而只是加上 $10\\log 2 \\approx 3$ 分貝！",
+    "example": "若圖書館音量為 $40$ 分貝、鬧區街道為 $70$ 分貝，分貝差 $30 = 10\\log\\left(\\dfrac{I_2}{I_1}\\right) \\implies \\dfrac{I_2}{I_1} = 10^3 = 1000$ 倍；又規模 $7.2$ 地震釋放的能量是規模 $5.2$ 地震的 $10^{1.5 \\times (7.2 - 5.2)} = 10^3 = 1000$ 倍。",
+    "pitfall": "學測數 B 素養題超級陷阱：直覺誤以為「$10$ 台 $80$ 分貝的機器一起開會有 $800$ 分貝」，或誤以為「芮氏規模 $6$ 的能量是規模 $3$ 的 $2$ 倍」！務必先回到對數差值算倍率。",
+    "importance": 3,
+    "quiz": {
+      "mcqPrompt": "依據音量分貝公式 $L = 10\\log\\left(\\dfrac{I}{I_0}\\right)$，已知 $1$ 台割草機運作時測得音量為 $80$ 分貝，若 $10$ 台相同的割草機同時在同處運作（總聲音強度變為 $10$ 倍），則總音量約為多少分貝？",
+      "mcqCorrect": "$90$ 分貝",
+      "mcqDistractors": [
+        "$800$ 分貝",
+        "$81$ 分貝",
+        "$100$ 分貝"
+      ],
+      "clozeTemplate": "依據芮氏地震規模與能量關係 $\\log E = 11.8 + 1.5M$，若甲地震規模比乙地震大 $\\Delta M$，則甲地震釋放的能量是乙地震的 {{blank}} 倍。",
+      "clozeAnswer": "$10^{1.5\\Delta M}$",
+      "clozeOptions": [
+        "$10^{1.5\\Delta M}$",
+        "$1.5\\Delta M$",
+        "$10^{\\Delta M}$",
+        "$1.5^{\\Delta M}$"
+      ],
+      "tfStatement": "依據芮氏地震規模與釋放能量的對數關係，規模 $7.0$ 的地震所釋放的能量，恰好是規模 $5.0$ 地震的 $1000$ 倍。",
+      "tfAnswer": true,
+      "tfReason": "正確！規模相差 $\\Delta M = 7.0 - 5.0 = 2.0$，能量比值為 $10^{1.5 \\times 2} = 10^3 = 1000$ 倍。"
+    }
+  }
+]

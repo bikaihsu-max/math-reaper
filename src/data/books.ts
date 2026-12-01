@@ -34,6 +34,14 @@ import m3au08 from '../../data/math3a/u08.json';
 import m3au09 from '../../data/math3a/u09.json';
 import m3au10 from '../../data/math3a/u10.json';
 
+import m3bu01 from '../../data/math3b/u01.json';
+import m3bu02 from '../../data/math3b/u02.json';
+import m3bu03 from '../../data/math3b/u03.json';
+import m3bu04 from '../../data/math3b/u04.json';
+import m3bu05 from '../../data/math3b/u05.json';
+import m3bu06 from '../../data/math3b/u06.json';
+import m3bu07 from '../../data/math3b/u07.json';
+
 import mj1u01 from '../../data/math_jia_1/u01.json';
 import mj1u02 from '../../data/math_jia_1/u02.json';
 import mj1u03 from '../../data/math_jia_1/u03.json';
@@ -95,6 +103,16 @@ export const math3aConcepts: ConceptItem[] = [
   ...(m3au10 as ConceptItem[])
 ];
 
+export const math3bConcepts: ConceptItem[] = [
+  ...(m3bu01 as ConceptItem[]),
+  ...(m3bu02 as ConceptItem[]),
+  ...(m3bu03 as ConceptItem[]),
+  ...(m3bu04 as ConceptItem[]),
+  ...(m3bu05 as ConceptItem[]),
+  ...(m3bu06 as ConceptItem[]),
+  ...(m3bu07 as ConceptItem[])
+];
+
 export const mathJia1Concepts: ConceptItem[] = [
   ...(mj1u01 as ConceptItem[]),
   ...(mj1u02 as ConceptItem[]),
@@ -126,6 +144,7 @@ function getBookMetaOrThrow(id: ReadyBookId): BookMeta {
 const math1Meta = getBookMetaOrThrow('math1');
 const math2Meta = getBookMetaOrThrow('math2');
 const math3aMeta = getBookMetaOrThrow('math3a');
+const math3bMeta = getBookMetaOrThrow('math3b');
 const mathJia1Meta = getBookMetaOrThrow('math_jia_1');
 
 export const READY_BOOKS: ReadyBookBundle[] = [
@@ -172,6 +191,20 @@ export const READY_BOOKS: ReadyBookBundle[] = [
     ]
   },
   {
+    id: 'math3b',
+    title: math3bMeta.title,
+    shortTitle: '高二上・數學 3B',
+    gradeLabel: `${math3bMeta.grade}・${math3bMeta.track}`,
+    meta: math3bMeta,
+    units: math3bMeta.units,
+    concepts: math3bConcepts,
+    examPresets: [
+      { label: '一段 週期模型 U01–02', units: [1, 2] },
+      { label: '二段 指對數與成長 U03–05', units: [3, 4, 5] },
+      { label: '三段 平面向量 U06–07', units: [6, 7] }
+    ]
+  },
+  {
     id: 'math_jia_1',
     title: mathJia1Meta.title,
     shortTitle: '高三・選修數甲(上)',
@@ -191,12 +224,14 @@ export const BOOKS_BY_ID: Record<ReadyBookId, ReadyBookBundle> = {
   math1: READY_BOOKS[0],
   math2: READY_BOOKS[1],
   math3a: READY_BOOKS[2],
-  math_jia_1: READY_BOOKS[3]
+  math3b: READY_BOOKS[3],
+  math_jia_1: READY_BOOKS[4]
 };
 
 export const allConcepts: ConceptItem[] = [
   ...math1Concepts,
   ...math2Concepts,
   ...math3aConcepts,
+  ...math3bConcepts,
   ...mathJia1Concepts
 ];

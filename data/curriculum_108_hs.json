@@ -82,8 +82,16 @@
       "title": "數學 3B",
       "grade": "11年級（高二上）",
       "track": "必修 B 類",
-      "status": "planned",
-      "units": []
+      "status": "ready",
+      "units": [
+        { "unitNumber": 1, "title": "弧度量", "codes": ["N-11B-1"], "ready": true },
+        { "unitNumber": 2, "title": "週期性數學模型", "codes": ["F-11B-1", "N-11B-1"], "ready": true },
+        { "unitNumber": 3, "title": "指數函數", "codes": ["F-11B-2"], "ready": true },
+        { "unitNumber": 4, "title": "對數", "codes": ["F-11B-2"], "ready": true },
+        { "unitNumber": 5, "title": "對數函數", "codes": ["F-11B-2"], "ready": true },
+        { "unitNumber": 6, "title": "平面向量", "codes": ["G-11B-1"], "ready": true },
+        { "unitNumber": 7, "title": "平面向量的運算", "codes": ["G-11B-2"], "ready": true }
+      ]
     },
     {
       "id": "math4a",
@@ -291,6 +299,31 @@
       "title": "二元一次方程組的矩陣表達",
       "description": "定義方陣符號及其乘以向量的線性組合意涵，二階行列式性質與克拉瑪公式，方程組唯一解、無窮多組解、無解的幾何與向量判定。",
       "performance": ["g-V-4", "a-V-3"]
+    },
+    "N-11B-1": {
+      "title": "弧度量",
+      "description": "弧度量的定義，弧長與扇形面積，弧度量與度度量換算，計算機的 rad 鍵。",
+      "performance": ["n-V-7"]
+    },
+    "F-11B-1": {
+      "title": "週期性數學模型",
+      "description": "正弦函數的圖形、週期性，其振幅、週期、頻率與平移伸縮，以及生活週期性現象的數學模型範例。",
+      "performance": ["f-V-3", "n-V-7"]
+    },
+    "F-11B-2": {
+      "title": "按比例成長模型",
+      "description": "指數函數與對數函數及其生活上的應用，包含地震規模、音量分貝、金融理財與平均成長率、連續複利與常數 e 的認識、自然對數函數。",
+      "performance": ["f-V-4", "n-V-2"]
+    },
+    "G-11B-1": {
+      "title": "平面向量",
+      "description": "坐標平面上的向量表示法、係數積與加減運算、平行判定、線性組合與分點公式。",
+      "performance": ["g-V-1"]
+    },
+    "G-11B-2": {
+      "title": "平面向量的運算",
+      "description": "正射影與內積，兩向量的垂直與平行判定，兩向量的夾角與兩直線交角，以及向量內積之生活與資料應用。",
+      "performance": ["g-V-5"]
     },
     "N-12甲-1": {
       "title": "數列的極限",

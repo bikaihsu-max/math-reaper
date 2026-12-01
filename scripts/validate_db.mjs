@@ -11,6 +11,7 @@ const BOOKS = [
   { id: 'math1', dir: 'math1', merged: 'math1_all.json', idPrefix: 'CON-10-1' },
   { id: 'math2', dir: 'math2', merged: 'math2_all.json', idPrefix: 'CON-10-2' },
   { id: 'math3a', dir: 'math3a', merged: 'math3a_all.json', idPrefix: 'CON-11A-1' },
+  { id: 'math3b', dir: 'math3b', merged: 'math3b_all.json', idPrefix: 'CON-11B-1' },
   { id: 'math_jia_1', dir: 'math_jia_1', merged: 'math_jia_1_all.json', idPrefix: 'CON-12P-1' }
 ];
 
