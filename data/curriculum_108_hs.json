@@ -98,8 +98,19 @@
       "title": "數學 4A",
       "grade": "11年級（高二下）",
       "track": "必修 A 類",
-      "status": "planned",
-      "units": []
+      "status": "ready",
+      "units": [
+        { "unitNumber": 1, "title": "空間概念", "codes": ["S-11A-1"], "ready": true },
+        { "unitNumber": 2, "title": "空間向量的坐標表示法", "codes": ["G-11A-2", "G-11A-3"], "ready": true },
+        { "unitNumber": 3, "title": "空間向量的運算", "codes": ["G-11A-7"], "ready": true },
+        { "unitNumber": 4, "title": "三階行列式", "codes": ["G-11A-8"], "ready": true },
+        { "unitNumber": 5, "title": "空間中的平面", "codes": ["G-11A-9"], "ready": true },
+        { "unitNumber": 6, "title": "空間中的直線", "codes": ["G-11A-10"], "ready": true },
+        { "unitNumber": 7, "title": "條件機率與貝氏定理", "codes": ["D-11A-1", "D-11A-2", "D-11A-3"], "ready": true },
+        { "unitNumber": 8, "title": "三元一次聯立方程式", "codes": ["A-11A-2"], "ready": true },
+        { "unitNumber": 9, "title": "矩陣的運算", "codes": ["A-11A-3"], "ready": true },
+        { "unitNumber": 10, "title": "矩陣的應用", "codes": ["F-11A-3"], "ready": true }
+      ]
     },
     {
       "id": "math4b",
@@ -299,6 +310,71 @@
       "title": "二元一次方程組的矩陣表達",
       "description": "定義方陣符號及其乘以向量的線性組合意涵，二階行列式性質與克拉瑪公式，方程組唯一解、無窮多組解、無解的幾何與向量判定。",
       "performance": ["g-V-4", "a-V-3"]
+    },
+    "S-11A-1": {
+      "title": "空間概念",
+      "description": "空間的基本性質，空間中兩直線、兩平面、直線與平面的位置關係，兩面角與三垂線定理。",
+      "performance": ["s-V-2"]
+    },
+    "G-11A-2": {
+      "title": "空間坐標系",
+      "description": "點坐標，兩點距離，點到坐標軸或坐標平面的投影與對稱點。",
+      "performance": ["g-V-1"]
+    },
+    "G-11A-3": {
+      "title": "空間向量",
+      "description": "坐標空間中的向量表示法、係數積與加減運算、平行判定、線性組合與分點公式。",
+      "performance": ["g-V-1"]
+    },
+    "G-11A-7": {
+      "title": "空間向量的運算",
+      "description": "正射影與內積，兩向量平行與垂直的判定，空間柯西不等式（並連結二維相關係數範圍），空間向量外積。",
+      "performance": ["g-V-5"]
+    },
+    "G-11A-8": {
+      "title": "三階行列式",
+      "description": "三向量決定的平行六面體體積、三重積、三階行列式展開與運算性質。",
+      "performance": ["g-V-5"]
+    },
+    "G-11A-9": {
+      "title": "平面方程式",
+      "description": "平面的法向量與標準式／一般式、兩平面的夾角與位置關係、點到平面的距離。",
+      "performance": ["g-V-4", "s-V-2"]
+    },
+    "G-11A-10": {
+      "title": "空間中的直線方程式",
+      "description": "空間中直線的參數式、比例式與兩面式，直線與平面的關係，點到直線距離、兩平行或歪斜線的距離。",
+      "performance": ["g-V-4", "s-V-2"]
+    },
+    "D-11A-1": {
+      "title": "主觀機率與客觀機率",
+      "description": "根據機率性質檢視主觀機率的合理性，根據已知的數據獲得客觀機率，並對照古典機率。",
+      "performance": ["d-V-3", "d-V-5"]
+    },
+    "D-11A-2": {
+      "title": "條件機率",
+      "description": "條件機率的意涵、運算性質及其應用，事件的獨立性及其應用。",
+      "performance": ["d-V-3"]
+    },
+    "D-11A-3": {
+      "title": "貝氏定理",
+      "description": "條件機率的乘法公式、全機率公式、貝氏定理及其生活與篩檢應用。",
+      "performance": ["d-V-3"]
+    },
+    "A-11A-2": {
+      "title": "三元一次聯立方程式",
+      "description": "以加減消去法與高斯消去法（增廣矩陣列運算）求解三元一次聯立方程式，連結插值多項式與三平面幾何關係的代數判定。",
+      "performance": ["g-V-4", "a-V-3"]
+    },
+    "A-11A-3": {
+      "title": "矩陣的運算",
+      "description": "矩陣的定義與相等，矩陣的係數積與加減運算，矩陣相乘與單位方陣，二階反方陣與資料表格應用。",
+      "performance": ["a-V-3"]
+    },
+    "F-11A-3": {
+      "title": "矩陣的應用",
+      "description": "平面上的線性變換（伸縮、旋轉、鏡射、推移）、面積倍率與二階轉移方陣及穩定狀態。",
+      "performance": ["f-V-5", "a-V-3"]
     },
     "N-11B-1": {
       "title": "弧度量",

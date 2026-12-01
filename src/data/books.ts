@@ -42,6 +42,17 @@ import m3bu05 from '../../data/math3b/u05.json';
 import m3bu06 from '../../data/math3b/u06.json';
 import m3bu07 from '../../data/math3b/u07.json';
 
+import m4au01 from '../../data/math4a/u01.json';
+import m4au02 from '../../data/math4a/u02.json';
+import m4au03 from '../../data/math4a/u03.json';
+import m4au04 from '../../data/math4a/u04.json';
+import m4au05 from '../../data/math4a/u05.json';
+import m4au06 from '../../data/math4a/u06.json';
+import m4au07 from '../../data/math4a/u07.json';
+import m4au08 from '../../data/math4a/u08.json';
+import m4au09 from '../../data/math4a/u09.json';
+import m4au10 from '../../data/math4a/u10.json';
+
 import mj1u01 from '../../data/math_jia_1/u01.json';
 import mj1u02 from '../../data/math_jia_1/u02.json';
 import mj1u03 from '../../data/math_jia_1/u03.json';
@@ -113,6 +124,19 @@ export const math3bConcepts: ConceptItem[] = [
   ...(m3bu07 as ConceptItem[])
 ];
 
+export const math4aConcepts: ConceptItem[] = [
+  ...(m4au01 as ConceptItem[]),
+  ...(m4au02 as ConceptItem[]),
+  ...(m4au03 as ConceptItem[]),
+  ...(m4au04 as ConceptItem[]),
+  ...(m4au05 as ConceptItem[]),
+  ...(m4au06 as ConceptItem[]),
+  ...(m4au07 as ConceptItem[]),
+  ...(m4au08 as ConceptItem[]),
+  ...(m4au09 as ConceptItem[]),
+  ...(m4au10 as ConceptItem[])
+];
+
 export const mathJia1Concepts: ConceptItem[] = [
   ...(mj1u01 as ConceptItem[]),
   ...(mj1u02 as ConceptItem[]),
@@ -145,6 +169,7 @@ const math1Meta = getBookMetaOrThrow('math1');
 const math2Meta = getBookMetaOrThrow('math2');
 const math3aMeta = getBookMetaOrThrow('math3a');
 const math3bMeta = getBookMetaOrThrow('math3b');
+const math4aMeta = getBookMetaOrThrow('math4a');
 const mathJia1Meta = getBookMetaOrThrow('math_jia_1');
 
 export const READY_BOOKS: ReadyBookBundle[] = [
@@ -205,6 +230,20 @@ export const READY_BOOKS: ReadyBookBundle[] = [
     ]
   },
   {
+    id: 'math4a',
+    title: math4aMeta.title,
+    shortTitle: '高二下・數學 4A',
+    gradeLabel: `${math4aMeta.grade}・${math4aMeta.track}`,
+    meta: math4aMeta,
+    units: math4aMeta.units,
+    concepts: math4aConcepts,
+    examPresets: [
+      { label: '一段 空間向量 U01–04', units: [1, 2, 3, 4] },
+      { label: '二段 平直與機率 U05–07', units: [5, 6, 7] },
+      { label: '三段 方程與矩陣 U08–10', units: [8, 9, 10] }
+    ]
+  },
+  {
     id: 'math_jia_1',
     title: mathJia1Meta.title,
     shortTitle: '高三・選修數甲(上)',
@@ -225,7 +264,8 @@ export const BOOKS_BY_ID: Record<ReadyBookId, ReadyBookBundle> = {
   math2: READY_BOOKS[1],
   math3a: READY_BOOKS[2],
   math3b: READY_BOOKS[3],
-  math_jia_1: READY_BOOKS[4]
+  math4a: READY_BOOKS[4],
+  math_jia_1: READY_BOOKS[5]
 };
 
 export const allConcepts: ConceptItem[] = [
@@ -233,5 +273,6 @@ export const allConcepts: ConceptItem[] = [
   ...math2Concepts,
   ...math3aConcepts,
   ...math3bConcepts,
+  ...math4aConcepts,
   ...mathJia1Concepts
 ];
