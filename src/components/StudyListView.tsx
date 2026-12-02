@@ -2,9 +2,11 @@ import React, { useMemo, useState } from 'react';
 import {
   AlertTriangle,
   BookMarked,
+  Check,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  Copy,
   Eye,
   EyeOff,
   FileEdit,
@@ -13,6 +15,7 @@ import {
   ShieldAlert,
   Star
 } from 'lucide-react';
+import { allConcepts } from '../data/books';
 import {
   BookUnitMeta,
   ConceptCategory,
@@ -59,31 +62,58 @@ export const StudyListView: React.FC<StudyListViewProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const handleCopyId = (id: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    try {
+      navigator.clipboard?.writeText(id);
+    } catch {
+      // 忽略不支援剪貼簿之環境
+    }
+    setCopiedId(id);
+    window.setTimeout(() => {
+      setCopiedId((prev) => (prev === id ? null : prev));
+    }, 1500);
+  };
 
   // 當使用者從單元庫切換不同單元進入時同步篩選
   React.useEffect(() => {
     setUnitFilter(initialUnitFilter);
   }, [initialUnitFilter]);
 
-  const filteredConcepts = useMemo(() => {
+  const { filteredConcepts, isCrossBookIdSearch } = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return concepts.filter((item) => {
-      if (unitFilter !== 'all' && item.unitNumber !== unitFilter) return false;
-      if (categoryFilter !== '全部' && item.category !== categoryFilter) return false;
+    const isCodeQuery = /^con-[\da-z-]+$/i.test(q) || /^u\d{2}-\d{2}$/i.test(q);
 
-      const rec = getRecord(item.id);
-      if (statusFilter === 'starred' && !rec.starred) return false;
-      if (statusFilter === 'weak' && rec.mastery !== 'learning' && rec.wrongCount === 0) {
-        return false;
+    const inCurrentBook = concepts.filter((item) => {
+      if (!isCodeQuery) {
+        if (unitFilter !== 'all' && item.unitNumber !== unitFilter) return false;
+        if (categoryFilter !== '全部' && item.category !== categoryFilter) return false;
+
+        const rec = getRecord(item.id);
+        if (statusFilter === 'starred' && !rec.starred) return false;
+        if (statusFilter === 'weak' && rec.mastery !== 'learning' && rec.wrongCount === 0) {
+          return false;
+        }
+        if (statusFilter === 'new' && rec.mastery !== 'new') return false;
       }
-      if (statusFilter === 'new' && rec.mastery !== 'new') return false;
 
       if (q) {
-        const hay = `${item.name} ${item.enName} ${item.section} ${item.statement} ${item.curriculumCodes.join(' ')}`.toLowerCase();
+        const hay = `${item.id} ${item.name} ${item.enName} ${item.section} ${item.statement} ${item.curriculumCodes.join(' ')}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
+
+    if (inCurrentBook.length === 0 && /^con-/i.test(q)) {
+      const crossBookMatches = allConcepts.filter((item) => item.id.toLowerCase().includes(q));
+      if (crossBookMatches.length > 0) {
+        return { filteredConcepts: crossBookMatches, isCrossBookIdSearch: true };
+      }
+    }
+
+    return { filteredConcepts: inCurrentBook, isCrossBookIdSearch: false };
   }, [concepts, unitFilter, categoryFilter, statusFilter, searchQuery, getRecord]);
 
   const toggleReveal = (id: string) => {
@@ -137,7 +167,7 @@ export const StudyListView: React.FC<StudyListViewProps> = ({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="搜尋定義、定理、課綱碼（如 N-10-1、F-12甲-1）..."
+              placeholder="搜尋定義、課綱碼或觀念編碼（如 CON-10-1-U01-19）..."
             />
           </div>
           <select
@@ -199,6 +229,11 @@ export const StudyListView: React.FC<StudyListViewProps> = ({
       </div>
 
       {/* 觀念卡片列表 */}
+      {isCrossBookIdSearch && (
+        <div className="cross-book-hint">
+          已依觀念編碼跨冊搜尋全 10 冊（共找到 {filteredConcepts.length} 則）
+        </div>
+      )}
       {filteredConcepts.length === 0 ? (
         <div className="empty-state">
           <BookMarked size={36} className="muted-icon" />
@@ -231,10 +266,20 @@ export const StudyListView: React.FC<StudyListViewProps> = ({
               >
                 <div className="concept-card-top">
                   <div className="concept-badges">
+                    {isCrossBookIdSearch && <span className="code-chip">{item.book}</span>}
                     <span className={`cat-badge cat-${item.category}`}>{item.category}</span>
                     <span className="unit-mini-tag">
                       U{String(item.unitNumber).padStart(2, '0')}・{item.section}
                     </span>
+                    <button
+                      type="button"
+                      className={`concept-id-chip ${copiedId === item.id ? 'copied' : ''}`}
+                      onClick={(e) => handleCopyId(item.id, e)}
+                      title="點擊複製觀念編碼"
+                    >
+                      <span>{copiedId === item.id ? '已複製' : item.id}</span>
+                      {copiedId === item.id ? <Check size={11} /> : <Copy size={11} />}
+                    </button>
                     {item.importance === 3 && <span className="hot-tag">必考</span>}
                     {rec.wrongCount > 0 && (
                       <span className="wrong-tag">曾錯 {rec.wrongCount} 次</span>
