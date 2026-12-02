@@ -813,7 +813,7 @@
     "conditions": "若分母為 $\\sqrt{a} \\pm \\sqrt{b}$（$a, b$ 為非負有理數且 $a \\neq b$），其有理化因式為共軛根式 $\\sqrt{a} \\mp \\sqrt{b}$。",
     "explanation": "利用平方差公式 $(\\sqrt{a} - \\sqrt{b})(\\sqrt{a} + \\sqrt{b}) = a - b$，能快速消除分母的二次根號，方便做同類根式合併、比較大小或裂項對消。",
     "example": "$\\dfrac{1}{\\sqrt{5} - \\sqrt{3}} = \\dfrac{\\sqrt{5} + \\sqrt{3}}{(\\sqrt{5})^2 - (\\sqrt{3})^2} = \\dfrac{\\sqrt{5} + \\sqrt{3}}{2}$。",
-    "pitfall": "分子分母必須「同時」乘上共軛根式，且要注意平方差展開後是 $a - b$ 還是 $\\sqrt{a}^2 - b^2$（如分母為 $2 - \\sqrt{3}$ 時，分母變成 $2^2 - (\\sqrt{3})^2 = 1$）。",
+    "pitfall": "分子分母必須「同時」乘上共軛根式，且要注意平方差展開後是 $a - b$（分母為 $\\sqrt{a} \\pm \\sqrt{b}$ 型）還是 $a^2 - b$（分母為 $a \\pm \\sqrt{b}$ 型，如分母為 $2 - \\sqrt{3}$ 時，分母變成 $2^2 - (\\sqrt{3})^2 = 1$）。",
     "importance": 3,
     "quiz": {
       "mcqPrompt": "欲將 $\\dfrac{1}{\\sqrt{a} - \\sqrt{b}}$（$a > b > 0$）的分母有理化，分子與分母應同乘以下何式？",

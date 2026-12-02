@@ -813,7 +813,7 @@
     "conditions": "若分母為 $\\sqrt{a} \\pm \\sqrt{b}$（$a, b$ 為非負有理數且 $a \\neq b$），其有理化因式為共軛根式 $\\sqrt{a} \\mp \\sqrt{b}$。",
     "explanation": "利用平方差公式 $(\\sqrt{a} - \\sqrt{b})(\\sqrt{a} + \\sqrt{b}) = a - b$，能快速消除分母的二次根號，方便做同類根式合併、比較大小或裂項對消。",
     "example": "$\\dfrac{1}{\\sqrt{5} - \\sqrt{3}} = \\dfrac{\\sqrt{5} + \\sqrt{3}}{(\\sqrt{5})^2 - (\\sqrt{3})^2} = \\dfrac{\\sqrt{5} + \\sqrt{3}}{2}$。",
-    "pitfall": "分子分母必須「同時」乘上共軛根式，且要注意平方差展開後是 $a - b$ 還是 $\\sqrt{a}^2 - b^2$（如分母為 $2 - \\sqrt{3}$ 時，分母變成 $2^2 - (\\sqrt{3})^2 = 1$）。",
+    "pitfall": "分子分母必須「同時」乘上共軛根式，且要注意平方差展開後是 $a - b$（分母為 $\\sqrt{a} \\pm \\sqrt{b}$ 型）還是 $a^2 - b$（分母為 $a \\pm \\sqrt{b}$ 型，如分母為 $2 - \\sqrt{3}$ 時，分母變成 $2^2 - (\\sqrt{3})^2 = 1$）。",
     "importance": 3,
     "quiz": {
       "mcqPrompt": "欲將 $\\dfrac{1}{\\sqrt{a} - \\sqrt{b}}$（$a > b > 0$）的分母有理化，分子與分母應同乘以下何式？",
@@ -1336,7 +1336,7 @@
     "category": "性質",
     "name": "絕對值不等式的誤差範圍意涵",
     "enName": "Error Tolerance Representation",
-    "symbol": "|x - a| \\le b \\iff x = a \\pm b",
+    "symbol": "|x - a| \\le b \\iff a - b \\le x \\le a + b \\;\\;(\\text{誤差記作 } a \\pm b)",
     "statement": "在工程、科學與日常標示中，若正常範圍為閉區間 $[m, M]$，令中心值（中點）$a = \\dfrac{M+m}{2}$、容許誤差（半寬）$b = \\dfrac{M-m}{2}$，則正常範圍可表為 $|x - a| \\le b$（即 $a \\pm b$）；超出正常範圍則表為 $|x - a| > b$。",
     "conditions": "中心值 $a$ 為上下界之平均，誤差 $b > 0$ 為區間總寬度的一半。",
     "explanation": "此關係完美結合了「中點公式」與「絕對值距離」：商品標示「$600\\text{ g} \\pm 3\\%$」代表實際重量 $x$ 與 $600$ 的誤差不超過 $18\\text{ g}$，即 $|x - 600| \\le 18$。",

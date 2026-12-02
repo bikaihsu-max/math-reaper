@@ -411,7 +411,7 @@
     "category": "性質",
     "name": "絕對值不等式的誤差範圍意涵",
     "enName": "Error Tolerance Representation",
-    "symbol": "|x - a| \\le b \\iff x = a \\pm b",
+    "symbol": "|x - a| \\le b \\iff a - b \\le x \\le a + b \\;\\;(\\text{誤差記作 } a \\pm b)",
     "statement": "在工程、科學與日常標示中，若正常範圍為閉區間 $[m, M]$，令中心值（中點）$a = \\dfrac{M+m}{2}$、容許誤差（半寬）$b = \\dfrac{M-m}{2}$，則正常範圍可表為 $|x - a| \\le b$（即 $a \\pm b$）；超出正常範圍則表為 $|x - a| > b$。",
     "conditions": "中心值 $a$ 為上下界之平均，誤差 $b > 0$ 為區間總寬度的一半。",
     "explanation": "此關係完美結合了「中點公式」與「絕對值距離」：商品標示「$600\\text{ g} \\pm 3\\%$」代表實際重量 $x$ 與 $600$ 的誤差不超過 $18\\text{ g}$，即 $|x - 600| \\le 18$。",

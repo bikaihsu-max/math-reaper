@@ -3,11 +3,15 @@
     "id": "CON-10-2-U05-01",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 5,
     "unitTitle": "組合",
     "section": "甲、組合",
-    "curriculumCodes": ["D-10-3"],
+    "curriculumCodes": [
+      "D-10-3"
+    ],
     "category": "定義",
     "name": "組合數 $C_k^n$ 與排列組合橋樑關係",
     "enName": "Combinations & Relation to Permutations",
@@ -28,7 +32,12 @@
       ],
       "clozeTemplate": "從 $n$ 個不同事物中不計順序選出 $k$ 個的方法數為 $C_k^n = $ {{blank}}。",
       "clozeAnswer": "$\\dfrac{n!}{k!(n-k)!}$",
-      "clozeOptions": ["$\\dfrac{n!}{k!(n-k)!}$", "$\\dfrac{n!}{(n-k)!}$", "$\\dfrac{n!}{k!}$", "$\\dfrac{k!}{n!(n-k)!}$"],
+      "clozeOptions": [
+        "$\\dfrac{n!}{k!(n-k)!}$",
+        "$\\dfrac{n!}{(n-k)!}$",
+        "$\\dfrac{n!}{k!}$",
+        "$\\dfrac{k!}{n!(n-k)!}$"
+      ],
       "tfStatement": "依組合數公式與邊界規定，$C_0^n = 1$ 且 $C_n^n = 1$ 對所有正整數 $n$ 皆成立。",
       "tfAnswer": true,
       "tfReason": "正確！一個都不選只有 $1$ 種方法，全部都選也只有 $1$ 種方法，皆與 $\\frac{n!}{0!n!} = 1$ 一致。"
@@ -38,28 +47,41 @@
     "id": "CON-10-2-U05-02",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 5,
     "unitTitle": "組合",
     "section": "甲、組合",
-    "curriculumCodes": ["D-10-3"],
+    "curriculumCodes": [
+      "D-10-3"
+    ],
     "category": "方法",
     "name": "先選後排策略與「至少一人」防重複原則",
     "enName": "Choose-Then-Arrange & Complement Method",
-    "symbol": "\\text{至少 }1\\text{ 女} = C_r^{m+f} - C_r^m \\neq C_1^f \\cdot C_{r-1}^{m+f-1}",
+    "symbol": "\\text{至少 }1\\text{ 女} = C_r^{m+f} - C_r^m \\quad (f \\ge 2,\\; r \\ge 2 \\text{ 時小於 } C_1^f \\cdot C_{r-1}^{m+f-1})",
     "statement": "處理含人數條件的排列問題（如男女皆須入選再擔任不同職務）時，採「先選後排」：先依條件用組合選出人選，最後再乘以排列數安排職位。處理「至少選到 $1$ 位女生」時，應採反面法（全部扣掉全男）或依女生實際人數互斥分類相加。",
     "conditions": "使用反面法扣掉「全男」時，須先確認男生人數是否足夠選出 $r$ 人（若男生不足 $r$ 人，則全男選法為 $0$）。",
     "explanation": "為何「$7$ 男 $5$ 女選 $4$ 人至少 $1$ 女」不能寫 $C_1^5 \\times C_3^{11}$？因為「先選女 A、再從剩餘 $11$ 人補選到女 B」與「先選女 B、再補選到女 A」會重複算兩次！",
     "example": "$3$ 男 $2$ 女選 $3$ 人分任一、二、三辯（男女皆須有人）：先選人 $(C_2^3 C_1^2 + C_1^3 C_2^2) = 9$ 種，再排辯士順序 $\\times 3! = 54$ 種。",
-    "pitfall": "在「至少 1 個某類」的組合題中寫出 $C_1^a \\times C_{r-1}^{n-1}$ 是高中組合第一大死神陷阱，永遠會過度重複計數！",
+    "pitfall": "在「至少 1 個某類」的組合題中寫出 $C_1^a \\times C_{r-1}^{n-1}$ 是高中組合第一大死神陷阱，只要該類別可能被選到 $2$ 個以上，就會過度重複計數！",
     "importance": 3,
     "quiz": {
       "mcqPrompt": "從 $6$ 位男生與 $4$ 位女生中選出 $3$ 名代表（不計順序），要求「至少包含 $1$ 位女生」，正確的選法總數列式為何？",
       "mcqCorrect": "$C_3^{10} - C_3^6$",
-      "mcqDistractors": ["$C_1^4 \\times C_2^9$", "$C_1^4 \\times C_2^6$", "$C_3^{10} - C_3^4$"],
+      "mcqDistractors": [
+        "$C_1^4 \\times C_2^9$",
+        "$C_1^4 \\times C_2^6$",
+        "$C_3^{10} - C_3^4$"
+      ],
       "clozeTemplate": "從 $4$ 男 $3$ 女中選出 $3$ 人擔任甲、乙、丙三個不同職務，要求男女皆須有入選，採先選後排應列式為 $(C_2^4 C_1^3 + C_1^4 C_2^3) \\times $ {{blank}}。",
       "clozeAnswer": "$3!$",
-      "clozeOptions": ["$3!$", "$2!$", "$C_3^7$", "$1$"],
+      "clozeOptions": [
+        "$3!$",
+        "$2!$",
+        "$C_3^7$",
+        "$1$"
+      ],
       "tfStatement": "從含相同字母的字組 `SNOOPY` 任選 $3$ 個字母排成一列，正確作法應先依「選到 $2$ 個 `O`」與「至多 $1$ 個 `O`（$3$ 字母全異）」兩類分別先選再排，再相加。",
       "tfAnswer": true,
       "tfReason": "正確！分兩互斥類：含兩 `O` 為 $C_1^4 \\times \\frac{3!}{2!} = 12$，三異字母為 $C_3^5 \\times 3! = 60$，共 $72$ 種。"
@@ -69,11 +91,15 @@
     "id": "CON-10-2-U05-03",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 5,
     "unitTitle": "組合",
     "section": "甲、組合",
-    "curriculumCodes": ["D-10-3"],
+    "curriculumCodes": [
+      "D-10-3"
+    ],
     "category": "方法",
     "name": "分組與分堆問題（同數量堆須除階乘）",
     "enName": "Partitioning into Labeled vs. Unlabeled Groups",
@@ -94,7 +120,12 @@
       ],
       "clozeTemplate": "將 $6$ 本不同書依 $(3, 2, 1)$ 分成三堆裝入三個完全相同的袋子，因三堆個數互不相同，分堆方法數直接為 {{blank}}（不須除以階乘）。",
       "clozeAnswer": "$C_3^6 C_2^3 C_1^1$",
-      "clozeOptions": ["$C_3^6 C_2^3 C_1^1$", "$\\dfrac{C_3^6 C_2^3 C_1^1}{3!}$", "$\\dfrac{C_3^6 C_2^3 C_1^1}{2!}$", "$C_3^6 C_2^3 C_1^1 \\times 3!$"],
+      "clozeOptions": [
+        "$C_3^6 C_2^3 C_1^1$",
+        "$\\dfrac{C_3^6 C_2^3 C_1^1}{3!}$",
+        "$\\dfrac{C_3^6 C_2^3 C_1^1}{2!}$",
+        "$C_3^6 C_2^3 C_1^1 \\times 3!$"
+      ],
       "tfStatement": "將 $6$ 本不同書平分成 $3$ 堆（每堆 $2$ 本）後，再分給甲、乙、丙三人，其結果 $\\dfrac{C_2^6 C_2^4 C_2^2}{3!} \\times 3!$ 與直接寫 $C_2^6 C_2^4 C_2^2$ 完全相等。",
       "tfAnswer": true,
       "tfReason": "正確！先消去三堆順序（除 $3!$）再重新指派給三人（乘 $3!$），剛好還原為直接指定每人各拿 $2$ 本的分組公式。"
@@ -104,11 +135,15 @@
     "id": "CON-10-2-U05-04",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 5,
     "unitTitle": "組合",
     "section": "甲、組合",
-    "curriculumCodes": ["D-10-3"],
+    "curriculumCodes": [
+      "D-10-3"
+    ],
     "category": "方法",
     "name": "幾何點線計數（共線點直線數與三角形數）",
     "enName": "Geometric Counting with Collinear Points",
@@ -122,10 +157,19 @@
     "quiz": {
       "mcqPrompt": "平面上有 $9$ 個點，其中恰有 $4$ 個點共線，其餘任三點皆不共線，則這 $9$ 個點共可決定幾條不同的直線？",
       "mcqCorrect": "$31$ 條",
-      "mcqDistractors": ["$30$ 條", "$36$ 條", "$32$ 條"],
+      "mcqDistractors": [
+        "$30$ 條",
+        "$36$ 條",
+        "$32$ 條"
+      ],
       "clozeTemplate": "平面上 $n$ 個點中恰有 $k$ 點共線（$k \\ge 3$），計算不同直線總數時，將 $C_2^n$ 扣掉 $C_2^k$ 後必須 {{blank}}。",
       "clozeAnswer": "加回 $1$",
-      "clozeOptions": ["加回 $1$", "不須加減", "加回 $k$", "再減去 $1$"],
+      "clozeOptions": [
+        "加回 $1$",
+        "不須加減",
+        "加回 $k$",
+        "再減去 $1$"
+      ],
       "tfStatement": "同一個 $n$ 點（恰 $k$ 點共線）的幾何配置中，計算可圍成的三角形個數公式為 $C_3^n - C_3^k + 1$。",
       "tfAnswer": false,
       "tfReason": "錯誤！共線的 $k$ 點任選 $3$ 點無法圍成任何三角形，故直接扣除即可，公式為 $C_3^n - C_3^k$（不可 $+1$）。"
@@ -135,11 +179,15 @@
     "id": "CON-10-2-U05-05",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 5,
     "unitTitle": "組合",
     "section": "甲、組合",
-    "curriculumCodes": ["D-10-3"],
+    "curriculumCodes": [
+      "D-10-3"
+    ],
     "category": "定理",
     "name": "組合數互補性與巴斯卡定理",
     "enName": "Symmetry of Binomial Coefficients & Pascal's Identity",
@@ -153,10 +201,19 @@
     "quiz": {
       "mcqPrompt": "利用巴斯卡定理連鎖化簡 $C_0^8 + C_1^9 + C_2^{10} + C_3^{11}$，其結果等於下列哪一個組合數？",
       "mcqCorrect": "$C_3^{12}$",
-      "mcqDistractors": ["$C_4^{12}$", "$C_3^{11}$", "$C_2^{12}$"],
+      "mcqDistractors": [
+        "$C_4^{12}$",
+        "$C_3^{11}$",
+        "$C_2^{12}$"
+      ],
       "clozeTemplate": "依據巴斯卡定理，當兩組合數上標相同且下標相鄰時，$C_{k-1}^{n-1} + C_k^{n-1} = $ {{blank}}。",
       "clozeAnswer": "$C_k^n$",
-      "clozeOptions": ["$C_k^n$", "$C_{k-1}^n$", "$C_{k+1}^n$", "$C_k^{n+1}$"],
+      "clozeOptions": [
+        "$C_k^n$",
+        "$C_{k-1}^n$",
+        "$C_{k+1}^n$",
+        "$C_k^{n+1}$"
+      ],
       "tfStatement": "解組合方程式 $C_x^{12} = C_4^{12}$ 時，因為組合數具有互補性 $C_k^n = C_{n-k}^n$，故正整數 $x$ 共有兩解：$x = 4$ 或 $x = 8$。",
       "tfAnswer": true,
       "tfReason": "正確！$C_4^{12} = C_{12-4}^{12} = C_8^{12}$，解 $C_a^n = C_b^n$ 時永遠要同時檢查「$a = b$」與「$a + b = n$」兩組解。"
@@ -166,11 +223,15 @@
     "id": "CON-10-2-U05-06",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 5,
     "unitTitle": "組合",
     "section": "乙、二項式定理",
-    "curriculumCodes": ["D-10-3"],
+    "curriculumCodes": [
+      "D-10-3"
+    ],
     "category": "定理",
     "name": "二項式定理與一般項公式",
     "enName": "Binomial Theorem & General Term",
@@ -191,7 +252,12 @@
       ],
       "clozeTemplate": "二項式 $(x+y)^n$ 展開後的一般項為 $C_r^n x^{n-r} y^r$，其中整數指標 $r$ 的合法範圍為 {{blank}}。",
       "clozeAnswer": "$0 \\le r \\le n$",
-      "clozeOptions": ["$0 \\le r \\le n$", "$1 \\le r \\le n$", "$0 < r < n$", "$1 \\le r \\le n+1$"],
+      "clozeOptions": [
+        "$0 \\le r \\le n$",
+        "$1 \\le r \\le n$",
+        "$0 < r < n$",
+        "$1 \\le r \\le n+1$"
+      ],
       "tfStatement": "展開 $(x - 2y)^5$ 時，可將其視為 $(x + (-2y))^5$ 套用二項式定理，因此展開式各項的正負號會正負交錯。",
       "tfAnswer": true,
       "tfReason": "正確！$(-2y)^r = (-2)^r y^r$，隨 $r$ 為偶數或奇數正負交錯。"
@@ -201,11 +267,15 @@
     "id": "CON-10-2-U05-07",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 5,
     "unitTitle": "組合",
     "section": "乙、二項式定理",
-    "curriculumCodes": ["D-10-3"],
+    "curriculumCodes": [
+      "D-10-3"
+    ],
     "category": "方法",
     "name": "二項展開求指定項係數與常數項",
     "enName": "Finding Specific Coefficients & Constant Terms",
@@ -219,10 +289,19 @@
     "quiz": {
       "mcqPrompt": "在 $\\left(x^2 - \\dfrac{1}{x}\\right)^6$ 的展開式中，常數項之值為何？",
       "mcqCorrect": "$15$",
-      "mcqDistractors": ["$-15$", "$20$", "$-20$"],
+      "mcqDistractors": [
+        "$-15$",
+        "$20$",
+        "$-20$"
+      ],
       "clozeTemplate": "求 $\\left(x^2 + \\dfrac{1}{x}\\right)^5$ 展開式的常數項時，由一般項得 $x$ 的指數為 $10 - 3r = 0$，因解出 $r = \\dfrac{10}{3}$ 非整數，故常數項為 {{blank}}。",
       "clozeAnswer": "$0$",
-      "clozeOptions": ["$0$", "$1$", "$C_3^5$", "無窮大"],
+      "clozeOptions": [
+        "$0$",
+        "$1$",
+        "$C_3^5$",
+        "無窮大"
+      ],
       "tfStatement": "在 $(2x + 3)^5$ 的展開式中，$x^3$ 項的「二項式係數」是 $C_2^5 = 10$，而 $x^3$ 項的「係數」則是 $C_2^5 \\cdot 2^3 \\cdot 3^2 = 720$。",
       "tfAnswer": true,
       "tfReason": "正確！「二項式係數」專指 $C_r^n$，「該項係數」則必須連同底數中的常數次方一併相乘。"
@@ -232,11 +311,15 @@
     "id": "CON-10-2-U05-08",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 5,
     "unitTitle": "組合",
     "section": "乙、二項式定理",
-    "curriculumCodes": ["D-10-3"],
+    "curriculumCodes": [
+      "D-10-3"
+    ],
     "category": "性質",
     "name": "二項式係數和恆等式（$2^n$、交錯和為 $0$ 與奇偶半數和）",
     "enName": "Binomial Coefficient Sum Identities",
@@ -250,10 +333,19 @@
     "quiz": {
       "mcqPrompt": "計算組合數總和 $C_1^{10} + C_2^{10} + C_3^{10} + \\cdots + C_{10}^{10}$ 的值為何？",
       "mcqCorrect": "$2^{10} - 1 = 1023$",
-      "mcqDistractors": ["$2^{10} = 1024$", "$2^9 = 512$", "$2^{10} - 2 = 1022$"],
+      "mcqDistractors": [
+        "$2^{10} = 1024$",
+        "$2^9 = 512$",
+        "$2^{10} - 2 = 1022$"
+      ],
       "clozeTemplate": "對任意正整數 $n$，所有偶數下標的二項式係數之和 $C_0^n + C_2^n + C_4^n + \\cdots$ 恆等於 {{blank}}。",
       "clozeAnswer": "$2^{n-1}$",
-      "clozeOptions": ["$2^{n-1}$", "$2^n$", "$0$", "$2^n - 1$"],
+      "clozeOptions": [
+        "$2^{n-1}$",
+        "$2^n$",
+        "$0$",
+        "$2^n - 1$"
+      ],
       "tfStatement": "因為組合數具對稱性，所以當 $n = 10$ 時，後半段總和 $C_5^{10} + C_6^{10} + \\cdots + C_{10}^{10}$ 恰好等於 $\\dfrac{2^{10}}{2} = 512$。",
       "tfAnswer": false,
       "tfReason": "錯誤！$n = 10$ 時展開共有 $11$ 項（奇數項），正中央的 $C_5^{10} = 252$ 沒有配對項，故 $C_5^{10} + \\cdots + C_{10}^{10} = \\frac{2^{10} + C_5^{10}}{2} = 512 + 126 = 638$。"

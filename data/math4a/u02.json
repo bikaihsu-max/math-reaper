@@ -3,16 +3,20 @@
     "id": "CON-11A-2-U02-01",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 2,
     "unitTitle": "空間向量的坐標表示法",
     "section": "甲、空間坐標系",
-    "curriculumCodes": ["G-11A-2"],
+    "curriculumCodes": [
+      "G-11A-2"
+    ],
     "category": "定義",
     "name": "右手空間直角坐標系、坐標平面與八個卦限",
     "enName": "Right-Handed 3D Coordinate System & Octants",
     "symbol": "P(x, y, z) \\in \\mathbb{R}^3,\\quad xy\\text{面}: z=0,\\; yz\\text{面}: x=0,\\; zx\\text{面}: y=0",
-    "statement": "在空間中過原點 $O(0,0,0)$ 作三條兩兩互相垂直的數線，稱為 $x$ 軸、$y$ 軸、$z$ 軸，並依右手定則定向（右手四指由正 $x$ 軸彎向正 $y$ 軸時，大拇指指向正 $z$ 軸）。空間任一點 $P$ 唯一對應有序三元數組 $(x, y, z)$。任兩坐標軸決定一個坐標平面：$xy$ 平面（$z=0$）、$yz$ 平面（$x=0$）、$zx$ 平面（$y=0$），三坐標平面將空間分割為八個卦限，其中 $x>0, y>0, z>0$ 稱為第一卦限。",
+    "statement": "在空間中過原點 $O(0,0,0)$ 作三條兩兩互相垂直的數線，稱為 $x$ 軸、$y$ 軸、$z$ 軸，並依右手定則定向（右手四指由正 $x$ 軸彎向正 $y$ 軸時，大拇指指向正 $z$ 軸）。空間任一點 $P$ 唯一對應有序三元數組 $(x, y, z)$。任兩坐標軸決定一個坐標平面：$xy$ 平面（$z=0$）、$yz$ 平面（$x=0$）、$zx$ 平面（$y=0$），三坐標平面將空間分割為八個卦限，其中 $x>0, y>0, z>0$ 稱為第一卦限，其餘卦限沒有名稱。",
     "conditions": "高中數學與物理一律採用右手空間坐標系；位於坐標平面或坐標軸上的點（至少有一個坐標分量為 $0$）不屬於任何一個卦限。",
     "explanation": "記坐標平面方程式的秘訣就是「缺誰誰為 $0$」：$xy$ 平面缺 $z$ 所以是 $z=0$；$x$ 軸缺 $y$ 與 $z$ 所以是 $y=0$ 且 $z=0$！",
     "example": "點 $A(2, -3, 0)$ 滿足 $z=0$，故落在 $xy$ 平面上；點 $B(0, 0, -5)$ 滿足 $x=0$ 且 $y=0$，故落在負 $z$ 軸上；點 $C(1, 2, 3)$ 三分量皆大於 $0$，位於第一卦限。",
@@ -21,10 +25,19 @@
     "quiz": {
       "mcqPrompt": "在空間直角坐標系中，所有滿足「$x = 0$」的點 $P(x, y, z)$ 所構成的幾何圖形為何？",
       "mcqCorrect": "$yz$ 平面",
-      "mcqDistractors": ["$x$ 軸", "$xy$ 平面", "原點 $(0, 0, 0)$"],
+      "mcqDistractors": [
+        "$x$ 軸",
+        "$xy$ 平面",
+        "原點 $(0, 0, 0)$"
+      ],
       "clozeTemplate": "在右手空間直角坐標系中，三個坐標平面 $xy$、$yz$、$zx$ 平面將整個空間劃分為 {{blank}} 個卦限。",
       "clozeAnswer": "八",
-      "clozeOptions": ["八", "四", "六", "十二"],
+      "clozeOptions": [
+        "八",
+        "四",
+        "六",
+        "十二"
+      ],
       "tfStatement": "在空間直角坐標系中，點 $P(0, 4, 0)$ 同時位於 $xy$ 平面與 $yz$ 平面上。",
       "tfAnswer": true,
       "tfReason": "正確！點 $P(0, 4, 0)$ 同時滿足 $z=0$（$xy$ 平面）與 $x=0$（$yz$ 平面），它正落在這兩個坐標平面的交線（$y$ 軸）上。"
@@ -34,11 +47,15 @@
     "id": "CON-11A-2-U02-02",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 2,
     "unitTitle": "空間向量的坐標表示法",
     "section": "甲、空間坐標系",
-    "curriculumCodes": ["G-11A-2"],
+    "curriculumCodes": [
+      "G-11A-2"
+    ],
     "category": "性質",
     "name": "空間點對坐標軸與坐標平面的投影、對稱與距離",
     "enName": "Projections, Reflections & Distances to Axes and Planes",
@@ -52,7 +69,11 @@
     "quiz": {
       "mcqPrompt": "已知空間中一點 $P(3, -4, 12)$，則點 $P$ 到 $z$ 軸的距離與到 $yz$ 平面的距離分別為何？",
       "mcqCorrect": "$5$ 與 $3$",
-      "mcqDistractors": ["$12$ 與 $3$", "$5$ 與 $4\\sqrt{10}$", "$13$ 與 $3$"],
+      "mcqDistractors": [
+        "$12$ 與 $3$",
+        "$5$ 與 $4\\sqrt{10}$",
+        "$13$ 與 $3$"
+      ],
       "clozeTemplate": "空間中點 $P(a, b, c)$ 對於 $y$ 軸的對稱點坐標為 {{blank}}。",
       "clozeAnswer": "$(-a, b, -c)$",
       "clozeOptions": [
@@ -70,11 +91,15 @@
     "id": "CON-11A-2-U02-03",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 2,
     "unitTitle": "空間向量的坐標表示法",
     "section": "甲、空間坐標系",
-    "curriculumCodes": ["G-11A-2"],
+    "curriculumCodes": [
+      "G-11A-2"
+    ],
     "category": "公式",
     "name": "空間兩點距離公式與中點坐標公式",
     "enName": "3D Distance & Midpoint Formulas",
@@ -88,7 +113,11 @@
     "quiz": {
       "mcqPrompt": "已知空間中兩點 $A(1, -2, 5)$ 與 $B(-1, 4, 2)$，則線段 $\\overline{AB}$ 的長度為何？",
       "mcqCorrect": "$7$",
-      "mcqDistractors": ["$5$", "$\\sqrt{41}$", "$11$"],
+      "mcqDistractors": [
+        "$5$",
+        "$\\sqrt{41}$",
+        "$11$"
+      ],
       "clozeTemplate": "已知空間中兩點 $A(2, -1, 4)$ 與 $B(-4, 5, 2)$，則線段 $\\overline{AB}$ 的中點坐標為 {{blank}}。",
       "clozeAnswer": "$(-1, 2, 3)$",
       "clozeOptions": [
@@ -106,11 +135,15 @@
     "id": "CON-11A-2-U02-04",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 2,
     "unitTitle": "空間向量的坐標表示法",
     "section": "乙、空間向量的坐標表示法",
-    "curriculumCodes": ["G-11A-3"],
+    "curriculumCodes": [
+      "G-11A-3"
+    ],
     "category": "公式",
     "name": "空間向量的坐標表示、長度與單位向量",
     "enName": "Coordinate Form, Magnitude & Unit Vector in 3D",
@@ -146,11 +179,15 @@
     "id": "CON-11A-2-U02-05",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 2,
     "unitTitle": "空間向量的坐標表示法",
     "section": "乙、空間向量的坐標表示法",
-    "curriculumCodes": ["G-11A-3"],
+    "curriculumCodes": [
+      "G-11A-3"
+    ],
     "category": "性質",
     "name": "空間向量的方向角與方向餘弦",
     "enName": "Direction Angles & Direction Cosines",
@@ -186,11 +223,15 @@
     "id": "CON-11A-2-U02-06",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 2,
     "unitTitle": "空間向量的坐標表示法",
     "section": "丙、空間向量的加減法與係數積",
-    "curriculumCodes": ["G-11A-3"],
+    "curriculumCodes": [
+      "G-11A-3"
+    ],
     "category": "公式",
     "name": "空間向量的加減法、係數積與平行條件",
     "enName": "3D Vector Operations & Parallelism Condition",
@@ -226,11 +267,15 @@
     "id": "CON-11A-2-U02-07",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 2,
     "unitTitle": "空間向量的坐標表示法",
     "section": "丁、空間向量的線性組合與分點公式",
-    "curriculumCodes": ["G-11A-3"],
+    "curriculumCodes": [
+      "G-11A-3"
+    ],
     "category": "定理",
     "name": "空間向量的線性組合唯一分解與三向量共面",
     "enName": "Linear Combination & Coplanarity of Three Vectors",
@@ -244,7 +289,11 @@
     "quiz": {
       "mcqPrompt": "已知空間中三個向量 $\\vec{a}=(1, 1, 0)$、$\\vec{b}=(0, 1, 2)$ 與 $\\vec{c}=(2, 5, k)$ 共面，則實數 $k$ 之值為何？",
       "mcqCorrect": "$6$",
-      "mcqDistractors": ["$4$", "$5$", "$8$"],
+      "mcqDistractors": [
+        "$4$",
+        "$5$",
+        "$8$"
+      ],
       "clozeTemplate": "已知兩非零空間向量 $\\vec{a}, \\vec{b}$ 不平行，則空間向量 $\\vec{c}$ 與 $\\vec{a}, \\vec{b}$ 共面的充要條件為存在實數 $x, y$ 使 {{blank}}。",
       "clozeAnswer": "$\\vec{c} = x\\vec{a} + y\\vec{b}$",
       "clozeOptions": [
@@ -262,11 +311,15 @@
     "id": "CON-11A-2-U02-08",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 2,
     "unitTitle": "空間向量的坐標表示法",
     "section": "丁、空間向量的線性組合與分點公式",
-    "curriculumCodes": ["G-11A-3"],
+    "curriculumCodes": [
+      "G-11A-3"
+    ],
     "category": "公式",
     "name": "空間向量的分點公式與四點共面條件",
     "enName": "Section Formula & Four-Point Coplanarity Condition",
@@ -280,7 +333,11 @@
     "quiz": {
       "mcqPrompt": "已知空間中 $A, B, C$ 三點不共線，$O$ 為平面 $ABC$ 外一點。若點 $P$ 滿足 $\\overrightarrow{OP} = \\dfrac{1}{4}\\overrightarrow{OA} + \\dfrac{1}{2}\\overrightarrow{OB} + k\\overrightarrow{OC}$ 且 $A, B, C, P$ 四點共面，則實數 $k$ 之值為何？",
       "mcqCorrect": "$\\dfrac{1}{4}$",
-      "mcqDistractors": ["$\\dfrac{3}{4}$", "$-\\dfrac{1}{4}$", "$0$"],
+      "mcqDistractors": [
+        "$\\dfrac{3}{4}$",
+        "$-\\dfrac{1}{4}$",
+        "$0$"
+      ],
       "clozeTemplate": "設 $A, B, C$ 不共線且 $O$ 為平面 $ABC$ 外一點，若 $\\overrightarrow{OP} = x\\overrightarrow{OA}+y\\overrightarrow{OB}+z\\overrightarrow{OC}$，則點 $P$ 落在平面 $ABC$ 上的充要條件為 {{blank}}。",
       "clozeAnswer": "$x + y + z = 1$",
       "clozeOptions": [
@@ -298,11 +355,15 @@
     "id": "CON-11A-2-U02-09",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 2,
     "unitTitle": "空間向量的坐標表示法",
     "section": "丁、空間向量的線性組合與分點公式",
-    "curriculumCodes": ["G-11A-3"],
+    "curriculumCodes": [
+      "G-11A-3"
+    ],
     "category": "公式",
     "name": "空間三角形與四面體的重心坐標公式",
     "enName": "Centroid Formulas of a Triangle & Tetrahedron in 3D",
@@ -323,7 +384,12 @@
       ],
       "clozeTemplate": "在空間四面體 $ABCD$ 中，若 $G$ 為四面體重心、$G_1$ 為底面 $\\triangle BCD$ 的重心，則線段比 $\\overline{AG} : \\overline{GG_1} =$ {{blank}}。",
       "clozeAnswer": "$3 : 1$",
-      "clozeOptions": ["$3 : 1$", "$2 : 1$", "$1 : 1$", "$4 : 1$"],
+      "clozeOptions": [
+        "$3 : 1$",
+        "$2 : 1$",
+        "$1 : 1$",
+        "$4 : 1$"
+      ],
       "tfStatement": "在任意四面體 $ABCD$ 中，四面體重心 $G$ 會將頂點 $A$ 到對面 $\\triangle BCD$ 重心 $G_1$ 的線段分成 $\\overline{AG} : \\overline{GG_1} = 2 : 1$。",
       "tfAnswer": false,
       "tfReason": "錯誤！因為 $\\overrightarrow{OG} = \\dfrac{1}{4}\\overrightarrow{OA} + \\dfrac{3}{4}\\overrightarrow{OG_1}$，由分點公式可知 $\\overline{AG} : \\overline{GG_1} = 3 : 1$。"

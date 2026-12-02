@@ -3,11 +3,15 @@
     "id": "CON-11A-2-U09-01",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 9,
     "unitTitle": "矩陣的運算",
     "section": "甲、矩陣的意義與相等",
-    "curriculumCodes": ["A-11A-3"],
+    "curriculumCodes": [
+      "A-11A-3"
+    ],
     "category": "定義",
     "name": "矩陣的階數、元、特殊矩陣與矩陣相等",
     "enName": "Matrix Order, Entries, Transpose & Equality",
@@ -21,10 +25,19 @@
     "quiz": {
       "mcqPrompt": "已知 $2 \\times 3$ 階矩陣 $A = [a_{ij}]_{2\\times 3}$ 的每一元皆滿足 $a_{ij} = 2i - j$，則 $a_{21} + a_{13}$ 之值為何？",
       "mcqCorrect": "$2$",
-      "mcqDistractors": ["$0$", "$4$", "$5$"],
+      "mcqDistractors": [
+        "$0$",
+        "$4$",
+        "$5$"
+      ],
       "clozeTemplate": "若矩陣 $A$ 由 $3$ 個橫列與 $4$ 個直行組成，則稱 $A$ 為 {{blank}} 階矩陣。",
       "clozeAnswer": "$3 \\times 4$",
-      "clozeOptions": ["$3 \\times 4$", "$4 \\times 3$", "$3 + 4$", "$12$"],
+      "clozeOptions": [
+        "$3 \\times 4$",
+        "$4 \\times 3$",
+        "$3 + 4$",
+        "$12$"
+      ],
       "tfStatement": "因為零矩陣的所有元素都是 $0$，所以任意兩個零矩陣必定彼此相等。",
       "tfAnswer": false,
       "tfReason": "錯誤！兩矩陣相等的先決條件是「階數相同」，例如 $2\\times 2$ 零矩陣與 $2\\times 3$ 零矩陣階數不同，彼此並不相等。"
@@ -34,11 +47,15 @@
     "id": "CON-11A-2-U09-02",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 9,
     "unitTitle": "矩陣的運算",
     "section": "乙、矩陣的加法、減法與係數積",
-    "curriculumCodes": ["A-11A-3"],
+    "curriculumCodes": [
+      "A-11A-3"
+    ],
     "category": "公式",
     "name": "矩陣的加減法與係數積",
     "enName": "Matrix Addition, Subtraction & Scalar Multiplication",
@@ -59,7 +76,12 @@
       ],
       "clozeTemplate": "設 $A$ 為二階方陣、$k$ 為實數，由於 $kA$ 是將 $A$ 的每一元皆乘以 $k$，故其行列式值滿足 $\\det(kA) =$ {{blank}}。",
       "clozeAnswer": "$k^2 \\det(A)$",
-      "clozeOptions": ["$k^2 \\det(A)$", "$k \\det(A)$", "$2k \\det(A)$", "$\\det(A)$"],
+      "clozeOptions": [
+        "$k^2 \\det(A)$",
+        "$k \\det(A)$",
+        "$2k \\det(A)$",
+        "$\\det(A)$"
+      ],
       "tfStatement": "將二階方陣 $A$ 乘以常數 $3$ 寫作 $3A$ 時，只需把第一列（或第一行）的每個元乘以 $3$，與行列式提公因數的規則相同。",
       "tfAnswer": false,
       "tfReason": "錯誤！矩陣的係數積必須將矩陣內的「每一個元」皆乘以 $3$；僅乘單列或單行是行列式的性質，兩者不可混用。"
@@ -69,11 +91,15 @@
     "id": "CON-11A-2-U09-03",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 9,
     "unitTitle": "矩陣的運算",
     "section": "丙、矩陣的乘法",
-    "curriculumCodes": ["A-11A-3"],
+    "curriculumCodes": [
+      "A-11A-3"
+    ],
     "category": "定義",
     "name": "矩陣乘法的定義與可乘階數條件",
     "enName": "Matrix Multiplication & Dimension Compatibility",
@@ -87,10 +113,19 @@
     "quiz": {
       "mcqPrompt": "已知矩陣 $A$ 為 $3 \\times 2$ 階、$B$ 為 $2 \\times 5$ 階、$C$ 為 $3 \\times 5$ 階，則下列哪一個矩陣運算式有意義？",
       "mcqCorrect": "$AB + C$",
-      "mcqDistractors": ["$BA + C$", "$AC + B$", "$A + BC$"],
+      "mcqDistractors": [
+        "$BA + C$",
+        "$AC + B$",
+        "$A + BC$"
+      ],
       "clozeTemplate": "設 $A$ 為 $m \\times p$ 階、$B$ 為 $p \\times n$ 階矩陣，則乘積矩陣 $C = AB$ 的 $(i, j)$ 元 $c_{ij}$，是由 $A$ 的第 $i$ 列與 $B$ 的 {{blank}} 作內積所得。",
       "clozeAnswer": "第 $j$ 行",
-      "clozeOptions": ["第 $j$ 行", "第 $j$ 列", "第 $i$ 行", "第 $i$ 列"],
+      "clozeOptions": [
+        "第 $j$ 行",
+        "第 $j$ 列",
+        "第 $i$ 行",
+        "第 $i$ 列"
+      ],
       "tfStatement": "若兩矩陣的乘積 $AB$ 與 $BA$ 皆有意義，則 $AB$ 與 $BA$ 的階數未必相同。",
       "tfAnswer": true,
       "tfReason": "正確！例如 $A$ 為 $2\\times 3$ 階、$B$ 為 $3\\times 2$ 階時，$AB$ 為 $2\\times 2$ 階矩陣，而 $BA$ 為 $3\\times 3$ 階矩陣。"
@@ -100,11 +135,15 @@
     "id": "CON-11A-2-U09-04",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 9,
     "unitTitle": "矩陣的運算",
     "section": "丙、矩陣的乘法",
-    "curriculumCodes": ["A-11A-3"],
+    "curriculumCodes": [
+      "A-11A-3"
+    ],
     "category": "性質",
     "name": "矩陣乘法的三大反直覺陷阱",
     "enName": "Non-Commutativity, Cancellation Failure & Zero Divisors",
@@ -140,11 +179,15 @@
     "id": "CON-11A-2-U09-05",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 9,
     "unitTitle": "矩陣的運算",
     "section": "丙、矩陣的乘法",
-    "curriculumCodes": ["A-11A-3"],
+    "curriculumCodes": [
+      "A-11A-3"
+    ],
     "category": "性質",
     "name": "矩陣乘法的結合律、分配律與多項式展開陷阱",
     "enName": "Associativity, Distributivity & Binomial Expansion Pitfalls",
@@ -165,7 +208,12 @@
       ],
       "clozeTemplate": "對二階方陣 $A, B$ 而言，等式 $(A + B)^2 = A^2 + 2AB + B^2$ 成立的充要條件是 {{blank}}。",
       "clozeAnswer": "$AB = BA$",
-      "clozeOptions": ["$AB = BA$", "$A = B$", "$\\det(A) \\neq 0$", "$AB = O$"],
+      "clozeOptions": [
+        "$AB = BA$",
+        "$A = B$",
+        "$\\det(A) \\neq 0$",
+        "$AB = O$"
+      ],
       "tfStatement": "對二階方陣 $A, B$，若已知滿足交換條件 $AB = BA$，則等式 $(A + B)(A - B) = A^2 - B^2$ 必定成立。",
       "tfAnswer": true,
       "tfReason": "正確！展開得 $(A+B)(A-B) = A^2 - AB + BA - B^2$，當 $AB = BA$ 時，交叉項 $-AB + BA = O$ 剛好抵消。"
@@ -175,18 +223,22 @@
     "id": "CON-11A-2-U09-06",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 9,
     "unitTitle": "矩陣的運算",
     "section": "丙、矩陣的乘法",
-    "curriculumCodes": ["A-11A-3"],
+    "curriculumCodes": [
+      "A-11A-3"
+    ],
     "category": "定義",
     "name": "單位方陣 $I_n$ 的定義與乘法單位元性質",
     "enName": "Identity Matrix & Multiplicative Identity",
     "symbol": "I_2 = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix},\\quad A I_n = I_n A = A",
     "statement": "主對角線上每一元皆為 $1$、其餘元皆為 $0$ 的 $n$ 階方陣，稱為 $n$ 階單位方陣，記作 $I_n$（簡記為 $I$）。對任意 $n$ 階方陣 $A$，恆有 $A I_n = I_n A = A$，即 $I_n$ 為矩陣乘法的單位元；對任意正整數 $k$，亦有 $I_n^k = I_n$。",
     "conditions": "進行矩陣加減或整理多項式時，常數 $c$ 必須乘上同階單位方陣寫作 $cI$，切不可把純量 $1$ 直接寫成 $A + 1$（純量不能與矩陣相加）。",
-    "explanation": "單位方陣 $I$ 就是矩陣世界裡的數字「$1$」，而且它是唯一無條件跟所有同階方陣都「可交換」的好夥伴，所以含 $A$ 與 $I$ 的多項式（例如 $(A+I)^2$）可以放心套用實數乘法公式展開！",
+    "explanation": "單位方陣 $I$ 就是矩陣世界裡的數字「$1$」，而且它（以及所有純量方陣 $kI$）跟所有同階方陣都無條件「可交換」，所以含 $A$ 與 $I$ 的多項式（例如 $(A+I)^2$）可以放心套用實數乘法公式展開！",
     "example": "設 $A = \\begin{bmatrix}1 & 2\\\\ 0 & 1\\end{bmatrix}$，因 $AI = IA = A$，展開 $(A + I)^2 = A^2 + 2A + I = \\begin{bmatrix}1 & 4\\\\ 0 & 1\\end{bmatrix} + \\begin{bmatrix}2 & 4\\\\ 0 & 2\\end{bmatrix} + \\begin{bmatrix}1 & 0\\\\ 0 & 1\\end{bmatrix} = \\begin{bmatrix}4 & 8\\\\ 0 & 4\\end{bmatrix}$，與直接計算 $\\begin{bmatrix}2 & 2\\\\ 0 & 2\\end{bmatrix}^2$ 完全相同。",
     "pitfall": "兩大陷阱：(1) 把 $A^2 = I$ 誤推成「$A = I$ 或 $A = -I$」，其實像 $A = \\begin{bmatrix}1 & 0\\\\ 0 & -1\\end{bmatrix}$ 也滿足 $A^2 = I$（因 $A^2 - I = (A-I)(A+I) = O$ 仍有非零零因子！）；(2) 展開 $(A+I)^2$ 時把常數項漏寫成數字 $1$ 而非 $I$。",
     "importance": 3,
@@ -215,11 +267,15 @@
     "id": "CON-11A-2-U09-07",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 9,
     "unitTitle": "矩陣的運算",
     "section": "丁、二階反方陣",
-    "curriculumCodes": ["A-11A-3"],
+    "curriculumCodes": [
+      "A-11A-3"
+    ],
     "category": "定義",
     "name": "反方陣（逆矩陣）的定義與唯一性",
     "enName": "Inverse Matrix & Uniqueness",
@@ -240,7 +296,12 @@
       ],
       "clozeTemplate": "對於可逆的 $n$ 階方陣 $A$，滿足 $AB = BA = I_n$ 的反方陣 $B = A^{-1}$ 必具有 {{blank}} 性。",
       "clozeAnswer": "唯一",
-      "clozeOptions": ["唯一", "交換", "對稱", "週期"],
+      "clozeOptions": [
+        "唯一",
+        "交換",
+        "對稱",
+        "週期"
+      ],
       "tfStatement": "對 $n$ 階方陣 $A$，若存在同階方陣 $B, C$ 滿足 $AB = I_n$ 且 $CA = I_n$，則必有 $B = C$。",
       "tfAnswer": true,
       "tfReason": "正確！利用結合律可得 $C = CI_n = C(AB) = (CA)B = I_n B = B$，這正是反方陣唯一性的標準證明。"
@@ -250,11 +311,15 @@
     "id": "CON-11A-2-U09-08",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 9,
     "unitTitle": "矩陣的運算",
     "section": "丁、二階反方陣",
-    "curriculumCodes": ["A-11A-3"],
+    "curriculumCodes": [
+      "A-11A-3"
+    ],
     "category": "公式",
     "name": "二階反方陣存在充要條件與速算公式",
     "enName": "Existence Condition & Formula for 2x2 Inverse",
@@ -268,10 +333,19 @@
     "quiz": {
       "mcqPrompt": "已知二階方陣 $A = \\begin{bmatrix} k & 3 \\\\ 2 & k - 1 \\end{bmatrix}$ **不存在**乘法反方陣，則所有滿足此條件的實數 $k$ 之總和為何？",
       "mcqCorrect": "$1$",
-      "mcqDistractors": ["$-1$", "$-6$", "$5$"],
+      "mcqDistractors": [
+        "$-1$",
+        "$-6$",
+        "$5$"
+      ],
       "clozeTemplate": "二階方陣 $A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$ 存在乘法反方陣的充要條件是 {{blank}}。",
       "clozeAnswer": "$ad - bc \\neq 0$",
-      "clozeOptions": ["$ad - bc \\neq 0$", "$ad + bc \\neq 0$", "$a + d \\neq 0$", "$abcd \\neq 0$"],
+      "clozeOptions": [
+        "$ad - bc \\neq 0$",
+        "$ad + bc \\neq 0$",
+        "$a + d \\neq 0$",
+        "$abcd \\neq 0$"
+      ],
       "tfStatement": "二階方陣 $A = \\begin{bmatrix} 2 & 4 \\\\ 1 & 2 \\end{bmatrix}$ 因為四個元皆不為 $0$，所以一定存在乘法反方陣。",
       "tfAnswer": false,
       "tfReason": "錯誤！計算其行列式得 $\\det(A) = 2\\times 2 - 4\\times 1 = 0$，故此矩陣不存在反方陣。"
@@ -281,11 +355,15 @@
     "id": "CON-11A-2-U09-09",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 9,
     "unitTitle": "矩陣的運算",
     "section": "丁、二階反方陣",
-    "curriculumCodes": ["A-11A-3"],
+    "curriculumCodes": [
+      "A-11A-3"
+    ],
     "category": "性質",
     "name": "反方陣的運算性質與穿脫原則",
     "enName": "Properties of Inverse Matrices",
@@ -306,7 +384,12 @@
       ],
       "clozeTemplate": "設 $A, B$ 皆為可逆二階方陣，依據反方陣的穿脫原則，乘積矩陣 $AB$ 的反方陣 $(AB)^{-1}$ 恆等於 {{blank}}。",
       "clozeAnswer": "$B^{-1}A^{-1}$",
-      "clozeOptions": ["$B^{-1}A^{-1}$", "$A^{-1}B^{-1}$", "$A^{-1} + B^{-1}$", "$(BA)^{-1}$"],
+      "clozeOptions": [
+        "$B^{-1}A^{-1}$",
+        "$A^{-1}B^{-1}$",
+        "$A^{-1} + B^{-1}$",
+        "$(BA)^{-1}$"
+      ],
       "tfStatement": "若 $A, B$ 皆為可逆的二階方陣，則其乘積 $AB$ 也必定可逆，且反方陣為 $B^{-1}A^{-1}$。",
       "tfAnswer": true,
       "tfReason": "正確！直接驗證 $(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = AIA^{-1} = I$，同理 $(B^{-1}A^{-1})(AB) = I$，故 $AB$ 可逆且 $(AB)^{-1} = B^{-1}A^{-1}$。"
@@ -316,11 +399,15 @@
     "id": "CON-11A-2-U09-10",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 9,
     "unitTitle": "矩陣的運算",
     "section": "丁、二階反方陣",
-    "curriculumCodes": ["A-11A-3"],
+    "curriculumCodes": [
+      "A-11A-3"
+    ],
     "category": "方法",
     "name": "利用反方陣求解矩陣方程式與聯立方程組",
     "enName": "Solving Matrix Equations & Linear Systems via Inverse",
@@ -334,7 +421,11 @@
     "quiz": {
       "mcqPrompt": "已知二階可逆方陣 $A, B$ 與二階方陣 $C$ 滿足矩陣方程式 $AXB = C$，則未知矩陣 $X$ 可表為何？",
       "mcqCorrect": "$A^{-1} C B^{-1}$",
-      "mcqDistractors": ["$B^{-1} C A^{-1}$", "$C A^{-1} B^{-1}$", "$A^{-1} B^{-1} C$"],
+      "mcqDistractors": [
+        "$B^{-1} C A^{-1}$",
+        "$C A^{-1} B^{-1}$",
+        "$A^{-1} B^{-1} C$"
+      ],
       "clozeTemplate": "將二元一次聯立方程組寫作矩陣形式 $A\\begin{bmatrix}x\\\\ y\\end{bmatrix} = \\begin{bmatrix}e\\\\ f\\end{bmatrix}$；當 $A$ 可逆時，其唯一解為 $\\begin{bmatrix}x\\\\ y\\end{bmatrix} =$ {{blank}}。",
       "clozeAnswer": "$A^{-1}\\begin{bmatrix}e\\\\ f\\end{bmatrix}$",
       "clozeOptions": [
@@ -352,11 +443,15 @@
     "id": "CON-11A-2-U09-11",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 9,
     "unitTitle": "矩陣的運算",
     "section": "丁、二階反方陣",
-    "curriculumCodes": ["A-11A-3"],
+    "curriculumCodes": [
+      "A-11A-3"
+    ],
     "category": "方法",
     "name": "方陣高次方 $A^n$ 的常見求法",
     "enName": "Computing High Powers of a Matrix",
@@ -377,7 +472,12 @@
       ],
       "clozeTemplate": "任意二階方陣 $A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$ 皆滿足降次關係式 $A^2 - (a+d)A +$ {{blank}} $= O$。",
       "clozeAnswer": "$(ad - bc)I$",
-      "clozeOptions": ["$(ad - bc)I$", "$(ad - bc)$", "$(ac - bd)I$", "$-(ad - bc)I$"],
+      "clozeOptions": [
+        "$(ad - bc)I$",
+        "$(ad - bc)$",
+        "$(ac - bd)I$",
+        "$-(ad - bc)I$"
+      ],
       "tfStatement": "任意二階方陣 $A = \\begin{bmatrix}a & b\\\\ c & d\\end{bmatrix}$ 皆恆滿足 $A^2 - (a+d)A + (ad-bc)I = O$，即使 $A$ 不可逆時亦然。",
       "tfAnswer": true,
       "tfReason": "正確！將 $A^2$、$(a+d)A$ 與 $(ad-bc)I$ 直接展開相減，每一元皆恆為 $0$，此恆等式不需要 $\\det(A) \\neq 0$ 的條件。"
@@ -387,11 +487,15 @@
     "id": "CON-11A-2-U09-12",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 9,
     "unitTitle": "矩陣的運算",
     "section": "戊、矩陣與資料表格",
-    "curriculumCodes": ["A-11A-3"],
+    "curriculumCodes": [
+      "A-11A-3"
+    ],
     "category": "方法",
     "name": "矩陣作為資料表與多階段矩陣乘法建模",
     "enName": "Matrices as Data Tables & Adjacency Matrix Modeling",
@@ -412,7 +516,12 @@
       ],
       "clozeTemplate": "若 $A$ 為某交通路網的鄰接矩陣，則從站點 $i$ 恰好經過 $3$ 段路線到達站點 $j$ 的走法總數，即為矩陣 {{blank}} 的 $(i, j)$ 元。",
       "clozeAnswer": "$A^3$",
-      "clozeOptions": ["$A^3$", "$3A$", "$A + A^2 + A^3$", "$A^{-3}$"],
+      "clozeOptions": [
+        "$A^3$",
+        "$3A$",
+        "$A + A^2 + A^3$",
+        "$A^{-3}$"
+      ],
       "tfStatement": "利用鄰接矩陣的 $k$ 次方 $A^k$ 計算由頂點 $i$ 到頂點 $j$ 的 $k$ 步路徑數時，統計結果包含可重複經過同一頂點或來回折返的路徑。",
       "tfAnswer": true,
       "tfReason": "正確！矩陣乘法依乘法原理累加所有長度為 $k$ 的相鄰步移序列，並未排除重複拜訪頂點或原路折返的情形。"
