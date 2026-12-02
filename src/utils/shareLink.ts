@@ -1,0 +1,278 @@
+import { allConcepts, BOOKS_BY_ID } from '../data/books';
+import { ConceptItem, QuizMode, ReadyBookId, TabId } from '../types';
+
+export interface QuizLaunchConfig {
+  token: number;
+  scopeKind: 'units' | 'weak' | 'starred';
+  units?: number[];
+  mode?: QuizMode;
+  count?: number;
+  autostart?: boolean;
+}
+
+export interface ParsedDeepLink {
+  bookId: ReadyBookId;
+  tab: TabId;
+  listUnitFilter?: number | 'all';
+  flashcardUnitFilter?: number | 'all';
+  focusConceptId?: string;
+  quizConfig?: QuizLaunchConfig;
+  bannerLabel?: string;
+}
+
+export type ShareModalPayload =
+  | {
+      kind: 'quiz';
+      bookId: ReadyBookId;
+      scopeKind: 'units' | 'weak' | 'starred';
+      selectedUnits: number[];
+      mode: QuizMode;
+      questionCount: number;
+    }
+  | {
+      kind: 'unit';
+      bookId: ReadyBookId;
+      unitNumber: number;
+    }
+  | {
+      kind: 'concept';
+      concept: ConceptItem;
+    };
+
+export const QUIZ_MODE_LABELS: Record<QuizMode, string> = {
+  mixed: '綜合死神試煉',
+  mcq: '名義互測（選擇）',
+  cloze: '關鍵條件填空',
+  tf: '觀念抓錯是非'
+};
+
+const VALID_MODES = new Set<QuizMode>(['mixed', 'mcq', 'cloze', 'tf']);
+const VALID_TABS = new Set<TabId>(['units', 'list', 'quiz', 'flashcard']);
+
+function getBaseUrl(): string {
+  if (typeof window === 'undefined') {
+    return 'https://mathiff.github.io/math-reaper/';
+  }
+  return `${window.location.origin}${window.location.pathname}`;
+}
+
+export function clearUrlSearchParams(): void {
+  if (typeof window === 'undefined' || !window.location.search) return;
+  try {
+    window.history.replaceState(null, '', `${window.location.pathname}${window.location.hash}`);
+  } catch {
+    // 忽略特殊沙盒環境下的 history API 例外
+  }
+}
+
+export function formatUnitNumbersCompact(units: number[], totalUnits: number): string {
+  if (units.length === 0) return '未選單元';
+  if (units.length === totalUnits) return '全冊';
+
+  const sorted = [...units].sort((a, b) => a - b);
+  const ranges: string[] = [];
+  let start = sorted[0];
+  let prev = sorted[0];
+
+  for (let i = 1; i <= sorted.length; i++) {
+    const curr = sorted[i];
+    if (curr === prev + 1) {
+      prev = curr;
+    } else {
+      const s = `U${String(start).padStart(2, '0')}`;
+      const e = `U${String(prev).padStart(2, '0')}`;
+      ranges.push(start === prev ? s : `${s}–${e}`);
+      start = curr;
+      prev = curr;
+    }
+  }
+  return ranges.join('、');
+}
+
+export function buildQuizShareUrl(params: {
+  bookId: ReadyBookId;
+  scopeKind: 'units' | 'weak' | 'starred';
+  selectedUnits: number[];
+  mode: QuizMode;
+  questionCount: number;
+  autostart: boolean;
+}): string {
+  const book = BOOKS_BY_ID[params.bookId];
+  const allUnitNums = book.units.map((u) => u.unitNumber);
+  const sp = new URLSearchParams();
+
+  sp.set('book', params.bookId);
+  sp.set('tab', 'quiz');
+
+  if (params.scopeKind === 'weak' || params.scopeKind === 'starred') {
+    sp.set('scope', params.scopeKind);
+  } else {
+    const validSorted = [...new Set(params.selectedUnits)]
+      .filter((n) => allUnitNums.includes(n))
+      .sort((a, b) => a - b);
+    if (validSorted.length > 0 && validSorted.length < allUnitNums.length) {
+      sp.set('units', validSorted.join(','));
+    }
+  }
+
+  if (params.mode !== 'mixed') {
+    sp.set('mode', params.mode);
+  }
+
+  if (params.questionCount !== 10) {
+    sp.set('count', params.questionCount >= 999 ? 'all' : String(params.questionCount));
+  }
+
+  if (params.autostart) {
+    sp.set('autostart', '1');
+  }
+
+  return `${getBaseUrl()}?${sp.toString()}`;
+}
+
+export function buildUnitShareUrl(params: {
+  bookId: ReadyBookId;
+  unitNumber: number;
+  tab: 'quiz' | 'list' | 'flashcard';
+  autostart?: boolean;
+}): string {
+  if (params.tab === 'quiz') {
+    return buildQuizShareUrl({
+      bookId: params.bookId,
+      scopeKind: 'units',
+      selectedUnits: [params.unitNumber],
+      mode: 'mixed',
+      questionCount: 10,
+      autostart: Boolean(params.autostart)
+    });
+  }
+  const sp = new URLSearchParams();
+  sp.set('book', params.bookId);
+  sp.set('tab', params.tab);
+  sp.set('unit', String(params.unitNumber));
+  return `${getBaseUrl()}?${sp.toString()}`;
+}
+
+export function buildConceptShareUrl(conceptId: string): string {
+  const sp = new URLSearchParams();
+  sp.set('concept', conceptId);
+  return `${getBaseUrl()}?${sp.toString()}`;
+}
+
+export function parseDeepLinkFromSearch(search: string): ParsedDeepLink | null {
+  if (!search) return null;
+  const sp = new URLSearchParams(search);
+
+  // 1. 單一觀念直達（優先級最高，自動辨識冊別與單元）
+  const rawConcept = sp.get('concept')?.trim();
+  if (rawConcept) {
+    const found = allConcepts.find((c) => c.id.toLowerCase() === rawConcept.toLowerCase());
+    if (found && found.bookId in BOOKS_BY_ID) {
+      const bookId = found.bookId as ReadyBookId;
+      return {
+        bookId,
+        tab: 'list',
+        listUnitFilter: found.unitNumber,
+        focusConceptId: found.id,
+        bannerLabel: `已直達觀念：${found.book} U${String(found.unitNumber).padStart(2, '0')}（${found.id}）`
+      };
+    }
+  }
+
+  const rawBook = sp.get('book')?.trim();
+  const rawTab = sp.get('tab')?.trim();
+  const rawUnits = sp.get('units')?.trim();
+  const rawUnit = sp.get('unit')?.trim();
+  const rawScope = sp.get('scope')?.trim();
+  const rawMode = sp.get('mode')?.trim();
+  const rawCount = sp.get('count')?.trim();
+  const rawAuto = sp.get('autostart')?.trim();
+
+  const hasAnyParam = Boolean(
+    rawBook || rawTab || rawUnits || rawUnit || rawScope || rawMode || rawCount || rawAuto
+  );
+  if (!hasAnyParam) return null;
+
+  const bookId: ReadyBookId =
+    rawBook && rawBook in BOOKS_BY_ID ? (rawBook as ReadyBookId) : 'math2';
+  const book = BOOKS_BY_ID[bookId];
+  const validUnitNums = new Set(book.units.map((u) => u.unitNumber));
+
+  let tab: TabId = 'units';
+  if (rawTab && VALID_TABS.has(rawTab as TabId)) {
+    tab = rawTab as TabId;
+  } else if (rawUnits || rawScope || rawMode || rawCount || rawAuto) {
+    tab = 'quiz';
+  } else if (rawUnit) {
+    tab = 'list';
+  }
+
+  if (tab === 'quiz') {
+    const scopeKind: 'units' | 'weak' | 'starred' =
+      rawScope === 'weak' || rawScope === 'starred' ? rawScope : 'units';
+
+    let units: number[] | undefined;
+    const unitSource = rawUnits || rawUnit;
+    if (scopeKind === 'units' && unitSource) {
+      const parsedUnits = [
+        ...new Set(
+          unitSource
+            .split(',')
+            .map((s) => Number(s.trim()))
+            .filter((n) => Number.isInteger(n) && validUnitNums.has(n))
+        )
+      ].sort((a, b) => a - b);
+      if (parsedUnits.length > 0) {
+        units = parsedUnits;
+      }
+    }
+
+    const mode: QuizMode =
+      rawMode && VALID_MODES.has(rawMode as QuizMode) ? (rawMode as QuizMode) : 'mixed';
+
+    let count = 10;
+    if (rawCount) {
+      if (rawCount.toLowerCase() === 'all') {
+        count = 999;
+      } else {
+        const parsedCount = Number(rawCount);
+        if (Number.isInteger(parsedCount) && parsedCount > 0) {
+          count = Math.min(999, parsedCount);
+        }
+      }
+    }
+
+    const autostart = rawAuto === '1' || rawAuto?.toLowerCase() === 'true';
+
+    return {
+      bookId,
+      tab: 'quiz',
+      quizConfig: {
+        token: Date.now(),
+        scopeKind,
+        units,
+        mode,
+        count,
+        autostart
+      }
+    };
+  }
+
+  if (tab === 'list' || tab === 'flashcard') {
+    const parsedUnit = rawUnit ? Number(rawUnit) : NaN;
+    const unitFilter: number | 'all' =
+      Number.isInteger(parsedUnit) && validUnitNums.has(parsedUnit) ? parsedUnit : 'all';
+
+    return {
+      bookId,
+      tab,
+      listUnitFilter: tab === 'list' ? unitFilter : 'all',
+      flashcardUnitFilter: tab === 'flashcard' ? unitFilter : 'all'
+    };
+  }
+
+  return {
+    bookId,
+    tab: 'units'
+  };
+}

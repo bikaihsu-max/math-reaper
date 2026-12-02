@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
   Download,
@@ -14,16 +14,23 @@ import {
   X
 } from 'lucide-react';
 import { BOOKS_BY_ID, curriculumData, READY_BOOKS } from './data/books';
-import { ReadyBookId, TabId } from './types';
+import { ConceptItem, ReadyBookId, TabId } from './types';
 import { useStudyProgress } from './hooks/useStudyProgress';
 import { UnitsView } from './components/UnitsView';
 import { StudyListView } from './components/StudyListView';
 import { QuizView } from './components/QuizView';
 import { FlashcardView } from './components/FlashcardView';
+import { ShareModal } from './components/ShareModal';
+import {
+  clearUrlSearchParams,
+  parseDeepLinkFromSearch,
+  QuizLaunchConfig,
+  ShareModalPayload
+} from './utils/shareLink';
 
 const ACTIVE_BOOK_STORAGE_KEY = 'math_reaper_active_book_v1';
 
-function loadInitialBookId(): ReadyBookId {
+function loadSavedBookId(): ReadyBookId {
   try {
     const saved = window.localStorage.getItem(ACTIVE_BOOK_STORAGE_KEY);
     if (saved && saved in BOOKS_BY_ID) {
@@ -36,11 +43,28 @@ function loadInitialBookId(): ReadyBookId {
 }
 
 export const App: React.FC = () => {
-  const [activeBookId, setActiveBookId] = useState<ReadyBookId>(loadInitialBookId);
-  const [activeTab, setActiveTab] = useState<TabId>('units');
-  const [listUnitFilter, setListUnitFilter] = useState<number | 'all'>('all');
-  const [flashcardUnitFilter, setFlashcardUnitFilter] = useState<number | 'all'>('all');
-  const [quizScope, setQuizScope] = useState<string>('all');
+  const initialDeepLink = useMemo(
+    () => (typeof window !== 'undefined' ? parseDeepLinkFromSearch(window.location.search) : null),
+    []
+  );
+
+  const [activeBookId, setActiveBookId] = useState<ReadyBookId>(
+    () => initialDeepLink?.bookId ?? loadSavedBookId()
+  );
+  const [activeTab, setActiveTab] = useState<TabId>(() => initialDeepLink?.tab ?? 'units');
+  const [listUnitFilter, setListUnitFilter] = useState<number | 'all'>(
+    () => initialDeepLink?.listUnitFilter ?? 'all'
+  );
+  const [flashcardUnitFilter, setFlashcardUnitFilter] = useState<number | 'all'>(
+    () => initialDeepLink?.flashcardUnitFilter ?? 'all'
+  );
+  const [focusConceptId, setFocusConceptId] = useState<string | null>(
+    () => initialDeepLink?.focusConceptId ?? null
+  );
+  const [quizLaunchConfig, setQuizLaunchConfig] = useState<QuizLaunchConfig | null>(
+    () => initialDeepLink?.quizConfig ?? null
+  );
+  const [sharePayload, setSharePayload] = useState<ShareModalPayload | null>(null);
   const [showBackupModal, setShowBackupModal] = useState(false);
   const [backupNotice, setBackupNotice] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -62,10 +86,12 @@ export const App: React.FC = () => {
 
   const handleSelectBook = (nextBookId: ReadyBookId) => {
     if (nextBookId === activeBookId) return;
+    clearUrlSearchParams();
     setActiveBookId(nextBookId);
     setListUnitFilter('all');
     setFlashcardUnitFilter('all');
-    setQuizScope('all');
+    setFocusConceptId(null);
+    setQuizLaunchConfig(null);
     try {
       window.localStorage.setItem(ACTIVE_BOOK_STORAGE_KEY, nextBookId);
     } catch {
@@ -73,19 +99,65 @@ export const App: React.FC = () => {
     }
   };
 
+  const handleSwitchTab = (tab: TabId) => {
+    clearUrlSearchParams();
+    if (tab !== 'list') {
+      setFocusConceptId(null);
+    }
+    setActiveTab(tab);
+  };
+
   const handleOpenUnitList = (unitNumber: number | 'all') => {
+    clearUrlSearchParams();
+    setFocusConceptId(null);
     setListUnitFilter(unitNumber);
     setActiveTab('list');
   };
 
   const handleStartUnitQuiz = (scope: string) => {
-    setQuizScope(scope);
+    clearUrlSearchParams();
+    const token = Date.now();
+    if (scope === 'weak') {
+      setQuizLaunchConfig({ token, scopeKind: 'weak', autostart: false });
+    } else if (scope === 'starred') {
+      setQuizLaunchConfig({ token, scopeKind: 'starred', autostart: false });
+    } else if (scope.startsWith('unit-')) {
+      const uNum = Number(scope.replace('unit-', ''));
+      setQuizLaunchConfig({
+        token,
+        scopeKind: 'units',
+        units: Number.isInteger(uNum) ? [uNum] : undefined,
+        autostart: false
+      });
+    } else {
+      setQuizLaunchConfig({ token, scopeKind: 'units', autostart: false });
+    }
     setActiveTab('quiz');
   };
 
   const handleStartUnitFlashcard = (unitNumber: number | 'all') => {
+    clearUrlSearchParams();
     setFlashcardUnitFilter(unitNumber);
     setActiveTab('flashcard');
+  };
+
+  const handleShareUnit = (unitNumber: number) => {
+    setSharePayload({
+      kind: 'unit',
+      bookId: activeBookId,
+      unitNumber
+    });
+  };
+
+  const handleShareConcept = (concept: ConceptItem) => {
+    setSharePayload({
+      kind: 'concept',
+      concept
+    });
+  };
+
+  const handleShareQuiz = (payload: Extract<ShareModalPayload, { kind: 'quiz' }>) => {
+    setSharePayload(payload);
   };
 
   const handleReset = () => {
@@ -120,7 +192,7 @@ export const App: React.FC = () => {
   return (
     <div className="app-shell">
       <header className="app-header">
-        <div className="brand" onClick={() => setActiveTab('units')}>
+        <div className="brand" onClick={() => handleSwitchTab('units')}>
           <div className="brand-icon">
             <Skull size={19} />
           </div>
@@ -185,6 +257,7 @@ export const App: React.FC = () => {
             onOpenUnitList={handleOpenUnitList}
             onStartUnitQuiz={handleStartUnitQuiz}
             onStartUnitFlashcard={handleStartUnitFlashcard}
+            onShareUnit={handleShareUnit}
           />
         )}
 
@@ -194,22 +267,27 @@ export const App: React.FC = () => {
             concepts={activeBook.concepts}
             units={activeBook.units}
             initialUnitFilter={listUnitFilter}
+            focusConceptId={focusConceptId}
+            onClearFocusConcept={() => setFocusConceptId(null)}
             getRecord={getRecord}
             onToggleStar={toggleStar}
             onSetMastery={setMastery}
             onSaveNote={saveNote}
+            onShareConcept={handleShareConcept}
           />
         )}
 
         {activeTab === 'quiz' && (
           <QuizView
             key={activeBook.id}
+            bookId={activeBook.id}
             concepts={activeBook.concepts}
             units={activeBook.units}
             examPresets={activeBook.examPresets}
-            initialScope={quizScope}
+            launchConfig={quizLaunchConfig}
             getRecord={getRecord}
             onRecordResult={recordQuizResult}
+            onShareQuiz={handleShareQuiz}
           />
         )}
 
@@ -225,6 +303,8 @@ export const App: React.FC = () => {
           />
         )}
       </main>
+
+      <ShareModal payload={sharePayload} onClose={() => setSharePayload(null)} />
 
       {showBackupModal && (
         <div className="modal-backdrop" onClick={() => setShowBackupModal(false)}>
@@ -272,28 +352,28 @@ export const App: React.FC = () => {
       <nav className="bottom-nav" aria-label="主導覽列">
         <button
           className={`nav-item ${activeTab === 'units' ? 'active' : ''}`}
-          onClick={() => setActiveTab('units')}
+          onClick={() => handleSwitchTab('units')}
         >
           <Layers size={20} />
           <span>單元庫</span>
         </button>
         <button
           className={`nav-item ${activeTab === 'list' ? 'active' : ''}`}
-          onClick={() => setActiveTab('list')}
+          onClick={() => handleSwitchTab('list')}
         >
           <BookOpen size={20} />
           <span>背誦清單</span>
         </button>
         <button
           className={`nav-item ${activeTab === 'quiz' ? 'active' : ''}`}
-          onClick={() => setActiveTab('quiz')}
+          onClick={() => handleSwitchTab('quiz')}
         >
           <Swords size={20} />
           <span>死神測驗</span>
         </button>
         <button
           className={`nav-item ${activeTab === 'flashcard' ? 'active' : ''}`}
-          onClick={() => setActiveTab('flashcard')}
+          onClick={() => handleSwitchTab('flashcard')}
         >
           <Sparkles size={20} />
           <span>閃卡快刷</span>

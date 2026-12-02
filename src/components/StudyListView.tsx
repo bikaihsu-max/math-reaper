@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   BookMarked,
@@ -12,6 +12,7 @@ import {
   FileEdit,
   Flame,
   Search,
+  Share2,
   ShieldAlert,
   Star
 } from 'lucide-react';
@@ -30,10 +31,13 @@ interface StudyListViewProps {
   concepts: ConceptItem[];
   units: BookUnitMeta[];
   initialUnitFilter: number | 'all';
+  focusConceptId?: string | null;
+  onClearFocusConcept?: () => void;
   getRecord: (id: string) => ConceptUserRecord;
   onToggleStar: (id: string) => void;
   onSetMastery: (id: string, mastery: MasteryLevel) => void;
   onSaveNote: (id: string, note: string) => void;
+  onShareConcept: (concept: ConceptItem) => void;
 }
 
 const CATEGORIES: Array<'全部' | ConceptCategory> = [
@@ -50,17 +54,20 @@ export const StudyListView: React.FC<StudyListViewProps> = ({
   concepts,
   units,
   initialUnitFilter,
+  focusConceptId,
+  onClearFocusConcept,
   getRecord,
   onToggleStar,
   onSetMastery,
-  onSaveNote
+  onSaveNote,
+  onShareConcept
 }) => {
   const [unitFilter, setUnitFilter] = useState<number | 'all'>(initialUnitFilter);
   const [categoryFilter, setCategoryFilter] = useState<'全部' | ConceptCategory>('全部');
   const [statusFilter, setStatusFilter] = useState<'all' | 'starred' | 'weak' | 'new'>('all');
   const [maskMode, setMaskMode] = useState<MaskMode>('none');
   const [searchQuery, setSearchQuery] = useState('');
-  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [expandedId, setExpandedId] = useState<string | null>(focusConceptId ?? null);
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -78,9 +85,26 @@ export const StudyListView: React.FC<StudyListViewProps> = ({
   };
 
   // 當使用者從單元庫切換不同單元進入時同步篩選
-  React.useEffect(() => {
+  useEffect(() => {
     setUnitFilter(initialUnitFilter);
   }, [initialUnitFilter]);
+
+  // 透過分享連結直達單一觀念時：自動展開並捲動定位
+  useEffect(() => {
+    if (!focusConceptId) return;
+    setCategoryFilter('全部');
+    setStatusFilter('all');
+    setSearchQuery('');
+    setMaskMode('none');
+    setExpandedId(focusConceptId);
+
+    const timer = window.setTimeout(() => {
+      const el = document.getElementById(`concept-card-${focusConceptId}`);
+      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 80);
+
+    return () => window.clearTimeout(timer);
+  }, [focusConceptId]);
 
   const { filteredConcepts, isCrossBookIdSearch } = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -229,6 +253,23 @@ export const StudyListView: React.FC<StudyListViewProps> = ({
       </div>
 
       {/* 觀念卡片列表 */}
+      {focusConceptId && (
+        <div className="cross-book-hint focus-link-banner">
+          <span>已透過分享連結定位觀念：{focusConceptId}</span>
+          {onClearFocusConcept && (
+            <button
+              type="button"
+              className="text-link-btn"
+              onClick={() => {
+                onClearFocusConcept();
+                setUnitFilter('all');
+              }}
+            >
+              顯示全冊
+            </button>
+          )}
+        </div>
+      )}
       {isCrossBookIdSearch && (
         <div className="cross-book-hint">
           已依觀念編碼跨冊搜尋全 10 冊（共找到 {filteredConcepts.length} 則）
@@ -255,6 +296,7 @@ export const StudyListView: React.FC<StudyListViewProps> = ({
           {filteredConcepts.map((item) => {
             const rec = getRecord(item.id);
             const isExpanded = expandedId === item.id;
+            const isFocused = focusConceptId === item.id;
             const isRevealed = Boolean(revealedIds[item.id]);
             const hideName = maskMode === 'hide-name' && !isRevealed;
             const hideStatement = maskMode === 'hide-statement' && !isRevealed;
@@ -262,7 +304,10 @@ export const StudyListView: React.FC<StudyListViewProps> = ({
             return (
               <article
                 key={item.id}
-                className={`concept-card mastery-${rec.mastery} ${isExpanded ? 'expanded' : ''}`}
+                id={`concept-card-${item.id}`}
+                className={`concept-card mastery-${rec.mastery} ${isExpanded ? 'expanded' : ''} ${
+                  isFocused ? 'focused' : ''
+                }`}
               >
                 <div className="concept-card-top">
                   <div className="concept-badges">
@@ -287,6 +332,15 @@ export const StudyListView: React.FC<StudyListViewProps> = ({
                   </div>
 
                   <div className="concept-top-actions">
+                    <button
+                      type="button"
+                      className="share-icon-btn"
+                      onClick={() => onShareConcept(item)}
+                      title="分享此觀念連結與 QR Code"
+                      aria-label={`分享 ${item.id} 連結與 QR Code`}
+                    >
+                      <Share2 size={16} />
+                    </button>
                     <button
                       className={`star-btn ${rec.starred ? 'starred' : ''}`}
                       onClick={() => onToggleStar(item.id)}

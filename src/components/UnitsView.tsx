@@ -6,6 +6,7 @@ import {
   Flame,
   Info,
   Lock,
+  Share2,
   Sparkles,
   Star,
   Swords,
@@ -23,6 +24,7 @@ interface UnitsViewProps {
   onOpenUnitList: (unitNumber: number | 'all') => void;
   onStartUnitQuiz: (scope: string) => void;
   onStartUnitFlashcard: (unitNumber: number | 'all') => void;
+  onShareUnit: (unitNumber: number) => void;
 }
 
 export const UnitsView: React.FC<UnitsViewProps> = ({
@@ -33,7 +35,8 @@ export const UnitsView: React.FC<UnitsViewProps> = ({
   totalQuizCorrect,
   onOpenUnitList,
   onStartUnitQuiz,
-  onStartUnitFlashcard
+  onStartUnitFlashcard,
+  onShareUnit
 }) => {
   const [showCurriculumModal, setShowCurriculumModal] = useState(false);
 
@@ -226,6 +229,15 @@ export const UnitsView: React.FC<UnitsViewProps> = ({
                   >
                     <Swords size={14} />
                     <span>單元測驗</span>
+                  </button>
+                  <button
+                    className="chip-action share-unit-btn"
+                    onClick={() => onShareUnit(unit.unitNumber)}
+                    title="分享此單元連結與 QR Code"
+                    aria-label={`分享 U${String(unit.unitNumber).padStart(2, '0')} 連結與 QR Code`}
+                  >
+                    <Share2 size={14} />
+                    <span>分享</span>
                   </button>
                 </div>
               </div>

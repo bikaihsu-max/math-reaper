@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
@@ -6,21 +6,32 @@ import {
   Check,
   CheckCircle2,
   Flame,
+  QrCode,
   RotateCcw,
   Swords,
   X,
   XCircle
 } from 'lucide-react';
-import { BookExamPreset, BookUnitMeta, ConceptItem, ConceptUserRecord, QuizMode } from '../types';
+import {
+  BookExamPreset,
+  BookUnitMeta,
+  ConceptItem,
+  ConceptUserRecord,
+  QuizMode,
+  ReadyBookId
+} from '../types';
+import { QuizLaunchConfig, ShareModalPayload } from '../utils/shareLink';
 import { MathFormula, MathText } from './MathText';
 
 interface QuizViewProps {
+  bookId: ReadyBookId;
   concepts: ConceptItem[];
   units: BookUnitMeta[];
   examPresets: BookExamPreset[];
-  initialScope: string;
+  launchConfig: QuizLaunchConfig | null;
   getRecord: (id: string) => ConceptUserRecord;
   onRecordResult: (id: string, isCorrect: boolean) => void;
+  onShareQuiz: (payload: Extract<ShareModalPayload, { kind: 'quiz' }>) => void;
 }
 
 interface BuiltQuestion {
@@ -113,12 +124,14 @@ function buildQuestionForConcept(
 }
 
 export const QuizView: React.FC<QuizViewProps> = ({
+  bookId,
   concepts,
   units,
   examPresets,
-  initialScope,
+  launchConfig,
   getRecord,
-  onRecordResult
+  onRecordResult,
+  onShareQuiz
 }) => {
   const allUnitNums = useMemo(() => units.map((u) => u.unitNumber), [units]);
   const [scopeKind, setScopeKind] = useState<'units' | 'weak' | 'starred'>('units');
@@ -135,26 +148,50 @@ export const QuizView: React.FC<QuizViewProps> = ({
   const [combo, setCombo] = useState(0);
   const [maxCombo, setMaxCombo] = useState(0);
   const [stage, setStage] = useState<'setup' | 'playing' | 'summary'>('setup');
+  const consumedTokenRef = useRef<number | null>(null);
 
-  React.useEffect(() => {
-    if (!initialScope || initialScope === 'all') {
-      setScopeKind('units');
-      setSelectedUnits(allUnitNums);
-    } else if (initialScope === 'weak') {
-      setScopeKind('weak');
-    } else if (initialScope === 'starred') {
-      setScopeKind('starred');
-    } else if (initialScope.startsWith('unit-')) {
-      const uNum = Number(initialScope.replace('unit-', ''));
-      if (!Number.isNaN(uNum) && allUnitNums.includes(uNum)) {
-        setScopeKind('units');
-        setSelectedUnits([uNum]);
+  useEffect(() => {
+    if (!launchConfig) return;
+    if (consumedTokenRef.current === launchConfig.token) return;
+    consumedTokenRef.current = launchConfig.token;
+
+    const nextScope = launchConfig.scopeKind;
+    const validUnits = launchConfig.units?.filter((n) => allUnitNums.includes(n));
+    const nextUnits = validUnits && validUnits.length > 0 ? validUnits : allUnitNums;
+    const nextMode = launchConfig.mode ?? 'mixed';
+    const nextCount = launchConfig.count ?? 10;
+
+    setScopeKind(nextScope);
+    setSelectedUnits(nextUnits);
+    setMode(nextMode);
+    setQuestionCount(nextCount);
+
+    if (launchConfig.autostart) {
+      const pool = concepts.filter((c) => {
+        if (nextScope === 'starred') return getRecord(c.id).starred;
+        if (nextScope === 'weak') {
+          const rec = getRecord(c.id);
+          return rec.mastery === 'learning' || rec.wrongCount > 0;
+        }
+        return nextUnits.includes(c.unitNumber);
+      });
+      if (pool.length > 0) {
+        const picked = shuffle(pool).slice(0, Math.min(nextCount, pool.length));
+        const built = picked.map((c, idx) => buildQuestionForConcept(c, nextMode, concepts, idx));
+        setQuestions(built);
+        setCurrentIndex(0);
+        setSelectedOption(null);
+        setAnswers([]);
+        setCombo(0);
+        setMaxCombo(0);
+        setStage('playing');
       } else {
-        setScopeKind('units');
-        setSelectedUnits(allUnitNums);
+        setStage('setup');
       }
+    } else {
+      setStage('setup');
     }
-  }, [initialScope, allUnitNums]);
+  }, [launchConfig, allUnitNums, concepts, getRecord]);
 
   const toggleUnit = (uNum: number) => {
     setScopeKind('units');
@@ -361,7 +398,10 @@ export const QuizView: React.FC<QuizViewProps> = ({
           <div className="setup-group">
             <label className="setup-label">3. 題數設定</label>
             <div className="count-row">
-              {[5, 10, 20, 999].map((n) => (
+              {([5, 10, 20, 999].includes(questionCount)
+                ? [5, 10, 20, 999]
+                : [5, 10, 20, questionCount, 999].sort((a, b) => a - b)
+              ).map((n) => (
                 <button
                   key={n}
                   className={`choice-pill ${questionCount === n ? 'active' : ''}`}
@@ -373,18 +413,39 @@ export const QuizView: React.FC<QuizViewProps> = ({
             </div>
           </div>
 
-          <button
-            className="primary-btn full-width large"
-            disabled={scopedPool.length === 0}
-            onClick={() => startQuiz()}
-          >
-            <Swords size={18} />
-            <span>
-              {scopedPool.length === 0
-                ? '請至少勾選一個單元或確認範圍內有題目'
-                : `開始挑戰（共 ${Math.min(questionCount, scopedPool.length)} 題）`}
-            </span>
-          </button>
+          <div className="quiz-setup-actions">
+            <button
+              className="primary-btn full-width large"
+              disabled={scopedPool.length === 0}
+              onClick={() => startQuiz()}
+            >
+              <Swords size={18} />
+              <span>
+                {scopedPool.length === 0
+                  ? '請至少勾選一個單元或確認範圍內有題目'
+                  : `開始挑戰（共 ${Math.min(questionCount, scopedPool.length)} 題）`}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              className="secondary-btn full-width"
+              disabled={scopeKind === 'units' && selectedUnits.length === 0}
+              onClick={() =>
+                onShareQuiz({
+                  kind: 'quiz',
+                  bookId,
+                  scopeKind,
+                  selectedUnits,
+                  mode,
+                  questionCount
+                })
+              }
+            >
+              <QrCode size={17} />
+              <span>分享這份測驗（連結／QR Code）</span>
+            </button>
+          </div>
         </div>
       </div>
     );

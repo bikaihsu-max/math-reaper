@@ -505,10 +505,20 @@ textarea {
 
 .unit-card-actions {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  grid-template-columns: 1fr 0.82fr 1fr auto;
+  gap: 7px;
   padding-top: 10px;
   border-top: 1px solid var(--border);
+}
+
+.chip-action.share-unit-btn {
+  padding: 8px 11px;
+  color: var(--text-secondary);
+}
+
+.chip-action.share-unit-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .chip-action {
@@ -1838,4 +1848,207 @@ textarea {
   border: 1px solid var(--accent);
   border-radius: 10px;
   padding: 8px 12px;
+}
+
+.focus-link-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.concept-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.share-icon-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px 5px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.share-icon-btn:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.concept-card.focused {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow);
+}
+
+.quiz-setup-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+/* Share & QR Code Modal */
+.share-modal-sheet {
+  max-width: 460px;
+}
+
+.share-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.share-mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: var(--bg-subtle);
+  padding: 4px;
+  border-radius: 12px;
+}
+
+.share-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 8px 6px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.share-mode-btn.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.share-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+.share-toggle-row strong {
+  display: block;
+  font-size: 0.86rem;
+}
+
+.share-toggle-row span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.share-toggle-row input[type='checkbox'] {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.qr-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.qr-frame {
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-img {
+  width: 210px;
+  height: 210px;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.qr-placeholder {
+  width: 210px;
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.qr-summary-badge {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.qr-concept-name {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--accent);
+  text-align: center;
+}
+
+.share-url-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 2px 10px;
+}
+
+.share-url-box input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  padding: 9px 0;
+  outline: none;
+}
+
+.share-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.share-native-btn {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 400px) {
+  .unit-card-actions {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
