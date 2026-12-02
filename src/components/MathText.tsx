@@ -1,6 +1,13 @@
 import React from 'react';
 import katex from 'katex';
 
+// 台灣高中課本與大考中心標準數學符號（單邊可伸縮魚叉向量、斜平行符號）
+const TW_MATH_MACROS: Record<string, string> = {
+  '\\vec': '\\overrightharpoon',
+  '\\overrightarrow': '\\overrightharpoon',
+  '\\parallel': '\\mathrel{/\\mkern-4mu/}'
+};
+
 interface MathFormulaProps {
   latex: string;
   displayMode?: boolean;
@@ -17,7 +24,8 @@ export const MathFormula: React.FC<MathFormulaProps> = ({
       return katex.renderToString(latex, {
         displayMode,
         throwOnError: false,
-        strict: 'ignore'
+        strict: 'ignore',
+        macros: { ...TW_MATH_MACROS }
       });
     } catch {
       return latex;

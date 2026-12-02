@@ -7,6 +7,13 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const DATA_ROOT = path.resolve(__dirname, '..', 'data');
 
+// 與前端 MathText.tsx 同步之台灣高中標準數學符號巨集
+const TW_MATH_MACROS = {
+  '\\vec': '\\overrightharpoon',
+  '\\overrightarrow': '\\overrightharpoon',
+  '\\parallel': '\\mathrel{/\\mkern-4mu/}'
+};
+
 const BOOKS = [
   { id: 'math1', dir: 'math1', merged: 'math1_all.json', idPrefix: 'CON-10-1' },
   { id: 'math2', dir: 'math2', merged: 'math2_all.json', idPrefix: 'CON-10-2' },
@@ -43,7 +50,11 @@ function checkText(id, field, txt) {
   while ((match = re.exec(txt)) !== null) {
     totalFormulaCount++;
     try {
-      katex.renderToString(match[0].slice(1, -1), { throwOnError: true, strict: 'ignore' });
+      katex.renderToString(match[0].slice(1, -1), {
+        throwOnError: true,
+        strict: 'ignore',
+        macros: { ...TW_MATH_MACROS }
+      });
     } catch (err) {
       errors.push({ id, field, latex: match[0], reason: err.message });
     }
@@ -101,7 +112,11 @@ for (const book of BOOKS) {
 
       totalFormulaCount++;
       try {
-        katex.renderToString(item.symbol, { throwOnError: true, strict: 'ignore' });
+        katex.renderToString(item.symbol, {
+          throwOnError: true,
+          strict: 'ignore',
+          macros: { ...TW_MATH_MACROS }
+        });
       } catch (err) {
         errors.push({ id: item.id, field: 'symbol', latex: item.symbol, reason: err.message });
       }
