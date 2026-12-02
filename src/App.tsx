@@ -2,6 +2,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
   Download,
+  HelpCircle,
   Layers,
   Moon,
   RotateCcw,
@@ -21,6 +22,7 @@ import { StudyListView } from './components/StudyListView';
 import { QuizView } from './components/QuizView';
 import { FlashcardView } from './components/FlashcardView';
 import { ShareModal } from './components/ShareModal';
+import { HelpModal } from './components/HelpModal';
 import {
   clearUrlSearchParams,
   parseDeepLinkFromSearch,
@@ -65,6 +67,7 @@ export const App: React.FC = () => {
     () => initialDeepLink?.quizConfig ?? null
   );
   const [sharePayload, setSharePayload] = useState<ShareModalPayload | null>(null);
+  const [showHelpModal, setShowHelpModal] = useState(false);
   const [showBackupModal, setShowBackupModal] = useState(false);
   const [backupNotice, setBackupNotice] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -207,6 +210,14 @@ export const App: React.FC = () => {
         <div className="header-actions">
           <button
             className="icon-btn"
+            onClick={() => setShowHelpModal(true)}
+            title="使用說明與課堂派題指南"
+            aria-label="使用說明與課堂派題指南"
+          >
+            <HelpCircle size={18} />
+          </button>
+          <button
+            className="icon-btn"
             onClick={() => {
               setBackupNotice(null);
               setShowBackupModal(true);
@@ -305,6 +316,7 @@ export const App: React.FC = () => {
       </main>
 
       <ShareModal payload={sharePayload} onClose={() => setSharePayload(null)} />
+      <HelpModal open={showHelpModal} onClose={() => setShowHelpModal(false)} />
 
       {showBackupModal && (
         <div className="modal-backdrop" onClick={() => setShowBackupModal(false)}>

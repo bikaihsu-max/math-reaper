@@ -1,0 +1,196 @@
+import React, { useState } from 'react';
+import {
+  BookOpen,
+  GraduationCap,
+  HelpCircle,
+  Layers,
+  QrCode,
+  Save,
+  Share2,
+  ShieldCheck,
+  Sparkles,
+  Swords,
+  UserCheck,
+  X
+} from 'lucide-react';
+
+interface HelpModalProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+export const HelpModal: React.FC<HelpModalProps> = ({ open, onClose }) => {
+  const [audience, setAudience] = useState<'student' | 'teacher'>('student');
+
+  if (!open) return null;
+
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <div className="modal-sheet help-modal-sheet" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-header">
+          <div className="share-modal-head-title">
+            <div className="share-title-row">
+              <HelpCircle size={19} className="icon-red" />
+              <h3>死神數學｜快速上手指南</h3>
+            </div>
+            <p className="modal-sub">108 課綱高中全 10 冊觀念特訓・免登入即可使用</p>
+          </div>
+          <button className="icon-btn" onClick={onClose} aria-label="關閉使用說明">
+            <X size={20} />
+          </button>
+        </div>
+
+        <div className="modal-body">
+          {/* 角色分頁切換 */}
+          <div className="help-role-tabs" role="tablist" aria-label="切換閱讀對象">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={audience === 'student'}
+              className={`share-mode-btn ${audience === 'student' ? 'active' : ''}`}
+              onClick={() => setAudience('student')}
+            >
+              <GraduationCap size={15} />
+              <span>學生怎麼刷</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={audience === 'teacher'}
+              className={`share-mode-btn ${audience === 'teacher' ? 'active' : ''}`}
+              onClick={() => setAudience('teacher')}
+            >
+              <UserCheck size={15} />
+              <span>老師課堂派題</span>
+            </button>
+          </div>
+
+          {audience === 'student' ? (
+            <div className="help-section-list">
+              <div className="help-card">
+                <div className="help-card-head">
+                  <span className="help-step-icon">
+                    <Layers size={16} />
+                  </span>
+                  <strong>1. 單元庫｜切換冊別與掌握進度</strong>
+                </div>
+                <p>
+                  上方冊別列涵蓋高一至高三全 10 冊（必修、數 A／數 B、選修數甲／數乙）。可一眼查看每單元收割進度，或點「本冊課綱」對照 108 課綱條目。
+                </p>
+              </div>
+
+              <div className="help-card">
+                <div className="help-card-head">
+                  <span className="help-step-icon">
+                    <BookOpen size={16} />
+                  </span>
+                  <strong>2. 背誦清單｜死神遮罩＋前提陷阱</strong>
+                </div>
+                <p>
+                  開啟上方「<strong>遮敘述（看名背式）</strong>」或「<strong>遮名稱（看式猜名）</strong>」，先默背再點擊揭曉。展開卡片可檢視適用前提、標準範例、死神陷阱並記錄個人口訣；搜尋框輸入 <code>CON-...</code> 編碼可跨 10 冊秒查。
+                </p>
+              </div>
+
+              <div className="help-card">
+                <div className="help-card-head">
+                  <span className="help-step-icon">
+                    <Swords size={16} />
+                  </span>
+                  <strong>3. 死神測驗｜段考組合＆錯題狙擊</strong>
+                </div>
+                <p>
+                  提供各冊段考快捷範圍與自訂跨單元複選，混合「名義選擇、公式猜名詞、關鍵條件填空、觀念抓錯是非」四種題型。答錯會自動收入「不熟／錯題」，結算畫面可一鍵只重練錯題。
+                </p>
+              </div>
+
+              <div className="help-card">
+                <div className="help-card-head">
+                  <span className="help-step-icon">
+                    <Sparkles size={16} />
+                  </span>
+                  <strong>4. 閃卡快刷｜通勤碎片時間反覆刷</strong>
+                </div>
+                <p>
+                  點擊卡片即可翻面，並可自由切換「看名想定義／看式猜名稱」或洗牌，用底部按鈕快速標記「不熟，再練」或「已斬獲」。
+                </p>
+              </div>
+
+              <div className="help-tip-box">
+                <div className="help-tip-head">
+                  <Save size={15} />
+                  <span>學習進度與換手機備份</span>
+                </div>
+                <p>
+                  所有收割紀錄、星號收藏與個人筆記皆存在本機瀏覽器，無須註冊帳號。換手機或清除瀏覽器資料前，記得點右上角「備份」下載 <code>.json</code> 檔，之後即可一鍵還原。
+                </p>
+              </div>
+            </div>
+          ) : (
+            <div className="help-section-list">
+              <div className="help-card">
+                <div className="help-card-head">
+                  <span className="help-step-icon">
+                    <QrCode size={16} />
+                  </span>
+                  <strong>課堂投影派題（掃碼直接開考）</strong>
+                </div>
+                <p>
+                  在「死神測驗」勾選段考或指定單元、題型與題數後，點擊「<strong>分享這份測驗（連結／QR Code）</strong>」。預設開啟「掃碼後直接開考」，投到布幕給全班掃碼，學生點開即進入第一題免設定。
+                </p>
+              </div>
+
+              <div className="help-card">
+                <div className="help-card-head">
+                  <span className="help-step-icon">
+                    <Share2 size={16} />
+                  </span>
+                  <strong>單元分享與單一觀念直達</strong>
+                </div>
+                <p>
+                  在「單元庫」點單元卡的「<strong>分享</strong>」，可切換產生該單元的測驗／背誦／閃卡 QR Code，並可下載高解析 PNG 貼進簡報或講義；在「背誦清單」點卡片右上角分享鈕，學生點開將自動切冊、定位並展開該則詳解。
+                </p>
+              </div>
+
+              <div className="help-card">
+                <div className="help-card-head">
+                  <span className="help-step-icon">
+                    <HelpCircle size={16} />
+                  </span>
+                  <strong>網址參數速查（手動組連結也適用）</strong>
+                </div>
+                <div className="help-code-list">
+                  <div>
+                    <span className="help-code-label">派題直考</span>
+                    <code>?book=math2&amp;tab=quiz&amp;units=1,2,3&amp;count=10&amp;autostart=1</code>
+                  </div>
+                  <div>
+                    <span className="help-code-label">指定單元</span>
+                    <code>?book=math2&amp;tab=list&amp;unit=3</code>
+                  </div>
+                  <div>
+                    <span className="help-code-label">直達觀念</span>
+                    <code>?concept=CON-10-1-U01-01</code>
+                  </div>
+                </div>
+              </div>
+
+              <div className="help-tip-box">
+                <div className="help-tip-head">
+                  <ShieldCheck size={15} />
+                  <span>離線產碼與版權安心說明</span>
+                </div>
+                <p>
+                  QR Code 由瀏覽器本機即時運算生成，不經由任何第三方產圖伺服器；全站觀念與測驗題目皆依 108 課綱原創編寫，可安心於教學簡報與班群分享。
+                </p>
+              </div>
+            </div>
+          )}
+
+          <button type="button" className="primary-btn full-width" onClick={onClose}>
+            我知道了，開始收割觀念
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
