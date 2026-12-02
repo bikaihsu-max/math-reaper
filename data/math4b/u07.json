@@ -3,11 +3,15 @@
     "id": "CON-11B-2-U07-01",
     "bookId": "math4b",
     "book": "數學 4B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 7,
     "unitTitle": "矩陣的應用",
     "section": "甲、反方陣的應用",
-    "curriculumCodes": ["A-11B-1"],
+    "curriculumCodes": [
+      "A-11B-1"
+    ],
     "category": "方法",
     "name": "二元一次聯立方程式的矩陣表達與反方陣求解",
     "enName": "Solving Linear Systems Using Matrix Inverses",
@@ -21,7 +25,11 @@
     "quiz": {
       "mcqPrompt": "已知二元一次聯立方程式寫成矩陣形式為 $A\\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} 4 \\\\ -1 \\end{bmatrix}$，且係數方陣的反方陣為 $A^{-1} = \\begin{bmatrix} 2 & 3 \\\\ -1 & 2 \\end{bmatrix}$，則此方程組的解 $(x, y)$ 為何？",
       "mcqCorrect": "$(5, -6)$",
-      "mcqDistractors": ["$(11, -2)$", "$(5, 6)$", "$(-6, 5)$"],
+      "mcqDistractors": [
+        "$(11, -2)$",
+        "$(5, 6)$",
+        "$(-6, 5)$"
+      ],
       "clozeTemplate": "當係數方陣 $A$ 可逆時，聯立方程式 $A\\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} c_1 \\\\ c_2 \\end{bmatrix}$ 的唯一解可由左乘反方陣表為 $\\begin{bmatrix} x \\\\ y \\end{bmatrix} = $ {{blank}}。",
       "clozeAnswer": "$A^{-1}\\begin{bmatrix} c_1 \\\\ c_2 \\end{bmatrix}$",
       "clozeOptions": [
@@ -39,16 +47,20 @@
     "id": "CON-11B-2-U07-02",
     "bookId": "math4b",
     "book": "數學 4B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 7,
     "unitTitle": "矩陣的應用",
     "section": "甲、反方陣的應用",
-    "curriculumCodes": ["A-11B-1"],
+    "curriculumCodes": [
+      "A-11B-1"
+    ],
     "category": "性質",
     "name": "係數方陣不可逆時方程組解的判讀",
     "enName": "Singular Coefficient Matrix & Solution Types",
     "symbol": "\\det(A) = ad - bc = 0 \\implies \\text{無解（平行）或無限多解（重合）}",
-    "statement": "對二元一次聯立方程式 $\\begin{cases} ax + by = c_1 \\\\ cx + dy = c_2 \\end{cases}$，若係數方陣 $A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$ 不可逆（即 $ad - bc = 0$），表示兩方程式的未知數係數成比例，在幾何上對應兩直線斜率相同，因此方程組絕不會有唯一解，必為「無解（兩直線平行不重疊）」或「無限多解（兩直線重合）」。",
+    "statement": "對二元一次聯立方程式 $\\begin{cases} ax + by = c_1 \\\\ cx + dy = c_2 \\end{cases}$（兩式皆代表直線），若係數方陣 $A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$ 不可逆（即 $ad - bc = 0$），表示兩方程式的未知數係數成比例，在幾何上對應兩直線平行或重合（方向相同／法向量平行），因此方程組絕不會有唯一解，必為「無解（兩直線平行不重疊）」或「無限多解（兩直線重合）」。",
     "conditions": "僅知 $ad - bc = 0$ 無法單獨區分「無解」或「無限多解」，必須進一步將係數與常數項帶回原方程組比對比例（當 $c, d, c_2 \\neq 0$ 時：$\\frac{a}{c} = \\frac{b}{d} \\neq \\frac{c_1}{c_2}$ 為無解；$\\frac{a}{c} = \\frac{b}{d} = \\frac{c_1}{c_2}$ 為無限多解）。",
     "explanation": "看到 $ad - bc = 0$ 就知道「不能用反方陣解了」，這時別慌，直接回到原方程式看上下兩式成比例後，右邊常數項有沒有跟著成同比例：有就重合（無限多解），沒有就矛盾（無解）！",
     "example": "兩組不可逆方程組：(1) $\\begin{cases} 2x - 4y = 6 \\\\ x - 2y = 5 \\end{cases}$ 中 $\\frac{2}{1} = \\frac{-4}{-2} \\neq \\frac{6}{5}$，兩直線平行，故**無解**；(2) $\\begin{cases} 2x - 4y = 6 \\\\ x - 2y = 3 \\end{cases}$ 中 $\\frac{2}{1} = \\frac{-4}{-2} = \\frac{6}{3}$，兩直線重合，故有**無限多解**。",
@@ -57,10 +69,19 @@
     "quiz": {
       "mcqPrompt": "已知二元一次聯立方程式 $\\begin{cases} kx + 3y = 6 \\\\ 4x + (k+4)y = 12 \\end{cases}$ 具有**無限多組解**，則實數 $k$ 之值為何？",
       "mcqCorrect": "$2$",
-      "mcqDistractors": ["$-6$", "$2$ 或 $-6$", "$-2$"],
+      "mcqDistractors": [
+        "$-6$",
+        "$2$ 或 $-6$",
+        "$-2$"
+      ],
       "clozeTemplate": "若二元一次聯立方程式的係數方陣 $A$ 沒有反方陣（即 $ad - bc = 0$），則此方程組的解的情形必為 {{blank}}。",
       "clozeAnswer": "無解或無限多解",
-      "clozeOptions": ["無解或無限多解", "必定無解", "必有無限多解", "必有唯一解"],
+      "clozeOptions": [
+        "無解或無限多解",
+        "必定無解",
+        "必有無限多解",
+        "必有唯一解"
+      ],
       "tfStatement": "只要二元一次聯立方程式的係數方陣沒有反方陣，這個方程組就一定「無解」。",
       "tfAnswer": false,
       "tfReason": "錯誤！係數方陣不可逆（$ad-bc=0$）代表兩直線平行或重合，也可能是「無限多解」，須比對常數項比例確認。"
@@ -70,11 +91,15 @@
     "id": "CON-11B-2-U07-03",
     "bookId": "math4b",
     "book": "數學 4B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 7,
     "unitTitle": "矩陣的應用",
     "section": "乙、矩陣乘法的幾何意涵",
-    "curriculumCodes": ["A-11B-1"],
+    "curriculumCodes": [
+      "A-11B-1"
+    ],
     "category": "定義",
     "name": "矩陣乘向量的線性組合觀點",
     "enName": "Matrix-Vector Product as Linear Combination of Columns",
@@ -110,26 +135,34 @@
     "id": "CON-11B-2-U07-04",
     "bookId": "math4b",
     "book": "數學 4B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 7,
     "unitTitle": "矩陣的應用",
     "section": "乙、矩陣乘法的幾何意涵",
-    "curriculumCodes": ["A-11B-1"],
+    "curriculumCodes": [
+      "A-11B-1"
+    ],
     "category": "定義",
     "name": "二階方陣作為坐標平面的線性變換與反推原像",
     "enName": "2×2 Linear Transformation & Finding Pre-images",
     "symbol": "\\begin{bmatrix} x' \\\\ y' \\end{bmatrix} = A\\begin{bmatrix} x \\\\ y \\end{bmatrix},\\qquad \\begin{bmatrix} x \\\\ y \\end{bmatrix} = A^{-1}\\begin{bmatrix} x' \\\\ y' \\end{bmatrix}",
-    "statement": "在直角坐標平面上，將點 $P(x, y)$ 表為行向量 $\\begin{bmatrix} x \\\\ y \\end{bmatrix}$，給定一二階方陣 $A$，定義對應關係 $\\begin{bmatrix} x' \\\\ y' \\end{bmatrix} = A\\begin{bmatrix} x \\\\ y \\end{bmatrix}$，將點 $P(x, y)$ 映至像點 $P'(x', y')$，稱為由方陣 $A$ 決定的平面線性變換。若已知像點 $Q'(x', y')$ 且 $A$ 可逆，則原點（原像）$Q(x, y)$ 可由逆變換 $\\begin{bmatrix} x \\\\ y \\end{bmatrix} = A^{-1}\\begin{bmatrix} x' \\\\ y' \\end{bmatrix}$ 唯一反求。",
+    "statement": "在直角坐標平面上，將點 $P(x, y)$ 表為行向量 $\\begin{bmatrix} x \\\\ y \\end{bmatrix}$，給定一二階方陣 $A$，定義對應關係 $\\begin{bmatrix} x' \\\\ y' \\end{bmatrix} = A\\begin{bmatrix} x \\\\ y \\end{bmatrix}$，將點 $P(x, y)$ 映至像點 $P'(x', y')$，稱為由方陣 $A$ 決定的平面線性變換。若已知像點 $Q'(x', y')$ 且 $A$ 可逆，則原像點 $Q(x, y)$ 可由逆變換 $\\begin{bmatrix} x \\\\ y \\end{bmatrix} = A^{-1}\\begin{bmatrix} x' \\\\ y' \\end{bmatrix}$ 唯一反求。",
     "conditions": "反求原像時須確認 $A$ 存在反方陣（$\\det(A) \\neq 0$）；若先後依序進行兩次線性變換 $A$（先）與 $B$（後），合成變換方陣為 $BA$（先作用的寫在右邊）。",
     "explanation": "把二階方陣當成一台「坐標轉換機」：把點 $P$ 丟進去乘上 $A$，就會吐出新坐標 $P'$；如果想從結果 $Q'$ 倒帶回原本的位置 $Q$，只要把 $Q'$ 丟進逆機器 $A^{-1}$ 就行了！",
     "example": "設線性變換方陣 $A = \\begin{bmatrix} 2 & 1 \\\\ 1 & 1 \\end{bmatrix}$：(1) 點 $P(3, -1)$ 的像點為 $A\\begin{bmatrix} 3 \\\\ -1 \\end{bmatrix} = \\begin{bmatrix} 5 \\\\ 2 \\end{bmatrix}$，即 $P'(5, 2)$；(2) 若某點 $Q$ 映至 $Q'(4, 1)$，因 $A^{-1} = \\begin{bmatrix} 1 & -1 \\\\ -1 & 2 \\end{bmatrix}$，反推得 $Q = A^{-1}\\begin{bmatrix} 4 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 3 \\\\ -2 \\end{bmatrix}$，即 $Q(3, -2)$。",
     "pitfall": "兩大經典陷阱：(1) 題目問「哪一點被映至 $Q'$（求原像）」卻誤把 $Q'$ 直接乘上 $A$（求成 $Q'$ 的像點），搞混正向與逆向；(2) 兩次連續變換「先 $A$ 後 $B$」誤乘成 $AB$（正確應為 $B(A\\vec{v}) = (BA)\\vec{v}$）。",
     "importance": 3,
     "quiz": {
-      "mcqPrompt": "坐標平面上由方陣 $A = \\begin{bmatrix} 1 & 2 \\\\ 2 & 5 \\end{bmatrix}$ 所定義的線性變換，將點 $Q(x, y)$ 對應至像點 $Q'(3, 7)$，則原點 $Q(x, y)$ 的坐標為何？",
+      "mcqPrompt": "坐標平面上由方陣 $A = \\begin{bmatrix} 1 & 2 \\\\ 2 & 5 \\end{bmatrix}$ 所定義的線性變換，將點 $Q(x, y)$ 對應至像點 $Q'(3, 7)$，則原像點 $Q(x, y)$ 的坐標為何？",
       "mcqCorrect": "$(1, 1)$",
-      "mcqDistractors": ["$(17, 41)$", "$(-1, 1)$", "$(2, 1)$"],
-      "clozeTemplate": "在線性變換 $\\begin{bmatrix} x' \\\\ y' \\end{bmatrix} = A\\begin{bmatrix} x \\\\ y \\end{bmatrix}$ 中，若已知像點 $Q'(x', y')$ 且 $A$ 可逆，則原點 $Q(x, y)$ 應由 {{blank}} 反求。",
+      "mcqDistractors": [
+        "$(17, 41)$",
+        "$(-1, 1)$",
+        "$(2, 1)$"
+      ],
+      "clozeTemplate": "在線性變換 $\\begin{bmatrix} x' \\\\ y' \\end{bmatrix} = A\\begin{bmatrix} x \\\\ y \\end{bmatrix}$ 中，若已知像點 $Q'(x', y')$ 且 $A$ 可逆，則原像點 $Q(x, y)$ 應由 {{blank}} 反求。",
       "clozeAnswer": "$\\begin{bmatrix} x \\\\ y \\end{bmatrix} = A^{-1}\\begin{bmatrix} x' \\\\ y' \\end{bmatrix}$",
       "clozeOptions": [
         "$\\begin{bmatrix} x \\\\ y \\end{bmatrix} = A^{-1}\\begin{bmatrix} x' \\\\ y' \\end{bmatrix}$",
@@ -146,17 +179,21 @@
     "id": "CON-11B-2-U07-05",
     "bookId": "math4b",
     "book": "數學 4B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 7,
     "unitTitle": "矩陣的應用",
     "section": "乙、矩陣乘法的幾何意涵",
-    "curriculumCodes": ["A-11B-1"],
+    "curriculumCodes": [
+      "A-11B-1"
+    ],
     "category": "性質",
     "name": "線性變換的幾何不變特性與基底反求方陣",
     "enName": "Geometric Invariants & Determining Matrix from Basis Images",
     "symbol": "A\\begin{bmatrix} 0 \\\\ 0 \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ 0 \\end{bmatrix},\\quad A\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix} = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}",
     "statement": "由二階方陣 $A$ 定義的平面線性變換具有以下核心幾何性質：(1) **原點不動**：$A\\begin{bmatrix} 0 \\\\ 0 \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ 0 \\end{bmatrix}$ 恆將原點映至原點；(2) **保持共線與線段比例**：共線三點變換後仍共線、中點變換後仍為中點，任意直線映至一條直線（或當 $\\det(A)=0$ 時可能壓縮為一點）；(3) **基底決定方陣**：若 $(1, 0)$ 映至 $(a, c)$、$(0, 1)$ 映至 $(b, d)$，則方陣即為 $A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$。",
-    "conditions": "若題目給的不是 $(1, 0)$ 與 $(0, 1)$，而是任意兩個不共線點 $P, Q$ 的像點 $P', Q'$，可排成 $A\\begin{bmatrix} P & Q \\end{bmatrix} = \\begin{bmatrix} P' & Q' \\end{bmatrix}$，再右乘 $\\begin{bmatrix} P & Q \\end{bmatrix}^{-1}$ 求得 $A$。",
+    "conditions": "若題目給的不是 $(1, 0)$ 與 $(0, 1)$，而是任意與原點 $O$ 不共線的兩點 $P, Q$（即 $O, P, Q$ 不共線）之像點 $P', Q'$，可排成 $A\\begin{bmatrix} P & Q \\end{bmatrix} = \\begin{bmatrix} P' & Q' \\end{bmatrix}$，再右乘 $\\begin{bmatrix} P & Q \\end{bmatrix}^{-1}$ 求得 $A$。",
     "explanation": "想知道未知方陣 $A$ 長什麼樣子，只要追蹤單位點 $(1, 0)$ 和 $(0, 1)$ 跑去哪裡就夠了——把這兩個點變換後的新坐標直直擺進第 $1$ 行與第 $2$ 行，就是完整的方陣 $A$！",
     "example": "已知某線性變換將 $(1, 0)$ 映至 $(3, -1)$、將 $(0, 1)$ 映至 $(2, 5)$，立刻可得變換方陣 $A = \\begin{bmatrix} 3 & 2 \\\\ -1 & 5 \\end{bmatrix}$，進而算出點 $P(2, 1)$ 的像點為 $A\\begin{bmatrix} 2 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 8 \\\\ 3 \\end{bmatrix}$。",
     "pitfall": "兩大必考地雷：(1) 把 $(1, 0)$ 與 $(0, 1)$ 的像點橫著排成「兩列」而非「兩行」，直接造成轉置錯誤；(2) 誤以為「平移變換（如 $(x, y) \\mapsto (x+2, y-3)$）」是二階方陣線性變換——因為平移會把原點移走，違反原點不動性！",
@@ -164,10 +201,19 @@
     "quiz": {
       "mcqPrompt": "已知坐標平面上的二階線性變換將點 $(1, 0)$ 映至 $(4, -2)$，並將點 $(0, 1)$ 映至 $(-1, 3)$，則此變換會將點 $(2, 3)$ 映至哪一個點？",
       "mcqCorrect": "$(5, 5)$",
-      "mcqDistractors": ["$(2, 7)$", "$(5, 13)$", "$(11, 5)$"],
+      "mcqDistractors": [
+        "$(2, 7)$",
+        "$(5, 13)$",
+        "$(11, 5)$"
+      ],
       "clozeTemplate": "若二階方陣 $A$ 將基底點 $(1, 0)$ 映至 $(a, c)$、將 $(0, 1)$ 映至 $(b, d)$，則方陣 $A$ 的兩個 {{blank}} 依序即為 $\\begin{bmatrix} a \\\\ c \\end{bmatrix}$ 與 $\\begin{bmatrix} b \\\\ d \\end{bmatrix}$。",
       "clozeAnswer": "行向量",
-      "clozeOptions": ["行向量", "列向量", "對角線", "反方陣"],
+      "clozeOptions": [
+        "行向量",
+        "列向量",
+        "對角線",
+        "反方陣"
+      ],
       "tfStatement": "坐標平面上的平移變換（將每個點 $(x, y)$ 移至 $(x + 2, y - 3)$）可以用某個二階方陣 $A$ 寫成 $\\begin{bmatrix} x' \\\\ y' \\end{bmatrix} = A\\begin{bmatrix} x \\\\ y \\end{bmatrix}$。",
       "tfAnswer": false,
       "tfReason": "錯誤！任何二階方陣線性變換都必將原點 $(0, 0)$ 映至 $(0, 0)$，但此平移將 $(0, 0)$ 映至 $(2, -3)$，故非線性變換。"
@@ -177,11 +223,15 @@
     "id": "CON-11B-2-U07-06",
     "bookId": "math4b",
     "book": "數學 4B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 7,
     "unitTitle": "矩陣的應用",
     "section": "丙、矩陣與資料表格",
-    "curriculumCodes": ["A-11B-1"],
+    "curriculumCodes": [
+      "A-11B-1"
+    ],
     "category": "方法",
     "name": "矩陣作為二維資料表與商業帳務運算",
     "enName": "Matrices as Data Tables & Business Accounting",
@@ -202,7 +252,12 @@
       ],
       "clozeTemplate": "利用矩陣乘法將「銷量表（分店 $\\times$ 商品）」乘上「單價表（商品 $\\times$ 幣別）」時，相接的內標必須對應相同的 {{blank}}，結果才具商業意義。",
       "clozeAnswer": "商品類別",
-      "clozeOptions": ["商品類別", "分店名稱", "幣別單位", "總營業額"],
+      "clozeOptions": [
+        "商品類別",
+        "分店名稱",
+        "幣別單位",
+        "總營業額"
+      ],
       "tfStatement": "若矩陣 $A$ 記錄 $3$ 家分店對 $4$ 種商品的單日銷量（$3\\times 4$ 階），矩陣 $B$ 記錄這 $4$ 種商品依同順序排列的進貨成本與售價（$4\\times 2$ 階），則 $AB$ 為 $3\\times 2$ 階矩陣，正好呈現 $3$ 家分店各自的總成本與總售價。",
       "tfAnswer": true,
       "tfReason": "正確！內標同為 $4$ 種商品且順序一致，外標保留「$3$ 家分店 $\\times$ $2$ 種金額項目（總成本、總售價）」。"
@@ -212,11 +267,15 @@
     "id": "CON-11B-2-U07-07",
     "bookId": "math4b",
     "book": "數學 4B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 7,
     "unitTitle": "矩陣的應用",
     "section": "丙、矩陣與資料表格",
-    "curriculumCodes": ["A-11B-1"],
+    "curriculumCodes": [
+      "A-11B-1"
+    ],
     "category": "方法",
     "name": "路徑連通矩陣（鄰接矩陣）與電腦矩陣運算觀念",
     "enName": "Adjacency Matrix & Computational Matrix Operations",
@@ -230,10 +289,19 @@
     "quiz": {
       "mcqPrompt": "某園區有 $A, B, C$ 三個景點，其雙向步道連通矩陣為 $M = \\begin{bmatrix} 0 & 1 & 1 \\\\ 1 & 0 & 1 \\\\ 1 & 1 & 0 \\end{bmatrix}$（$1$ 表兩景點相連、$0$ 表不自連）。從 $A$ 景點出發、恰好走 $2$ 段步道後回到 $A$ 景點的方法數為何？",
       "mcqCorrect": "$2$",
-      "mcqDistractors": ["$0$", "$1$", "$3$"],
+      "mcqDistractors": [
+        "$0$",
+        "$1$",
+        "$3$"
+      ],
       "clozeTemplate": "在由 $0$ 與 $1$ 構成的連通矩陣 $A$ 中，乘方矩陣 $A^2$ 的 $(i, j)$ 元代表從地點 $i$ 出發、恰好經過 {{blank}} 步抵達地點 $j$ 的不同路徑總數。",
       "clozeAnswer": "$2$",
-      "clozeOptions": ["$2$", "至多 $2$", "$1$", "$4$"],
+      "clozeOptions": [
+        "$2$",
+        "至多 $2$",
+        "$1$",
+        "$4$"
+      ],
       "tfStatement": "在路網連通矩陣 $A$ 中，矩陣 $A^2$ 的 $(i, j)$ 元代表從地點 $i$ 到地點 $j$「最多 $2$ 步（包含 $1$ 步直達與 $2$ 步轉乘）」的總路徑數。",
       "tfAnswer": false,
       "tfReason": "錯誤！$(A^2)_{ij}$ 僅計算「恰好經過 $2$ 步」的路徑數；若要統計 $1$ 步或 $2$ 步之總和，須計算 $A + A^2$。"

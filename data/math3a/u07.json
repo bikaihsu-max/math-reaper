@@ -3,11 +3,15 @@
     "id": "CON-11A-1-U07-01",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 7,
     "unitTitle": "對數函數",
     "section": "甲、對數函數及其圖形",
-    "curriculumCodes": ["F-11A-4"],
+    "curriculumCodes": [
+      "F-11A-4"
+    ],
     "category": "定義",
     "name": "對數函數的定義與圖形基本特徵",
     "enName": "Logarithmic Function & Basic Graph Features",
@@ -21,10 +25,19 @@
     "quiz": {
       "mcqPrompt": "對於任意滿足 $a > 0$ 且 $a \\neq 1$ 的實數 $a$，函數 $y = \\log_a(x - 2) + 3$ 的圖形恆通過下列哪一個定點？",
       "mcqCorrect": "$(3, 3)$",
-      "mcqDistractors": ["$(2, 3)$", "$(1, 3)$", "$(3, 0)$"],
+      "mcqDistractors": [
+        "$(2, 3)$",
+        "$(1, 3)$",
+        "$(3, 0)$"
+      ],
       "clozeTemplate": "對數函數 $y = \\log_a x$（$a > 0, a \\neq 1$）的圖形完全位於 $y$ 軸右側，且以直線 {{blank}} 為其鉛直漸近線。",
       "clozeAnswer": "$x = 0$",
-      "clozeOptions": ["$x = 0$", "$y = 0$", "$x = 1$", "$y = x$"],
+      "clozeOptions": [
+        "$x = 0$",
+        "$y = 0$",
+        "$x = 1$",
+        "$y = x$"
+      ],
       "tfStatement": "對數函數 $y = \\log_a x$（$a > 0, a \\neq 1$）的值域為正實數 $(0, \\infty)$。",
       "tfAnswer": false,
       "tfReason": "錯誤！正實數 $(0, \\infty)$ 是對數函數的「定義域」，其值域為全體實數 $\\mathbb{R}$。"
@@ -34,11 +47,15 @@
     "id": "CON-11A-1-U07-02",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 7,
     "unitTitle": "對數函數",
     "section": "甲、對數函數及其圖形",
-    "curriculumCodes": ["F-11A-4"],
+    "curriculumCodes": [
+      "F-11A-4"
+    ],
     "category": "性質",
     "name": "對數函數的單調性與底數大小判讀",
     "enName": "Monotonicity & Base Comparison of Logarithmic Functions",
@@ -59,7 +76,12 @@
       ],
       "clozeTemplate": "欲直接從多個對數函數 $y = \\log_a x$ 的圖形比較底數 $a$ 的大小，可作水平線 {{blank}}，與各曲線交點的 $x$ 坐標即為各底數之值。",
       "clozeAnswer": "$y = 1$",
-      "clozeOptions": ["$y = 1$", "$x = 1$", "$y = 0$", "$y = x$"],
+      "clozeOptions": [
+        "$y = 1$",
+        "$x = 1$",
+        "$y = 0$",
+        "$y = x$"
+      ],
       "tfStatement": "若 $0 < a < b < 1$，則在 $0 < x < 1$ 的區間內，恆有 $\\log_a x < \\log_b x$。",
       "tfAnswer": true,
       "tfReason": "正確！作水平線 $y = 1$ 交兩曲線於 $(a, 1)$ 與 $(b, 1)$，因 $a < b < 1$，在 $0 < x < 1$ 處 $y = \\log_b x$ 位於 $y = \\log_a x$ 上方（例：$a = \\frac{1}{4}, b = \\frac{1}{2}, x = \\frac{1}{4}$ 時，$\\log_{1/4}\\frac{1}{4} = 1 < 2 = \\log_{1/2}\\frac{1}{4}$）。"
@@ -69,11 +91,15 @@
     "id": "CON-11A-1-U07-03",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 7,
     "unitTitle": "對數函數",
     "section": "甲、對數函數及其圖形",
-    "curriculumCodes": ["F-11A-4"],
+    "curriculumCodes": [
+      "F-11A-4"
+    ],
     "category": "性質",
     "name": "指數函數與對數函數的反函數對稱性",
     "enName": "Inverse Symmetry of Exponential & Logarithmic Functions",
@@ -94,7 +120,12 @@
       ],
       "clozeTemplate": "同底的指數函數 $y = a^x$ 與對數函數 $y = \\log_a x$ 互為反函數，其圖形對稱於直線 {{blank}}。",
       "clozeAnswer": "$y = x$",
-      "clozeOptions": ["$y = x$", "$y = -x$", "$x = 0$", "$y = 0$"],
+      "clozeOptions": [
+        "$y = x$",
+        "$y = -x$",
+        "$x = 0$",
+        "$y = 0$"
+      ],
       "tfStatement": "當 $a > 1$ 時，指數函數 $y = a^x$ 與對數函數 $y = \\log_a x$ 的圖形永遠沒有交點。",
       "tfAnswer": false,
       "tfReason": "錯誤！例如取 $a = \\sqrt{2} > 1$，此時 $(\\sqrt{2})^2 = 2$ 且 $(\\sqrt{2})^4 = 4$，兩圖形交於 $(2, 2)$ 與 $(4, 4)$ 兩點。"
@@ -104,11 +135,15 @@
     "id": "CON-11A-1-U07-04",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 7,
     "unitTitle": "對數函數",
     "section": "甲、對數函數及其圖形",
-    "curriculumCodes": ["F-11A-4"],
+    "curriculumCodes": [
+      "F-11A-4"
+    ],
     "category": "性質",
     "name": "對數函數的對稱、凹性與平移伸縮",
     "enName": "Symmetry, Concavity & Transformations of Logarithmic Graphs",
@@ -129,7 +164,12 @@
       ],
       "clozeTemplate": "當 $a > 1$ 時，對數函數 $y = \\log_a x$ 的圖形凹口向 {{blank}}，因此對任意相異正數 $x_1, x_2$ 恆有 $\\log_a\\left(\\dfrac{x_1+x_2}{2}\\right) > \\dfrac{\\log_a x_1 + \\log_a x_2}{2}$。",
       "clozeAnswer": "下",
-      "clozeOptions": ["下", "上", "右", "左"],
+      "clozeOptions": [
+        "下",
+        "上",
+        "右",
+        "左"
+      ],
       "tfStatement": "對數函數 $y = \\log_3 x$ 與 $y = \\log_{\\frac{1}{3}} x$ 的圖形對稱於 $x$ 軸。",
       "tfAnswer": true,
       "tfReason": "正確！因為 $\\log_{\\frac{1}{3}} x = -\\log_3 x$，對同一個 $x > 0$，兩者的 $y$ 值互為相反數，故圖形對稱於 $x$ 軸。"
@@ -139,11 +179,16 @@
     "id": "CON-11A-1-U07-05",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 7,
     "unitTitle": "對數函數",
     "section": "乙、對數函數的應用",
-    "curriculumCodes": ["F-11A-4", "A-11A-4"],
+    "curriculumCodes": [
+      "F-11A-4",
+      "A-11A-4"
+    ],
     "category": "方法",
     "name": "對數方程式的解法與真數驗根",
     "enName": "Solving Logarithmic Equations & Domain Verification",
@@ -157,7 +202,11 @@
     "quiz": {
       "mcqPrompt": "方程式 $\\log_3(x + 2) + \\log_3(x - 4) = 3$ 的實數解為何？",
       "mcqCorrect": "$x = 7$",
-      "mcqDistractors": ["$x = 7$ 或 $x = -5$", "$x = 5$", "$x = -5$"],
+      "mcqDistractors": [
+        "$x = 7$ 或 $x = -5$",
+        "$x = 5$",
+        "$x = -5$"
+      ],
       "clozeTemplate": "解對數方程式 $\\log_a f(x) + \\log_a g(x) = c$ 時，先合併為 $\\log_a[f(x)g(x)] = c$ 求出候選解後，必須代回原式確認 {{blank}}，以剔除增根。",
       "clozeAnswer": "$f(x) > 0$ 且 $g(x) > 0$",
       "clozeOptions": [
@@ -175,11 +224,16 @@
     "id": "CON-11A-1-U07-06",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 7,
     "unitTitle": "對數函數",
     "section": "乙、對數函數的應用",
-    "curriculumCodes": ["F-11A-4", "A-11A-4"],
+    "curriculumCodes": [
+      "F-11A-4",
+      "A-11A-4"
+    ],
     "category": "方法",
     "name": "對數不等式的解法",
     "enName": "Solving Logarithmic Inequalities",
@@ -193,7 +247,11 @@
     "quiz": {
       "mcqPrompt": "不等式 $\\log_{\\frac{1}{3}}(x - 2) \\ge -1$ 的實數解範圍為何？",
       "mcqCorrect": "$2 < x \\le 5$",
-      "mcqDistractors": ["$x \\le 5$", "$x \\ge 5$", "$2 \\le x \\le 5$"],
+      "mcqDistractors": [
+        "$x \\le 5$",
+        "$x \\ge 5$",
+        "$2 \\le x \\le 5$"
+      ],
       "clozeTemplate": "若 $0 < a < 1$，則對數不等式 $\\log_a f(x) < \\log_a g(x)$ 等價於 {{blank}}。",
       "clozeAnswer": "$f(x) > g(x) > 0$",
       "clozeOptions": [
@@ -211,11 +269,16 @@
     "id": "CON-11A-1-U07-07",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 7,
     "unitTitle": "對數函數",
     "section": "乙、對數函數的應用",
-    "curriculumCodes": ["F-11A-4", "A-11A-4"],
+    "curriculumCodes": [
+      "F-11A-4",
+      "A-11A-4"
+    ],
     "category": "方法",
     "name": "兩邊取對數法求解指對數方程與不等式",
     "enName": "Taking Logarithms on Both Sides",
@@ -229,7 +292,11 @@
     "quiz": {
       "mcqPrompt": "已知 $\\log 2 \\approx 0.3010$，則滿足不等式 $(0.5)^n < 0.01$ 的最小正整數 $n$ 為何？",
       "mcqCorrect": "$7$",
-      "mcqDistractors": ["$6$", "$8$", "$5$"],
+      "mcqDistractors": [
+        "$6$",
+        "$8$",
+        "$5$"
+      ],
       "clozeTemplate": "解方程式 $x^{\\log x} = 1000x^2$（$x > 0$）時，兩邊同時取常用對數 $\\log$，可將原式改寫為關於 $t = \\log x$ 的二次方程式 {{blank}}。",
       "clozeAnswer": "$t^2 - 2t - 3 = 0$",
       "clozeOptions": [
@@ -247,15 +314,20 @@
     "id": "CON-11A-1-U07-08",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 7,
     "unitTitle": "對數函數",
     "section": "乙、對數函數的應用",
-    "curriculumCodes": ["F-11A-4", "A-11A-4"],
+    "curriculumCodes": [
+      "F-11A-4",
+      "A-11A-4"
+    ],
     "category": "方法",
     "name": "對數函數在倍增與門檻期數估算的應用",
     "enName": "Logarithmic Modeling for Doubling Time & Threshold Periods",
-    "symbol": "A_0(1 + r)^n \\ge M \\implies n \\ge \\frac{\\log(M / A_0)}{\\log(1 + r)}",
+    "symbol": "A_0(1 + r)^n \\ge M \\implies n \\ge \\frac{\\log(M / A_0)}{\\log(1 + r)}\\quad (A_0, M, r > 0)",
     "statement": "在固定成長率或衰減率的情境（如銀行複利、細胞分裂、紙張對折、骨牌倍率或放射性物質半衰期）中，設初始量為 $A_0$、每期倍率為 $b > 0$（$b \\neq 1$），經過 $n$ 期後的數量為 $A_n = A_0 b^n$。欲求「至少需幾期才會超過（或低於）門檻 $M$」時，列出指數不等式後兩邊取常用對數求得臨界實數 $n_0$，再依題意對正整數 $n$ 進行向上取整（無條件進位）判定。",
     "conditions": "期數或次數 $n$ 必須為非負整數；取整方式須嚴格配合題目問法——問「至少幾期超過／達到」須無條件進位（$\\lceil n_0 \\rceil$），問「最多幾期內尚未超過」則無條件捨去（$\\lfloor n_0 \\rfloor$）。",
     "explanation": "就算算出臨界值是 $11.02$ 年，代表存滿 $11$ 年還差一點點沒達標，一定要撐到第 $12$ 年才算超過！這類應用題千萬不要憑生活習慣去「四捨五入」。",
@@ -265,7 +337,11 @@
     "quiz": {
       "mcqPrompt": "一張厚度為 $0.1$ 毫米的紙張，每次對折後厚度變為原來的 $2$ 倍。已知 $\\log 2 \\approx 0.3010$，請問至少需要對折幾次，紙張厚度才會超過 $1000$ 毫米（即 $1$ 公尺）？",
       "mcqCorrect": "$14$ 次",
-      "mcqDistractors": ["$13$ 次", "$10$ 次", "$15$ 次"],
+      "mcqDistractors": [
+        "$13$ 次",
+        "$10$ 次",
+        "$15$ 次"
+      ],
       "clozeTemplate": "某資金按固定年複利成長，算出本利和超過目標門檻須滿足年數 $n > 11.12$，則「至少需存滿幾年」的正確答案應將 $11.12$ 採 {{blank}} 取為 $12$ 年。",
       "clozeAnswer": "無條件進位（向上取整）",
       "clozeOptions": [

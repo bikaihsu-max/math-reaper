@@ -3,11 +3,15 @@
     "id": "CON-11A-1-U06-01",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 6,
     "unitTitle": "對數與對數律",
     "section": "甲、對數",
-    "curriculumCodes": ["A-11A-4"],
+    "curriculumCodes": [
+      "A-11A-4"
+    ],
     "category": "定義",
     "name": "一般底數對數的定義與指對數互換",
     "enName": "Definition of Logarithm & Exponential-Logarithmic Conversion",
@@ -43,11 +47,15 @@
     "id": "CON-11A-1-U06-02",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 6,
     "unitTitle": "對數與對數律",
     "section": "甲、對數",
-    "curriculumCodes": ["A-11A-4"],
+    "curriculumCodes": [
+      "A-11A-4"
+    ],
     "category": "性質",
     "name": "對數有意義的條件",
     "enName": "Domain Conditions for a Logarithm to Be Defined",
@@ -83,11 +91,15 @@
     "id": "CON-11A-1-U06-03",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 6,
     "unitTitle": "對數與對數律",
     "section": "甲、對數",
-    "curriculumCodes": ["A-11A-4"],
+    "curriculumCodes": [
+      "A-11A-4"
+    ],
     "category": "公式",
     "name": "對數基本恆等式",
     "enName": "Fundamental Logarithmic Identities",
@@ -123,11 +135,15 @@
     "id": "CON-11A-1-U06-04",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 6,
     "unitTitle": "對數與對數律",
     "section": "乙、對數律與換底公式",
-    "curriculumCodes": ["A-11A-4"],
+    "curriculumCodes": [
+      "A-11A-4"
+    ],
     "category": "公式",
     "name": "對數的加減運算律",
     "enName": "Product & Quotient Rules of Logarithms",
@@ -163,11 +179,15 @@
     "id": "CON-11A-1-U06-05",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 6,
     "unitTitle": "對數與對數律",
     "section": "乙、對數律與換底公式",
-    "curriculumCodes": ["A-11A-4"],
+    "curriculumCodes": [
+      "A-11A-4"
+    ],
     "category": "公式",
     "name": "真數與底數次方提出律",
     "enName": "Power Rules for Argument & Base of Logarithms",
@@ -203,11 +223,15 @@
     "id": "CON-11A-1-U06-06",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 6,
     "unitTitle": "對數與對數律",
     "section": "乙、對數律與換底公式",
-    "curriculumCodes": ["A-11A-4"],
+    "curriculumCodes": [
+      "A-11A-4"
+    ],
     "category": "公式",
     "name": "換底公式及其推論",
     "enName": "Change-of-Base Formula & Its Corollaries",
@@ -232,7 +256,7 @@
         "$1$",
         "$0$",
         "$ab$",
-        "$\\log_{ab}(ab)$"
+        "$-1$"
       ],
       "tfStatement": "對任意正實數 $a, b$ 與合法底數 $c$（$c > 0, c \\neq 1$），恆有指數換底性質 $a^{\\log_c b} = b^{\\log_c a}$。",
       "tfAnswer": true,
@@ -243,11 +267,15 @@
     "id": "CON-11A-1-U06-07",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 6,
     "unitTitle": "對數與對數律",
     "section": "丙、常用對數與科學記號",
-    "curriculumCodes": ["A-11A-4"],
+    "curriculumCodes": [
+      "A-11A-4"
+    ],
     "category": "方法",
     "name": "常用對數首數與科學記號的位數判定",
     "enName": "Characteristic of Common Logarithm & Digit Count Determination",
@@ -283,11 +311,15 @@
     "id": "CON-11A-1-U06-08",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 6,
     "unitTitle": "對數與對數律",
     "section": "丙、常用對數與科學記號",
-    "curriculumCodes": ["A-11A-4"],
+    "curriculumCodes": [
+      "A-11A-4"
+    ],
     "category": "方法",
     "name": "常用對數尾數與最高位數字估算",
     "enName": "Mantissa & Leading Digit Estimation",
@@ -295,7 +327,7 @@
     "statement": "在 $\\log x = n + \\beta$（$0 \\le \\beta < 1$）中，尾數 $\\beta = \\log a$ 唯一決定科學記號係數 $a = 10^\\beta \\in [1, 10)$，亦即決定 $x$ 的有效數字序列。搭配常見近似值 $\\log 2 \\approx 0.3010$、$\\log 3 \\approx 0.4771$、$\\log 7 \\approx 0.8451$，若求得 $\\log d \\le \\beta < \\log(d+1)$（$d \\in \\{1, 2, \\dots, 9\\}$），則 $x$ 的最高位數字必為 $d$。",
     "conditions": "必須先將負對數修正為「整數加正尾數 $0 \\le \\beta < 1$」後，才可用尾數 $\\beta$ 夾擠最高位數字；若尾數非常接近邊界，須留意四位近似值的累積誤差。",
     "explanation": "只需背下 $\\log 2 \\approx 0.3010$、$\\log 3 \\approx 0.4771$、$\\log 7 \\approx 0.8451$ 三個數字，就能現場推完 $1$ 到 $9$ 全部常用對數：$\\log 4 = 2\\log 2 \\approx 0.6020$、$\\log 5 = 1 - \\log 2 \\approx 0.6990$、$\\log 6 = \\log 2 + \\log 3 \\approx 0.7781$、$\\log 8 = 3\\log 2 \\approx 0.9030$、$\\log 9 = 2\\log 3 \\approx 0.9542$！",
-    "example": "求 $3^{20}$ 的最高位數字：$\\log(3^{20}) = 20 \\times 0.4771 = 9.542 = 9 + 0.542$。因 $\\log 3 \\approx 0.4771 < 0.542 < 0.6020 \\approx \\log 4$，故 $3 < a < 4$，$3^{20}$ 的最高位數字為 $3$。",
+    "example": "求 $3^{20}$ 的最高位數字：$\\log(3^{20}) = 20\\log 3 \\approx 20 \\times 0.4771 = 9.542 = 9 + 0.542$。因 $\\log 3 \\approx 0.4771 < 0.542 < 0.6020 \\approx \\log 4$，故 $3 < a < 4$，$3^{20}$ 的最高位數字為 $3$。",
     "pitfall": "求極小正數（如 $2^{-10}$）的第一個非零數字時，若沒先將 $-3.010$ 轉成 $-4 + 0.990$，誤拿 $0.010$ 去查表就會錯答 $1$（正確尾數為 $0.990 > \\log 9$，第一個非零數字其實是 $9$：$2^{-10} = 0.0009765625$）！",
     "importance": 3,
     "quiz": {
@@ -323,11 +355,15 @@
     "id": "CON-11A-1-U06-09",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 6,
     "unitTitle": "對數與對數律",
     "section": "丙、常用對數與科學記號",
-    "curriculumCodes": ["A-11A-4"],
+    "curriculumCodes": [
+      "A-11A-4"
+    ],
     "category": "方法",
     "name": "對數在科學尺度的應用",
     "enName": "Logarithmic Scales in Science (Decibels, Richter Scale & pH)",

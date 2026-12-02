@@ -148,7 +148,7 @@
     "name": "阿波羅尼斯圓",
     "enName": "Circle of Apollonius",
     "symbol": "\\overline{PA} = k\\overline{PB} \\quad (k > 0,\\; k \\neq 1)",
-    "statement": "在坐標平面上，與兩定點 $A, B$ 的距離比值恆為正數 $k$（即 $\\overline{PA} : \\overline{PB} = k : 1$）的所有動點 $P$，當 $k > 0$ 且 $k \\neq 1$ 時，其軌跡圖形必為一個圓，稱為阿波羅尼斯圓。",
+    "statement": "在坐標平面上，與兩相異定點 $A, B$ 的距離比值恆為正數 $k$（即 $\\overline{PA} : \\overline{PB} = k : 1$）的所有動點 $P$，當 $k > 0$ 且 $k \\neq 1$ 時，其軌跡圖形必為一個圓，稱為阿波羅尼斯圓。",
     "conditions": "必須滿足「$k > 0$ 且 $k \\neq 1$」；若 $k = 1$（即 $\\overline{PA} = \\overline{PB}$），軌跡退化為線段 $\\overline{AB}$ 的中垂線而非圓。",
     "explanation": "將 $\\overline{PA}^2 = k^2 \\overline{PB}^2$ 展開後，因 $k^2 \\neq 1$，$x^2$ 與 $y^2$ 項同係數不消去，整理配方即可得標準圓方程式。",
     "example": "動點 $P(x, y)$ 滿足到 $A(-1, 0)$ 距離是到 $B(2, 0)$ 距離的 $2$ 倍（$k = 2 \\neq 1$），平方化簡得 $(x-3)^2 + y^2 = 4$ 為一圓。",
@@ -162,7 +162,7 @@
         "當 $k > 1$ 時為一圓，當 $0 < k < 1$ 時無圖形",
         "軌跡必為一條直線"
       ],
-      "clozeTemplate": "平面上動點 $P$ 滿足 $\\overline{PA} = k\\overline{PB}$ 形成阿波羅尼斯圓的必要條件為 $k > 0$ 且 {{blank}}。",
+      "clozeTemplate": "平面上動點 $P$ 滿足到兩相異定點 $A, B$ 的距離比 $\\overline{PA} = k\\overline{PB}$ 形成阿波羅尼斯圓的充要條件為 $k > 0$ 且 {{blank}}。",
       "clozeAnswer": "$k \\neq 1$",
       "clozeOptions": [
         "$k \\neq 1$",
@@ -192,7 +192,7 @@
     "name": "點與圓的位置關係及最值距離",
     "enName": "Point-Circle Position & Extremal Distances",
     "symbol": "\\max = \\overline{PM} + r,\\; \\min = |\\overline{PM} - r|",
-    "statement": "設圓 $C$ 圓心為 $M(h, k)$、半徑為 $r$，點 $P(x_0, y_0)$ 到圓心距離為 $\\overline{MP}$：(1) $\\overline{MP} < r$（圓內）；(2) $\\overline{MP} = r$（圓上）；(3) $\\overline{MP} > r$（圓外）。當 $P$ 不在圓上時，圓上各點到 $P$ 的最大距離為 $\\overline{PM} + r$，最小距離為 $|\\overline{PM} - r|$（兩最值點皆落在直線 $PM$ 與圓的交點上）。",
+    "statement": "設圓 $C$ 圓心為 $M(h, k)$、半徑為 $r$，點 $P(x_0, y_0)$ 到圓心距離為 $\\overline{MP}$：(1) $\\overline{MP} < r$（圓內）；(2) $\\overline{MP} = r$（圓上）；(3) $\\overline{MP} > r$（圓外）。當 $P$ 不在圓上時，圓上各點到 $P$ 的最大距離為 $\\overline{PM} + r$，最小距離為 $|\\overline{PM} - r|$（當 $P \\neq M$ 時，兩最值點皆落在直線 $PM$ 與圓的交點上；若 $P = M$，圓上各點到 $P$ 距離皆為 $r$）。",
     "conditions": "點 $P$ 在圓外時最小距離為 $\\overline{PM} - r$；點 $P$ 在圓內時最小距離為 $r - \\overline{PM}$，統寫為 $|\\overline{PM} - r|$。",
     "explanation": "實作上判定點在圓內、圓上或圓外，可直接將點 $(x_0, y_0)$ 代入標準式左側與 $r^2$ 比較（或代入一般式左側與 $0$ 比較，須 $x^2, y^2$ 係數為 $+1$）。",
     "example": "圓 $(x-1)^2 + (y-2)^2 = 2$（圓心 $(1,2), r=\\sqrt{2}$），原點 $(0,0)$ 代入得 $1 + 4 = 5 > 2$，故原點在圓外。",

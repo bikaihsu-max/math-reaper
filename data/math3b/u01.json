@@ -3,11 +3,15 @@
     "id": "CON-11B-1-U01-01",
     "bookId": "math3b",
     "book": "數學 3B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 1,
     "unitTitle": "弧度量",
     "section": "甲、弧度量的定義",
-    "curriculumCodes": ["N-11B-1"],
+    "curriculumCodes": [
+      "N-11B-1"
+    ],
     "category": "定義",
     "name": "弧度（弳）的定義與無單位實數本質",
     "enName": "Definition of Radian & Dimensionless Real Number",
@@ -21,10 +25,19 @@
     "quiz": {
       "mcqPrompt": "某腳踏車車輪半徑為 $30\\text{ 公分}$，騎行時輪緣轉過了 $45\\text{ 公分}$ 的弧長，則車輪繞軸旋轉的圓心角為多少弧度？",
       "mcqCorrect": "$\\dfrac{3}{2}$ 弧度",
-      "mcqDistractors": ["$\\dfrac{2}{3}$ 弧度", "$15$ 弧度", "$1350$ 弧度"],
+      "mcqDistractors": [
+        "$\\dfrac{2}{3}$ 弧度",
+        "$15$ 弧度",
+        "$1350$ 弧度"
+      ],
       "clozeTemplate": "在半徑為 $r$ 的圓中，一段長為 $s$ 的弧所對的圓心角弧度量定義為 $\\theta =$ {{blank}}，因長度單位相除抵銷而成為純實數。",
       "clozeAnswer": "$\\dfrac{s}{r}$",
-      "clozeOptions": ["$\\dfrac{s}{r}$", "$\\dfrac{r}{s}$", "$r \\cdot s$", "$\\dfrac{s}{2\\pi r}$"],
+      "clozeOptions": [
+        "$\\dfrac{s}{r}$",
+        "$\\dfrac{r}{s}$",
+        "$r \\cdot s$",
+        "$\\dfrac{s}{2\\pi r}$"
+      ],
       "tfStatement": "在兩個半徑不同的同心圓中，大圓上對應 $1$ 弧度的弧長比小圓長，因此大圓的「$1$ 弧度」所張開的角度也比較大。",
       "tfAnswer": false,
       "tfReason": "錯誤！雖然大圓上 $1$ 弧度對應的弧長較長，但半徑也等比例變長，比值 $\\dfrac{s}{r}$ 恆為 $1$，故角度大小完全相同。"
@@ -34,11 +47,15 @@
     "id": "CON-11B-1-U01-02",
     "bookId": "math3b",
     "book": "數學 3B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 1,
     "unitTitle": "弧度量",
     "section": "甲、弧度量的定義",
-    "curriculumCodes": ["N-11B-1"],
+    "curriculumCodes": [
+      "N-11B-1"
+    ],
     "category": "公式",
     "name": "度度量與弧度量的換算公式及特殊角對照",
     "enName": "Degree-Radian Conversion & Special Angles",
@@ -52,10 +69,19 @@
     "quiz": {
       "mcqPrompt": "時鐘從 $12$ 點整走到 $5$ 點整，時針順時針轉動了 $150^\\circ$，此旋轉角度大小換算為弧度為何？",
       "mcqCorrect": "$\\dfrac{5\\pi}{6}$",
-      "mcqDistractors": ["$\\dfrac{4\\pi}{5}$", "$\\dfrac{3\\pi}{4}$", "$\\dfrac{7\\pi}{6}$"],
+      "mcqDistractors": [
+        "$\\dfrac{4\\pi}{5}$",
+        "$\\dfrac{3\\pi}{4}$",
+        "$\\dfrac{7\\pi}{6}$"
+      ],
       "clozeTemplate": "將弧度角 $\\theta$ 換算為度度量時，應將 $\\theta$ 乘以換算因子 {{blank}}。",
       "clozeAnswer": "$\\dfrac{180^\\circ}{\\pi}$",
-      "clozeOptions": ["$\\dfrac{180^\\circ}{\\pi}$", "$\\dfrac{\\pi}{180^\\circ}$", "$\\dfrac{360^\\circ}{\\pi}$", "$\\dfrac{\\pi}{360^\\circ}$"],
+      "clozeOptions": [
+        "$\\dfrac{180^\\circ}{\\pi}$",
+        "$\\dfrac{\\pi}{180^\\circ}$",
+        "$\\dfrac{360^\\circ}{\\pi}$",
+        "$\\dfrac{\\pi}{360^\\circ}$"
+      ],
       "tfStatement": "因為 $\\pi$ 弧度等於 $180^\\circ$，所以在一般實數運算中可以直接把 $\\pi + 2$ 算成 $182$。",
       "tfAnswer": false,
       "tfReason": "錯誤！$\\pi$ 本身是約為 $3.1416$ 的實數，「$\\pi$ 弧度 $= 180^\\circ$」是兩種角度單位的換算關係，不能直接把數值 $\\pi$ 寫成 $180$。"
@@ -65,11 +91,15 @@
     "id": "CON-11B-1-U01-03",
     "bookId": "math3b",
     "book": "數學 3B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 1,
     "unitTitle": "弧度量",
     "section": "甲、弧度量的定義",
-    "curriculumCodes": ["N-11B-1"],
+    "curriculumCodes": [
+      "N-11B-1"
+    ],
     "category": "方法",
     "name": "實數弧度的角度估算與象限判定",
     "enName": "Angle Estimation & Quadrant Determination for Real Radians",
@@ -83,10 +113,19 @@
     "quiz": {
       "mcqPrompt": "已知標準位置角 $\\theta = 5$（單位：弧度），則 $\\theta$ 的終邊落在哪一個象限？",
       "mcqCorrect": "第四象限",
-      "mcqDistractors": ["第一象限", "第二象限", "第三象限"],
+      "mcqDistractors": [
+        "第一象限",
+        "第二象限",
+        "第三象限"
+      ],
       "clozeTemplate": "利用四象限分界近似值 $\\dfrac{\\pi}{2} \\approx 1.57$、$\\pi \\approx 3.14$、$\\dfrac{3\\pi}{2} \\approx 4.71$，可判定標準位置角 $\\theta = 2$ 弧度落在 {{blank}}。",
       "clozeAnswer": "第二象限",
-      "clozeOptions": ["第二象限", "第一象限", "第三象限", "第四象限"],
+      "clozeOptions": [
+        "第二象限",
+        "第一象限",
+        "第三象限",
+        "第四象限"
+      ],
       "tfStatement": "角度「$2$ 弧度」所張開的大小比「$100^\\circ$」還要大。",
       "tfAnswer": true,
       "tfReason": "正確！因為 $1$ 弧度約為 $57.3^\\circ$，所以 $2$ 弧度約為 $114.6^\\circ$，確實大於 $100^\\circ$。"
@@ -96,11 +135,15 @@
     "id": "CON-11B-1-U01-04",
     "bookId": "math3b",
     "book": "數學 3B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 1,
     "unitTitle": "弧度量",
     "section": "乙、扇形的弧長與面積",
-    "curriculumCodes": ["N-11B-1"],
+    "curriculumCodes": [
+      "N-11B-1"
+    ],
     "category": "公式",
     "name": "扇形弧長與周長公式",
     "enName": "Arc Length & Perimeter of a Sector",
@@ -114,10 +157,19 @@
     "quiz": {
       "mcqPrompt": "從半徑為 $18\\text{ 公分}$ 的圓形披薩切出一片圓心角為 $40^\\circ$ 的扇形，這片披薩外緣弧長為多少公分？",
       "mcqCorrect": "$4\\pi\\text{ 公分}$",
-      "mcqDistractors": ["$720\\text{ 公分}$", "$2\\pi\\text{ 公分}$", "$8\\pi\\text{ 公分}$"],
+      "mcqDistractors": [
+        "$720\\text{ 公分}$",
+        "$2\\pi\\text{ 公分}$",
+        "$8\\pi\\text{ 公分}$"
+      ],
       "clozeTemplate": "半徑為 $r$、圓心角為 $\\theta$ 弧度的扇形，其包含兩條半徑與弧長的總周長 $L =$ {{blank}}。",
       "clozeAnswer": "$2r + r\\theta$",
-      "clozeOptions": ["$2r + r\\theta$", "$r\\theta$", "$r + r\\theta$", "$2\\pi r + r\\theta$"],
+      "clozeOptions": [
+        "$2r + r\\theta$",
+        "$r\\theta$",
+        "$r + r\\theta$",
+        "$2\\pi r + r\\theta$"
+      ],
       "tfStatement": "計算半徑 $10\\text{ 公分}$、圓心角 $30^\\circ$ 的扇形弧長時，可直接代入 $s = r\\theta$ 得到 $10 \\times 30 = 300\\text{ 公分}$。",
       "tfAnswer": false,
       "tfReason": "錯誤！使用 $s = r\\theta$ 時 $\\theta$ 必須是弧度；$30^\\circ = \\dfrac{\\pi}{6}$，正確弧長為 $10 \\times \\dfrac{\\pi}{6} = \\dfrac{5\\pi}{3}\\text{ 公分}$。"
@@ -127,11 +179,15 @@
     "id": "CON-11B-1-U01-05",
     "bookId": "math3b",
     "book": "數學 3B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 1,
     "unitTitle": "弧度量",
     "section": "乙、扇形的弧長與面積",
-    "curriculumCodes": ["N-11B-1"],
+    "curriculumCodes": [
+      "N-11B-1"
+    ],
     "category": "公式",
     "name": "扇形面積與弓形面積公式",
     "enName": "Area of a Sector & Circular Segment",
@@ -145,10 +201,19 @@
     "quiz": {
       "mcqPrompt": "已知一扇形彩繪玻璃的半徑為 $8\\text{ 公尺}$，外緣弧長為 $5\\text{ 公尺}$，則這片扇形玻璃的面積為何？",
       "mcqCorrect": "$20\\text{ 平方公尺}$",
-      "mcqDistractors": ["$40\\text{ 平方公尺}$", "$20\\pi\\text{ 平方公尺}$", "$160\\text{ 平方公尺}$"],
+      "mcqDistractors": [
+        "$40\\text{ 平方公尺}$",
+        "$20\\pi\\text{ 平方公尺}$",
+        "$160\\text{ 平方公尺}$"
+      ],
       "clozeTemplate": "在半徑為 $r$、圓心角為 $\\theta$ 弧度（$0 < \\theta < \\pi$）的扇形中，弧與弦所圍成的劣弓形面積公式為 {{blank}}。",
       "clozeAnswer": "$\\dfrac{1}{2}r^2(\\theta - \\sin\\theta)$",
-      "clozeOptions": ["$\\dfrac{1}{2}r^2(\\theta - \\sin\\theta)$", "$\\dfrac{1}{2}r^2(\\theta + \\sin\\theta)$", "$r^2(\\theta - \\sin\\theta)$", "$\\dfrac{1}{2}r^2(\\theta - \\cos\\theta)$"],
+      "clozeOptions": [
+        "$\\dfrac{1}{2}r^2(\\theta - \\sin\\theta)$",
+        "$\\dfrac{1}{2}r^2(\\theta + \\sin\\theta)$",
+        "$r^2(\\theta - \\sin\\theta)$",
+        "$\\dfrac{1}{2}r^2(\\theta - \\cos\\theta)$"
+      ],
       "tfStatement": "扇形面積公式 $A = \\dfrac{1}{2}rs$ 在結構上可以類比為「底邊為弧長 $s$、高為半徑 $r$」的三角形面積來幫助記憶。",
       "tfAnswer": true,
       "tfReason": "正確！將扇形沿半徑細分為大量極窄的小扇形，每片近似高為 $r$ 的三角形，底邊總和為弧長 $s$，總面積恰好是 $\\dfrac{1}{2}rs$。"
@@ -158,17 +223,21 @@
     "id": "CON-11B-1-U01-06",
     "bookId": "math3b",
     "book": "數學 3B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 1,
     "unitTitle": "弧度量",
     "section": "乙、扇形的弧長與面積",
-    "curriculumCodes": ["N-11B-1"],
+    "curriculumCodes": [
+      "N-11B-1"
+    ],
     "category": "性質",
     "name": "固定周長之扇形最大面積條件",
     "enName": "Maximum Area of a Sector with Fixed Perimeter",
     "symbol": "L = 2r + s \\implies A_{\\max} = \\dfrac{L^2}{16}\\;\\text{（當 } r = \\dfrac{L}{4},\\; \\theta = 2\\text{ 弧度）}",
     "statement": "當扇形的周長 $L = 2r + s$ 為定值時，由二次函數配方法 $A = \\dfrac{1}{2}r(L - 2r) = -\\left(r - \\dfrac{L}{4}\\right)^2 + \\dfrac{L^2}{16}$（或算幾不等式）可知，扇形面積的最大值為 $\\dfrac{L^2}{16}$；此時必滿足 $2r = s = \\dfrac{L}{2}$，亦即半徑 $r = \\dfrac{L}{4}$、弧長 $s = \\dfrac{L}{2}$，對應的圓心角恆為 $\\theta = \\dfrac{s}{r} = 2$ 弧度。",
-    "conditions": "周長 $L > 0$ 固定，且 $0 < r < \\dfrac{L}{2}$；需確認最大面積發生時的 $\\theta = 2$ 弧度（約 $114.6^\\circ$）確實落在合理範圍 $(0, 2\\pi)$ 內。",
+    "conditions": "周長 $L > 0$ 固定，由 $0 < \\theta = \\dfrac{L - 2r}{r} < 2\\pi$ 得合法半徑範圍為 $\\dfrac{L}{2 + 2\\pi} < r < \\dfrac{L}{2}$；最大面積發生於 $r = \\dfrac{L}{4}$（對應 $\\theta = 2$ 弧度，約 $114.6^\\circ$），確實落在此合法範圍內。",
     "explanation": "把固定長度的繩子「對半切」最划算：一半拿來做兩條半徑（$2r = \\dfrac{L}{2}$），另一半拿來做圓弧（$s = \\dfrac{L}{2}$），這時弧長剛好是半徑的 $2$ 倍，所以圓心角永遠都是漂亮的 $2$ 弧度！",
     "example": "農夫想用總長 $40\\text{ 公尺}$ 的圍籬在空地上圍出一塊扇形菜園，最大可圍出的面積為 $\\dfrac{40^2}{16} = 100\\text{ 平方公尺}$，此時設計半徑為 $r = \\dfrac{40}{4} = 10\\text{ 公尺}$、弧長 $s = 20\\text{ 公尺}$，圓心角為 $2$ 弧度。",
     "pitfall": "考場常見陷阱：(1) 把最大面積時的圓心角誤答成「$2^\\circ$」或「$2\\pi$ 弧度」；(2) 若題目限制了半徑的上下界（例如空地寬度不足導致 $r$ 不能取到 $\\dfrac{L}{4}$），則不能直接套用 $\\dfrac{L^2}{16}$，必須改看二次函數在限制區間內的端點最大值。",
@@ -183,7 +252,12 @@
       ],
       "clozeTemplate": "當扇形的周長 $L$ 固定不變時，使扇形面積達到最大的圓心角恆等於 {{blank}} 弧度。",
       "clozeAnswer": "$2$",
-      "clozeOptions": ["$2$", "$\\pi$", "$1$", "$\\dfrac{\\pi}{2}$"],
+      "clozeOptions": [
+        "$2$",
+        "$\\pi$",
+        "$1$",
+        "$\\dfrac{\\pi}{2}$"
+      ],
       "tfStatement": "用固定長度的柵欄圍出最大面積的扇形花園時，無論柵欄總長是 $12\\text{ 公尺}$ 還是 $100\\text{ 公尺}$，最佳設計的圓心角都是 $2$ 弧度。",
       "tfAnswer": true,
       "tfReason": "正確！面積最大發生於 $2r = s$，此時圓心角 $\\theta = \\dfrac{s}{r} = 2$ 弧度，此最佳比例完全與周長 $L$ 無關。"
@@ -193,11 +267,15 @@
     "id": "CON-11B-1-U01-07",
     "bookId": "math3b",
     "book": "數學 3B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 1,
     "unitTitle": "弧度量",
     "section": "丙、以弳為單位的三角比",
-    "curriculumCodes": ["N-11B-1"],
+    "curriculumCodes": [
+      "N-11B-1"
+    ],
     "category": "性質",
     "name": "弧度制的同界角與廣義角三角比換算",
     "enName": "Coterminal Angles & Trigonometric Reduction in Radians",
@@ -211,10 +289,19 @@
     "quiz": {
       "mcqPrompt": "計算 $\\sin\\left(\\dfrac{7\\pi}{4}\\right) + \\cos\\left(\\dfrac{5\\pi}{3}\\right)$ 之值為何？",
       "mcqCorrect": "$\\dfrac{1 - \\sqrt{2}}{2}$",
-      "mcqDistractors": ["$\\dfrac{1 + \\sqrt{2}}{2}$", "$\\dfrac{-1 - \\sqrt{2}}{2}$", "$\\dfrac{\\sqrt{2} - 1}{2}$"],
+      "mcqDistractors": [
+        "$\\dfrac{1 + \\sqrt{2}}{2}$",
+        "$\\dfrac{-1 - \\sqrt{2}}{2}$",
+        "$\\dfrac{\\sqrt{2} - 1}{2}$"
+      ],
       "clozeTemplate": "以 $\\dfrac{\\pi}{2}$ 的奇數倍做廣義角換算時正餘弦互換，且依原函數象限判定正負，故對任意實數 $\\theta$ 皆滿足 $\\sin\\left(\\dfrac{\\pi}{2} + \\theta\\right) =$ {{blank}}。",
       "clozeAnswer": "$\\cos\\theta$",
-      "clozeOptions": ["$\\cos\\theta$", "$-\\cos\\theta$", "$\\sin\\theta$", "$-\\sin\\theta$"],
+      "clozeOptions": [
+        "$\\cos\\theta$",
+        "$-\\cos\\theta$",
+        "$\\sin\\theta$",
+        "$-\\sin\\theta$"
+      ],
       "tfStatement": "在弧度制下，$\\dfrac{\\pi}{3}$ 與 $\\dfrac{7\\pi}{3}$ 互為同界角，因此 $\\sin\\dfrac{\\pi}{3} = \\sin\\dfrac{7\\pi}{3}$ 且 $\\cos\\dfrac{\\pi}{3} = \\cos\\dfrac{7\\pi}{3}$。",
       "tfAnswer": true,
       "tfReason": "正確！兩角相減得 $\\dfrac{7\\pi}{3} - \\dfrac{\\pi}{3} = 2\\pi$，恰好相差一整圈，終邊重合故所有三角比皆相等。"

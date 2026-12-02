@@ -3,11 +3,15 @@
     "id": "CON-11A-2-U04-01",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 4,
     "unitTitle": "三階行列式",
     "section": "甲、平行六面體的體積",
-    "curriculumCodes": ["G-11A-8"],
+    "curriculumCodes": [
+      "G-11A-8"
+    ],
     "category": "公式",
     "name": "空間三向量的三重積與平行六面體、四面體體積",
     "enName": "Scalar Triple Product & Volumes of Parallelepiped and Tetrahedron",
@@ -21,10 +25,19 @@
     "quiz": {
       "mcqPrompt": "已知空間三向量 $\\vec{a}=(2,1,0)$、$\\vec{b}=(0,3,1)$、$\\vec{c}=(2,1,3)$，則以此三向量為共頂點三稜所張成的**四面體**體積為何？",
       "mcqCorrect": "$3$",
-      "mcqDistractors": ["$18$", "$6$", "$9$"],
+      "mcqDistractors": [
+        "$18$",
+        "$6$",
+        "$9$"
+      ],
       "clozeTemplate": "空間中由共頂點三向量 $\\vec{a}, \\vec{b}, \\vec{c}$ 所張成的四面體體積，等於所張平行六面體體積 $|(\\vec{a}\\times\\vec{b})\\cdot\\vec{c}|$ 的 {{blank}}。",
       "clozeAnswer": "$\\dfrac{1}{6}$",
-      "clozeOptions": ["$\\dfrac{1}{6}$", "$\\dfrac{1}{3}$", "$\\dfrac{1}{2}$", "$\\dfrac{1}{4}$"],
+      "clozeOptions": [
+        "$\\dfrac{1}{6}$",
+        "$\\dfrac{1}{3}$",
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{1}{4}$"
+      ],
       "tfStatement": "由空間三向量 $\\vec{a}, \\vec{b}, \\vec{c}$ 所張成的四面體體積，等於它們所張平行六面體體積的 $\\dfrac{1}{3}$。",
       "tfAnswer": false,
       "tfReason": "錯誤！四面體底面積為平行四邊形的 $\\frac{1}{2}$，角錐體積再乘 $\\frac{1}{3}$，故應為平行六面體體積的 $\\frac{1}{6}$。"
@@ -34,11 +47,15 @@
     "id": "CON-11A-2-U04-02",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 4,
     "unitTitle": "三階行列式",
     "section": "乙、三階行列式",
-    "curriculumCodes": ["G-11A-8"],
+    "curriculumCodes": [
+      "G-11A-8"
+    ],
     "category": "定義",
     "name": "三階行列式的展開定義（沙流斯對角線展開法）",
     "enName": "Definition of 3x3 Determinant & Rule of Sarrus",
@@ -52,10 +69,19 @@
     "quiz": {
       "mcqPrompt": "利用沙流斯對角線展開法計算三階行列式 $\\begin{vmatrix} 2 & 1 & 3 \\\\ -1 & 4 & 0 \\\\ 2 & 0 & 1 \\end{vmatrix}$ 之值為何？",
       "mcqCorrect": "$-15$",
-      "mcqDistractors": ["$31$", "$15$", "$-17$"],
+      "mcqDistractors": [
+        "$31$",
+        "$15$",
+        "$-17$"
+      ],
       "clozeTemplate": "利用沙流斯對角線法展開三階行列式時，取三條左上到右下斜線乘積之和，減去三條右上到左下斜線乘積之和，展開後共有 {{blank}} 個乘積項。",
       "clozeAnswer": "$6$",
-      "clozeOptions": ["$6$", "$9$", "$3$", "$8$"],
+      "clozeOptions": [
+        "$6$",
+        "$9$",
+        "$3$",
+        "$8$"
+      ],
       "tfStatement": "沙流斯對角線展開法（斜線乘積加減）可直接推廣套用於計算四階行列式。",
       "tfAnswer": false,
       "tfReason": "錯誤！四階行列式展開共有 $4!=24$ 項，沙流斯斜線法僅會產生 $8$ 項，該速算法嚴格僅適用於三階行列式。"
@@ -65,11 +91,15 @@
     "id": "CON-11A-2-U04-03",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 4,
     "unitTitle": "三階行列式",
     "section": "乙、三階行列式",
-    "curriculumCodes": ["G-11A-8"],
+    "curriculumCodes": [
+      "G-11A-8"
+    ],
     "category": "方法",
     "name": "三階行列式的降階展開法",
     "enName": "Cofactor Expansion of a 3x3 Determinant",
@@ -83,10 +113,19 @@
     "quiz": {
       "mcqPrompt": "將三階行列式 $\\begin{vmatrix} 2 & -3 & 4 \\\\ 0 & 5 & 0 \\\\ 1 & 7 & -2 \\end{vmatrix}$ 沿第二列降階展開後，其值為何？",
       "mcqCorrect": "$-40$",
-      "mcqDistractors": ["$40$", "$0$", "$-20$"],
+      "mcqDistractors": [
+        "$40$",
+        "$0$",
+        "$-20$"
+      ],
       "clozeTemplate": "進行三階行列式降階展開時，位於第 $i$ 列第 $j$ 行的元素必須搭配的棋盤正負號為 {{blank}}。",
       "clozeAnswer": "$(-1)^{i+j}$",
-      "clozeOptions": ["$(-1)^{i+j}$", "$(-1)^{ij}$", "$(-1)^{i-1}$", "$(-1)^{j}$"],
+      "clozeOptions": [
+        "$(-1)^{i+j}$",
+        "$(-1)^{ij}$",
+        "$(-1)^{i-1}$",
+        "$(-1)^{j}$"
+      ],
       "tfStatement": "任一三階行列式無論沿哪一列或哪一行做降階展開，只要正確配對棋盤正負號 $(-1)^{i+j}$，所得數值皆完全相同。",
       "tfAnswer": true,
       "tfReason": "正確！降階展開與行列式定義完全等價，選取任何一列或一行皆得相同結果，因此實戰應優先選 $0$ 最多的行或列。"
@@ -96,11 +135,15 @@
     "id": "CON-11A-2-U04-04",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 4,
     "unitTitle": "三階行列式",
     "section": "乙、三階行列式",
-    "curriculumCodes": ["G-11A-8"],
+    "curriculumCodes": [
+      "G-11A-8"
+    ],
     "category": "性質",
     "name": "三階行列式的性質（一）：轉置、對調與為零判定",
     "enName": "Determinant Properties I: Transpose, Row/Column Swap & Zero Conditions",
@@ -114,10 +157,19 @@
     "quiz": {
       "mcqPrompt": "已知三階行列式 $\\begin{vmatrix} a_1 & b_1 & c_1 \\\\ a_2 & b_2 & c_2 \\\\ a_3 & b_3 & c_3 \\end{vmatrix} = 7$，將第一、二行對調後，再將新的第二、三行對調，所得行列式之值為何？",
       "mcqCorrect": "$7$",
-      "mcqDistractors": ["$-7$", "$14$", "$0$"],
+      "mcqDistractors": [
+        "$-7$",
+        "$14$",
+        "$0$"
+      ],
       "clozeTemplate": "在三階行列式中，若發現有某兩列完全相同或對應成比例，不需展開即可直接判定其值必為 {{blank}}。",
       "clozeAnswer": "$0$",
-      "clozeOptions": ["$0$", "$1$", "$-1$", "比例常數 $k$"],
+      "clozeOptions": [
+        "$0$",
+        "$1$",
+        "$-1$",
+        "比例常數 $k$"
+      ],
       "tfStatement": "將三階行列式的第一行移至第三行（原第二、三行依序左移成為第一、二行），因僅做了一次輪換，故行列式值變號。",
       "tfAnswer": false,
       "tfReason": "錯誤！將第一行移至第三行需依序與第二、三行各對調一次，共對調 $2$ 次，$(-1)^2 = +1$，行列式值不變。"
@@ -127,11 +179,15 @@
     "id": "CON-11A-2-U04-05",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 4,
     "unitTitle": "三階行列式",
     "section": "乙、三階行列式",
-    "curriculumCodes": ["G-11A-8"],
+    "curriculumCodes": [
+      "G-11A-8"
+    ],
     "category": "性質",
     "name": "三階行列式的性質（二）：提公因數、拆項與倍加",
     "enName": "Determinant Properties II: Scalar Factoring, Splitting & Row/Column Addition",
@@ -145,10 +201,19 @@
     "quiz": {
       "mcqPrompt": "已知 $\\begin{vmatrix} a_1 & b_1 & c_1 \\\\ a_2 & b_2 & c_2 \\\\ a_3 & b_3 & c_3 \\end{vmatrix} = 3$，則 $\\begin{vmatrix} -2a_1 & -2b_1 & -2c_1 \\\\ -2a_2 & -2b_2 & -2c_2 \\\\ -2a_3 & -2b_3 & -2c_3 \\end{vmatrix}$ 之值為何？",
       "mcqCorrect": "$-24$",
-      "mcqDistractors": ["$-6$", "$24$", "$-12$"],
+      "mcqDistractors": [
+        "$-6$",
+        "$24$",
+        "$-12$"
+      ],
       "clozeTemplate": "將一個三階行列式的九個元素全部同乘以常數 $k$，則所得新行列式的值為原行列式值的 {{blank}} 倍。",
       "clozeAnswer": "$k^3$",
-      "clozeOptions": ["$k^3$", "$k$", "$3k$", "$k^2$"],
+      "clozeOptions": [
+        "$k^3$",
+        "$k$",
+        "$3k$",
+        "$k^2$"
+      ],
       "tfStatement": "將三階行列式的每一個元素都乘以 $3$，則新行列式的值為原行列式值的 $3$ 倍。",
       "tfAnswer": false,
       "tfReason": "錯誤！提公因數必須逐列（或逐行）提出，三階行列式三列各提出一個 $3$，共提出 $3^3 = 27$ 倍。"
@@ -158,11 +223,15 @@
     "id": "CON-11A-2-U04-06",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 4,
     "unitTitle": "三階行列式",
     "section": "乙、三階行列式",
-    "curriculumCodes": ["G-11A-8"],
+    "curriculumCodes": [
+      "G-11A-8"
+    ],
     "category": "定理",
     "name": "三階行列式與空間三向量共面的充要條件",
     "enName": "Coplanarity Criterion for Three Space Vectors",
@@ -176,10 +245,19 @@
     "quiz": {
       "mcqPrompt": "已知空間三向量 $\\vec{a}=(1,2,-1)$、$\\vec{b}=(2,1,3)$、$\\vec{c}=(3,k,2)$ 共面，則實數 $k$ 之值為何？",
       "mcqCorrect": "$3$",
-      "mcqDistractors": ["$1$", "$-3$", "$5$"],
+      "mcqDistractors": [
+        "$1$",
+        "$-3$",
+        "$5$"
+      ],
       "clozeTemplate": "空間中三向量 $\\vec{a}, \\vec{b}, \\vec{c}$ 共面的充要條件為其所構成的三階行列式 $\\det(\\vec{a}, \\vec{b}, \\vec{c})$ 之值等於 {{blank}}。",
       "clozeAnswer": "$0$",
-      "clozeOptions": ["$0$", "$1$", "$-1$", "$6$"],
+      "clozeOptions": [
+        "$0$",
+        "$1$",
+        "$-1$",
+        "$6$"
+      ],
       "tfStatement": "空間中三個非零向量 $\\vec{a}, \\vec{b}, \\vec{c}$ 若滿足 $\\det(\\vec{a}, \\vec{b}, \\vec{c}) = 0$，則三向量必共面，且它們所張成的平行六面體體積為 $0$。",
       "tfAnswer": true,
       "tfReason": "正確！$\\det(\\vec{a}, \\vec{b}, \\vec{c}) = (\\vec{a}\\times\\vec{b})\\cdot\\vec{c}$，其絕對值即平行六面體體積，體積為 $0$ 與三向量共面互為充要條件。"
@@ -189,11 +267,15 @@
     "id": "CON-11A-2-U04-07",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 4,
     "unitTitle": "三階行列式",
     "section": "乙、三階行列式",
-    "curriculumCodes": ["G-11A-8"],
+    "curriculumCodes": [
+      "G-11A-8"
+    ],
     "category": "方法",
     "name": "特殊結構三階行列式的化簡技巧",
     "enName": "Simplification Techniques & Vandermonde Determinant",
@@ -202,15 +284,24 @@
     "conditions": "套用凡德蒙公式時須留意次序與方向：公式右式一律是「**右邊減左邊**」（$(b-a)(c-a)(c-b)$）；若行列式轉置成每列為 $1, x, x^2$，依轉置不變性質結果完全相同（為「下減上」之乘積）。",
     "explanation": "凡德蒙行列式的推導本身就是最佳倍加示範：拿第一行乘 $(-1)$ 加到第二、三行，第一列立刻變成 $1, 0, 0$，降階後每行分別提出 $(b-a)$ 與 $(c-a)$，剩下二階行列式恰給出 $(c-b)$！",
     "example": "計算 $\\begin{vmatrix} 1 & 1 & 1 \\\\ 2 & 5 & 7 \\\\ 4 & 25 & 49 \\end{vmatrix}$：首列全為 $1$，次列為 $2,5,7$，末列為其平方 $4,25,49$，正是凡德蒙行列式，直接得 $(5-2)(7-2)(7-5) = 3 \\times 5 \\times 2 = 30$。",
-    "pitfall": "背誦凡德蒙公式時最常把正負號搞反（例如寫成 $(a-b)(b-c)(c-a)$，這與正確結果 $(b-a)(c-a)(c-b)$ 差一個負號！記住「一律後減前」就絕不會錯）。",
+    "pitfall": "背誦凡德蒙公式時最常把正負號搞反（例如寫成 $(a-b)(a-c)(b-c)$ 或 $(a-b)(b-c)(a-c)$，這與正確結果 $(b-a)(c-a)(c-b)$ 差一個負號！記住「一律後減前」就絕不會錯）。",
     "importance": 2,
     "quiz": {
       "mcqPrompt": "計算三階行列式 $\\begin{vmatrix} 1 & 1 & 1 \\\\ 1 & 3 & 6 \\\\ 1 & 9 & 36 \\end{vmatrix}$ 之值為何？",
       "mcqCorrect": "$30$",
-      "mcqDistractors": ["$-30$", "$15$", "$60$"],
+      "mcqDistractors": [
+        "$-30$",
+        "$15$",
+        "$60$"
+      ],
       "clozeTemplate": "凡德蒙三階行列式 $\\begin{vmatrix} 1 & 1 & 1 \\\\ a & b & c \\\\ a^2 & b^2 & c^2 \\end{vmatrix}$ 因式分解後的標準結果為 {{blank}}。",
       "clozeAnswer": "$(b-a)(c-a)(c-b)$",
-      "clozeOptions": ["$(b-a)(c-a)(c-b)$", "$(a-b)(b-c)(c-a)$", "$(a+b)(b+c)(c+a)$", "$(b-a)(c-b)$"],
+      "clozeOptions": [
+        "$(b-a)(c-a)(c-b)$",
+        "$(a-b)(a-c)(b-c)$",
+        "$(a+b)(b+c)(c+a)$",
+        "$(b-a)(c-b)$"
+      ],
       "tfStatement": "對凡德蒙行列式 $\\begin{vmatrix} 1 & 1 & 1 \\\\ a & b & c \\\\ a^2 & b^2 & c^2 \\end{vmatrix}$，若實數 $a, b, c$ 中任意兩數相等，則此行列式的值必為 $0$。",
       "tfAnswer": true,
       "tfReason": "正確！當任意兩數相等時，公式 $(b-a)(c-a)(c-b)$ 中必有因式為 $0$（亦對應有兩行完全相同），故行列式值必為 $0$。"
@@ -220,11 +311,15 @@
     "id": "CON-11A-2-U04-08",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 4,
     "unitTitle": "三階行列式",
     "section": "乙、三階行列式",
-    "curriculumCodes": ["G-11A-8"],
+    "curriculumCodes": [
+      "G-11A-8"
+    ],
     "category": "公式",
     "name": "空間四點體積與四點共面的行列式判定",
     "enName": "Tetrahedron Volume & Coplanarity of Four Points in Space",
@@ -238,10 +333,19 @@
     "quiz": {
       "mcqPrompt": "已知空間四點 $A(1,1,0)$、$B(2,3,1)$、$C(1,2,2)$、$D(3,2,k)$ 共面，則實數 $k$ 之值為何？",
       "mcqCorrect": "$-4$",
-      "mcqDistractors": ["$4$", "$-2$", "$2$"],
+      "mcqDistractors": [
+        "$4$",
+        "$-2$",
+        "$2$"
+      ],
       "clozeTemplate": "已知空間四點 $A, B, C, D$，欲以三階行列式計算四面體 $ABCD$ 體積時，須先以共起點造出三向量 $\\overrightarrow{AB}, \\overrightarrow{AC}, \\overrightarrow{AD}$，再取其行列式絕對值的 {{blank}}。",
       "clozeAnswer": "$\\dfrac{1}{6}$",
-      "clozeOptions": ["$\\dfrac{1}{6}$", "$\\dfrac{1}{3}$", "$\\dfrac{1}{2}$", "$1$"],
+      "clozeOptions": [
+        "$\\dfrac{1}{6}$",
+        "$\\dfrac{1}{3}$",
+        "$\\dfrac{1}{2}$",
+        "$1$"
+      ],
       "tfStatement": "檢驗空間四點 $A, B, C, D$ 是否共面時，只要直接將點 $B, C, D$ 的坐標填入三階行列式檢驗其值是否為 $0$ 即可，不須先減去點 $A$ 的坐標。",
       "tfAnswer": false,
       "tfReason": "錯誤！直接填入 $B, C, D$ 的坐標是在檢驗原點 $O$ 與 $B, C, D$ 四點是否共面，必須先減去點 $A$ 造出 $\\overrightarrow{AB}, \\overrightarrow{AC}, \\overrightarrow{AD}$。"

@@ -149,7 +149,7 @@
     "enName": "Polar Form, Argument & Principal Argument of a Complex Number",
     "symbol": "z = r(\\cos\\theta + i\\sin\\theta),\\quad r = |z| \\ge 0,\\; \\operatorname{Arg}(z) \\in [0, 2\\pi)",
     "statement": "非零複數 $z = a + bi$ 對應點 $P(a, b)$，令 $r = |z| = \\sqrt{a^2 + b^2} > 0$，由正向實軸逆時針旋轉至射線 $OP$ 的有向角 $\\theta$ 稱為 $z$ 的輻角（所有同界角 $\\theta + 2k\\pi,\\; k \\in \\mathbb{Z}$ 皆為輻角），其中唯一落在 $[0, 2\\pi)$（即 $0^\\circ \\le \\theta < 360^\\circ$）者稱為主輻角，記作 $\\operatorname{Arg}(z)$。將 $z$ 寫為 $z = r(\\cos\\theta + i\\sin\\theta)$ 稱為 $z$ 的極式。",
-    "conditions": "標準極式三大鐵律：(1) 前方係數 $r \\ge 0$；(2) 實部為 $+\\cos\\theta$；(3) 虛部為 $+i\\sin\\theta$ 且兩處同角！此外，**零複數 $z = 0$ 的輻角無定義**。",
+    "conditions": "標準極式三大鐵律：(1) 前方係數 $r \\ge 0$；(2) 括號內實項為 $+\\cos\\theta$；(3) 括號內虛項為 $+i\\sin\\theta$ 且兩處同角！此外，**零複數 $z = 0$ 的輻角無定義**。",
     "explanation": "求極式兩步驟：先提長度 $r = \\sqrt{a^2 + b^2}$，再看 $(a, b)$ 在第幾象限決定角度 $\\theta$，千萬別只靠 $\\tan\\theta = \\dfrac{b}{a}$ 就亂猜象限！",
     "example": "將 $z = -1 + \\sqrt{3}i$ 化為標準極式。先算 $r = \\sqrt{(-1)^2 + (\\sqrt{3})^2} = 2$，寫作 $z = 2\\left(-\\dfrac{1}{2} + \\dfrac{\\sqrt{3}}{2}i\\right)$；因點 $(-1, \\sqrt{3})$ 在第二象限，得主輻角 $\\operatorname{Arg}(z) = \\dfrac{2\\pi}{3}$，極式為 $2\\left(\\cos\\dfrac{2\\pi}{3} + i\\sin\\dfrac{2\\pi}{3}\\right)$。",
     "pitfall": "兩大高頻陷阱：(1) 誤以為 $z = 0$ 的主輻角是 $0$（其實 $0$ 的輻角無定義）；(2) 求第三象限複數（如 $-\\sqrt{3} - i$）的主輻角時忘記加 $\\pi$，誤答第一象限角 $\\dfrac{\\pi}{6}$！",
@@ -162,7 +162,7 @@
         "$\\dfrac{5\\pi}{6}$",
         "$\\dfrac{4\\pi}{3}$"
       ],
-      "clozeTemplate": "複數 $z = r(\\cos\\theta + i\\sin\\theta)$ 為標準極式須滿足三大鐵律：$r \\ge 0$、實部為 $\\cos\\theta$、虛部為 {{blank}}，且主輻角落在 $[0, 2\\pi)$ 內。",
+      "clozeTemplate": "複數 $z = r(\\cos\\theta + i\\sin\\theta)$ 為標準極式須滿足三大鐵律：$r \\ge 0$、括號內實項為 $\\cos\\theta$、虛項為 {{blank}}，且主輻角落在 $[0, 2\\pi)$ 內。",
       "clozeAnswer": "$+i\\sin\\theta$",
       "clozeOptions": [
         "$+i\\sin\\theta$",

@@ -323,7 +323,7 @@
     "category": "方法",
     "name": "循環小數與幾何碎形的無窮等比求和法",
     "enName": "Repeating Decimals & Fractal Series",
-    "symbol": "0.\\overline{ab} = \\frac{ab \\times 10^{-2}}{1 - 10^{-2}}",
+    "symbol": "0.\\overline{ab} = \\frac{(10a+b) \\times 10^{-2}}{1 - 10^{-2}}",
     "statement": "(1) 循環小數化分數：將不循環部分分離，把循環部分改寫為首項與公比為 $10^{-k}$（$k$ 為循環節位數）的收斂無窮等比級數求和；(2) 多層幾何碎形面積和：每層總面積的公比等於「單一圖形面積公比 $\\times$ 每層新增個數公比」，須確認此總公比小於 $1$ 再套用 $\\dfrac{a}{1-r}$。",
     "conditions": "碎形題中「單一圖形變小」不代表「總面積一定收斂」，必須檢查「總面積公比 $= r_{\\text{面積}} \\times r_{\\text{個數}} < 1$」！",
     "explanation": "這套方法也嚴格證明了為何 $0.\\overline{9} = \\dfrac{0.9}{1 - 0.1} = 1$（數學上精確相等，不是近似值！）。",
@@ -634,7 +634,7 @@
     "symbol": "(g \\circ f)(x) = g(f(x))",
     "statement": "將自變數 $x$ 先經由函數 $f$ 對應得到 $f(x)$，再將 $f(x)$ 作為輸入經由函數 $g$ 對應，稱為 $g$ 與 $f$ 的合成函數，記作 $(g \\circ f)(x) = g(f(x))$。一般而言，$g \\circ f$ 與 $f \\circ g$ 不相等（不具交換律）。",
     "conditions": "定義域須同時滿足：$x$ 在 $f$ 的定義域內，且 $f(x)$ 落在 $g$ 的定義域內。",
-    "explanation": "若 $f$ 為 $m$ 次多項式、$g$ 為 $n$ 次多項式，則合成函數 $(g \\circ f)(x)$ 的次數是「相乘」為 $m \\cdot n$ 次（並非相加）。",
+    "explanation": "若 $f$ 為 $m$ 次多項式、$g$ 為 $n$ 次多項式（$m, n \\ge 1$，皆為非常數多項式），則合成函數 $(g \\circ f)(x)$ 的次數是「相乘」為 $m \\cdot n$ 次（並非相加）。",
     "example": "設 $f(x) = x^2 + 3$、$g(x) = x^3 + 2$，則 $(g \\circ f)(x) = (x^2 + 3)^3 + 2$，次數為 $2 \\times 3 = 6$ 次。",
     "pitfall": "兩大陷阱：(1) 算順序由左到右寫反，記住 $(g \\circ f)(x)$ 是「由內往外（先做右邊的 $f$ 再做左邊的 $g$）」；(2) 把多項式合成次數誤當成乘法而「相加」！",
     "importance": 3,
@@ -903,11 +903,11 @@
     "pitfall": "在把 $-1 \\le \\sin\\dfrac{1}{x} \\le 1$ 兩邊同乘 $x$ 時，若沒加絕對值寫成 $-x \\le x\\sin\\dfrac{1}{x} \\le x$，在 $x < 0$ 時不等號方向其實是反的！務必分正負或寫成 $-|x| \\le x\\sin\\dfrac{1}{x} \\le |x|$！",
     "importance": 3,
     "quiz": {
-      "mcqPrompt": "欲以夾擠定理證明 $\\lim_{x \\to 0} x \\sin\\dfrac{1}{x} = 0$，對所有 $x \\neq 0$ 均成立的正確不等式為何？",
+      "mcqPrompt": "欲以夾擠定理證明 $\\lim_{x \\to 0} x \\sin\\dfrac{1}{x} = 0$，下列哪一個不等式對所有 $x \\neq 0$ 均成立且可用於夾擠出極限 $0$？",
       "mcqCorrect": "$-|x| \\le x \\sin\\dfrac{1}{x} \\le |x|$",
       "mcqDistractors": [
         "$-x \\le x \\sin\\dfrac{1}{x} \\le x$",
-        "$-1 \\le x \\sin\\dfrac{1}{x} \\le 1$",
+        "$-x^2 \\le x \\sin\\dfrac{1}{x} \\le x^2$",
         "$0 \\le x \\sin\\dfrac{1}{x} \\le |x|$"
       ],
       "clozeTemplate": "使用函數夾擠定理求 $\\lim_{x \\to a} f(x)$，除在 $a$ 附近（$x \\neq a$）滿足 $h(x) \\le f(x) \\le g(x)$ 外，還必須確認 $\\lim_{x \\to a} h(x)$ 與 $\\lim_{x \\to a} g(x)$ {{blank}}。",
@@ -1689,7 +1689,7 @@
     "category": "定義",
     "name": "反曲點的定義與必要條件（$f''(a) = 0$）",
     "enName": "Inflection Point & Necessary Condition",
-    "symbol": "(a, f(a)) \\text{ 為反曲點} \\implies f''(a) = 0 \\;(\\text{逆命題不成立})",
+    "symbol": "(a, f(a)) \\text{ 為多項式反曲點} \\implies f''(a) = 0 \\;(\\text{逆命題不成立})",
     "statement": "若函數 $f$ 在 $x = a$ 處連續，且在 $x = a$ 左右兩側附近「凹向相反」（一側凹上、一側凹下），稱點 $(a, f(a))$ 為反曲點。對多項式函數，若 $(a, f(a))$ 為反曲點，則必滿足 $f''(a) = 0$；但逆命題不成立（滿足 $f''(a) = 0$ 的點未必是反曲點）。",
     "conditions": "檢驗 $f''(a) = 0$ 是否為反曲點，必須確認「$f''(x)$ 在 $x = a$ 左右兩側是否真的變號」！",
     "explanation": "最經典反例：$f(x) = x^4$ 的二階導函數 $f''(x) = 12x^2$，雖然 $f''(0) = 0$，但在 $x < 0$ 與 $x > 0$ 兩側皆 $f''(x) > 0$（都凹口向上，凹向未改變），故 $(0, 0)$ 不是反曲點！",
@@ -2668,12 +2668,12 @@
     "pitfall": "計算吉尼係數時最常忘記乘上最前面的係數 $2$，直接把面積 $\\int_0^1 (x - f(x))\\,dx$ 當成答案！",
     "importance": 2,
     "quiz": {
-      "mcqPrompt": "已知某國所得分配的羅倫茲曲線為 $f(x) = x^3$（$0 \\le x \\le 1$），則其吉尼係數為何？",
-      "mcqCorrect": "$2\\int_{0}^{1}(x - x^3)\\,dx = \\dfrac{1}{2}$",
+      "mcqPrompt": "已知某國所得分配的羅倫茲曲線為 $f(x) = x^4$（$0 \\le x \\le 1$），則其吉尼係數為何？",
+      "mcqCorrect": "$2\\int_{0}^{1}(x - x^4)\\,dx = \\dfrac{3}{5}$",
       "mcqDistractors": [
-        "$\\int_{0}^{1}(x - x^3)\\,dx = \\dfrac{1}{4}$",
-        "$2\\int_{0}^{1} x^3\\,dx = \\dfrac{1}{2}$",
-        "$\\int_{0}^{1} x^3\\,dx = \\dfrac{1}{4}$"
+        "$\\int_{0}^{1}(x - x^4)\\,dx = \\dfrac{3}{10}$",
+        "$2\\int_{0}^{1} x^4\\,dx = \\dfrac{2}{5}$",
+        "$\\int_{0}^{1} x^4\\,dx = \\dfrac{1}{5}$"
       ],
       "clozeTemplate": "羅倫茲曲線 $y = f(x)$ 與完全均等線 $y = x$ 在 $[0, 1]$ 間所圍面積的兩倍定義為吉尼係數，公式為 $G =$ {{blank}}。",
       "clozeAnswer": "$2\\int_{0}^{1} (x - f(x))\\,dx$",

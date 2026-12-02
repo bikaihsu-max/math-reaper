@@ -3,11 +3,15 @@
     "id": "CON-11A-2-U10-01",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 10,
     "unitTitle": "矩陣的應用",
     "section": "甲、平面上的線性變換",
-    "curriculumCodes": ["F-11A-3"],
+    "curriculumCodes": [
+      "F-11A-3"
+    ],
     "category": "定義",
     "name": "二階方陣對應之平面線性變換與基底行向量法",
     "enName": "2D Linear Transformation & Standard Basis Column Rule",
@@ -28,7 +32,12 @@
       ],
       "clozeTemplate": "二階方陣所定義的平面線性變換必定固定原點，即原點 $(0, 0)$ 經變換後的像恆為 {{blank}}。",
       "clozeAnswer": "$(0, 0)$",
-      "clozeOptions": ["$(0, 0)$", "$(1, 1)$", "$(1, 0)$", "$(0, 1)$"],
+      "clozeOptions": [
+        "$(0, 0)$",
+        "$(1, 1)$",
+        "$(1, 0)$",
+        "$(0, 1)$"
+      ],
       "tfStatement": "將平面上所有點向右平移 $3$ 單位、向上平移 $2$ 單位的平移變換，可以用某個二階方陣的線性變換來表示。",
       "tfAnswer": false,
       "tfReason": "錯誤！二階方陣線性變換恆將原點 $(0,0)$ 映至 $(0,0)$，但此平移會將 $(0,0)$ 移至 $(3,2)$，故無法以二階方陣線性變換表示。"
@@ -38,16 +47,20 @@
     "id": "CON-11A-2-U10-02",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 10,
     "unitTitle": "矩陣的應用",
     "section": "甲、平面上的線性變換",
-    "curriculumCodes": ["F-11A-3"],
+    "curriculumCodes": [
+      "F-11A-3"
+    ],
     "category": "性質",
     "name": "線性變換的合成順序與反變換",
     "enName": "Composition & Inverse of Linear Transformations",
     "symbol": "(T_B \\circ T_A)\\begin{bmatrix}x\\\\ y\\end{bmatrix} = B\\left(A\\begin{bmatrix}x\\\\ y\\end{bmatrix}\\right) = (BA)\\begin{bmatrix}x\\\\ y\\end{bmatrix}",
-    "statement": "若平面上任意點 $P$ 依序先經由矩陣 $A$ 所對應的線性變換，再經由矩陣 $B$ 所對應的線性變換，則合成變換對應的矩陣為 **$BA$**（由右往左依序作用）。當 $A$ 可逆（$\\det(A) \\neq 0$）時，反方陣 $A^{-1}$ 對應的線性變換即為反變換，能將變換後的點還原回原點。",
+    "statement": "若平面上任意點 $P$ 依序先經由矩陣 $A$ 所對應的線性變換，再經由矩陣 $B$ 所對應的線性變換，則合成變換對應的矩陣為 **$BA$**（由右往左依序作用）。當 $A$ 可逆（$\\det(A) \\neq 0$）時，反方陣 $A^{-1}$ 對應的線性變換即為反變換，能將變換後的點還原回原來的點。",
     "conditions": "由於矩陣乘法一般不滿足交換律（$BA \\neq AB$），線性變換的執行先後順序通常不可對調。",
     "explanation": "把點坐標行向量 $\\begin{bmatrix}x\\\\ y\\end{bmatrix}$ 想像成要過關的主角，它站在最右邊：先撞到右邊的 $A$，再撞到左邊的 $B$，所以「先 $A$ 後 $B$」寫起來一定是 **$BA$**，口訣「**先做的靠右站**」！",
     "example": "先沿 $x$ 軸伸長 $2$ 倍（$A = \\begin{bmatrix}2 & 0\\\\ 0 & 1\\end{bmatrix}$），再逆時針旋轉 $90^\\circ$（$B = \\begin{bmatrix}0 & -1\\\\ 1 & 0\\end{bmatrix}$），合成變換矩陣為 $BA = \\begin{bmatrix}0 & -1\\\\ 1 & 0\\end{bmatrix}\\begin{bmatrix}2 & 0\\\\ 0 & 1\\end{bmatrix} = \\begin{bmatrix}0 & -1\\\\ 2 & 0\\end{bmatrix}$。驗證點 $(1,1) \\xrightarrow{A} (2,1) \\xrightarrow{B} (-1,2)$，與 $BA\\begin{bmatrix}1\\\\ 1\\end{bmatrix} = \\begin{bmatrix}-1\\\\ 2\\end{bmatrix}$ 完全一致。",
@@ -56,10 +69,19 @@
     "quiz": {
       "mcqPrompt": "平面上任意點 $P$ 依序先經矩陣 $A$、再經矩陣 $B$、最後經矩陣 $C$ 所定義的線性變換，則此連續三次變換的合成矩陣為何？",
       "mcqCorrect": "$CBA$",
-      "mcqDistractors": ["$ABC$", "$ACB$", "$BCA$"],
+      "mcqDistractors": [
+        "$ABC$",
+        "$ACB$",
+        "$BCA$"
+      ],
       "clozeTemplate": "若平面線性變換依序「先經 $A$ 變換、再經 $B$ 變換」，因為坐標行向量寫在最右側，故合成變換矩陣為 {{blank}}。",
       "clozeAnswer": "$BA$",
-      "clozeOptions": ["$BA$", "$AB$", "$A^{-1}B$", "$B^{-1}A$"],
+      "clozeOptions": [
+        "$BA$",
+        "$AB$",
+        "$A^{-1}B$",
+        "$B^{-1}A$"
+      ],
       "tfStatement": "若二階方陣 $A$ 滿足 $\\det(A) \\neq 0$，則反方陣 $A^{-1}$ 對應的線性變換正好能將經 $A$ 變換後的像點還原回原來的點。",
       "tfAnswer": true,
       "tfReason": "正確！對任意向量 $\\vec{v}$，皆有 $A^{-1}(A\\vec{v}) = (A^{-1}A)\\vec{v} = I\\vec{v} = \\vec{v}$，即反方陣對應反變換。"
@@ -69,11 +91,15 @@
     "id": "CON-11A-2-U10-03",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 10,
     "unitTitle": "矩陣的應用",
     "section": "乙、重要的線性變換",
-    "curriculumCodes": ["F-11A-3"],
+    "curriculumCodes": [
+      "F-11A-3"
+    ],
     "category": "公式",
     "name": "伸縮變換矩陣",
     "enName": "Scaling Transformation Matrix",
@@ -87,7 +113,11 @@
     "quiz": {
       "mcqPrompt": "已知直線 $2x - y = 1$ 經伸縮變換矩陣 $S = \\begin{bmatrix} 2 & 0 \\\\ 0 & 3 \\end{bmatrix}$ 變換後得到新直線 $L'$，則 $L'$ 的方程式為何？",
       "mcqCorrect": "$3x - y = 3$",
-      "mcqDistractors": ["$4x - 3y = 1$", "$3x - y = 1$", "$x - 3y = 3$"],
+      "mcqDistractors": [
+        "$4x - 3y = 1$",
+        "$3x - y = 1$",
+        "$x - 3y = 3$"
+      ],
       "clozeTemplate": "將平面圖形沿 $x$ 軸方向伸縮 $h$ 倍、沿 $y$ 軸方向伸縮 $k$ 倍（$h, k > 0$），對應的伸縮變換矩陣為 {{blank}}。",
       "clozeAnswer": "$\\begin{bmatrix} h & 0 \\\\ 0 & k \\end{bmatrix}$",
       "clozeOptions": [
@@ -105,11 +135,15 @@
     "id": "CON-11A-2-U10-04",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 10,
     "unitTitle": "矩陣的應用",
     "section": "乙、重要的線性變換",
-    "curriculumCodes": ["F-11A-3"],
+    "curriculumCodes": [
+      "F-11A-3"
+    ],
     "category": "公式",
     "name": "旋轉變換矩陣",
     "enName": "Rotation Transformation Matrix",
@@ -130,7 +164,12 @@
       ],
       "clozeTemplate": "以原點為中心逆時針旋轉角 $\\theta$ 的旋轉矩陣 $R(\\theta)$，其反矩陣 $R(\\theta)^{-1}$ 恆等於 {{blank}}。",
       "clozeAnswer": "$R(-\\theta)$",
-      "clozeOptions": ["$R(-\\theta)$", "$-R(\\theta)$", "$R(\\theta)$", "$R(2\\theta)$"],
+      "clozeOptions": [
+        "$R(-\\theta)$",
+        "$-R(\\theta)$",
+        "$R(\\theta)$",
+        "$R(2\\theta)$"
+      ],
       "tfStatement": "任意兩個以原點為中心的旋轉變換矩陣 $R(\\alpha)$ 與 $R(\\beta)$ 相乘時，滿足交換律 $R(\\alpha)R(\\beta) = R(\\beta)R(\\alpha)$。",
       "tfAnswer": true,
       "tfReason": "正確！由角度可加性知 $R(\\alpha)R(\\beta) = R(\\alpha + \\beta) = R(\\beta + \\alpha) = R(\\beta)R(\\alpha)$，同心旋轉與先後次序無關。"
@@ -140,16 +179,20 @@
     "id": "CON-11A-2-U10-05",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 10,
     "unitTitle": "矩陣的應用",
     "section": "乙、重要的線性變換",
-    "curriculumCodes": ["F-11A-3"],
+    "curriculumCodes": [
+      "F-11A-3"
+    ],
     "category": "公式",
     "name": "鏡射變換矩陣",
     "enName": "Reflection Transformation Matrix",
     "symbol": "M(\\theta) = \\begin{bmatrix} \\cos 2\\theta & \\sin 2\\theta \\\\ \\sin 2\\theta & -\\cos 2\\theta \\end{bmatrix},\\quad \\det(M(\\theta)) = -1,\\quad M(\\theta)^2 = I",
-    "statement": "對過原點且與正向 $x$ 軸夾角（斜角）為 $\\theta$ 之直線 $L: y = (\\tan\\theta)x$ 作鏡射（線對稱）的線性變換，其鏡射矩陣為 $M(\\theta) = \\begin{bmatrix} \\cos 2\\theta & \\sin 2\\theta \\\\ \\sin 2\\theta & -\\cos 2\\theta \\end{bmatrix}$。其三大核心特徵為：(1) 矩陣內角度是 **$2\\theta$**；(2) 行列式值恆為 $\\det(M(\\theta)) = -1$；(3) 連續鏡射兩次回到原點，故 $M(\\theta)^2 = I$（即 $M(\\theta)^{-1} = M(\\theta)$）。兩鏡射合成則為旋轉：$M(\\beta)M(\\alpha) = R(2(\\beta - \\alpha))$。",
+    "statement": "對過原點且與正向 $x$ 軸夾角（斜角）為 $\\theta$ 之直線 $L: y = (\\tan\\theta)x$ 作鏡射（線對稱）的線性變換，其鏡射矩陣為 $M(\\theta) = \\begin{bmatrix} \\cos 2\\theta & \\sin 2\\theta \\\\ \\sin 2\\theta & -\\cos 2\\theta \\end{bmatrix}$。其三大核心特徵為：(1) 矩陣內角度是 **$2\\theta$**；(2) 行列式值恆為 $\\det(M(\\theta)) = -1$；(3) 連續鏡射兩次回到原位，故 $M(\\theta)^2 = I$（即 $M(\\theta)^{-1} = M(\\theta)$）。兩鏡射合成則為旋轉：$M(\\beta)M(\\alpha) = R(2(\\beta - \\alpha))$。",
     "conditions": "對稱軸直線 $L$ 必須**通過原點**，方能以二階方陣表示；若已知直線斜率 $m = \\tan\\theta$，常搭配萬能公式 $\\cos 2\\theta = \\dfrac{1-m^2}{1+m^2}$、$\\sin 2\\theta = \\dfrac{2m}{1+m^2}$ 快速寫出有理數矩陣。",
     "explanation": "為什麼鏡射矩陣的角度是 $2\\theta$？把點 $(1, 0)$ 對斜角 $\\theta$ 的鏡子一照，像點就翻到角度 **$2\\theta$** 的地方 $(\\cos 2\\theta, \\sin 2\\theta)$！另外記住「兩次鏡射合成＝逆時針旋轉兩倍夾角」，在學測幾何變換題超級好用！",
     "example": "求點 $P(1, \\sqrt{3})$ 對過原點且斜角為 $30^\\circ$ 的直線鏡射後之像 $P'$：代入 $2\\theta = 60^\\circ$ 得 $M(30^\\circ) = \\begin{bmatrix}\\frac{1}{2} & \\frac{\\sqrt{3}}{2}\\\\ \\frac{\\sqrt{3}}{2} & -\\frac{1}{2}\\end{bmatrix}$，計算 $M(30^\\circ)\\begin{bmatrix}1\\\\ \\sqrt{3}\\end{bmatrix} = \\begin{bmatrix}\\frac{1}{2}+\\frac{3}{2}\\\\ \\frac{\\sqrt{3}}{2}-\\frac{\\sqrt{3}}{2}\\end{bmatrix} = \\begin{bmatrix}2\\\\ 0\\end{bmatrix}$，即 $P'(2, 0)$。",
@@ -158,10 +201,19 @@
     "quiz": {
       "mcqPrompt": "設直線 $L_1$ 與 $L_2$ 皆過原點，斜角分別為 $15^\\circ$ 與 $60^\\circ$。將平面上任意點先對 $L_1$ 鏡射、再對 $L_2$ 鏡射，此合成變換等價於以原點為中心逆時針旋轉幾度？",
       "mcqCorrect": "$90^\\circ$",
-      "mcqDistractors": ["$45^\\circ$", "$75^\\circ$", "$150^\\circ$"],
+      "mcqDistractors": [
+        "$45^\\circ$",
+        "$75^\\circ$",
+        "$150^\\circ$"
+      ],
       "clozeTemplate": "對過原點且斜角為 $\\theta$ 之直線作鏡射的變換矩陣 $M(\\theta)$，其三角函數內的角度為 {{blank}}，且行列式值恆等於 $-1$。",
       "clozeAnswer": "$2\\theta$",
-      "clozeOptions": ["$2\\theta$", "$\\theta$", "$\\dfrac{\\theta}{2}$", "$-\\theta$"],
+      "clozeOptions": [
+        "$2\\theta$",
+        "$\\theta$",
+        "$\\dfrac{\\theta}{2}$",
+        "$-\\theta$"
+      ],
       "tfStatement": "對過原點且斜角為 $\\theta$ 的直線作鏡射之矩陣 $M(\\theta)$，其反矩陣就是它本身，即 $M(\\theta)^{-1} = M(\\theta)$。",
       "tfAnswer": true,
       "tfReason": "正確！同一條直線連續鏡射兩次會使所有點回到原位，故 $M(\\theta)^2 = I$，因此 $M(\\theta)^{-1} = M(\\theta)$。"
@@ -171,11 +223,15 @@
     "id": "CON-11A-2-U10-06",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 10,
     "unitTitle": "矩陣的應用",
     "section": "乙、重要的線性變換",
-    "curriculumCodes": ["F-11A-3"],
+    "curriculumCodes": [
+      "F-11A-3"
+    ],
     "category": "公式",
     "name": "推移變換矩陣",
     "enName": "Shear Transformation Matrix",
@@ -189,10 +245,19 @@
     "quiz": {
       "mcqPrompt": "將點 $P(3, 2)$ 經沿 $y$ 軸方向推移（依 $x$ 坐標的 $4$ 倍推移 $y$ 坐標）的線性變換後，所得新點坐標為何？",
       "mcqCorrect": "$(3, 14)$",
-      "mcqDistractors": ["$(11, 2)$", "$(3, 8)$", "$(12, 2)$"],
+      "mcqDistractors": [
+        "$(11, 2)$",
+        "$(3, 8)$",
+        "$(12, 2)$"
+      ],
       "clozeTemplate": "將任意平面多邊形進行推移變換 $\\begin{bmatrix} 1 & k \\\\ 0 & 1 \\end{bmatrix}$ 時，因其行列式值恆等於 $1$，故變換前後圖形的 {{blank}} 保持不變。",
       "clozeAnswer": "面積",
-      "clozeOptions": ["面積", "周長", "內角角度", "邊長"],
+      "clozeOptions": [
+        "面積",
+        "周長",
+        "內角角度",
+        "邊長"
+      ],
       "tfStatement": "沿 $x$ 軸推移矩陣 $\\begin{bmatrix}1 & 3\\\\ 0 & 1\\end{bmatrix}$ 與沿 $y$ 軸推移矩陣 $\\begin{bmatrix}1 & 0\\\\ 3 & 1\\end{bmatrix}$ 連續作用時，合成結果與先後順序無關。",
       "tfAnswer": false,
       "tfReason": "錯誤！計算可得 $\\begin{bmatrix}1 & 3\\\\ 0 & 1\\end{bmatrix}\\begin{bmatrix}1 & 0\\\\ 3 & 1\\end{bmatrix} = \\begin{bmatrix}10 & 3\\\\ 3 & 1\\end{bmatrix}$，而交換順序則得 $\\begin{bmatrix}1 & 3\\\\ 3 & 10\\end{bmatrix}$，兩者並不相等。"
@@ -202,11 +267,15 @@
     "id": "CON-11A-2-U10-07",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 10,
     "unitTitle": "矩陣的應用",
     "section": "丙、線性變換的面積比",
-    "curriculumCodes": ["F-11A-3"],
+    "curriculumCodes": [
+      "F-11A-3"
+    ],
     "category": "定理",
     "name": "線性變換的面積倍率定理",
     "enName": "Area Scaling Theorem of Linear Transformations",
@@ -220,10 +289,19 @@
     "quiz": {
       "mcqPrompt": "平面上圓 $x^2 + y^2 = 4$ 所圍成的圓盤區域，經矩陣 $A = \\begin{bmatrix} 2 & -1 \\\\ 3 & 1 \\end{bmatrix}$ 定義的線性變換後，所得新區域的面積為何？",
       "mcqCorrect": "$20\\pi$",
-      "mcqDistractors": ["$10\\pi$", "$4\\pi$", "$80\\pi$"],
+      "mcqDistractors": [
+        "$10\\pi$",
+        "$4\\pi$",
+        "$80\\pi$"
+      ],
       "clozeTemplate": "平面區域經二階方陣 $A$ 變換後之面積為原面積的 $|\\det(A)|$ 倍；特別地，當 $\\det(A) = 0$ 時，圖形被壓扁成直線或點，變換後的面積必為 {{blank}}。",
       "clozeAnswer": "$0$",
-      "clozeOptions": ["$0$", "$1$", "原面積的一半", "無法決定"],
+      "clozeOptions": [
+        "$0$",
+        "$1$",
+        "原面積的一半",
+        "無法決定"
+      ],
       "tfStatement": "當二階方陣 $A$ 的行列式值滿足 $\\det(A) < 0$ 時，代表任何圖形經 $A$ 變換後的面積一定比原本更小。",
       "tfAnswer": false,
       "tfReason": "錯誤！面積伸縮倍率取決於絕對值 $|\\det(A)|$，例如 $\\det(A) = -5$ 會使面積放大為 $5$ 倍；負號僅代表圖形定向反轉（翻面）。"
@@ -233,11 +311,15 @@
     "id": "CON-11A-2-U10-08",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 10,
     "unitTitle": "矩陣的應用",
     "section": "丁、轉移矩陣",
-    "curriculumCodes": ["F-11A-3"],
+    "curriculumCodes": [
+      "F-11A-3"
+    ],
     "category": "定義",
     "name": "二階轉移矩陣的定義與必備條件",
     "enName": "2x2 Transition (Stochastic) Matrix",
@@ -258,7 +340,12 @@
       ],
       "clozeTemplate": "二階方陣 $M$ 為轉移矩陣的充要條件是：每一元皆大於或等於 $0$，且每一 {{blank}} 的元素總和皆等於 $1$。",
       "clozeAnswer": "行",
-      "clozeOptions": ["行", "列", "對角線", "區域"],
+      "clozeOptions": [
+        "行",
+        "列",
+        "對角線",
+        "區域"
+      ],
       "tfStatement": "若二階方陣 $M = \\begin{bmatrix}a & b\\\\ c & d\\end{bmatrix}$ 的每一元皆非負，且滿足 $a + b = 1$ 與 $c + d = 1$，則 $M$ 必定是轉移矩陣。",
       "tfAnswer": false,
       "tfReason": "錯誤！轉移矩陣要求的是「每一行的元素總和為 $1$」（$a+c=1$ 且 $b+d=1$），而非列和為 $1$。"
@@ -268,11 +355,15 @@
     "id": "CON-11A-2-U10-09",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 10,
     "unitTitle": "矩陣的應用",
     "section": "丁、轉移矩陣",
-    "curriculumCodes": ["F-11A-3"],
+    "curriculumCodes": [
+      "F-11A-3"
+    ],
     "category": "公式",
     "name": "馬可夫過程的狀態演進與轉移矩陣乘積封閉性",
     "enName": "Markov State Evolution & Closure under Multiplication",
@@ -286,10 +377,19 @@
     "quiz": {
       "mcqPrompt": "某社群平台用戶在甲、乙兩介面間切換的月轉移矩陣為 $M = \\begin{bmatrix} 0.6 & 0.2 \\\\ 0.4 & 0.8 \\end{bmatrix}$。已知初始時甲、乙兩介面用戶各占 $50\\%$（即 $X_0 = \\begin{bmatrix}0.5\\\\ 0.5\\end{bmatrix}$），則經過 $2$ 個月後，使用甲介面的用戶比例為何？",
       "mcqCorrect": "$36\\%$",
-      "mcqDistractors": ["$40\\%$", "$64\\%$", "$32\\%$"],
+      "mcqDistractors": [
+        "$40\\%$",
+        "$64\\%$",
+        "$32\\%$"
+      ],
       "clozeTemplate": "已知初始機率狀態向量為 $X_0$，每期皆依轉移矩陣 $M$ 進行狀態演進，則經過 $n$ 期後的狀態向量 $X_n$ 可表為 {{blank}}。",
       "clozeAnswer": "$M^n X_0$",
-      "clozeOptions": ["$M^n X_0$", "$n M X_0$", "$X_0 M^n$", "$M X_0^n$"],
+      "clozeOptions": [
+        "$M^n X_0$",
+        "$n M X_0$",
+        "$X_0 M^n$",
+        "$M X_0^n$"
+      ],
       "tfStatement": "若 $M_1$ 與 $M_2$ 皆為二階轉移矩陣，則其乘積 $M_1 M_2$ 以及正整數次方 $M_1^n$ 也必定仍是轉移矩陣。",
       "tfAnswer": true,
       "tfReason": "正確！非負實數相乘再相加仍非負，且可由代數驗證乘積矩陣的每一行元素總和皆恆等於 $1$，故轉移矩陣對乘法具封閉性。"
@@ -299,11 +399,15 @@
     "id": "CON-11A-2-U10-10",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 10,
     "unitTitle": "矩陣的應用",
     "section": "丁、轉移矩陣",
-    "curriculumCodes": ["F-11A-3"],
+    "curriculumCodes": [
+      "F-11A-3"
+    ],
     "category": "方法",
     "name": "轉移矩陣穩定狀態（平衡狀態）的求法",
     "enName": "Steady-State (Equilibrium) Distribution",
@@ -324,7 +428,12 @@
       ],
       "clozeTemplate": "求二階轉移矩陣 $M$ 的穩定狀態向量 $X = \\begin{bmatrix}x\\\\ y\\end{bmatrix}$ 時，除了解 $MX = X$ 外，還必須搭配機率總和條件 {{blank}} 才能求出唯一解。",
       "clozeAnswer": "$x + y = 1$",
-      "clozeOptions": ["$x + y = 1$", "$xy = 1$", "$x - y = 0$", "$x^2 + y^2 = 1$"],
+      "clozeOptions": [
+        "$x + y = 1$",
+        "$xy = 1$",
+        "$x - y = 0$",
+        "$x^2 + y^2 = 1$"
+      ],
       "tfStatement": "對於每個元皆嚴格大於 $0$ 的二階轉移矩陣 $M = \\begin{bmatrix}1-a & b\\\\ a & 1-b\\end{bmatrix}$（$0 < a, b < 1$），無論初始機率分布 $X_0$ 為何，經過足夠多期後，系統都會趨近於同一個唯一穩定狀態。",
       "tfAnswer": true,
       "tfReason": "正確！當轉移矩陣各元皆正時，存在唯一的穩定狀態 $\\begin{bmatrix}\\frac{b}{a+b}\\\\ \\frac{a}{a+b}\\end{bmatrix}$，且對任意初始分布 $X_0$ 皆收斂至此穩定分布。"

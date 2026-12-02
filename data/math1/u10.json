@@ -17,7 +17,7 @@
     "name": "點對稱圖形、對稱中心與原點對稱條件",
     "enName": "Point Symmetry & Odd Function Condition",
     "symbol": "\\text{對稱原點} \\iff f(-x) = -f(x)",
-    "statement": "若圖形 $\\Gamma$ 上任一點 $P$ 對於定點 $O$ 的對稱點 $Q$（使 $O$ 為 $\\overline{PQ}$ 中點）亦在 $\\Gamma$ 上，則稱 $\\Gamma$ 為點對稱圖形、$O$ 為對稱中心（在微積分中亦稱反曲點）。函數 $y = f(x)$ 的圖形對稱於原點 $(0, 0)$ 的充要條件為 $f(-x) = -f(x)$。",
+    "statement": "若圖形 $\\Gamma$ 上任一點 $P$ 對於定點 $O$ 的對稱點 $Q$（使 $O$ 為 $\\overline{PQ}$ 中點）亦在 $\\Gamma$ 上，則稱 $\\Gamma$ 為點對稱圖形、$O$ 為對稱中心（特別地，三次函數的對稱中心在微積分中恰為其反曲點）。函數 $y = f(x)$ 的圖形對稱於原點 $(0, 0)$ 的充要條件為 $f(-x) = -f(x)$。",
     "conditions": "$f(-x) = -f(x)$ 僅檢驗「對稱中心恰好在原點 $(0, 0)$」的點對稱（奇函數）；一般三次函數雖皆為點對稱，但對稱中心不在原點時不滿足 $f(-x) = -f(x)$。",
     "explanation": "形如 $y = ax^3$ 與 $y = ax^3 + px$（僅含奇次項）的函數皆滿足 $f(-x) = -f(x)$，故圖形皆通過原點且以原點為對稱中心。",
     "example": "$f(x) = 2x^3 - 3x$ 滿足 $f(-x) = -2x^3 + 3x = -f(x)$，故對稱於原點；但 $g(x) = 2(x-4)^3 + 3(x-4) + 5$ 對稱中心在 $(4, 5)$，不滿足 $g(-x) = -g(x)$。",
@@ -102,7 +102,7 @@
       "F-10-2"
     ],
     "category": "定理",
-    "name": "三次函數標準式、對稱中心與無極值性",
+    "name": "三次函數標準式、對稱中心與無最大／最小值",
     "enName": "Cubic Standard Form & Center of Symmetry",
     "symbol": "y = a(x - h)^3 + p(x - h) + k,\\; h = -\\frac{b}{3a}",
     "statement": "任意三次函數 $y = f(x) = ax^3 + bx^2 + cx + d$（$a \\neq 0$）皆可配三次方消去二次項，表為標準式 $y = a(x - h)^3 + p(x - h) + k$。其圖形必為點對稱曲線，對稱中心為 $(h, k) = \\left(-\\dfrac{b}{3a},\\; f\\left(-\\dfrac{b}{3a}\\right)\\right)$，且在全體實數上「既無最大值也無最小值」（至少與 $x$ 軸交於一點）。",

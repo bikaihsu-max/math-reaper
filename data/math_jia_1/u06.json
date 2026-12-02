@@ -244,12 +244,12 @@
     "pitfall": "計算吉尼係數時最常忘記乘上最前面的係數 $2$，直接把面積 $\\int_0^1 (x - f(x))\\,dx$ 當成答案！",
     "importance": 2,
     "quiz": {
-      "mcqPrompt": "已知某國所得分配的羅倫茲曲線為 $f(x) = x^3$（$0 \\le x \\le 1$），則其吉尼係數為何？",
-      "mcqCorrect": "$2\\int_{0}^{1}(x - x^3)\\,dx = \\dfrac{1}{2}$",
+      "mcqPrompt": "已知某國所得分配的羅倫茲曲線為 $f(x) = x^4$（$0 \\le x \\le 1$），則其吉尼係數為何？",
+      "mcqCorrect": "$2\\int_{0}^{1}(x - x^4)\\,dx = \\dfrac{3}{5}$",
       "mcqDistractors": [
-        "$\\int_{0}^{1}(x - x^3)\\,dx = \\dfrac{1}{4}$",
-        "$2\\int_{0}^{1} x^3\\,dx = \\dfrac{1}{2}$",
-        "$\\int_{0}^{1} x^3\\,dx = \\dfrac{1}{4}$"
+        "$\\int_{0}^{1}(x - x^4)\\,dx = \\dfrac{3}{10}$",
+        "$2\\int_{0}^{1} x^4\\,dx = \\dfrac{2}{5}$",
+        "$\\int_{0}^{1} x^4\\,dx = \\dfrac{1}{5}$"
       ],
       "clozeTemplate": "羅倫茲曲線 $y = f(x)$ 與完全均等線 $y = x$ 在 $[0, 1]$ 間所圍面積的兩倍定義為吉尼係數，公式為 $G =$ {{blank}}。",
       "clozeAnswer": "$2\\int_{0}^{1} (x - f(x))\\,dx$",

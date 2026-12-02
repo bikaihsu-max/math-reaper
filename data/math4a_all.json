@@ -19,7 +19,7 @@
     "statement": "由空間幾何基本公理出發（不共線三點決定唯一平面；若一直線上有兩相異點落在某平面上，則該直線完全落於此平面上；兩相異平面若有公共點，則交集必為一直線），可推得決定空間中唯一平面的四大充要條件：(1) 不共線的三點；(2) 一條直線與不在此直線上的一點；(3) 相交於一點的兩條相異直線；(4) 兩條相異的平行直線。",
     "conditions": "四項條件皆須排除退化情形：三點不可共線、點不可落在直線上、兩直線不可重合，亦不可為不共面的歪斜線。",
     "explanation": "把平面想像成桌面：三腳架（不共線三點）永遠穩穩撐出唯一平面；而後三個條件本質上都能在線與點中抓出「不共線的三個點」，因此同樣能唯一鎖定一個平面。",
-    "example": "空間中有 $5$ 個相異點 $A, B, C, D, E$，其中僅 $A, B, C$ 共線（構成直線 $L$），且無四點共面（即 $L$ 與直線 $DE$ 歪斜）。過 $L$ 與 $D$ 或 $E$ 可得 $2$ 個平面；過直線 $DE$ 與 $A, B, C$ 各得 $3$ 個平面，共可決定 $2 + 3 = 5$ 個相異平面。",
+    "example": "空間中有 $5$ 個相異點 $A, B, C, D, E$，其中僅 $A, B, C$ 共線（構成直線 $L$），且五點不共面（即直線 $L$ 與直線 $DE$ 互為歪斜線）。過 $L$ 與 $D$、過 $L$ 與 $E$ 各得 $1$ 個（共 $2$ 個）平面；過直線 $DE$ 分別與 $A, B, C$ 各得 $1$ 個（共 $3$ 個）平面，共可決定 $2 + 3 = 5$ 個相異平面。",
     "pitfall": "三大常見誤判：(1) 漏掉「不共線」三個字——若三點共線，過此三點的平面有無窮多個；(2) 誤以為任意兩條直線都能決定平面（歪斜線完全無法共面）；(3) 誤以為空間中任意四點必共面。",
     "importance": 3,
     "quiz": {
@@ -302,7 +302,7 @@
         "$PQ \\perp QR$",
         "$PR \\parallel L$"
       ],
-      "tfStatement": "已知點 $P$ 對平面 $E$ 的垂足為 $Q$，直線 $L$ 落在平面 $E$ 上且點 $R \\in L$，若 $PR \\perp L$，則由三垂線定理的逆定理必可推得 $QR \\perp L$。",
+      "tfStatement": "已知點 $P$ 在平面 $E$ 外，自 $P$ 對平面 $E$ 作垂線得垂足 $Q$，直線 $L$ 落在平面 $E$ 上且不過 $Q$，點 $R \\in L$；若 $PR \\perp L$，則由三垂線定理的逆定理必可推得 $QR \\perp L$。",
       "tfAnswer": true,
       "tfReason": "正確！在 $PQ \\perp E$ 且 $L \\subset E$ 的前提下，$QR \\perp L$ 與 $PR \\perp L$ 互為充要條件。"
     }
@@ -1472,7 +1472,7 @@
     "conditions": "套用凡德蒙公式時須留意次序與方向：公式右式一律是「**右邊減左邊**」（$(b-a)(c-a)(c-b)$）；若行列式轉置成每列為 $1, x, x^2$，依轉置不變性質結果完全相同（為「下減上」之乘積）。",
     "explanation": "凡德蒙行列式的推導本身就是最佳倍加示範：拿第一行乘 $(-1)$ 加到第二、三行，第一列立刻變成 $1, 0, 0$，降階後每行分別提出 $(b-a)$ 與 $(c-a)$，剩下二階行列式恰給出 $(c-b)$！",
     "example": "計算 $\\begin{vmatrix} 1 & 1 & 1 \\\\ 2 & 5 & 7 \\\\ 4 & 25 & 49 \\end{vmatrix}$：首列全為 $1$，次列為 $2,5,7$，末列為其平方 $4,25,49$，正是凡德蒙行列式，直接得 $(5-2)(7-2)(7-5) = 3 \\times 5 \\times 2 = 30$。",
-    "pitfall": "背誦凡德蒙公式時最常把正負號搞反（例如寫成 $(a-b)(b-c)(c-a)$，這與正確結果 $(b-a)(c-a)(c-b)$ 差一個負號！記住「一律後減前」就絕不會錯）。",
+    "pitfall": "背誦凡德蒙公式時最常把正負號搞反（例如寫成 $(a-b)(a-c)(b-c)$ 或 $(a-b)(b-c)(a-c)$，這與正確結果 $(b-a)(c-a)(c-b)$ 差一個負號！記住「一律後減前」就絕不會錯）。",
     "importance": 2,
     "quiz": {
       "mcqPrompt": "計算三階行列式 $\\begin{vmatrix} 1 & 1 & 1 \\\\ 1 & 3 & 6 \\\\ 1 & 9 & 36 \\end{vmatrix}$ 之值為何？",
@@ -1486,7 +1486,7 @@
       "clozeAnswer": "$(b-a)(c-a)(c-b)$",
       "clozeOptions": [
         "$(b-a)(c-a)(c-b)$",
-        "$(a-b)(b-c)(c-a)$",
+        "$(a-b)(a-c)(b-c)$",
         "$(a+b)(b+c)(c+a)$",
         "$(b-a)(c-b)$"
       ],
@@ -2713,7 +2713,7 @@
       "mcqDistractors": [
         "$\\dfrac{2}{5}$",
         "$\\dfrac{7}{25}$",
-        "$\\dfrac{4}{10}$"
+        "$\\dfrac{11}{25}$"
       ],
       "clozeTemplate": "當互斥事件 $A_1, A_2$ 滿足 $A_1 \\cup A_2 = S$ 且機率皆大於 $0$ 時，對任一事件 $B$，全機率公式為 $P(B) = P(A_1)P(B \\mid A_1) +$ {{blank}}。",
       "clozeAnswer": "$P(A_2)P(B \\mid A_2)$",
@@ -2756,7 +2756,7 @@
       "mcqCorrect": "$\\dfrac{28}{31}$",
       "mcqDistractors": [
         "$\\dfrac{7}{10}$",
-        "$\\dfrac{28}{35}$",
+        "$\\dfrac{4}{5}$",
         "$\\dfrac{3}{31}$"
       ],
       "clozeTemplate": "貝氏定理 $P(A_j \\mid B) = \\dfrac{P(A_j)P(B \\mid A_j)}{\\sum_{i=1}^{k} P(A_i)P(B \\mid A_i)}$ 的分母，正是利用全機率公式求得的 {{blank}}。",
@@ -2801,7 +2801,7 @@
       "mcqDistractors": [
         "$\\dfrac{19}{20}$",
         "$\\dfrac{1}{20}$",
-        "$\\dfrac{95}{100}$"
+        "$\\dfrac{19}{100}$"
       ],
       "clozeTemplate": "在盛行率極低的普篩情境中，若忽略事前盛行率而直接將檢驗靈敏度 $P(+ \\mid D)$ 誤認為陽性者的實際患病率 $P(D \\mid +)$，這種認知偏誤稱為 {{blank}}。",
       "clozeAnswer": "基礎率謬誤",
@@ -3845,7 +3845,7 @@
     "name": "線性變換的合成順序與反變換",
     "enName": "Composition & Inverse of Linear Transformations",
     "symbol": "(T_B \\circ T_A)\\begin{bmatrix}x\\\\ y\\end{bmatrix} = B\\left(A\\begin{bmatrix}x\\\\ y\\end{bmatrix}\\right) = (BA)\\begin{bmatrix}x\\\\ y\\end{bmatrix}",
-    "statement": "若平面上任意點 $P$ 依序先經由矩陣 $A$ 所對應的線性變換，再經由矩陣 $B$ 所對應的線性變換，則合成變換對應的矩陣為 **$BA$**（由右往左依序作用）。當 $A$ 可逆（$\\det(A) \\neq 0$）時，反方陣 $A^{-1}$ 對應的線性變換即為反變換，能將變換後的點還原回原點。",
+    "statement": "若平面上任意點 $P$ 依序先經由矩陣 $A$ 所對應的線性變換，再經由矩陣 $B$ 所對應的線性變換，則合成變換對應的矩陣為 **$BA$**（由右往左依序作用）。當 $A$ 可逆（$\\det(A) \\neq 0$）時，反方陣 $A^{-1}$ 對應的線性變換即為反變換，能將變換後的點還原回原來的點。",
     "conditions": "由於矩陣乘法一般不滿足交換律（$BA \\neq AB$），線性變換的執行先後順序通常不可對調。",
     "explanation": "把點坐標行向量 $\\begin{bmatrix}x\\\\ y\\end{bmatrix}$ 想像成要過關的主角，它站在最右邊：先撞到右邊的 $A$，再撞到左邊的 $B$，所以「先 $A$ 後 $B$」寫起來一定是 **$BA$**，口訣「**先做的靠右站**」！",
     "example": "先沿 $x$ 軸伸長 $2$ 倍（$A = \\begin{bmatrix}2 & 0\\\\ 0 & 1\\end{bmatrix}$），再逆時針旋轉 $90^\\circ$（$B = \\begin{bmatrix}0 & -1\\\\ 1 & 0\\end{bmatrix}$），合成變換矩陣為 $BA = \\begin{bmatrix}0 & -1\\\\ 1 & 0\\end{bmatrix}\\begin{bmatrix}2 & 0\\\\ 0 & 1\\end{bmatrix} = \\begin{bmatrix}0 & -1\\\\ 2 & 0\\end{bmatrix}$。驗證點 $(1,1) \\xrightarrow{A} (2,1) \\xrightarrow{B} (-1,2)$，與 $BA\\begin{bmatrix}1\\\\ 1\\end{bmatrix} = \\begin{bmatrix}-1\\\\ 2\\end{bmatrix}$ 完全一致。",
@@ -3977,7 +3977,7 @@
     "name": "鏡射變換矩陣",
     "enName": "Reflection Transformation Matrix",
     "symbol": "M(\\theta) = \\begin{bmatrix} \\cos 2\\theta & \\sin 2\\theta \\\\ \\sin 2\\theta & -\\cos 2\\theta \\end{bmatrix},\\quad \\det(M(\\theta)) = -1,\\quad M(\\theta)^2 = I",
-    "statement": "對過原點且與正向 $x$ 軸夾角（斜角）為 $\\theta$ 之直線 $L: y = (\\tan\\theta)x$ 作鏡射（線對稱）的線性變換，其鏡射矩陣為 $M(\\theta) = \\begin{bmatrix} \\cos 2\\theta & \\sin 2\\theta \\\\ \\sin 2\\theta & -\\cos 2\\theta \\end{bmatrix}$。其三大核心特徵為：(1) 矩陣內角度是 **$2\\theta$**；(2) 行列式值恆為 $\\det(M(\\theta)) = -1$；(3) 連續鏡射兩次回到原點，故 $M(\\theta)^2 = I$（即 $M(\\theta)^{-1} = M(\\theta)$）。兩鏡射合成則為旋轉：$M(\\beta)M(\\alpha) = R(2(\\beta - \\alpha))$。",
+    "statement": "對過原點且與正向 $x$ 軸夾角（斜角）為 $\\theta$ 之直線 $L: y = (\\tan\\theta)x$ 作鏡射（線對稱）的線性變換，其鏡射矩陣為 $M(\\theta) = \\begin{bmatrix} \\cos 2\\theta & \\sin 2\\theta \\\\ \\sin 2\\theta & -\\cos 2\\theta \\end{bmatrix}$。其三大核心特徵為：(1) 矩陣內角度是 **$2\\theta$**；(2) 行列式值恆為 $\\det(M(\\theta)) = -1$；(3) 連續鏡射兩次回到原位，故 $M(\\theta)^2 = I$（即 $M(\\theta)^{-1} = M(\\theta)$）。兩鏡射合成則為旋轉：$M(\\beta)M(\\alpha) = R(2(\\beta - \\alpha))$。",
     "conditions": "對稱軸直線 $L$ 必須**通過原點**，方能以二階方陣表示；若已知直線斜率 $m = \\tan\\theta$，常搭配萬能公式 $\\cos 2\\theta = \\dfrac{1-m^2}{1+m^2}$、$\\sin 2\\theta = \\dfrac{2m}{1+m^2}$ 快速寫出有理數矩陣。",
     "explanation": "為什麼鏡射矩陣的角度是 $2\\theta$？把點 $(1, 0)$ 對斜角 $\\theta$ 的鏡子一照，像點就翻到角度 **$2\\theta$** 的地方 $(\\cos 2\\theta, \\sin 2\\theta)$！另外記住「兩次鏡射合成＝逆時針旋轉兩倍夾角」，在學測幾何變換題超級好用！",
     "example": "求點 $P(1, \\sqrt{3})$ 對過原點且斜角為 $30^\\circ$ 的直線鏡射後之像 $P'$：代入 $2\\theta = 60^\\circ$ 得 $M(30^\\circ) = \\begin{bmatrix}\\frac{1}{2} & \\frac{\\sqrt{3}}{2}\\\\ \\frac{\\sqrt{3}}{2} & -\\frac{1}{2}\\end{bmatrix}$，計算 $M(30^\\circ)\\begin{bmatrix}1\\\\ \\sqrt{3}\\end{bmatrix} = \\begin{bmatrix}\\frac{1}{2}+\\frac{3}{2}\\\\ \\frac{\\sqrt{3}}{2}-\\frac{\\sqrt{3}}{2}\\end{bmatrix} = \\begin{bmatrix}2\\\\ 0\\end{bmatrix}$，即 $P'(2, 0)$。",

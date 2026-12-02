@@ -382,13 +382,13 @@
         "$5x^2 - 3xy + 5y^2 = 4$",
         "$3x^2 - 6xy + 3y^2 = 8$"
       ],
-      "clozeTemplate": "欲將曲線 $F(x, y) = 0$ 以原點為中心逆時針旋轉 $\\theta$ 角得到新曲線方程式，應將 $\\begin{bmatrix} x \\\\ y \\end{bmatrix} = R({{blank}})\\begin{bmatrix} x' \\\\ y' \\end{bmatrix}$ 代入原式化簡。",
-      "clozeAnswer": "$-\\theta$",
+      "clozeTemplate": "欲將曲線 $F(x, y) = 0$ 以原點為中心逆時針旋轉 $\\theta$ 角得到新曲線方程式，應將 $\\begin{bmatrix} x \\\\ y \\end{bmatrix} =$ {{blank}} $\\begin{bmatrix} x' \\\\ y' \\end{bmatrix}$ 代入原式化簡。",
+      "clozeAnswer": "$R(-\\theta)$",
       "clozeOptions": [
-        "$-\\theta$",
-        "$\\theta$",
-        "$90^\\circ - \\theta$",
-        "$180^\\circ - \\theta$"
+        "$R(-\\theta)$",
+        "$R(\\theta)$",
+        "$R(90^\\circ - \\theta)$",
+        "$R(180^\\circ - \\theta)$"
       ],
       "tfStatement": "將橢圓 $\\dfrac{x^2}{4} + y^2 = 1$ 以原點為中心逆時針旋轉 $45^\\circ$ 後，因為新方程式出現了 $xy$ 項，所以其圍成的面積也會隨之改變。",
       "tfAnswer": false,

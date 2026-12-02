@@ -3,11 +3,15 @@
     "id": "CON-11A-2-U07-01",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 7,
     "unitTitle": "條件機率與貝氏定理",
     "section": "甲、條件機率",
-    "curriculumCodes": ["D-11A-2"],
+    "curriculumCodes": [
+      "D-11A-2"
+    ],
     "category": "定義",
     "name": "條件機率的定義與縮減樣本空間",
     "enName": "Conditional Probability & Reduced Sample Space",
@@ -21,10 +25,19 @@
     "quiz": {
       "mcqPrompt": "同時擲兩顆相異的公正六面骰子，在已知「兩顆點數和為 $7$」的條件下，其中至少有一顆出現 $5$ 點的機率為何？",
       "mcqCorrect": "$\\dfrac{1}{3}$",
-      "mcqDistractors": ["$\\dfrac{1}{6}$", "$\\dfrac{1}{18}$", "$\\dfrac{2}{11}$"],
+      "mcqDistractors": [
+        "$\\dfrac{1}{6}$",
+        "$\\dfrac{1}{18}$",
+        "$\\dfrac{2}{11}$"
+      ],
       "clozeTemplate": "條件機率 $P(B \\mid A) = \\dfrac{P(A \\cap B)}{P(A)}$ 的定義有意義，前提是事件 $A$ 必須滿足 {{blank}}。",
       "clozeAnswer": "$P(A) > 0$",
-      "clozeOptions": ["$P(A) > 0$", "$P(B) > 0$", "$P(A \\cap B) > 0$", "$P(A) < 1$"],
+      "clozeOptions": [
+        "$P(A) > 0$",
+        "$P(B) > 0$",
+        "$P(A \\cap B) > 0$",
+        "$P(A) < 1$"
+      ],
       "tfStatement": "若事件 $A$ 與 $B$ 滿足 $A \\subseteq B$ 且 $P(A) > 0$，則在已知 $A$ 發生的條件下，事件 $B$ 發生的條件機率必滿足 $P(B \\mid A) = 1$。",
       "tfAnswer": true,
       "tfReason": "正確！當 $A \\subseteq B$ 時有 $A \\cap B = A$，故 $P(B \\mid A) = \\dfrac{P(A \\cap B)}{P(A)} = \\dfrac{P(A)}{P(A)} = 1$。"
@@ -34,11 +47,16 @@
     "id": "CON-11A-2-U07-02",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 7,
     "unitTitle": "條件機率與貝氏定理",
     "section": "甲、條件機率",
-    "curriculumCodes": ["D-11A-2", "D-11A-3"],
+    "curriculumCodes": [
+      "D-11A-2",
+      "D-11A-3"
+    ],
     "category": "公式",
     "name": "條件機率的乘法公式與多事件連鎖律",
     "enName": "Multiplication Rule & Chain Rule of Probability",
@@ -52,10 +70,19 @@
     "quiz": {
       "mcqPrompt": "箱內共有 $10$ 支籤，其中 $2$ 支為中獎籤。甲、乙兩人依序各抽 $1$ 支且抽後不放回，則乙抽中中獎籤的機率為何？",
       "mcqCorrect": "$\\dfrac{1}{5}$",
-      "mcqDistractors": ["$\\dfrac{2}{9}$", "$\\dfrac{1}{9}$", "$\\dfrac{8}{45}$"],
+      "mcqDistractors": [
+        "$\\dfrac{2}{9}$",
+        "$\\dfrac{1}{9}$",
+        "$\\dfrac{8}{45}$"
+      ],
       "clozeTemplate": "若 $P(A \\cap B) > 0$，則三個事件同時發生的乘法公式為 $P(A \\cap B \\cap C) = P(A) \\cdot P(B \\mid A) \\cdot$ {{blank}}。",
       "clozeAnswer": "$P(C \\mid A \\cap B)$",
-      "clozeOptions": ["$P(C \\mid A \\cap B)$", "$P(C \\mid B)$", "$P(C \\mid A \\cup B)$", "$P(C)$"],
+      "clozeOptions": [
+        "$P(C \\mid A \\cap B)$",
+        "$P(C \\mid B)$",
+        "$P(C \\mid A \\cup B)$",
+        "$P(C)$"
+      ],
       "tfStatement": "從含 $3$ 支中獎籤的 $10$ 支籤中由 $10$ 人依序不放回各抽 $1$ 支，無論排在第幾位抽，每個人抽中中獎籤的機率都是 $\\dfrac{3}{10}$。",
       "tfAnswer": true,
       "tfReason": "正確！由乘法公式與對稱性可知，不放回抽籤時第 $k$ 位抽中機率皆為 $\\dfrac{3}{10}$，先抽與後抽完全公平。"
@@ -65,11 +92,15 @@
     "id": "CON-11A-2-U07-03",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 7,
     "unitTitle": "條件機率與貝氏定理",
     "section": "甲、條件機率",
-    "curriculumCodes": ["D-11A-2"],
+    "curriculumCodes": [
+      "D-11A-2"
+    ],
     "category": "性質",
     "name": "條件機率的運算性質與順序不可逆",
     "enName": "Properties & Non-Symmetry of Conditional Probability",
@@ -83,10 +114,19 @@
     "quiz": {
       "mcqPrompt": "已知 $P(A) = 0.6$，且在 $A$ 發生的條件下 $P(B \\mid A) = 0.5$、$P(C \\mid A) = 0.4$、$P(B \\cap C \\mid A) = 0.2$，則 $P((B \\cup C)' \\mid A)$ 之值為何？",
       "mcqCorrect": "$0.3$",
-      "mcqDistractors": ["$0.7$", "$0.1$", "$0.18$"],
+      "mcqDistractors": [
+        "$0.7$",
+        "$0.1$",
+        "$0.18$"
+      ],
       "clozeTemplate": "固定條件事件 $A$ 且 $P(A) > 0$ 時，對任意事件 $B$，恆有 $P(B \\mid A) + P(B' \\mid A) =$ {{blank}}。",
       "clozeAnswer": "$1$",
-      "clozeOptions": ["$1$", "$P(A)$", "$P(B)$", "$1 - P(A)$"],
+      "clozeOptions": [
+        "$1$",
+        "$P(A)$",
+        "$P(B)$",
+        "$1 - P(A)$"
+      ],
       "tfStatement": "對任意滿足 $0 < P(A) < 1$ 的事件 $A$ 與任意事件 $B$，恆有 $P(B \\mid A) + P(B \\mid A') = 1$。",
       "tfAnswer": false,
       "tfReason": "錯誤！兩項的條件空間不同，總和不一定為 $1$（例如若 $B = S$ 為必然事件，則 $P(S \\mid A) + P(S \\mid A') = 1 + 1 = 2$）。"
@@ -96,11 +136,15 @@
     "id": "CON-11A-2-U07-04",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 7,
     "unitTitle": "條件機率與貝氏定理",
     "section": "乙、獨立事件",
-    "curriculumCodes": ["D-11A-2"],
+    "curriculumCodes": [
+      "D-11A-2"
+    ],
     "category": "定義",
     "name": "兩事件獨立的定義與條件機率判定",
     "enName": "Independent Events & Conditional Equivalence",
@@ -114,10 +158,19 @@
     "quiz": {
       "mcqPrompt": "設 $A$ 與 $B$ 為兩個獨立事件，已知 $P(A) = 0.4$ 且 $P(A \\cup B) = 0.7$，則 $P(B)$ 之值為何？",
       "mcqCorrect": "$0.5$",
-      "mcqDistractors": ["$0.3$", "$0.6$", "$0.28$"],
+      "mcqDistractors": [
+        "$0.3$",
+        "$0.6$",
+        "$0.28$"
+      ],
       "clozeTemplate": "當 $P(A) > 0$ 時，事件 $A$ 與 $B$ 為獨立事件的充要條件為 $P(B \\mid A) =$ {{blank}}。",
       "clozeAnswer": "$P(B)$",
-      "clozeOptions": ["$P(B)$", "$P(A)$", "$P(A)P(B)$", "$0$"],
+      "clozeOptions": [
+        "$P(B)$",
+        "$P(A)$",
+        "$P(A)P(B)$",
+        "$0$"
+      ],
       "tfStatement": "獨立事件是由等式 $P(A \\cap B) = P(A)P(B)$ 嚴格定義的，因此即使兩事件出自同一次隨機試驗，仍然可能互相獨立。",
       "tfAnswer": true,
       "tfReason": "正確！例如擲一次公正骰子，「出現偶數」與「點數小於 $3$」出自同一試驗，卻滿足 $\\dfrac{1}{6} = \\dfrac{1}{2}\\times\\dfrac{1}{3}$ 而互相獨立。"
@@ -127,11 +180,15 @@
     "id": "CON-11A-2-U07-05",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 7,
     "unitTitle": "條件機率與貝氏定理",
     "section": "乙、獨立事件",
-    "curriculumCodes": ["D-11A-2"],
+    "curriculumCodes": [
+      "D-11A-2"
+    ],
     "category": "性質",
     "name": "獨立事件與互斥事件的辨析",
     "enName": "Independent Events vs. Mutually Exclusive Events",
@@ -152,7 +209,12 @@
       ],
       "clozeTemplate": "若兩事件 $A, B$ 皆滿足 $P(A) > 0$ 且 $P(B) > 0$，當 $A$ 與 $B$ 互斥時，必有 $P(A \\cap B) = 0 \\neq P(A)P(B)$，因此兩者 {{blank}}。",
       "clozeAnswer": "絕不可能獨立",
-      "clozeOptions": ["絕不可能獨立", "必定同時獨立", "條件獨立", "無法判定是否獨立"],
+      "clozeOptions": [
+        "絕不可能獨立",
+        "必定同時獨立",
+        "條件獨立",
+        "無法判定是否獨立"
+      ],
       "tfStatement": "兩個機率皆大於 $0$ 的互斥事件，因為兩者在文氏圖上完全沒有重疊、毫無交集，所以一定是獨立事件。",
       "tfAnswer": false,
       "tfReason": "錯誤！互斥代表 $P(A \\cap B) = 0$，但兩者機率皆大於 $0$ 使得 $P(A)P(B) > 0$，兩者不可能相等，故必不獨立。"
@@ -162,11 +224,15 @@
     "id": "CON-11A-2-U07-06",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 7,
     "unitTitle": "條件機率與貝氏定理",
     "section": "乙、獨立事件",
-    "curriculumCodes": ["D-11A-2"],
+    "curriculumCodes": [
+      "D-11A-2"
+    ],
     "category": "性質",
     "name": "獨立事件的餘事件性質與三事件相互獨立",
     "enName": "Complements of Independent Events & Mutual Independence",
@@ -180,7 +246,11 @@
     "quiz": {
       "mcqPrompt": "已知 $A$ 與 $B$ 為兩個獨立事件，且 $P(A) = 0.6$、$P(B) = 0.25$，則 $P(A' \\cap B')$ 之值為何？",
       "mcqCorrect": "$0.3$",
-      "mcqDistractors": ["$0.15$", "$0.85$", "$0.45$"],
+      "mcqDistractors": [
+        "$0.15$",
+        "$0.85$",
+        "$0.45$"
+      ],
       "clozeTemplate": "三個事件 $A, B, C$ 稱為「相互獨立」，除了須滿足兩兩獨立的三條等式外，還必須同時滿足 {{blank}}。",
       "clozeAnswer": "$P(A \\cap B \\cap C) = P(A)P(B)P(C)$",
       "clozeOptions": [
@@ -198,11 +268,15 @@
     "id": "CON-11A-2-U07-07",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 7,
     "unitTitle": "條件機率與貝氏定理",
     "section": "丙、貝氏定理",
-    "curriculumCodes": ["D-11A-3"],
+    "curriculumCodes": [
+      "D-11A-3"
+    ],
     "category": "公式",
     "name": "樣本空間的分割與全機率公式",
     "enName": "Partition of Sample Space & Law of Total Probability",
@@ -216,7 +290,11 @@
     "quiz": {
       "mcqPrompt": "甲箱有 $3$ 紅球、$2$ 白球，乙箱有 $1$ 紅球、$4$ 白球。先以機率 $\\dfrac{2}{5}$ 選甲箱、$\\dfrac{3}{5}$ 選乙箱，再從所選箱中任取一球，則取到紅球的機率為何？",
       "mcqCorrect": "$\\dfrac{9}{25}$",
-      "mcqDistractors": ["$\\dfrac{2}{5}$", "$\\dfrac{7}{25}$", "$\\dfrac{4}{10}$"],
+      "mcqDistractors": [
+        "$\\dfrac{2}{5}$",
+        "$\\dfrac{7}{25}$",
+        "$\\dfrac{11}{25}$"
+      ],
       "clozeTemplate": "當互斥事件 $A_1, A_2$ 滿足 $A_1 \\cup A_2 = S$ 且機率皆大於 $0$ 時，對任一事件 $B$，全機率公式為 $P(B) = P(A_1)P(B \\mid A_1) +$ {{blank}}。",
       "clozeAnswer": "$P(A_2)P(B \\mid A_2)$",
       "clozeOptions": [
@@ -234,11 +312,15 @@
     "id": "CON-11A-2-U07-08",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 7,
     "unitTitle": "條件機率與貝氏定理",
     "section": "丙、貝氏定理",
-    "curriculumCodes": ["D-11A-3"],
+    "curriculumCodes": [
+      "D-11A-3"
+    ],
     "category": "定理",
     "name": "貝氏定理（由果推因）",
     "enName": "Bayes' Theorem",
@@ -252,10 +334,19 @@
     "quiz": {
       "mcqPrompt": "一道四選一單選題，某生確實會解此題的機率為 $0.7$（會解必答對），不會解則純粹亂猜（猜對機率為 $\\dfrac{1}{4}$）。已知該生答對此題，則他「確實會解」的條件機率為何？",
       "mcqCorrect": "$\\dfrac{28}{31}$",
-      "mcqDistractors": ["$\\dfrac{7}{10}$", "$\\dfrac{28}{35}$", "$\\dfrac{3}{31}$"],
+      "mcqDistractors": [
+        "$\\dfrac{7}{10}$",
+        "$\\dfrac{4}{5}$",
+        "$\\dfrac{3}{31}$"
+      ],
       "clozeTemplate": "貝氏定理 $P(A_j \\mid B) = \\dfrac{P(A_j)P(B \\mid A_j)}{\\sum_{i=1}^{k} P(A_i)P(B \\mid A_i)}$ 的分母，正是利用全機率公式求得的 {{blank}}。",
       "clozeAnswer": "$P(B)$",
-      "clozeOptions": ["$P(B)$", "$P(A_j)$", "$P(B \\mid A_j)$", "$1$"],
+      "clozeOptions": [
+        "$P(B)$",
+        "$P(A_j)$",
+        "$P(B \\mid A_j)$",
+        "$1$"
+      ],
       "tfStatement": "在貝氏定理的條件下（$\\{A_1, \\dots, A_k\\}$ 為樣本空間分割且 $P(B) > 0$），所有可能原因的事後機率總和 $\\sum_{j=1}^{k} P(A_j \\mid B)$ 恆等於 $1$。",
       "tfAnswer": true,
       "tfReason": "正確！各事後機率的分子加總正好等於全機率公式算出的分母 $P(B)$，因此總和必為 $1$。"
@@ -265,11 +356,15 @@
     "id": "CON-11A-2-U07-09",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 7,
     "unitTitle": "條件機率與貝氏定理",
     "section": "丙、貝氏定理",
-    "curriculumCodes": ["D-11A-3"],
+    "curriculumCodes": [
+      "D-11A-3"
+    ],
     "category": "方法",
     "name": "醫療篩檢偽陽性與基礎率謬誤",
     "enName": "False Positive Paradox & Base Rate Fallacy",
@@ -283,10 +378,19 @@
     "quiz": {
       "mcqPrompt": "某疾病在族群中的盛行率為 $1\\%$。某檢測試劑對患者測出陽性的機率為 $95\\%$，對未患病者誤判為陽性（偽陽性）的機率為 $5\\%$。今隨機抽取一人檢測呈陽性，則此人實際患病的機率為何？",
       "mcqCorrect": "$\\dfrac{19}{118}$",
-      "mcqDistractors": ["$\\dfrac{19}{20}$", "$\\dfrac{1}{20}$", "$\\dfrac{95}{100}$"],
+      "mcqDistractors": [
+        "$\\dfrac{19}{20}$",
+        "$\\dfrac{1}{20}$",
+        "$\\dfrac{19}{100}$"
+      ],
       "clozeTemplate": "在盛行率極低的普篩情境中，若忽略事前盛行率而直接將檢驗靈敏度 $P(+ \\mid D)$ 誤認為陽性者的實際患病率 $P(D \\mid +)$，這種認知偏誤稱為 {{blank}}。",
       "clozeAnswer": "基礎率謬誤",
-      "clozeOptions": ["基礎率謬誤", "賭徒謬誤", "辛普森悖論", "倖存者偏差"],
+      "clozeOptions": [
+        "基礎率謬誤",
+        "賭徒謬誤",
+        "辛普森悖論",
+        "倖存者偏差"
+      ],
       "tfStatement": "若某罕見疾病盛行率為 $0.1\\%$，使用靈敏度與特異度皆達 $99\\%$ 的快篩進行全民普篩，則檢測呈陽性的人有 $99\\%$ 的機率真的罹患此病。",
       "tfAnswer": false,
       "tfReason": "錯誤！由於未患病人口基數極大，偽陽性人數約為真陽性人數的 $10$ 倍，陽性者實際患病的機率僅約 $9\\%$。"
@@ -296,11 +400,15 @@
     "id": "CON-11A-2-U07-10",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 7,
     "unitTitle": "條件機率與貝氏定理",
     "section": "丁、機率的回顧",
-    "curriculumCodes": ["D-11A-1"],
+    "curriculumCodes": [
+      "D-11A-1"
+    ],
     "category": "定義",
     "name": "古典機率、客觀機率與主觀機率",
     "enName": "Classical, Objective & Subjective Probability",
@@ -321,7 +429,12 @@
       ],
       "clozeTemplate": "依據個人專業判斷給出的主觀機率，仍必須遵守機率公理以確保內部一致；例如任意兩事件 $A, B$ 必滿足 $P(A) + P(B) - P(A \\cap B)$ {{blank}}。",
       "clozeAnswer": "$\\le 1$",
-      "clozeOptions": ["$\\le 1$", "$= 1$", "$\\ge 1$", "$= P(A)P(B)$"],
+      "clozeOptions": [
+        "$\\le 1$",
+        "$= 1$",
+        "$\\ge 1$",
+        "$= P(A)P(B)$"
+      ],
       "tfStatement": "主觀機率既然是反映個人對未來單一事件的信念與信心程度，因此不受 $P(A \\cup B) \\le 1$ 或 $P(A \\cap B) \\le P(A)$ 等機率公理的限制。",
       "tfAnswer": false,
       "tfReason": "錯誤！任何合理的主觀機率評估都必須滿足所有機率公理與排容不等式，否則會出現邏輯上的自相矛盾。"

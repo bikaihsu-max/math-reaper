@@ -34,7 +34,7 @@
       "clozeAnswer": "$p \\neq 0$",
       "clozeOptions": [
         "$p \\neq 0$",
-        "$p > 0$",
+        "$q > 0$",
         "$q \\neq 0$",
         "$p \\neq q$"
       ],
@@ -78,7 +78,7 @@
       "clozeAnswer": "除數不為 $0$",
       "clozeOptions": [
         "除數不為 $0$",
-        "兩數皆為正數",
+        "兩數皆為非負數",
         "兩數不相等",
         "被除數不為 $0$"
       ],
@@ -379,7 +379,7 @@
       "mcqCorrect": "$a, b$ 均為有理數",
       "mcqDistractors": [
         "$a, b$ 均為實數",
-        "$a, b$ 均為非負實數",
+        "$a$ 為有理數且 $b$ 為實數",
         "$a, b$ 均為無理數"
       ],
       "clozeTemplate": "若 {{blank}}，且 $a + b\\sqrt{2} = 0$，則必定有 $a = 0$ 且 $b = 0$。",
@@ -387,7 +387,7 @@
       "clozeOptions": [
         "$a, b$ 為有理數",
         "$a, b$ 為實數",
-        "$a, b$ 為正數",
+        "$a$ 為有理數、$b$ 為實數",
         "$a, b$ 為無理數"
       ],
       "tfStatement": "設 $a, b$ 為實數，若 $a + b\\sqrt{3} = 0$，則必有 $a = 0$ 且 $b = 0$。",
@@ -809,8 +809,8 @@
     "name": "有理化分母",
     "enName": "Rationalizing the Denominator",
     "symbol": "\\frac{1}{\\sqrt{a}-\\sqrt{b}} = \\frac{\\sqrt{a}+\\sqrt{b}}{a-b}",
-    "statement": "透過分子、分母同乘適當的有理化因式，將分式分母中的根號消去、化為正整數（有理數）的化簡過程，稱為有理化分母。",
-    "conditions": "若分母為 $\\sqrt{a} \\pm \\sqrt{b}$（$a, b \\ge 0$ 且 $a \\neq b$），其有理化因式為共軛根式 $\\sqrt{a} \\mp \\sqrt{b}$。",
+    "statement": "透過分子、分母同乘適當的有理化因式，將分式分母中的根號消去、化為有理數（常見整理為正整數）的化簡過程，稱為有理化分母。",
+    "conditions": "若分母為 $\\sqrt{a} \\pm \\sqrt{b}$（$a, b$ 為非負有理數且 $a \\neq b$），其有理化因式為共軛根式 $\\sqrt{a} \\mp \\sqrt{b}$。",
     "explanation": "利用平方差公式 $(\\sqrt{a} - \\sqrt{b})(\\sqrt{a} + \\sqrt{b}) = a - b$，能快速消除分母的二次根號，方便做同類根式合併、比較大小或裂項對消。",
     "example": "$\\dfrac{1}{\\sqrt{5} - \\sqrt{3}} = \\dfrac{\\sqrt{5} + \\sqrt{3}}{(\\sqrt{5})^2 - (\\sqrt{3})^2} = \\dfrac{\\sqrt{5} + \\sqrt{3}}{2}$。",
     "pitfall": "分子分母必須「同時」乘上共軛根式，且要注意平方差展開後是 $a - b$ 還是 $\\sqrt{a}^2 - b^2$（如分母為 $2 - \\sqrt{3}$ 時，分母變成 $2^2 - (\\sqrt{3})^2 = 1$）。",

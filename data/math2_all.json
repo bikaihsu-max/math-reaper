@@ -426,7 +426,7 @@
         "$200$",
         "$240$"
       ],
-      "clozeTemplate": "已知等差級數首項 $a_1$、公差 $d$ 與項數 $n$，其前 $n$ 項和公式為 $S_n = \\dfrac{n\\big({{blank}} + (n-1)d\\big)}{2}$。",
+      "clozeTemplate": "已知等差級數首項 $a_1$、公差 $d$ 與項數 $n$，其前 $n$ 項和公式 $S_n = \\dfrac{n\\big(\\square + (n-1)d\\big)}{2}$ 中，空格 $\\square$ 應填入 {{blank}}。",
       "clozeAnswer": "$2a_1$",
       "clozeOptions": [
         "$2a_1$",
@@ -1264,7 +1264,7 @@
         "$36$ 個",
         "$100$ 個"
       ],
-      "clozeTemplate": "將 $5$ 人排成一列，要求「甲不排第一位且乙不排最後一位」，若以 $A$ 表甲排首位、$B$ 表乙排末位，合規排法數應列式為 $5! - (n(A) + n(B) - {\\text{（}} \\; {{blank}} \\; {\\text{）}})$。",
+      "clozeTemplate": "將 $5$ 人排成一列，要求「甲不排第一位且乙不排最後一位」，若以 $A$ 表甲排首位、$B$ 表乙排末位，合規排法數公式 $5! - \\big(n(A) + n(B) - \\square\\big)$ 中，空格 $\\square$ 應填入 {{blank}}。",
       "clozeAnswer": "$n(A \\cap B)$",
       "clozeOptions": [
         "$n(A \\cap B)$",
@@ -1357,7 +1357,7 @@
       "clozeOptions": [
         "$\\dfrac{5!}{1!2!2!}$",
         "$\\dfrac{5!}{2!2!2!}$",
-        "$\\dfrac{5!}{2!2!}$",
+        "$\\dfrac{5!}{2!}$",
         "$\\dfrac{6!}{1!2!2!}$"
       ],
       "tfStatement": "由字組 `SNOOPY`（共 $6$ 字母，含 $2$ 個 `O`）任取 $3$ 個字母排成一列，可以直接用公式 $\\dfrac{P_3^6}{2!}$ 算出正確排法數。",
@@ -2808,7 +2808,7 @@
         "$\\sqrt{29}$",
         "$\\sqrt{34}$"
       ],
-      "clozeTemplate": "標準差第二公式可記作口訣：$\\sigma = \\sqrt{\\text{平方的平均} - \\text{平均的平方}}$，寫成式子即 $\\sigma = \\sqrt{\\frac{1}{n}\\sum_{i=1}^{n} x_i^2 - {\\text{（}} \\; {{blank}} \\; {\\text{）}}}$。",
+      "clozeTemplate": "標準差第二公式可記作口訣「平方的平均減去平均的平方，再開根號」，即公式 $\\sigma = \\sqrt{\\frac{1}{n}\\sum_{i=1}^{n} x_i^2 - \\square}$ 中，空格 $\\square$ 應填入 {{blank}}。",
       "clozeAnswer": "$\\mu^2$",
       "clozeOptions": [
         "$\\mu^2$",

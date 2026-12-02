@@ -3,11 +3,15 @@
     "id": "CON-10-2-U08-01",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 8,
     "unitTitle": "一維數據分析",
     "section": "甲、平均數",
-    "curriculumCodes": ["D-10-2"],
+    "curriculumCodes": [
+      "D-10-2"
+    ],
     "category": "定義",
     "name": "算術平均數與離均差總和為零",
     "enName": "Arithmetic Mean & Zero Sum of Deviations",
@@ -21,10 +25,19 @@
     "quiz": {
       "mcqPrompt": "已知 $10$ 筆數據的算術平均數為 $60$，若再加入一筆新數據 $82$，則這 $11$ 筆數據的新平均數為何？",
       "mcqCorrect": "$62$",
-      "mcqDistractors": ["$68.2$", "$71$", "$60$"],
+      "mcqDistractors": [
+        "$68.2$",
+        "$71$",
+        "$60$"
+      ],
       "clozeTemplate": "對任意一組 $n$ 筆數據 $x_1, \\dots, x_n$（平均數為 $\\mu$），其所有離均差的總和 $\\sum_{i=1}^{n}(x_i - \\mu)$ 恆等於 {{blank}}。",
       "clozeAnswer": "$0$",
-      "clozeOptions": ["$0$", "$\\mu$", "$n\\mu$", "$\\sigma$"],
+      "clozeOptions": [
+        "$0$",
+        "$\\mu$",
+        "$n\\mu$",
+        "$\\sigma$"
+      ],
       "tfStatement": "將一組 $10$ 筆數據多加入一筆數值為 $20$ 的資料後，整組數據的算術平均數一定會增加 $2$。",
       "tfAnswer": false,
       "tfReason": "錯誤！新平均數為 $\\frac{10\\mu + 20}{11}$，增減幅度取決於 $20$ 與原平均數 $\\mu$ 的大小差距，若 $\\mu > 20$ 平均數反而下降。"
@@ -34,11 +47,15 @@
     "id": "CON-10-2-U08-02",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 8,
     "unitTitle": "一維數據分析",
     "section": "甲、平均數",
-    "curriculumCodes": ["D-10-2"],
+    "curriculumCodes": [
+      "D-10-2"
+    ],
     "category": "定義",
     "name": "加權平均數",
     "enName": "Weighted Arithmetic Mean",
@@ -52,10 +69,19 @@
     "quiz": {
       "mcqPrompt": "甲班 $30$ 人數學平均 $70$ 分，乙班 $20$ 人數學平均 $80$ 分，則兩班合併後的總平均分數為何？",
       "mcqCorrect": "$74$ 分",
-      "mcqDistractors": ["$75$ 分", "$76$ 分", "$72$ 分"],
+      "mcqDistractors": [
+        "$75$ 分",
+        "$76$ 分",
+        "$72$ 分"
+      ],
       "clozeTemplate": "計算加權平均數時，分子為各數值與權數乘積之和 $\\sum x_i w_i$，分母必須除以 {{blank}}。",
       "clozeAnswer": "權數總和 $\\sum w_i$",
-      "clozeOptions": ["權數總和 $\\sum w_i$", "資料項數 $n$", "最大權數", "數值總和 $\\sum x_i$"],
+      "clozeOptions": [
+        "權數總和 $\\sum w_i$",
+        "資料項數 $n$",
+        "最大權數",
+        "數值總和 $\\sum x_i$"
+      ],
       "tfStatement": "將甲、乙兩班人數不同的班級合併計算總平均時，直接把兩班平均相加除以 $2$ 必定等於全體平均。",
       "tfAnswer": false,
       "tfReason": "錯誤！人數較多的班級權重較高，必須以各班人數為權數計算加權平均，唯有兩班人數相同時才等於兩平均之半。"
@@ -65,11 +91,16 @@
     "id": "CON-10-2-U08-03",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 8,
     "unitTitle": "一維數據分析",
     "section": "甲、平均數",
-    "curriculumCodes": ["D-10-2", "N-10-3"],
+    "curriculumCodes": [
+      "D-10-2",
+      "N-10-3"
+    ],
     "category": "公式",
     "name": "幾何平均數與平均成長率",
     "enName": "Geometric Mean & Average Growth Rate",
@@ -83,7 +114,11 @@
     "quiz": {
       "mcqPrompt": "某商品連續兩年的價格漲跌幅分別為第一年上漲 $60\\%$、第二年下跌 $60\\%$，則這兩年的平均年成長率為何？",
       "mcqCorrect": "$-20\\%$（平均每年下跌 $20\\%$）",
-      "mcqDistractors": ["$0\\%$（不漲不跌）", "$-36\\%$（平均每年下跌 $36\\%$）", "$+20\\%$（平均每年上漲 $20\\%$）"],
+      "mcqDistractors": [
+        "$0\\%$（不漲不跌）",
+        "$-36\\%$（平均每年下跌 $36\\%$）",
+        "$+20\\%$（平均每年上漲 $20\\%$）"
+      ],
       "clozeTemplate": "連續 $n$ 期成長率分別為 $r_1, r_2, \\dots, r_n$ 時，平均每期成長率公式為 $r = $ {{blank}}。",
       "clozeAnswer": "$\\sqrt[n]{(1+r_1)(1+r_2)\\cdots(1+r_n)} - 1$",
       "clozeOptions": [
@@ -101,11 +136,15 @@
     "id": "CON-10-2-U08-04",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 8,
     "unitTitle": "一維數據分析",
     "section": "乙、中位數與百分位數",
-    "curriculumCodes": ["D-10-2"],
+    "curriculumCodes": [
+      "D-10-2"
+    ],
     "category": "定義",
     "name": "中位數與抗極端值特性",
     "enName": "Median & Resistance to Outliers",
@@ -119,10 +158,19 @@
     "quiz": {
       "mcqPrompt": "某公司 $9$ 名員工年薪由小到大排列後，若將最高薪總經理的年薪再調高 $500$ 萬元，則下列哪一個統計量「完全不會改變」？",
       "mcqCorrect": "中位數",
-      "mcqDistractors": ["算術平均數", "標準差", "全距"],
+      "mcqDistractors": [
+        "算術平均數",
+        "標準差",
+        "全距"
+      ],
       "clozeTemplate": "將偶數筆（$n = 2m$）數據由小到大排序為 $x_1 \\le x_2 \\le \\cdots \\le x_{2m}$ 時，中位數定義為 {{blank}}。",
       "clozeAnswer": "$\\dfrac{x_m + x_{m+1}}{2}$",
-      "clozeOptions": ["$\\dfrac{x_m + x_{m+1}}{2}$", "$x_m$", "$x_{m+1}$", "$\\dfrac{x_1 + x_{2m}}{2}$"],
+      "clozeOptions": [
+        "$\\dfrac{x_m + x_{m+1}}{2}$",
+        "$x_m$",
+        "$x_{m+1}$",
+        "$\\dfrac{x_1 + x_{2m}}{2}$"
+      ],
       "tfStatement": "任何一組數據的算術平均數都一定大於或等於它的中位數。",
       "tfAnswer": false,
       "tfReason": "錯誤！若資料存在極小的離群值（左偏分布，如全班大多考 90 分但有一人考 0 分），算術平均數會小於中位數。"
@@ -132,11 +180,15 @@
     "id": "CON-10-2-U08-05",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 8,
     "unitTitle": "一維數據分析",
     "section": "乙、中位數與百分位數",
-    "curriculumCodes": ["D-10-2"],
+    "curriculumCodes": [
+      "D-10-2"
+    ],
     "category": "定義",
     "name": "百分位數與四分位數",
     "enName": "Percentiles & Quartiles",
@@ -157,7 +209,12 @@
       ],
       "clozeTemplate": "四分位數 $Q_1, Q_2, Q_3$ 分別對應到百分位數 {{blank}}。",
       "clozeAnswer": "$P_{25}, P_{50}, P_{75}$",
-      "clozeOptions": ["$P_{25}, P_{50}, P_{75}$", "$P_{20}, P_{50}, P_{80}$", "$P_{33}, P_{66}, P_{99}$", "$P_{10}, P_{50}, P_{90}$"],
+      "clozeOptions": [
+        "$P_{25}, P_{50}, P_{75}$",
+        "$P_{20}, P_{50}, P_{80}$",
+        "$P_{33}, P_{66}, P_{99}$",
+        "$P_{10}, P_{50}, P_{90}$"
+      ],
       "tfStatement": "甲班與乙班的數學成績合併成一組後，合併資料的 $P_{50}$ 一定等於甲班 $P_{50}$ 與乙班 $P_{50}$ 的算術平均數。",
       "tfAnswer": false,
       "tfReason": "錯誤！百分位數（含中位數）不具備直接平均或相加的性質，合併後必須重新整體排序計算。"
@@ -167,11 +224,15 @@
     "id": "CON-10-2-U08-06",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 8,
     "unitTitle": "一維數據分析",
     "section": "乙、中位數與百分位數",
-    "curriculumCodes": ["D-10-2"],
+    "curriculumCodes": [
+      "D-10-2"
+    ],
     "category": "方法",
     "name": "百分位數排序計算規則",
     "enName": "Percentile Calculation Procedure",
@@ -192,7 +253,12 @@
       ],
       "clozeTemplate": "計算 $n$ 筆排序資料的 $P_k$ 時，若 $a = n\\times\\frac{k}{100}$ 恰好為整數，則 $P_k = $ {{blank}}。",
       "clozeAnswer": "$\\dfrac{x_a + x_{a+1}}{2}$",
-      "clozeOptions": ["$\\dfrac{x_a + x_{a+1}}{2}$", "$x_a$", "$x_{a+1}$", "$\\dfrac{x_{a-1} + x_a}{2}$"],
+      "clozeOptions": [
+        "$\\dfrac{x_a + x_{a+1}}{2}$",
+        "$x_a$",
+        "$x_{a+1}$",
+        "$\\dfrac{x_{a-1} + x_a}{2}$"
+      ],
       "tfStatement": "有 $15$ 筆由小到大排序的資料，因 $15\\times 0.4 = 6$ 為整數，故 $P_{40}$ 應取第 $6$ 筆資料 $x_6$。",
       "tfAnswer": false,
       "tfReason": "錯誤！當 $a = 6$ 為整數時，須取第 $6$ 筆與第 $7$ 筆的平均 $\\dfrac{x_6 + x_7}{2}$。"
@@ -202,11 +268,15 @@
     "id": "CON-10-2-U08-07",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 8,
     "unitTitle": "一維數據分析",
     "section": "丙、變異數與標準差",
-    "curriculumCodes": ["D-10-2"],
+    "curriculumCodes": [
+      "D-10-2"
+    ],
     "category": "定義",
     "name": "變異數與標準差（定義式）",
     "enName": "Variance & Standard Deviation (Definition)",
@@ -227,7 +297,12 @@
       ],
       "clozeTemplate": "將變異數 $\\sigma^2$ 取正平方根得到標準差 $\\sigma$，最主要的目的是讓離散指標還原成與原數據相同的 {{blank}}。",
       "clozeAnswer": "單位",
-      "clozeOptions": ["單位", "平均數", "總和", "筆數"],
+      "clozeOptions": [
+        "單位",
+        "平均數",
+        "總和",
+        "筆數"
+      ],
       "tfStatement": "依高中 108 課綱定義，計算 $n$ 筆一維數據的標準差時，離均差平方和要除以 $n$ 再開根號。",
       "tfAnswer": true,
       "tfReason": "正確！高中階段採母體標準差公式 $\\sigma = \\sqrt{\\frac{1}{n}\\sum_{i=1}^{n}(x_i-\\mu)^2}$。"
@@ -237,11 +312,15 @@
     "id": "CON-10-2-U08-08",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 8,
     "unitTitle": "一維數據分析",
     "section": "丙、變異數與標準差",
-    "curriculumCodes": ["D-10-2"],
+    "curriculumCodes": [
+      "D-10-2"
+    ],
     "category": "公式",
     "name": "標準差計算公式（平方平均減平均平方）",
     "enName": "Computational Formula for Standard Deviation",
@@ -255,10 +334,19 @@
     "quiz": {
       "mcqPrompt": "已知 $10$ 筆數據的總和為 $50$，平方和 $\\sum_{i=1}^{10} x_i^2 = 340$，則此組數據的標準差為何？",
       "mcqCorrect": "$3$",
-      "mcqDistractors": ["$9$", "$\\sqrt{29}$", "$\\sqrt{34}$"],
-      "clozeTemplate": "標準差第二公式可記作口訣：$\\sigma = \\sqrt{\\text{平方的平均} - \\text{平均的平方}}$，寫成式子即 $\\sigma = \\sqrt{\\frac{1}{n}\\sum_{i=1}^{n} x_i^2 - {\\text{（}} \\; {{blank}} \\; {\\text{）}}}$。",
+      "mcqDistractors": [
+        "$9$",
+        "$\\sqrt{29}$",
+        "$\\sqrt{34}$"
+      ],
+      "clozeTemplate": "標準差第二公式可記作口訣「平方的平均減去平均的平方，再開根號」，即公式 $\\sigma = \\sqrt{\\frac{1}{n}\\sum_{i=1}^{n} x_i^2 - \\square}$ 中，空格 $\\square$ 應填入 {{blank}}。",
       "clozeAnswer": "$\\mu^2$",
-      "clozeOptions": ["$\\mu^2$", "$\\mu$", "$n\\mu^2$", "$\\frac{\\mu^2}{n}$"],
+      "clozeOptions": [
+        "$\\mu^2$",
+        "$\\mu$",
+        "$n\\mu^2$",
+        "$\\frac{\\mu^2}{n}$"
+      ],
       "tfStatement": "對任意一組實數數據，「平方的平均數」恆大於或等於「平均數的平方」。",
       "tfAnswer": true,
       "tfReason": "正確！因為 $\\frac{1}{n}\\sum x_i^2 - \\mu^2 = \\sigma^2 \\ge 0$，故 $\\frac{1}{n}\\sum x_i^2 \\ge \\mu^2$ 恆成立。"
@@ -268,11 +356,15 @@
     "id": "CON-10-2-U08-09",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 8,
     "unitTitle": "一維數據分析",
     "section": "丙、變異數與標準差",
-    "curriculumCodes": ["D-10-2"],
+    "curriculumCodes": [
+      "D-10-2"
+    ],
     "category": "性質",
     "name": "標準差的非負性與零標準差條件",
     "enName": "Non-Negativity & Zero Standard Deviation",
@@ -286,10 +378,19 @@
     "quiz": {
       "mcqPrompt": "下列哪一組數據的標準差最大？",
       "mcqCorrect": "$0, 0, 10, 10$",
-      "mcqDistractors": ["$100, 100, 100, 100$", "$3, 4, 6, 7$", "$50, 51, 51, 52$"],
+      "mcqDistractors": [
+        "$100, 100, 100, 100$",
+        "$3, 4, 6, 7$",
+        "$50, 51, 51, 52$"
+      ],
       "clozeTemplate": "一組數據的標準差 $\\sigma = 0$，當且僅當這組數據滿足 {{blank}}。",
       "clozeAnswer": "所有數據完全相等",
-      "clozeOptions": ["所有數據完全相等", "所有數據皆為 $0$", "平均數等於 $0$", "中位數等於平均數"],
+      "clozeOptions": [
+        "所有數據完全相等",
+        "所有數據皆為 $0$",
+        "平均數等於 $0$",
+        "中位數等於平均數"
+      ],
       "tfStatement": "若甲班數學平均分數高於乙班，則甲班的標準差必定也大於乙班。",
       "tfAnswer": false,
       "tfReason": "錯誤！平均數衡量集中位置，標準差衡量離散程度，兩者彼此獨立，沒有必然的大小關聯。"
@@ -299,11 +400,15 @@
     "id": "CON-10-2-U08-10",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 8,
     "unitTitle": "一維數據分析",
     "section": "丁、數據的伸縮與平移",
-    "curriculumCodes": ["D-10-2"],
+    "curriculumCodes": [
+      "D-10-2"
+    ],
     "category": "定理",
     "name": "數據線性伸縮與平移對平均數、標準差的影響",
     "enName": "Effect of Linear Transformation on Mean & SD",
@@ -324,7 +429,12 @@
       ],
       "clozeTemplate": "若新數據由 $y_i = ax_i + b$ 產生，則新標準差 $\\sigma_y = $ {{blank}}，與平移常數 $b$ 無關。",
       "clozeAnswer": "$|a|\\sigma_x$",
-      "clozeOptions": ["$|a|\\sigma_x$", "$a\\sigma_x$", "$|a|\\sigma_x + b$", "$a^2\\sigma_x$"],
+      "clozeOptions": [
+        "$|a|\\sigma_x$",
+        "$a\\sigma_x$",
+        "$|a|\\sigma_x + b$",
+        "$a^2\\sigma_x$"
+      ],
       "tfStatement": "將全班同學的段考成績每人統一加 $5$ 分後，全班成績的平均數與標準差都會同時增加 $5$ 分。",
       "tfAnswer": false,
       "tfReason": "錯誤！平均數會增加 $5$ 分，但所有人同向平移彼此間距不變，標準差完全不變。"
@@ -334,11 +444,15 @@
     "id": "CON-10-2-U08-11",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 8,
     "unitTitle": "一維數據分析",
     "section": "丁、數據的伸縮與平移",
-    "curriculumCodes": ["D-10-2"],
+    "curriculumCodes": [
+      "D-10-2"
+    ],
     "category": "定義",
     "name": "數據標準化（Z 分數）",
     "enName": "Data Standardization (Z-Score)",

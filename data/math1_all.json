@@ -34,7 +34,7 @@
       "clozeAnswer": "$p \\neq 0$",
       "clozeOptions": [
         "$p \\neq 0$",
-        "$p > 0$",
+        "$q > 0$",
         "$q \\neq 0$",
         "$p \\neq q$"
       ],
@@ -78,7 +78,7 @@
       "clozeAnswer": "除數不為 $0$",
       "clozeOptions": [
         "除數不為 $0$",
-        "兩數皆為正數",
+        "兩數皆為非負數",
         "兩數不相等",
         "被除數不為 $0$"
       ],
@@ -379,7 +379,7 @@
       "mcqCorrect": "$a, b$ 均為有理數",
       "mcqDistractors": [
         "$a, b$ 均為實數",
-        "$a, b$ 均為非負實數",
+        "$a$ 為有理數且 $b$ 為實數",
         "$a, b$ 均為無理數"
       ],
       "clozeTemplate": "若 {{blank}}，且 $a + b\\sqrt{2} = 0$，則必定有 $a = 0$ 且 $b = 0$。",
@@ -387,7 +387,7 @@
       "clozeOptions": [
         "$a, b$ 為有理數",
         "$a, b$ 為實數",
-        "$a, b$ 為正數",
+        "$a$ 為有理數、$b$ 為實數",
         "$a, b$ 為無理數"
       ],
       "tfStatement": "設 $a, b$ 為實數，若 $a + b\\sqrt{3} = 0$，則必有 $a = 0$ 且 $b = 0$。",
@@ -809,8 +809,8 @@
     "name": "有理化分母",
     "enName": "Rationalizing the Denominator",
     "symbol": "\\frac{1}{\\sqrt{a}-\\sqrt{b}} = \\frac{\\sqrt{a}+\\sqrt{b}}{a-b}",
-    "statement": "透過分子、分母同乘適當的有理化因式，將分式分母中的根號消去、化為正整數（有理數）的化簡過程，稱為有理化分母。",
-    "conditions": "若分母為 $\\sqrt{a} \\pm \\sqrt{b}$（$a, b \\ge 0$ 且 $a \\neq b$），其有理化因式為共軛根式 $\\sqrt{a} \\mp \\sqrt{b}$。",
+    "statement": "透過分子、分母同乘適當的有理化因式，將分式分母中的根號消去、化為有理數（常見整理為正整數）的化簡過程，稱為有理化分母。",
+    "conditions": "若分母為 $\\sqrt{a} \\pm \\sqrt{b}$（$a, b$ 為非負有理數且 $a \\neq b$），其有理化因式為共軛根式 $\\sqrt{a} \\mp \\sqrt{b}$。",
     "explanation": "利用平方差公式 $(\\sqrt{a} - \\sqrt{b})(\\sqrt{a} + \\sqrt{b}) = a - b$，能快速消除分母的二次根號，方便做同類根式合併、比較大小或裂項對消。",
     "example": "$\\dfrac{1}{\\sqrt{5} - \\sqrt{3}} = \\dfrac{\\sqrt{5} + \\sqrt{3}}{(\\sqrt{5})^2 - (\\sqrt{3})^2} = \\dfrac{\\sqrt{5} + \\sqrt{3}}{2}$。",
     "pitfall": "分子分母必須「同時」乘上共軛根式，且要注意平方差展開後是 $a - b$ 還是 $\\sqrt{a}^2 - b^2$（如分母為 $2 - \\sqrt{3}$ 時，分母變成 $2^2 - (\\sqrt{3})^2 = 1$）。",
@@ -1447,7 +1447,7 @@
         "$a^n + b^n$",
         "$(a+b)^n$"
       ],
-      "tfStatement": "對所有正整數 $m, n$，$(2^3)^2$ 與 $2^{(3^2)}$ 的值相等。",
+      "tfStatement": "$(2^3)^2$ 與 $2^{(3^2)}$ 的值相等。",
       "tfAnswer": false,
       "tfReason": "錯誤。$(2^3)^2 = 2^{3 \\times 2} = 2^6 = 64$，而 $2^{(3^2)} = 2^9 = 512$，兩者不相等。"
     }
@@ -2461,9 +2461,9 @@
         "$(-x, -y)$",
         "$(y, x)$"
       ],
-      "tfStatement": "若 $B$ 是點 $A$ 對於直線 $L$ 的對稱點，則直線 $L$ 必為線段 $\\overline{AB}$ 的中垂線。",
+      "tfStatement": "設點 $A$ 不在直線 $L$ 上，若 $B$ 是點 $A$ 對於直線 $L$ 的對稱點，則直線 $L$ 必為線段 $\\overline{AB}$ 的中垂線。",
       "tfAnswer": true,
-      "tfReason": "正確！軸對稱的定義即為 $L$ 垂直平分 $\\overline{AB}$（特別當 $A$ 在 $L$ 上時對稱點為自己）。"
+      "tfReason": "正確！當 $A$ 不在 $L$ 上時，$A, B$ 為相異兩點，依軸對稱定義，直線 $L$ 必垂直平分線段 $\\overline{AB}$。"
     }
   },
   {
@@ -2747,7 +2747,7 @@
     "name": "阿波羅尼斯圓",
     "enName": "Circle of Apollonius",
     "symbol": "\\overline{PA} = k\\overline{PB} \\quad (k > 0,\\; k \\neq 1)",
-    "statement": "在坐標平面上，與兩定點 $A, B$ 的距離比值恆為正數 $k$（即 $\\overline{PA} : \\overline{PB} = k : 1$）的所有動點 $P$，當 $k > 0$ 且 $k \\neq 1$ 時，其軌跡圖形必為一個圓，稱為阿波羅尼斯圓。",
+    "statement": "在坐標平面上，與兩相異定點 $A, B$ 的距離比值恆為正數 $k$（即 $\\overline{PA} : \\overline{PB} = k : 1$）的所有動點 $P$，當 $k > 0$ 且 $k \\neq 1$ 時，其軌跡圖形必為一個圓，稱為阿波羅尼斯圓。",
     "conditions": "必須滿足「$k > 0$ 且 $k \\neq 1$」；若 $k = 1$（即 $\\overline{PA} = \\overline{PB}$），軌跡退化為線段 $\\overline{AB}$ 的中垂線而非圓。",
     "explanation": "將 $\\overline{PA}^2 = k^2 \\overline{PB}^2$ 展開後，因 $k^2 \\neq 1$，$x^2$ 與 $y^2$ 項同係數不消去，整理配方即可得標準圓方程式。",
     "example": "動點 $P(x, y)$ 滿足到 $A(-1, 0)$ 距離是到 $B(2, 0)$ 距離的 $2$ 倍（$k = 2 \\neq 1$），平方化簡得 $(x-3)^2 + y^2 = 4$ 為一圓。",
@@ -2761,7 +2761,7 @@
         "當 $k > 1$ 時為一圓，當 $0 < k < 1$ 時無圖形",
         "軌跡必為一條直線"
       ],
-      "clozeTemplate": "平面上動點 $P$ 滿足 $\\overline{PA} = k\\overline{PB}$ 形成阿波羅尼斯圓的必要條件為 $k > 0$ 且 {{blank}}。",
+      "clozeTemplate": "平面上動點 $P$ 滿足到兩相異定點 $A, B$ 的距離比 $\\overline{PA} = k\\overline{PB}$ 形成阿波羅尼斯圓的充要條件為 $k > 0$ 且 {{blank}}。",
       "clozeAnswer": "$k \\neq 1$",
       "clozeOptions": [
         "$k \\neq 1$",
@@ -2791,7 +2791,7 @@
     "name": "點與圓的位置關係及最值距離",
     "enName": "Point-Circle Position & Extremal Distances",
     "symbol": "\\max = \\overline{PM} + r,\\; \\min = |\\overline{PM} - r|",
-    "statement": "設圓 $C$ 圓心為 $M(h, k)$、半徑為 $r$，點 $P(x_0, y_0)$ 到圓心距離為 $\\overline{MP}$：(1) $\\overline{MP} < r$（圓內）；(2) $\\overline{MP} = r$（圓上）；(3) $\\overline{MP} > r$（圓外）。當 $P$ 不在圓上時，圓上各點到 $P$ 的最大距離為 $\\overline{PM} + r$，最小距離為 $|\\overline{PM} - r|$（兩最值點皆落在直線 $PM$ 與圓的交點上）。",
+    "statement": "設圓 $C$ 圓心為 $M(h, k)$、半徑為 $r$，點 $P(x_0, y_0)$ 到圓心距離為 $\\overline{MP}$：(1) $\\overline{MP} < r$（圓內）；(2) $\\overline{MP} = r$（圓上）；(3) $\\overline{MP} > r$（圓外）。當 $P$ 不在圓上時，圓上各點到 $P$ 的最大距離為 $\\overline{PM} + r$，最小距離為 $|\\overline{PM} - r|$（當 $P \\neq M$ 時，兩最值點皆落在直線 $PM$ 與圓的交點上；若 $P = M$，圓上各點到 $P$ 距離皆為 $r$）。",
     "conditions": "點 $P$ 在圓外時最小距離為 $\\overline{PM} - r$；點 $P$ 在圓內時最小距離為 $r - \\overline{PM}$，統寫為 $|\\overline{PM} - r|$。",
     "explanation": "實作上判定點在圓內、圓上或圓外，可直接將點 $(x_0, y_0)$ 代入標準式左側與 $r^2$ 比較（或代入一般式左側與 $0$ 比較，須 $x^2, y^2$ 係數為 $+1$）。",
     "example": "圓 $(x-1)^2 + (y-2)^2 = 2$（圓心 $(1,2), r=\\sqrt{2}$），原點 $(0,0)$ 代入得 $1 + 4 = 5 > 2$，故原點在圓外。",
@@ -3761,7 +3761,7 @@
     "enName": "Intercepts & Discriminant Classification",
     "symbol": "D = b^2 - 4ac \\; (>,\\; =,\\; < 0)",
     "statement": "設二次函數 $y = ax^2 + bx + c$（$a \\neq 0$），判別式 $D = b^2 - 4ac$：(1) 與 $y$ 軸恆恰有一個交點 $(0, c)$；(2) 與 $x$ 軸的交點數由 $D$ 決定：$D > 0$ 交於相異兩點、$D = 0$ 相切於一點（頂點在 $x$ 軸上）、$D < 0$ 不相交。",
-    "conditions": "必須 $a \\neq 0$；頂點縱坐標為 $-\\dfrac{D}{4a}$，因此 $D$ 的正負直接決定頂點在 $x$ 軸上方、上方相切還是下方。",
+    "conditions": "必須 $a \\neq 0$；頂點縱坐標為 $-\\dfrac{D}{4a}$，因此由 $D$ 與開口方向 $a$ 的正負，即可決定頂點位於 $x$ 軸上方、恰好在 $x$ 軸上（相切）或 $x$ 軸下方。",
     "explanation": "求與 $x$ 軸交點即解 $ax^2 + bx + c = 0$ 的實根，故一元二次方程式的判別式 $D$ 完美連結了代數實根個數與拋物線幾何位置。",
     "example": "$y = x^2 - 2x + 3$ 的 $D = (-2)^2 - 4(1)(3) = -8 < 0$，與 $x$ 軸無交點，但與 $y$ 軸仍交於 $(0, 3)$。",
     "pitfall": "別把 $x$ 軸與 $y$ 軸搞混：二次函數與 $y$ 軸「永遠恰有一交點」，與 $x$ 軸才有可能 $0$、$1$ 或 $2$ 個交點！",
@@ -3849,7 +3849,7 @@
     "name": "點對稱圖形、對稱中心與原點對稱條件",
     "enName": "Point Symmetry & Odd Function Condition",
     "symbol": "\\text{對稱原點} \\iff f(-x) = -f(x)",
-    "statement": "若圖形 $\\Gamma$ 上任一點 $P$ 對於定點 $O$ 的對稱點 $Q$（使 $O$ 為 $\\overline{PQ}$ 中點）亦在 $\\Gamma$ 上，則稱 $\\Gamma$ 為點對稱圖形、$O$ 為對稱中心（在微積分中亦稱反曲點）。函數 $y = f(x)$ 的圖形對稱於原點 $(0, 0)$ 的充要條件為 $f(-x) = -f(x)$。",
+    "statement": "若圖形 $\\Gamma$ 上任一點 $P$ 對於定點 $O$ 的對稱點 $Q$（使 $O$ 為 $\\overline{PQ}$ 中點）亦在 $\\Gamma$ 上，則稱 $\\Gamma$ 為點對稱圖形、$O$ 為對稱中心（特別地，三次函數的對稱中心在微積分中恰為其反曲點）。函數 $y = f(x)$ 的圖形對稱於原點 $(0, 0)$ 的充要條件為 $f(-x) = -f(x)$。",
     "conditions": "$f(-x) = -f(x)$ 僅檢驗「對稱中心恰好在原點 $(0, 0)$」的點對稱（奇函數）；一般三次函數雖皆為點對稱，但對稱中心不在原點時不滿足 $f(-x) = -f(x)$。",
     "explanation": "形如 $y = ax^3$ 與 $y = ax^3 + px$（僅含奇次項）的函數皆滿足 $f(-x) = -f(x)$，故圖形皆通過原點且以原點為對稱中心。",
     "example": "$f(x) = 2x^3 - 3x$ 滿足 $f(-x) = -2x^3 + 3x = -f(x)$，故對稱於原點；但 $g(x) = 2(x-4)^3 + 3(x-4) + 5$ 對稱中心在 $(4, 5)$，不滿足 $g(-x) = -g(x)$。",
@@ -3934,7 +3934,7 @@
       "F-10-2"
     ],
     "category": "定理",
-    "name": "三次函數標準式、對稱中心與無極值性",
+    "name": "三次函數標準式、對稱中心與無最大／最小值",
     "enName": "Cubic Standard Form & Center of Symmetry",
     "symbol": "y = a(x - h)^3 + p(x - h) + k,\\; h = -\\frac{b}{3a}",
     "statement": "任意三次函數 $y = f(x) = ax^3 + bx^2 + cx + d$（$a \\neq 0$）皆可配三次方消去二次項，表為標準式 $y = a(x - h)^3 + p(x - h) + k$。其圖形必為點對稱曲線，對稱中心為 $(h, k) = \\left(-\\dfrac{b}{3a},\\; f\\left(-\\dfrac{b}{3a}\\right)\\right)$，且在全體實數上「既無最大值也無最小值」（至少與 $x$ 軸交於一點）。",
@@ -4348,9 +4348,9 @@
         "僅需假設 $x \\neq 5$ 後直接消去 $(x - 5)$"
       ],
       "clozeTemplate": "不等式兩邊含有未知數的公因式 $C(x)$ 時不可直接約去，正確步驟是先 {{blank}} 再提出公因式分解。",
-      "clozeAnswer": "移項使等號一側為 $0$",
+      "clozeAnswer": "移項使不等號一側為 $0$",
       "clozeOptions": [
-        "移項使等號一側為 $0$",
+        "移項使不等號一側為 $0$",
         "兩邊平方",
         "兩邊取對數",
         "直接同除以 $C(x)$"

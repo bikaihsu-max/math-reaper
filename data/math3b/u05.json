@@ -3,11 +3,15 @@
     "id": "CON-11B-1-U05-01",
     "bookId": "math3b",
     "book": "數學 3B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 5,
     "unitTitle": "對數函數",
     "section": "甲、對數函數及其圖形",
-    "curriculumCodes": ["F-11B-2"],
+    "curriculumCodes": [
+      "F-11B-2"
+    ],
     "category": "定義",
     "name": "對數函數的定義與圖形特徵",
     "enName": "Definition & Graph Features of Logarithmic Functions",
@@ -43,11 +47,15 @@
     "id": "CON-11B-1-U05-02",
     "bookId": "math3b",
     "book": "數學 3B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 5,
     "unitTitle": "對數函數",
     "section": "甲、對數函數及其圖形",
-    "curriculumCodes": ["F-11B-2"],
+    "curriculumCodes": [
+      "F-11B-2"
+    ],
     "category": "性質",
     "name": "對數函數的單調性、對稱性與凹性",
     "enName": "Monotonicity, Symmetry & Concavity of Logarithmic Functions",
@@ -83,11 +91,15 @@
     "id": "CON-11B-1-U05-03",
     "bookId": "math3b",
     "book": "數學 3B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 5,
     "unitTitle": "對數函數",
     "section": "甲、對數函數及其圖形",
-    "curriculumCodes": ["F-11B-2"],
+    "curriculumCodes": [
+      "F-11B-2"
+    ],
     "category": "性質",
     "name": "指數函數與對數函數的對稱關係",
     "enName": "Symmetry Between Exponential & Logarithmic Functions",
@@ -123,11 +135,15 @@
     "id": "CON-11B-1-U05-04",
     "bookId": "math3b",
     "book": "數學 3B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 5,
     "unitTitle": "對數函數",
     "section": "甲、對數函數及其圖形",
-    "curriculumCodes": ["F-11B-2"],
+    "curriculumCodes": [
+      "F-11B-2"
+    ],
     "category": "定義",
     "name": "自然對數與自然對數函數 $y = \\ln x$",
     "enName": "Natural Logarithm & Natural Logarithmic Function",
@@ -163,11 +179,15 @@
     "id": "CON-11B-1-U05-05",
     "bookId": "math3b",
     "book": "數學 3B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 5,
     "unitTitle": "對數函數",
     "section": "乙、對數函數的應用",
-    "curriculumCodes": ["F-11B-2"],
+    "curriculumCodes": [
+      "F-11B-2"
+    ],
     "category": "方法",
     "name": "對數方程式的解法與真數大於零驗根",
     "enName": "Solving Logarithmic Equations & Extraneous Root Check",
@@ -203,11 +223,15 @@
     "id": "CON-11B-1-U05-06",
     "bookId": "math3b",
     "book": "數學 3B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 5,
     "unitTitle": "對數函數",
     "section": "乙、對數函數的應用",
-    "curriculumCodes": ["F-11B-2"],
+    "curriculumCodes": [
+      "F-11B-2"
+    ],
     "category": "方法",
     "name": "對數不等式的解法",
     "enName": "Solving Logarithmic Inequalities",
@@ -226,7 +250,7 @@
         "$x \\ge 11$",
         "$2 < x \\le \\dfrac{19}{9}$"
       ],
-      "clozeTemplate": "解對數不等式 $\\log_a f(x) < c$（$0 < a < 1$）時，除了去掉對數並將不等號反向得 $f(x) > a^c$ 外，若反向為 $f(x) < a^c$ 的情形更務必同時與 {{blank}} 取交集。",
+      "clozeTemplate": "解對數不等式 $\\log_a f(x) > c$（$0 < a < 1$）時，去掉對數並將不等號反向得 $f(x) < a^c$ 後，務必同時與真數條件 {{blank}} 取交集。",
       "clozeAnswer": "$f(x) > 0$",
       "clozeOptions": [
         "$f(x) > 0$",
@@ -243,15 +267,19 @@
     "id": "CON-11B-1-U05-07",
     "bookId": "math3b",
     "book": "數學 3B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 5,
     "unitTitle": "對數函數",
     "section": "乙、對數函數的應用",
-    "curriculumCodes": ["F-11B-2"],
+    "curriculumCodes": [
+      "F-11B-2"
+    ],
     "category": "方法",
     "name": "利用常用對數解複利倍增與成長門檻問題",
     "enName": "Solving Compounding & Threshold Problems via Common Logarithms",
-    "symbol": "(1 + r)^n \\ge M \\iff n \\ge \\frac{\\log M}{\\log(1+r)} \\; (r > 0)",
+    "symbol": "(1 + r)^n \\ge M \\iff n \\ge \\frac{\\log M}{\\log(1+r)} \\; (r > 0,\\; M > 0)",
     "statement": "在複利投資翻倍、人口突破門檻或過濾膜衰減至指定比例等指數模型中，當未知期數（或張數）$n$ 位於指數位置時（形如 $b^n \\ge M$ 或 $b^n \\le M$），可將不等式兩邊同取常用對數 $\\log$，利用 $\\log(b^n) = n\\log b$ 將 $n$ 降回一次式求解。因題目多求「至少需要幾期（整數）」，解出 $n$ 的下界小數值後須無條件進位取最小整數。",
     "conditions": "除以 $\\log b$ 時務必先判斷其正負號：成長模型 $b > 1$ 時 $\\log b > 0$，不等號不變；衰退模型 $0 < b < 1$ 時 $\\log b < 0$，兩邊同除負數時不等號必須反向！",
     "explanation": "看到未知數卡在指數頭上拿不下來？拿出「常用對數 $\\log$」往兩邊一敲，指數立刻掉下來變成乘法，接下來只是小學生除法，最後記得「至少幾期要無條件進位」就收工！",
@@ -283,11 +311,15 @@
     "id": "CON-11B-1-U05-08",
     "bookId": "math3b",
     "book": "數學 3B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 5,
     "unitTitle": "對數函數",
     "section": "乙、對數函數的應用",
-    "curriculumCodes": ["F-11B-2"],
+    "curriculumCodes": [
+      "F-11B-2"
+    ],
     "category": "方法",
     "name": "運用自然對數 $\\ln$ 解連續複利與衰減時間問題",
     "enName": "Solving Continuous Growth & Decay Time via Natural Logarithm",

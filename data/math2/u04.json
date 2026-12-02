@@ -3,11 +3,15 @@
     "id": "CON-10-2-U04-01",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 4,
     "unitTitle": "排列",
     "section": "甲、直線排列",
-    "curriculumCodes": ["D-10-3"],
+    "curriculumCodes": [
+      "D-10-3"
+    ],
     "category": "定義",
     "name": "階乘與全排列（含 $0! = 1$）",
     "enName": "Factorial & Full Permutations",
@@ -21,10 +25,19 @@
     "quiz": {
       "mcqPrompt": "關於階乘符號的定義與性質，下列哪一個等式**正確**？",
       "mcqCorrect": "$0! = 1$ 且 $6! = 6 \\times 5!$",
-      "mcqDistractors": ["$0! = 0$", "$(3 + 2)! = 3! + 2!$", "$(2 \\times 3)! = 2! \\times 3!$"],
+      "mcqDistractors": [
+        "$0! = 0$",
+        "$(3 + 2)! = 3! + 2!$",
+        "$(2 \\times 3)! = 2! \\times 3!$"
+      ],
       "clozeTemplate": "為了讓排列組合公式在邊界情況維持一致，數學上特別規定 $0! = $ {{blank}}。",
       "clozeAnswer": "$1$",
-      "clozeOptions": ["$1$", "$0$", "無定義", "$-1$"],
+      "clozeOptions": [
+        "$1$",
+        "$0$",
+        "無定義",
+        "$-1$"
+      ],
       "tfStatement": "將 $4$ 位不同同學排成一列照相，因為順序不同視為不同排法，共有 $4! = 24$ 種排法。",
       "tfAnswer": true,
       "tfReason": "正確！$4$ 個相異元素的全排列數為 $4! = 4\\times 3\\times 2\\times 1 = 24$。"
@@ -34,11 +47,15 @@
     "id": "CON-10-2-U04-02",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 4,
     "unitTitle": "排列",
     "section": "甲、直線排列",
-    "curriculumCodes": ["D-10-3"],
+    "curriculumCodes": [
+      "D-10-3"
+    ],
     "category": "公式",
     "name": "直線排列公式 $P_k^n$",
     "enName": "k-Permutations of n Distinct Objects",
@@ -52,10 +69,19 @@
     "quiz": {
       "mcqPrompt": "已知 $P_2^n = 56$，則正整數 $n$ 之值為何？",
       "mcqCorrect": "$8$",
-      "mcqDistractors": ["$7$", "$28$", "$14$"],
+      "mcqDistractors": [
+        "$7$",
+        "$28$",
+        "$14$"
+      ],
       "clozeTemplate": "以階乘表示，直線排列數 $P_k^n = $ {{blank}}（其中 $0 \\le k \\le n$）。",
       "clozeAnswer": "$\\dfrac{n!}{(n-k)!}$",
-      "clozeOptions": ["$\\dfrac{n!}{(n-k)!}$", "$\\dfrac{n!}{k!}$", "$\\dfrac{n!}{k!(n-k)!}$", "$\\dfrac{(n-k)!}{n!}$"],
+      "clozeOptions": [
+        "$\\dfrac{n!}{(n-k)!}$",
+        "$\\dfrac{n!}{k!}$",
+        "$\\dfrac{n!}{k!(n-k)!}$",
+        "$\\dfrac{(n-k)!}{n!}$"
+      ],
       "tfStatement": "規定 $P_0^n = 1$（從 $n$ 個不同事物中不取任何一物只有 $1$ 種方法），與公式 $\\dfrac{n!}{(n-0)!} = 1$ 完全相容。",
       "tfAnswer": true,
       "tfReason": "正確！$P_0^n = \\frac{n!}{n!} = 1$，邊界規定與階乘公式完全一致。"
@@ -65,11 +91,16 @@
     "id": "CON-10-2-U04-03",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 4,
     "unitTitle": "排列",
     "section": "甲、直線排列",
-    "curriculumCodes": ["D-10-3", "D-10-1"],
+    "curriculumCodes": [
+      "D-10-3",
+      "D-10-1"
+    ],
     "category": "方法",
     "name": "有條件直線排列三大策略（受限優先、扣除、取捨）",
     "enName": "Constrained Permutation Strategies",
@@ -83,10 +114,19 @@
     "quiz": {
       "mcqPrompt": "用數字 $0, 1, 2, 3, 4$ 排成各位數字均相異的三位數，共可排出幾個不同的三位數？",
       "mcqCorrect": "$48$ 個",
-      "mcqDistractors": ["$60$ 個", "$36$ 個", "$100$ 個"],
-      "clozeTemplate": "將 $5$ 人排成一列，要求「甲不排第一位且乙不排最後一位」，若以 $A$ 表甲排首位、$B$ 表乙排末位，合規排法數應列式為 $5! - (n(A) + n(B) - {\\text{（}} \\; {{blank}} \\; {\\text{）}})$。",
+      "mcqDistractors": [
+        "$60$ 個",
+        "$36$ 個",
+        "$100$ 個"
+      ],
+      "clozeTemplate": "將 $5$ 人排成一列，要求「甲不排第一位且乙不排最後一位」，若以 $A$ 表甲排首位、$B$ 表乙排末位，合規排法數公式 $5! - \\big(n(A) + n(B) - \\square\\big)$ 中，空格 $\\square$ 應填入 {{blank}}。",
       "clozeAnswer": "$n(A \\cap B)$",
-      "clozeOptions": ["$n(A \\cap B)$", "$n(A \\cup B)$", "$n(A')$", "$2n(A \\cap B)$"],
+      "clozeOptions": [
+        "$n(A \\cap B)$",
+        "$n(A \\cup B)$",
+        "$n(A')$",
+        "$2n(A \\cap B)$"
+      ],
       "tfStatement": "用數字 $0, 1, 2, 3, 4$ 排數字不重複的三位偶數時，可直接由「個位選 $0,2,4$ 有 $3$ 種、百位扣掉 $0$ 與個位剩 $3$ 種、十位剩 $3$ 種」算出 $3\\times 3\\times 3 = 27$ 種。",
       "tfAnswer": false,
       "tfReason": "錯誤！當個位選 $0$ 時百位有 $4$ 種選法，當個位選 $2$ 或 $4$ 時百位才剩 $3$ 種，必須分類相加：$1\\times 4\\times 3 + 2\\times 3\\times 3 = 30$ 種。"
@@ -96,11 +136,15 @@
     "id": "CON-10-2-U04-04",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 4,
     "unitTitle": "排列",
     "section": "甲、直線排列",
-    "curriculumCodes": ["D-10-3"],
+    "curriculumCodes": [
+      "D-10-3"
+    ],
     "category": "方法",
     "name": "完全相鄰（捆綁法）與完全不相鄰（插空隙法）",
     "enName": "Grouping Method & Gap Insertion Method",
@@ -114,10 +158,19 @@
     "quiz": {
       "mcqPrompt": "$5$ 位男生與 $3$ 位女生排成一列，若要求「$3$ 位女生必須完全不相鄰」，共有幾種排法？",
       "mcqCorrect": "$5! \\times P_3^6$",
-      "mcqDistractors": ["$8! - 6! \\times 3!$", "$5! \\times P_3^5$", "$3! \\times P_5^4$"],
+      "mcqDistractors": [
+        "$8! - 6! \\times 3!$",
+        "$5! \\times P_3^5$",
+        "$3! \\times P_5^4$"
+      ],
       "clozeTemplate": "將 $4$ 位大人與 $3$ 位小孩排成一列，若要求 $3$ 位小孩必須完全相鄰，依捆綁法總排法數為 {{blank}}。",
       "clozeAnswer": "$5! \\times 3!$",
-      "clozeOptions": ["$5! \\times 3!$", "$5!$", "$4! \\times 3!$", "$7! - 4!\\times P_3^5$"],
+      "clozeOptions": [
+        "$5! \\times 3!$",
+        "$5!$",
+        "$4! \\times 3!$",
+        "$7! - 4!\\times P_3^5$"
+      ],
       "tfStatement": "將 $4$ 男 $3$ 女排成一列，欲求「$3$ 女完全分開」的排法數，可以用「全部排法 $7!$ 減去 $3$ 女完全相鄰的排法 $5!\\times 3!$」求得。",
       "tfAnswer": false,
       "tfReason": "錯誤！$7! - 5!\\times 3!$ 裡還包含「恰有 $2$ 女相鄰、第 $3$ 女分開」的排法，並不是 $3$ 女完全分開；正確應用插空隙法 $4!\\times P_3^5$。"
@@ -127,11 +180,15 @@
     "id": "CON-10-2-U04-05",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 4,
     "unitTitle": "排列",
     "section": "乙、有相同物的排列",
-    "curriculumCodes": ["D-10-3"],
+    "curriculumCodes": [
+      "D-10-3"
+    ],
     "category": "公式",
     "name": "有相同物的全排列公式",
     "enName": "Permutations with Identical Objects",
@@ -152,7 +209,12 @@
       ],
       "clozeTemplate": "將 $0, 0, 1, 1, 2, 2$ 六個數字全部排成六位數，用全部減去 $0$ 在首位，列式應為 $\\dfrac{6!}{2!2!2!} - $ {{blank}}。",
       "clozeAnswer": "$\\dfrac{5!}{1!2!2!}$",
-      "clozeOptions": ["$\\dfrac{5!}{1!2!2!}$", "$\\dfrac{5!}{2!2!2!}$", "$\\dfrac{5!}{2!2!}$", "$\\dfrac{6!}{1!2!2!}$"],
+      "clozeOptions": [
+        "$\\dfrac{5!}{1!2!2!}$",
+        "$\\dfrac{5!}{2!2!2!}$",
+        "$\\dfrac{5!}{2!}$",
+        "$\\dfrac{6!}{1!2!2!}$"
+      ],
       "tfStatement": "由字組 `SNOOPY`（共 $6$ 字母，含 $2$ 個 `O`）任取 $3$ 個字母排成一列，可以直接用公式 $\\dfrac{P_3^6}{2!}$ 算出正確排法數。",
       "tfAnswer": false,
       "tfReason": "錯誤！有相同物且「只取部分」時，可能選出 $0$ 個、$1$ 個或 $2$ 個 `O`，重複倍率不同，不可直接除以 $2!$，必須按取到 `O` 的個數分類計算。"
@@ -162,11 +224,15 @@
     "id": "CON-10-2-U04-06",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 4,
     "unitTitle": "排列",
     "section": "乙、有相同物的排列",
-    "curriculumCodes": ["D-10-3"],
+    "curriculumCodes": [
+      "D-10-3"
+    ],
     "category": "方法",
     "name": "棋盤捷徑與定序問題（相同物排列模型）",
     "enName": "Grid Shortest Paths & Fixed-Order Permutations",
@@ -180,10 +246,19 @@
     "quiz": {
       "mcqPrompt": "掛有三串氣球，第一串有 $2$ 顆、第二串有 $3$ 顆、第三串有 $3$ 顆（共 $8$ 顆）。每次射擊必須射破該串目前最下方那一顆，全部射完共有幾種射破順序？",
       "mcqCorrect": "$\\dfrac{8!}{2!3!3!}$ 種",
-      "mcqDistractors": ["$8!$ 種", "$2!3!3!$ 種", "$3^8$ 種"],
+      "mcqDistractors": [
+        "$8!$ 種",
+        "$2!3!3!$ 種",
+        "$3^8$ 種"
+      ],
       "clozeTemplate": "在方格街道中，欲從起點向東走 $4$ 格、向北走 $3$ 格到達終點，共有 {{blank}} 條不同捷徑。",
       "clozeAnswer": "$\\dfrac{7!}{4!3!} = 35$",
-      "clozeOptions": ["$\\dfrac{7!}{4!3!} = 35$", "$4!\\times 3! = 144$", "$7! = 5040$", "$3^4 = 81$"],
+      "clozeOptions": [
+        "$\\dfrac{7!}{4!3!} = 35$",
+        "$4!\\times 3! = 144$",
+        "$7! = 5040$",
+        "$3^4 = 81$"
+      ],
       "tfStatement": "將 $6$ 個不同物件 $A, B, C, D, E, F$ 排成一列，若規定 $A$ 必須排在 $B$ 的左邊（不一定相鄰），排法數恰好為全部排法的一半 $\\dfrac{6!}{2!} = 360$ 種。",
       "tfAnswer": true,
       "tfReason": "正確！將 $A, B$ 視為相同物（或依對稱性 $A$ 在 $B$ 左與 $B$ 在 $A$ 左各占一半），得 $\\frac{6!}{2!} = 360$ 種。"
@@ -193,11 +268,15 @@
     "id": "CON-10-2-U04-07",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 4,
     "unitTitle": "排列",
     "section": "丙、重複排列",
-    "curriculumCodes": ["D-10-3"],
+    "curriculumCodes": [
+      "D-10-3"
+    ],
     "category": "公式",
     "name": "重複排列公式 $n^k$（底數與指數判別）",
     "enName": "Permutations with Repetition",
@@ -211,10 +290,19 @@
     "quiz": {
       "mcqPrompt": "將 $4$ 本不同的參考書全部分給甲、乙、丙 $3$ 位同學（每人可兼得，亦可不得），共有幾種分法？",
       "mcqCorrect": "$3^4 = 81$ 種",
-      "mcqDistractors": ["$4^3 = 64$ 種", "$P_3^4 = 24$ 種", "$4! = 24$ 種"],
+      "mcqDistractors": [
+        "$4^3 = 64$ 種",
+        "$P_3^4 = 24$ 種",
+        "$4! = 24$ 種"
+      ],
       "clozeTemplate": "將 $k$ 個相異物件任意分給 $n$ 個相異容器（允許空容器）時，每個物件有 $n$ 種去處，總分法數為 {{blank}}。",
       "clozeAnswer": "$n^k$",
-      "clozeOptions": ["$n^k$", "$k^n$", "$P_k^n$", "$n!\\cdot k!$"],
+      "clozeOptions": [
+        "$n^k$",
+        "$k^n$",
+        "$P_k^n$",
+        "$n!\\cdot k!$"
+      ],
       "tfStatement": "將 $5$ 名新生任意分發到甲、乙、丙 $3$ 個班級，總分發方法數為 $5^3 = 125$ 種。",
       "tfAnswer": false,
       "tfReason": "錯誤！新生不能分身，每位新生有 $3$ 個班可選，$5$ 位新生共有 $3^5 = 243$ 種分法。"
@@ -224,11 +312,15 @@
     "id": "CON-10-2-U04-08",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 4,
     "unitTitle": "排列",
     "section": "丙、重複排列",
-    "curriculumCodes": ["D-10-3"],
+    "curriculumCodes": [
+      "D-10-3"
+    ],
     "category": "方法",
     "name": "重複排列的「至少一個」反面扣除與容量上限",
     "enName": "Complement Counting in Repetition Permutations",
@@ -242,10 +334,19 @@
     "quiz": {
       "mcqPrompt": "$5$ 位旅客任意入住甲、乙、丙 $3$ 間房間，但每間最多只能住 $4$ 人，則合法的入住方法共有幾種？",
       "mcqCorrect": "$3^5 - 3 = 240$ 種",
-      "mcqDistractors": ["$3^5 - 2^5 = 211$ 種", "$5^3 - 3 = 122$ 種", "$3^5 - 1 = 242$ 種"],
+      "mcqDistractors": [
+        "$3^5 - 2^5 = 211$ 種",
+        "$5^3 - 3 = 122$ 種",
+        "$3^5 - 1 = 242$ 種"
+      ],
       "clozeTemplate": "將 $4$ 本不同書分給甲、乙、丙三人，要求「甲至少分得 $1$ 本」的正確反面扣除列式為 {{blank}}。",
       "clozeAnswer": "$3^4 - 2^4$",
-      "clozeOptions": ["$3^4 - 2^4$", "$4 \\times 3^3$", "$3^4 - 1$", "$3^4 - 3 \\times 2^4$"],
+      "clozeOptions": [
+        "$3^4 - 2^4$",
+        "$4 \\times 3^3$",
+        "$3^4 - 1$",
+        "$3^4 - 3 \\times 2^4$"
+      ],
       "tfStatement": "將 $4$ 本不同書分給甲、乙、丙三人，要求甲「恰好」分得 $1$ 本，則可先從 $4$ 本選 $1$ 本給甲，剩餘 $3$ 本全分給乙、丙，共 $4 \\times 2^3 = 32$ 種。",
       "tfAnswer": true,
       "tfReason": "正確！因為剩餘 $3$ 本「完全不再分給甲」，甲只拿到那唯一 $1$ 本，故完全不會產生重複計數。"

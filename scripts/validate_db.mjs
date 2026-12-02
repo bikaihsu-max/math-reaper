@@ -122,6 +122,28 @@ for (const book of BOOKS) {
       if (!item.quiz.clozeTemplate.includes('{{blank}}')) {
         errors.push({ id: item.id, field: 'quiz.clozeTemplate', reason: 'Missing {{blank}}' });
       }
+      {
+        const reBlankInMath = /\$(?:\\.|[^$\\])+\$/g;
+        let bm;
+        while ((bm = reBlankInMath.exec(item.quiz.clozeTemplate)) !== null) {
+          if (bm[0].includes('{{blank}}')) {
+            errors.push({
+              id: item.id,
+              field: 'quiz.clozeTemplate',
+              reason: '{{blank}} must not be placed inside $...$ math delimiters'
+            });
+          }
+        }
+      }
+      const normOpt = (s) => String(s).replace(/\s+/g, '').trim();
+      const mcqSet = new Set([item.quiz.mcqCorrect, ...item.quiz.mcqDistractors].map(normOpt));
+      if (mcqSet.size !== item.quiz.mcqDistractors.length + 1) {
+        errors.push({ id: item.id, field: 'quiz.mcq', reason: 'Duplicate MCQ options detected' });
+      }
+      const clozeSet = new Set(item.quiz.clozeOptions.map(normOpt));
+      if (clozeSet.size !== item.quiz.clozeOptions.length) {
+        errors.push({ id: item.id, field: 'quiz.clozeOptions', reason: 'Duplicate cloze options detected' });
+      }
       if (!item.quiz.clozeOptions.includes(item.quiz.clozeAnswer)) {
         errors.push({
           id: item.id,

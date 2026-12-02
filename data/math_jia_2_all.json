@@ -1342,7 +1342,7 @@
     "enName": "Polar Form, Argument & Principal Argument of a Complex Number",
     "symbol": "z = r(\\cos\\theta + i\\sin\\theta),\\quad r = |z| \\ge 0,\\; \\operatorname{Arg}(z) \\in [0, 2\\pi)",
     "statement": "非零複數 $z = a + bi$ 對應點 $P(a, b)$，令 $r = |z| = \\sqrt{a^2 + b^2} > 0$，由正向實軸逆時針旋轉至射線 $OP$ 的有向角 $\\theta$ 稱為 $z$ 的輻角（所有同界角 $\\theta + 2k\\pi,\\; k \\in \\mathbb{Z}$ 皆為輻角），其中唯一落在 $[0, 2\\pi)$（即 $0^\\circ \\le \\theta < 360^\\circ$）者稱為主輻角，記作 $\\operatorname{Arg}(z)$。將 $z$ 寫為 $z = r(\\cos\\theta + i\\sin\\theta)$ 稱為 $z$ 的極式。",
-    "conditions": "標準極式三大鐵律：(1) 前方係數 $r \\ge 0$；(2) 實部為 $+\\cos\\theta$；(3) 虛部為 $+i\\sin\\theta$ 且兩處同角！此外，**零複數 $z = 0$ 的輻角無定義**。",
+    "conditions": "標準極式三大鐵律：(1) 前方係數 $r \\ge 0$；(2) 括號內實項為 $+\\cos\\theta$；(3) 括號內虛項為 $+i\\sin\\theta$ 且兩處同角！此外，**零複數 $z = 0$ 的輻角無定義**。",
     "explanation": "求極式兩步驟：先提長度 $r = \\sqrt{a^2 + b^2}$，再看 $(a, b)$ 在第幾象限決定角度 $\\theta$，千萬別只靠 $\\tan\\theta = \\dfrac{b}{a}$ 就亂猜象限！",
     "example": "將 $z = -1 + \\sqrt{3}i$ 化為標準極式。先算 $r = \\sqrt{(-1)^2 + (\\sqrt{3})^2} = 2$，寫作 $z = 2\\left(-\\dfrac{1}{2} + \\dfrac{\\sqrt{3}}{2}i\\right)$；因點 $(-1, \\sqrt{3})$ 在第二象限，得主輻角 $\\operatorname{Arg}(z) = \\dfrac{2\\pi}{3}$，極式為 $2\\left(\\cos\\dfrac{2\\pi}{3} + i\\sin\\dfrac{2\\pi}{3}\\right)$。",
     "pitfall": "兩大高頻陷阱：(1) 誤以為 $z = 0$ 的主輻角是 $0$（其實 $0$ 的輻角無定義）；(2) 求第三象限複數（如 $-\\sqrt{3} - i$）的主輻角時忘記加 $\\pi$，誤答第一象限角 $\\dfrac{\\pi}{6}$！",
@@ -1355,7 +1355,7 @@
         "$\\dfrac{5\\pi}{6}$",
         "$\\dfrac{4\\pi}{3}$"
       ],
-      "clozeTemplate": "複數 $z = r(\\cos\\theta + i\\sin\\theta)$ 為標準極式須滿足三大鐵律：$r \\ge 0$、實部為 $\\cos\\theta$、虛部為 {{blank}}，且主輻角落在 $[0, 2\\pi)$ 內。",
+      "clozeTemplate": "複數 $z = r(\\cos\\theta + i\\sin\\theta)$ 為標準極式須滿足三大鐵律：$r \\ge 0$、括號內實項為 $\\cos\\theta$、虛項為 {{blank}}，且主輻角落在 $[0, 2\\pi)$ 內。",
       "clozeAnswer": "$+i\\sin\\theta$",
       "clozeOptions": [
         "$+i\\sin\\theta$",
@@ -2411,13 +2411,13 @@
         "$5x^2 - 3xy + 5y^2 = 4$",
         "$3x^2 - 6xy + 3y^2 = 8$"
       ],
-      "clozeTemplate": "欲將曲線 $F(x, y) = 0$ 以原點為中心逆時針旋轉 $\\theta$ 角得到新曲線方程式，應將 $\\begin{bmatrix} x \\\\ y \\end{bmatrix} = R({{blank}})\\begin{bmatrix} x' \\\\ y' \\end{bmatrix}$ 代入原式化簡。",
-      "clozeAnswer": "$-\\theta$",
+      "clozeTemplate": "欲將曲線 $F(x, y) = 0$ 以原點為中心逆時針旋轉 $\\theta$ 角得到新曲線方程式，應將 $\\begin{bmatrix} x \\\\ y \\end{bmatrix} =$ {{blank}} $\\begin{bmatrix} x' \\\\ y' \\end{bmatrix}$ 代入原式化簡。",
+      "clozeAnswer": "$R(-\\theta)$",
       "clozeOptions": [
-        "$-\\theta$",
-        "$\\theta$",
-        "$90^\\circ - \\theta$",
-        "$180^\\circ - \\theta$"
+        "$R(-\\theta)$",
+        "$R(\\theta)$",
+        "$R(90^\\circ - \\theta)$",
+        "$R(180^\\circ - \\theta)$"
       ],
       "tfStatement": "將橢圓 $\\dfrac{x^2}{4} + y^2 = 1$ 以原點為中心逆時針旋轉 $45^\\circ$ 後，因為新方程式出現了 $xy$ 項，所以其圍成的面積也會隨之改變。",
       "tfAnswer": false,
@@ -2881,7 +2881,7 @@
     "name": "雙曲線的光學反射性質與雙曲線定位原理",
     "enName": "Optical Reflection Property and Hyperbolic Navigation",
     "symbol": "\\overline{PF_1} - \\overline{PF_2} = v \\cdot \\Delta t",
-    "statement": "(1) 光學反射性質：從雙曲線外側朝向其中一焦點 $F_1$ 射入的光線，經雙曲線鏡面反射後，反射光線（或其反向延長線）必通過另一焦點 $F_2$（即切線平分 $\\angle F_1PF_2$）。(2) 雙曲線定位原理：兩固定觀測站 $F_1, F_2$ 接收同一波源（聲波或電磁波）的時間差為定值 $\\Delta t$、波速為 $v$，則波源 $P$ 到兩站距離差為定值 $v \\cdot \\Delta t$，故 $P$ 必落在以 $F_1, F_2$ 為焦點的雙曲線上（且依哪站先收到訊號鎖定於單支）。",
+    "statement": "(1) 光學反射性質：從雙曲線一焦點 $F_1$ 發出的光線，經雙曲線鏡面反射後，其反射光線的反向延長線必通過另一焦點 $F_2$；反之（依光路可逆性），由外側朝向焦點 $F_1$ 射入雙曲線鏡面的光線，經反射後其反射光線必直接通過另一焦點 $F_2$（即切線平分 $\\angle F_1PF_2$）。(2) 雙曲線定位原理：兩固定觀測站 $F_1, F_2$ 接收同一波源（聲波或電磁波）的時間差為定值 $\\Delta t$、波速為 $v$，則波源 $P$ 到兩站距離差為定值 $v \\cdot \\Delta t$，故 $P$ 必落在以 $F_1, F_2$ 為焦點的雙曲線上（且依哪站先收到訊號鎖定於單支）。",
     "conditions": "在定位應用中，須滿足 $0 < v \\cdot \\Delta t < \\overline{F_1F_2}$ 才能形成雙曲線；而且「先收到訊號的觀測站距離波源較近」，波源僅落在靠近該站的「單支」上。",
     "explanation": "雙曲線光學性質常見於天文學的卡塞格林式（Cassegrain）反射望遠鏡，將拋物面主鏡聚焦向外的光線再經雙曲面副鏡折返至目鏡；而雙曲線導航系統（如 LORAN）與地震／聲源定位，皆利用「時間差固定 $\\iff$ 距離差固定」的幾何本質。",
     "example": "兩監聽站 $A(-850, 0)$ 與 $B(850, 0)$（單位：公尺）相距 $1700$ 公尺，聲速 $v = 340\\text{ m/s}$。若 $B$ 站比 $A$ 站早 $3$ 秒聽到巨響，則 $\\overline{PA} - \\overline{PB} = 340 \\times 3 = 1020$。由此得 $c = 850, a = 510, b = \\sqrt{850^2 - 510^2} = 680$，聲源 $P$ 必落在雙曲線 $\\dfrac{x^2}{510^2} - \\dfrac{y^2}{680^2} = 1$ 的右支（$x \\ge 510$）。",
@@ -2895,7 +2895,7 @@
         "完整的雙曲線 $\\dfrac{x^2}{510^2} - \\dfrac{y^2}{680^2} = 1$（包含左右兩支）",
         "橢圓 $\\dfrac{x^2}{850^2} + \\dfrac{y^2}{510^2} = 1$"
       ],
-      "clozeTemplate": "依據雙曲線的光學反射性質，由外側朝向焦點 $F_1$ 射入雙曲線鏡面的光線，經鏡面反射後，其反射光線的反向延長線必通過 {{blank}}。",
+      "clozeTemplate": "依據雙曲線的光學反射性質，由外側朝向焦點 $F_1$ 射入雙曲線鏡面的光線，經鏡面反射後，其反射光線必直接通過 {{blank}}。",
       "clozeAnswer": "另一焦點 $F_2$",
       "clozeOptions": [
         "另一焦點 $F_2$",

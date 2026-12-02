@@ -3,11 +3,15 @@
     "id": "CON-11B-2-U02-01",
     "bookId": "math4b",
     "book": "數學 4B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 2,
     "unitTitle": "空間坐標系",
     "section": "甲、空間坐標系",
-    "curriculumCodes": ["G-11B-4"],
+    "curriculumCodes": [
+      "G-11B-4"
+    ],
     "category": "定義",
     "name": "右手空間直角坐標系、坐標軸與坐標平面",
     "enName": "Right-Handed 3D Cartesian Coordinate System",
@@ -28,7 +32,12 @@
       ],
       "clozeTemplate": "在空間直角坐標系中，所有落在 $zx$ 平面上的點，其坐標必定滿足條件 {{blank}}。",
       "clozeAnswer": "$y = 0$",
-      "clozeOptions": ["$y = 0$", "$x = 0$ 且 $z = 0$", "$z = 0$", "$x = 0$"],
+      "clozeOptions": [
+        "$y = 0$",
+        "$x = 0$ 且 $z = 0$",
+        "$z = 0$",
+        "$x = 0$"
+      ],
       "tfStatement": "在右手空間直角坐標系中，三個坐標平面 $xy, yz, zx$ 兩兩互相垂直，將空間分割為 $8$ 個卦限，其中滿足 $x>0, y>0, z>0$ 的區域稱為第一卦限。",
       "tfAnswer": true,
       "tfReason": "正確！三個兩兩垂直的坐標平面將空間分為 $2\\times 2\\times 2 = 8$ 個卦限，三坐標皆正者即為第一卦限。"
@@ -38,11 +47,15 @@
     "id": "CON-11B-2-U02-02",
     "bookId": "math4b",
     "book": "數學 4B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 2,
     "unitTitle": "空間坐標系",
     "section": "甲、空間坐標系",
-    "curriculumCodes": ["G-11B-4"],
+    "curriculumCodes": [
+      "G-11B-4"
+    ],
     "category": "性質",
     "name": "空間點對坐標平面與坐標軸的投影點與距離",
     "enName": "Projections & Distances to Coordinate Planes and Axes",
@@ -56,10 +69,19 @@
     "quiz": {
       "mcqPrompt": "已知空間中一點 $P(-5, 8, -12)$，則點 $P$ 到 $y$ 軸的距離與到 $zx$ 平面的距離分別為何？",
       "mcqCorrect": "$13$ 與 $8$",
-      "mcqDistractors": ["$8$ 與 $13$", "$13$ 與 $-8$", "$\\sqrt{89}$ 與 $12$"],
+      "mcqDistractors": [
+        "$8$ 與 $13$",
+        "$13$ 與 $-8$",
+        "$\\sqrt{89}$ 與 $12$"
+      ],
       "clozeTemplate": "空間中一點 $P(a, b, c)$ 到 $x$ 軸的垂直距離公式為 {{blank}}。",
       "clozeAnswer": "$\\sqrt{b^2+c^2}$",
-      "clozeOptions": ["$\\sqrt{b^2+c^2}$", "$|a|$", "$\\sqrt{a^2+b^2}$", "$\\sqrt{a^2+b^2+c^2}$"],
+      "clozeOptions": [
+        "$\\sqrt{b^2+c^2}$",
+        "$|a|$",
+        "$\\sqrt{a^2+b^2}$",
+        "$\\sqrt{a^2+b^2+c^2}$"
+      ],
       "tfStatement": "空間中一點 $P(2, -3, 6)$ 到 $z$ 軸的距離等於 $|6| = 6$。",
       "tfAnswer": false,
       "tfReason": "錯誤！$|6| = 6$ 是點 $P$ 到 $xy$ 平面的距離；點 $P$ 在 $z$ 軸上的投影點為 $(0, 0, 6)$，到 $z$ 軸的距離應為 $\\sqrt{2^2+(-3)^2} = \\sqrt{13}$。"
@@ -69,17 +91,21 @@
     "id": "CON-11B-2-U02-03",
     "bookId": "math4b",
     "book": "數學 4B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 2,
     "unitTitle": "空間坐標系",
     "section": "甲、空間坐標系",
-    "curriculumCodes": ["G-11B-4"],
+    "curriculumCodes": [
+      "G-11B-4"
+    ],
     "category": "性質",
     "name": "空間點對坐標平面、坐標軸與原點的對稱點",
     "enName": "Symmetric Points with Respect to Planes, Axes & Origin",
     "symbol": "P(a,b,c) \\xrightarrow{\\text{對 }xy\\text{ 平面}} (a,b,-c),\\quad \\xrightarrow{\\text{對 }x\\text{ 軸}} (a,-b,-c),\\quad \\xrightarrow{\\text{對原點}} (-a,-b,-c)",
     "statement": "設空間中一點 $P(a, b, c)$，各種對稱點坐標均符合「**缺誰誰變號**」原則：(1) 對 $xy$ 平面對稱點為 $(a, b, -c)$、對 $yz$ 平面為 $(-a, b, c)$、對 $zx$ 平面為 $(a, -b, c)$；(2) 對 $x$ 軸對稱點為 $(a, -b, -c)$、對 $y$ 軸為 $(-a, b, -c)$、對 $z$ 軸為 $(-a, -b, c)$；(3) 對原點 $O(0, 0, 0)$ 對稱點為 $(-a, -b, -c)$。",
-    "conditions": "原點 $P$ 與對稱點 $Q$ 的中點必定恰好是點 $P$ 在該對稱平面、對稱軸或原點上的投影點。",
+    "conditions": "點 $P$ 與其對稱點 $Q$ 的中點必定恰好是點 $P$ 在該對稱平面、對稱軸或坐標原點上的投影點。",
     "explanation": "把「投影」與「對稱」一起記最省腦力：投影是「缺誰誰變 $0$」，對稱則是把球彈到鏡子另一邊同樣距離，所以是「**缺誰誰變負號**」——對 $xy$ 平面缺 $z$ 就變 $z$ 號，對 $x$ 軸缺 $y, z$ 就同時變 $y, z$ 號！",
     "example": "點 $P(2, -5, 7)$ 對 $zx$ 平面的對稱點為 $(2, 5, 7)$；對 $y$ 軸的對稱點為 $(-2, -5, -7)$；對原點的對稱點為 $(-2, 5, -7)$。",
     "pitfall": "最常失分的陷阱：把「對 $x$ 軸對稱」與「對 $yz$ 平面對稱」反過來背！只要想一下「對 $x$ 軸旋轉 $180^\\circ$ 時，$x$ 位置不會動，動的只有 $y$ 與 $z$」，就能秒分誰不變、誰變號。",
@@ -87,10 +113,19 @@
     "quiz": {
       "mcqPrompt": "在空間直角坐標系中，將點 $P(3, -4, 5)$ 先對 $xy$ 平面取對稱點 $Q$，再將點 $Q$ 對 $x$ 軸取對稱點 $R$，則點 $R$ 的坐標為何？",
       "mcqCorrect": "$(3, 4, 5)$",
-      "mcqDistractors": ["$(-3, 4, -5)$", "$(3, 4, -5)$", "$(-3, -4, 5)$"],
+      "mcqDistractors": [
+        "$(-3, 4, -5)$",
+        "$(3, 4, -5)$",
+        "$(-3, -4, 5)$"
+      ],
       "clozeTemplate": "空間中一點 $P(a, b, c)$ 對於 $y$ 軸的對稱點坐標為 {{blank}}。",
       "clozeAnswer": "$(-a, b, -c)$",
-      "clozeOptions": ["$(-a, b, -c)$", "$(a, -b, c)$", "$(-a, -b, -c)$", "$(0, b, 0)$"],
+      "clozeOptions": [
+        "$(-a, b, -c)$",
+        "$(a, -b, c)$",
+        "$(-a, -b, -c)$",
+        "$(0, b, 0)$"
+      ],
       "tfStatement": "點 $P(a, b, c)$ 與其對 $z$ 軸的對稱點 $Q$，兩點連線段的中點坐標恰好就是點 $P$ 在 $z$ 軸上的投影點 $(0, 0, c)$。",
       "tfAnswer": true,
       "tfReason": "正確！對 $z$ 軸的對稱點為 $Q(-a, -b, c)$，兩點中點為 $\\left(\\frac{a-a}{2}, \\frac{b-b}{2}, \\frac{c+c}{2}\\right) = (0, 0, c)$，正是投影點。"
@@ -100,11 +135,15 @@
     "id": "CON-11B-2-U02-04",
     "bookId": "math4b",
     "book": "數學 4B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 2,
     "unitTitle": "空間坐標系",
     "section": "甲、空間坐標系",
-    "curriculumCodes": ["G-11B-4"],
+    "curriculumCodes": [
+      "G-11B-4"
+    ],
     "category": "公式",
     "name": "空間兩點距離公式與中點坐標",
     "enName": "Distance Formula & Midpoint in 3D Space",
@@ -140,11 +179,16 @@
     "id": "CON-11B-2-U02-05",
     "bookId": "math4b",
     "book": "數學 4B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 2,
     "unitTitle": "空間坐標系",
     "section": "乙、球面距離",
-    "curriculumCodes": ["G-11B-4", "S-11B-1"],
+    "curriculumCodes": [
+      "G-11B-4",
+      "S-11B-1"
+    ],
     "category": "公式",
     "name": "由球面經緯度計算空間直角坐標",
     "enName": "3D Cartesian Coordinates from Latitude and Longitude",
@@ -165,7 +209,12 @@
       ],
       "clozeTemplate": "在半徑為 $R$ 的標準地球空間坐標系中，經度為 $\\alpha$（東正西負）、緯度為 $\\beta$（北正南負）的地點，其 $z$ 坐標為 {{blank}}。",
       "clozeAnswer": "$R\\sin\\beta$",
-      "clozeOptions": ["$R\\sin\\beta$", "$R\\cos\\beta$", "$R\\sin\\alpha$", "$R\\cos\\beta\\sin\\alpha$"],
+      "clozeOptions": [
+        "$R\\sin\\beta$",
+        "$R\\cos\\beta$",
+        "$R\\sin\\alpha$",
+        "$R\\cos\\beta\\sin\\alpha$"
+      ],
       "tfStatement": "在標準地球空間坐標系中，位於東經 $90^\\circ$、北緯 $45^\\circ$ 的點與位於西經 $90^\\circ$、北緯 $45^\\circ$ 的點，兩者的 $x$ 坐標皆為 $0$，且 $y$ 坐標互為相反數。",
       "tfAnswer": true,
       "tfReason": "正確！$\\alpha = \\pm 90^\\circ$ 時 $\\cos\\alpha = 0$、$\\sin\\alpha = \\pm 1$，故兩點分別為 $\\left(0, \\frac{\\sqrt{2}}{2}R, \\frac{\\sqrt{2}}{2}R\\right)$ 與 $\\left(0, -\\frac{\\sqrt{2}}{2}R, \\frac{\\sqrt{2}}{2}R\\right)$。"
@@ -175,11 +224,16 @@
     "id": "CON-11B-2-U02-06",
     "bookId": "math4b",
     "book": "數學 4B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 2,
     "unitTitle": "空間坐標系",
     "section": "乙、球面距離",
-    "curriculumCodes": ["G-11B-4", "S-11B-1"],
+    "curriculumCodes": [
+      "G-11B-4",
+      "S-11B-1"
+    ],
     "category": "定義",
     "name": "球面距離（大圓劣弧長）與最短航線意義",
     "enName": "Great-Circle Distance & Shortest Flight Path",
@@ -200,7 +254,12 @@
       ],
       "clozeTemplate": "球面上兩點 $A, B$ 之間的最短路徑，是通過球心與 $A, B$ 兩點之 {{blank}} 上的劣弧，其長度稱為兩點的球面距離。",
       "clozeAnswer": "大圓",
-      "clozeOptions": ["大圓", "緯線小圓", "切平面", "直線弦"],
+      "clozeOptions": [
+        "大圓",
+        "緯線小圓",
+        "切平面",
+        "直線弦"
+      ],
       "tfStatement": "球面上位於同一條北緯 $45^\\circ$ 緯線上的兩個城市，沿著北緯 $45^\\circ$ 緯線行進的路徑就是兩城市之間的最短路徑。",
       "tfAnswer": false,
       "tfReason": "錯誤！北緯 $45^\\circ$ 緯線是小圓而非大圓，最短球面距離必須沿過球心與兩地的大圓劣弧（航線會更偏北且距離更短）。"
@@ -210,17 +269,22 @@
     "id": "CON-11B-2-U02-07",
     "bookId": "math4b",
     "book": "數學 4B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 2,
     "unitTitle": "空間坐標系",
     "section": "乙、球面距離",
-    "curriculumCodes": ["G-11B-4", "S-11B-1"],
+    "curriculumCodes": [
+      "G-11B-4",
+      "S-11B-1"
+    ],
     "category": "方法",
     "name": "由空間坐標求兩點球面距離的標準步驟",
     "enName": "Computing Great-Circle Distance via 3D Coordinates",
     "symbol": "\\cos\\theta = \\frac{R^2+R^2-d^2}{2R^2} = 1 - \\frac{d^2}{2R^2},\\quad s = R\\theta",
-    "statement": "由空間坐標求半徑為 $R$ 的球面上兩點 $A, B$ 之球面距離，標準三步驟如下：(1) 寫出 $A, B$ 的空間直角坐標，並以兩點距離公式求空間直線弦長 $d = \\overline{AB}$；(2) 在等腰三角形 $\\triangle OAB$（$\\overline{OA}=\\overline{OB}=R$）中，以餘弦定理 $\\cos\\angle AOB = \\dfrac{R^2+R^2-d^2}{2R^2}$ 求得球心角 $\\theta$ 並換算為弧度；(3) 代入大圓弧長公式 $s = R\\theta$。若兩點位於**同一條經線**（或同在赤道）上，因其本身即為大圓，球心角直接等於兩點緯度差（或經度差），可直接算 $s = R|\\Delta\\beta|$。",
-    "conditions": "餘弦定理求得之 $\\theta$ 介於 $0$ 到 $\\pi$ 之間（自動對應劣弧）；若兩點分居南北半球且同經線，緯度差須將兩度數**相加**（如北緯 $25^\\circ$ 與南緯 $35^\\circ$ 之差為 $60^\\circ$）。",
+    "statement": "由空間坐標求半徑為 $R$ 的球面上兩點 $A, B$ 之球面距離，標準三步驟如下：(1) 寫出 $A, B$ 的空間直角坐標，並以兩點距離公式求空間直線弦長 $d = \\overline{AB}$；(2) 在等腰三角形 $\\triangle OAB$（$\\overline{OA}=\\overline{OB}=R$）中，以餘弦定理 $\\cos\\angle AOB = \\dfrac{R^2+R^2-d^2}{2R^2}$ 求得球心角 $\\theta$ 並換算為弧度；(3) 代入大圓弧長公式 $s = R\\theta$。若兩點位於**同一條經線**（或同在赤道）上，因其本身即為大圓，球心角直接等於兩點緯度差（或赤道上不大於 $180^\\circ$ 的較小經度差），換算為弧度後可直接算 $s = R\\theta$。",
+    "conditions": "餘弦定理求得之 $\\theta$ 介於 $0$ 到 $\\pi$ 之間（自動對應劣弧）；若兩點分居南北半球且同經線，緯度差須將兩度數**相加**（如北緯 $25^\\circ$ 與南緯 $35^\\circ$ 之差為 $60^\\circ$）；若兩點同在赤道且東西經度數相加超過 $180^\\circ$，球心角須改取 $360^\\circ$ 減去其和以對應劣弧。",
     "explanation": "三步口訣：「**轉坐標算弦長 $\\to$ 餘弦定理抓球心角 $\\to$ $R\\theta$ 算弧長**」；遇到同經線或赤道上的兩點直接跳過前兩步，拿角度差轉弧度乘 $R$ 秒殺！",
     "example": "設球半徑 $R = 6$，求 $A$（東經 $0^\\circ$、北緯 $45^\\circ$）與 $B$（東經 $90^\\circ$、北緯 $45^\\circ$）的球面距離：得 $A\\left(\\frac{\\sqrt{2}}{2}R, 0, \\frac{\\sqrt{2}}{2}R\\right)$、$B\\left(0, \\frac{\\sqrt{2}}{2}R, \\frac{\\sqrt{2}}{2}R\\right)$，弦長平方 $d^2 = \\frac{1}{2}R^2 + \\frac{1}{2}R^2 + 0 = R^2$，由餘弦定理 $\\cos\\theta = \\frac{2R^2-R^2}{2R^2} = \\frac{1}{2}$，故 $\\theta = \\frac{\\pi}{3}$，球面距離 $s = 6 \\times \\frac{\\pi}{3} = 2\\pi$。",
     "pitfall": "兩大計算雷區：(1) 算出球心角 $\\theta = 60^\\circ$ 後直接乘半徑寫成 $60R$（忘記先轉成弧度 $\\frac{\\pi}{3}$）；(2) 同緯度兩點求球面距離時，誤直接拿經度差乘 $R$（那是赤道才能用的規則，非赤道緯度兩點必須經空間坐標算弦長或球心角！）。",
@@ -228,7 +292,11 @@
     "quiz": {
       "mcqPrompt": "設球面半徑為 $R$，若球面上兩點 $A, B$ 之間的空間直線距離（弦長）恰好為 $\\sqrt{2}R$，則 $A, B$ 兩點的球面距離為何？",
       "mcqCorrect": "$\\dfrac{\\pi}{2}R$",
-      "mcqDistractors": ["$\\sqrt{2}R$", "$\\dfrac{\\pi}{3}R$", "$\\dfrac{\\pi}{4}R$"],
+      "mcqDistractors": [
+        "$\\sqrt{2}R$",
+        "$\\dfrac{\\pi}{3}R$",
+        "$\\dfrac{\\pi}{4}R$"
+      ],
       "clozeTemplate": "在半徑為 $R$ 的球面上，已知兩點 $A, B$ 的空間直線弦長為 $d$，則球心角 $\\theta = \\angle AOB$ 滿足餘弦定理公式 $\\cos\\theta =$ {{blank}}。",
       "clozeAnswer": "$\\dfrac{2R^2 - d^2}{2R^2}$",
       "clozeOptions": [

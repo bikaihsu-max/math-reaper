@@ -435,9 +435,9 @@
         "$(-x, -y)$",
         "$(y, x)$"
       ],
-      "tfStatement": "若 $B$ 是點 $A$ 對於直線 $L$ 的對稱點，則直線 $L$ 必為線段 $\\overline{AB}$ 的中垂線。",
+      "tfStatement": "設點 $A$ 不在直線 $L$ 上，若 $B$ 是點 $A$ 對於直線 $L$ 的對稱點，則直線 $L$ 必為線段 $\\overline{AB}$ 的中垂線。",
       "tfAnswer": true,
-      "tfReason": "正確！軸對稱的定義即為 $L$ 垂直平分 $\\overline{AB}$（特別當 $A$ 在 $L$ 上時對稱點為自己）。"
+      "tfReason": "正確！當 $A$ 不在 $L$ 上時，$A, B$ 為相異兩點，依軸對稱定義，直線 $L$ 必垂直平分線段 $\\overline{AB}$。"
     }
   },
   {

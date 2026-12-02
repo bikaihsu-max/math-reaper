@@ -194,7 +194,7 @@
     "symbol": "(g \\circ f)(x) = g(f(x))",
     "statement": "將自變數 $x$ 先經由函數 $f$ 對應得到 $f(x)$，再將 $f(x)$ 作為輸入經由函數 $g$ 對應，稱為 $g$ 與 $f$ 的合成函數，記作 $(g \\circ f)(x) = g(f(x))$。一般而言，$g \\circ f$ 與 $f \\circ g$ 不相等（不具交換律）。",
     "conditions": "定義域須同時滿足：$x$ 在 $f$ 的定義域內，且 $f(x)$ 落在 $g$ 的定義域內。",
-    "explanation": "若 $f$ 為 $m$ 次多項式、$g$ 為 $n$ 次多項式，則合成函數 $(g \\circ f)(x)$ 的次數是「相乘」為 $m \\cdot n$ 次（並非相加）。",
+    "explanation": "若 $f$ 為 $m$ 次多項式、$g$ 為 $n$ 次多項式（$m, n \\ge 1$，皆為非常數多項式），則合成函數 $(g \\circ f)(x)$ 的次數是「相乘」為 $m \\cdot n$ 次（並非相加）。",
     "example": "設 $f(x) = x^2 + 3$、$g(x) = x^3 + 2$，則 $(g \\circ f)(x) = (x^2 + 3)^3 + 2$，次數為 $2 \\times 3 = 6$ 次。",
     "pitfall": "兩大陷阱：(1) 算順序由左到右寫反，記住 $(g \\circ f)(x)$ 是「由內往外（先做右邊的 $f$ 再做左邊的 $g$）」；(2) 把多項式合成次數誤當成乘法而「相加」！",
     "importance": 3,
@@ -463,11 +463,11 @@
     "pitfall": "在把 $-1 \\le \\sin\\dfrac{1}{x} \\le 1$ 兩邊同乘 $x$ 時，若沒加絕對值寫成 $-x \\le x\\sin\\dfrac{1}{x} \\le x$，在 $x < 0$ 時不等號方向其實是反的！務必分正負或寫成 $-|x| \\le x\\sin\\dfrac{1}{x} \\le |x|$！",
     "importance": 3,
     "quiz": {
-      "mcqPrompt": "欲以夾擠定理證明 $\\lim_{x \\to 0} x \\sin\\dfrac{1}{x} = 0$，對所有 $x \\neq 0$ 均成立的正確不等式為何？",
+      "mcqPrompt": "欲以夾擠定理證明 $\\lim_{x \\to 0} x \\sin\\dfrac{1}{x} = 0$，下列哪一個不等式對所有 $x \\neq 0$ 均成立且可用於夾擠出極限 $0$？",
       "mcqCorrect": "$-|x| \\le x \\sin\\dfrac{1}{x} \\le |x|$",
       "mcqDistractors": [
         "$-x \\le x \\sin\\dfrac{1}{x} \\le x$",
-        "$-1 \\le x \\sin\\dfrac{1}{x} \\le 1$",
+        "$-x^2 \\le x \\sin\\dfrac{1}{x} \\le x^2$",
         "$0 \\le x \\sin\\dfrac{1}{x} \\le |x|$"
       ],
       "clozeTemplate": "使用函數夾擠定理求 $\\lim_{x \\to a} f(x)$，除在 $a$ 附近（$x \\neq a$）滿足 $h(x) \\le f(x) \\le g(x)$ 外，還必須確認 $\\lim_{x \\to a} h(x)$ 與 $\\lim_{x \\to a} g(x)$ {{blank}}。",

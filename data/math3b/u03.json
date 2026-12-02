@@ -3,11 +3,15 @@
     "id": "CON-11B-1-U03-01",
     "bookId": "math3b",
     "book": "數學 3B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 3,
     "unitTitle": "指數函數",
     "section": "甲、指數函數及其圖形",
-    "curriculumCodes": ["F-11B-2"],
+    "curriculumCodes": [
+      "F-11B-2"
+    ],
     "category": "定義",
     "name": "指數函數的定義與圖形基本特徵",
     "enName": "Definition & Graph Features of Exponential Functions",
@@ -43,11 +47,15 @@
     "id": "CON-11B-1-U03-02",
     "bookId": "math3b",
     "book": "數學 3B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 3,
     "unitTitle": "指數函數",
     "section": "甲、指數函數及其圖形",
-    "curriculumCodes": ["F-11B-2"],
+    "curriculumCodes": [
+      "F-11B-2"
+    ],
     "category": "性質",
     "name": "指數函數的單調性與底數大小判讀",
     "enName": "Monotonicity & Comparing Bases of Exponential Functions",
@@ -83,11 +91,15 @@
     "id": "CON-11B-1-U03-03",
     "bookId": "math3b",
     "book": "數學 3B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 3,
     "unitTitle": "指數函數",
     "section": "甲、指數函數及其圖形",
-    "curriculumCodes": ["F-11B-2"],
+    "curriculumCodes": [
+      "F-11B-2"
+    ],
     "category": "性質",
     "name": "指數函數的對稱性、凹性與平移伸縮",
     "enName": "Symmetry, Concavity & Transformations of Exponential Functions",
@@ -123,11 +135,15 @@
     "id": "CON-11B-1-U03-04",
     "bookId": "math3b",
     "book": "數學 3B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 3,
     "unitTitle": "指數函數",
     "section": "乙、指數函數的應用",
-    "curriculumCodes": ["F-11B-2"],
+    "curriculumCodes": [
+      "F-11B-2"
+    ],
     "category": "方法",
     "name": "指數方程式的解法",
     "enName": "Solving Exponential Equations",
@@ -163,11 +179,15 @@
     "id": "CON-11B-1-U03-05",
     "bookId": "math3b",
     "book": "數學 3B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 3,
     "unitTitle": "指數函數",
     "section": "乙、指數函數的應用",
-    "curriculumCodes": ["F-11B-2"],
+    "curriculumCodes": [
+      "F-11B-2"
+    ],
     "category": "方法",
     "name": "指數不等式的解法",
     "enName": "Solving Exponential Inequalities",
@@ -203,11 +223,15 @@
     "id": "CON-11B-1-U03-06",
     "bookId": "math3b",
     "book": "數學 3B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 3,
     "unitTitle": "指數函數",
     "section": "乙、指數函數的應用",
-    "curriculumCodes": ["F-11B-2"],
+    "curriculumCodes": [
+      "F-11B-2"
+    ],
     "category": "公式",
     "name": "按比例成長與放射性衰退模型",
     "enName": "Exponential Growth & Radioactive Decay Models",
@@ -243,11 +267,15 @@
     "id": "CON-11B-1-U03-07",
     "bookId": "math3b",
     "book": "數學 3B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 3,
     "unitTitle": "指數函數",
     "section": "乙、指數函數的應用",
-    "curriculumCodes": ["F-11B-2"],
+    "curriculumCodes": [
+      "F-11B-2"
+    ],
     "category": "公式",
     "name": "平均成長率公式",
     "enName": "Average Growth Rate (Geometric Mean Formula)",
@@ -283,11 +311,15 @@
     "id": "CON-11B-1-U03-08",
     "bookId": "math3b",
     "book": "數學 3B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 3,
     "unitTitle": "指數函數",
     "section": "乙、指數函數的應用",
-    "curriculumCodes": ["F-11B-2"],
+    "curriculumCodes": [
+      "F-11B-2"
+    ],
     "category": "公式",
     "name": "金融單利與複利本利和公式",
     "enName": "Simple & Compound Interest Formulas",
@@ -323,11 +355,15 @@
     "id": "CON-11B-1-U03-09",
     "bookId": "math3b",
     "book": "數學 3B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 3,
     "unitTitle": "指數函數",
     "section": "乙、指數函數的應用",
-    "curriculumCodes": ["F-11B-2"],
+    "curriculumCodes": [
+      "F-11B-2"
+    ],
     "category": "定義",
     "name": "連續複利與常數 $e$（歐拉數）的認識",
     "enName": "Continuous Compounding & Euler's Number e",
@@ -363,11 +399,15 @@
     "id": "CON-11B-1-U03-10",
     "bookId": "math3b",
     "book": "數學 3B",
-    "track": ["數B"],
+    "track": [
+      "數B"
+    ],
     "unitNumber": 3,
     "unitTitle": "指數函數",
     "section": "乙、指數函數的應用",
-    "curriculumCodes": ["F-11B-2"],
+    "curriculumCodes": [
+      "F-11B-2"
+    ],
     "category": "性質",
     "name": "自然指數函數 $y = e^x$ 的圖形與特性",
     "enName": "Graph & Properties of Natural Exponential Function",
@@ -390,7 +430,7 @@
       "clozeAnswer": "$y = 3^x$",
       "clozeOptions": [
         "$y = 3^x$",
-        "$y = 10^x$",
+        "$y = 1.5^x$",
         "$y = \\left(\\dfrac{1}{2}\\right)^x$",
         "$y = x^2$"
       ],

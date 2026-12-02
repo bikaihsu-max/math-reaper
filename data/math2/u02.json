@@ -3,11 +3,15 @@
     "id": "CON-10-2-U02-01",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 2,
     "unitTitle": "級數",
     "section": "甲、級數",
-    "curriculumCodes": ["N-10-6"],
+    "curriculumCodes": [
+      "N-10-6"
+    ],
     "category": "定義",
     "name": "級數與前 $n$ 項和 $S_n$",
     "enName": "Series & Partial Sum",
@@ -21,10 +25,19 @@
     "quiz": {
       "mcqPrompt": "已知數列 $\\langle a_n \\rangle$ 的前 $n$ 項和為 $S_n = a_1 + a_2 + \\cdots + a_n$，則下列等式何者恆成立？",
       "mcqCorrect": "$S_1 = a_1$ 且 $S_5 - S_4 = a_5$",
-      "mcqDistractors": ["$S_5 - S_4 = a_4$", "$S_5 = 5a_5$", "$S_1 = 0$"],
+      "mcqDistractors": [
+        "$S_5 - S_4 = a_4$",
+        "$S_5 = 5a_5$",
+        "$S_1 = 0$"
+      ],
       "clozeTemplate": "將數列 $a_1, a_2, \\dots, a_n$ 的各項以加號相加所得之總和 $S_n = a_1 + a_2 + \\cdots + a_n$，稱為前 $n$ 項和，簡稱有限 {{blank}}。",
       "clozeAnswer": "級數",
-      "clozeOptions": ["級數", "遞迴式", "公差", "通項"],
+      "clozeOptions": [
+        "級數",
+        "遞迴式",
+        "公差",
+        "通項"
+      ],
       "tfStatement": "對任意數列 $\\langle a_n \\rangle$，前 $1$ 項和 $S_1$ 必定等於首項 $a_1$。",
       "tfAnswer": true,
       "tfReason": "正確！由定義 $S_1$ 即為只取第 $1$ 項之和，故 $S_1 = a_1$ 恆成立。"
@@ -34,11 +47,15 @@
     "id": "CON-10-2-U02-02",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 2,
     "unitTitle": "級數",
     "section": "甲、級數",
-    "curriculumCodes": ["N-10-6"],
+    "curriculumCodes": [
+      "N-10-6"
+    ],
     "category": "公式",
     "name": "等差級數求和公式",
     "enName": "Sum of an Arithmetic Series",
@@ -52,10 +69,19 @@
     "quiz": {
       "mcqPrompt": "計算等差級數 $5 + 8 + 11 + \\cdots + 35$ 的總和，結果為何？",
       "mcqCorrect": "$220$",
-      "mcqDistractors": ["$700$", "$200$", "$240$"],
-      "clozeTemplate": "已知等差級數首項 $a_1$、公差 $d$ 與項數 $n$，其前 $n$ 項和公式為 $S_n = \\dfrac{n\\big({{blank}} + (n-1)d\\big)}{2}$。",
+      "mcqDistractors": [
+        "$700$",
+        "$200$",
+        "$240$"
+      ],
+      "clozeTemplate": "已知等差級數首項 $a_1$、公差 $d$ 與項數 $n$，其前 $n$ 項和公式 $S_n = \\dfrac{n\\big(\\square + (n-1)d\\big)}{2}$ 中，空格 $\\square$ 應填入 {{blank}}。",
       "clozeAnswer": "$2a_1$",
-      "clozeOptions": ["$2a_1$", "$a_1$", "$a_n$", "$2a_n$"],
+      "clozeOptions": [
+        "$2a_1$",
+        "$a_1$",
+        "$a_n$",
+        "$2a_n$"
+      ],
       "tfStatement": "前 $n$ 個正奇數之和 $1 + 3 + 5 + \\cdots + (2n-1)$ 恆等於 $n^2$。",
       "tfAnswer": true,
       "tfReason": "正確！由等差級數公式 $\\frac{n(1 + (2n-1))}{2} = \\frac{2n^2}{2} = n^2$。"
@@ -65,11 +91,15 @@
     "id": "CON-10-2-U02-03",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 2,
     "unitTitle": "級數",
     "section": "甲、級數",
-    "curriculumCodes": ["N-10-6"],
+    "curriculumCodes": [
+      "N-10-6"
+    ],
     "category": "性質",
     "name": "等差級數對稱項與奇數項中央項性質",
     "enName": "Symmetry & Middle Term Property of Arithmetic Series",
@@ -83,10 +113,19 @@
     "quiz": {
       "mcqPrompt": "已知一等差數列的第 $8$ 項 $a_8 = 12$，則此數列的前 $15$ 項總和 $S_{15}$ 為何？",
       "mcqCorrect": "$180$",
-      "mcqDistractors": ["$192$", "$90$", "條件不足，無法求出"],
+      "mcqDistractors": [
+        "$192$",
+        "$90$",
+        "條件不足，無法求出"
+      ],
       "clozeTemplate": "若等差數列共有 $2m-1$ 項，則前 $2m-1$ 項之和可簡寫為 $S_{2m-1} = $ {{blank}}。",
       "clozeAnswer": "$(2m-1)a_m$",
-      "clozeOptions": ["$(2m-1)a_m$", "$(2m-1)a_{m-1}$", "$m a_m$", "$2m a_m$"],
+      "clozeOptions": [
+        "$(2m-1)a_m$",
+        "$(2m-1)a_{m-1}$",
+        "$m a_m$",
+        "$2m a_m$"
+      ],
       "tfStatement": "在等差數列中，已知 $a_3 + a_9 = 20$，即可確定此數列的前 $11$ 項和 $S_{11} = 110$。",
       "tfAnswer": true,
       "tfReason": "正確！因 $a_1 + a_{11} = a_3 + a_9 = 20$，故 $S_{11} = \\frac{11(a_1+a_{11})}{2} = \\frac{11\\times 20}{2} = 110$。"
@@ -96,11 +135,15 @@
     "id": "CON-10-2-U02-04",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 2,
     "unitTitle": "級數",
     "section": "甲、級數",
-    "curriculumCodes": ["N-10-6"],
+    "curriculumCodes": [
+      "N-10-6"
+    ],
     "category": "公式",
     "name": "等比級數求和公式（含 $r = 1$ 特例）",
     "enName": "Sum of a Finite Geometric Series",
@@ -114,10 +157,19 @@
     "quiz": {
       "mcqPrompt": "計算有限等比級數 $1 + 3 + 9 + \\cdots + 3^{10}$ 的總和，下列結果何者正確？",
       "mcqCorrect": "$\\dfrac{3^{11} - 1}{2}$",
-      "mcqDistractors": ["$\\dfrac{3^{10} - 1}{2}$", "$\\dfrac{3^{11} - 1}{3}$", "$\\dfrac{3^{10} + 1}{2}$"],
+      "mcqDistractors": [
+        "$\\dfrac{3^{10} - 1}{2}$",
+        "$\\dfrac{3^{11} - 1}{3}$",
+        "$\\dfrac{3^{10} + 1}{2}$"
+      ],
       "clozeTemplate": "計算公比為未知數 $r$ 的等比級數前 $n$ 項和時，除 $r \\neq 1$ 的分式公式外，還須特別討論當 $r = 1$ 時 $S_n = $ {{blank}}。",
       "clozeAnswer": "$n a_1$",
-      "clozeOptions": ["$n a_1$", "$a_1$", "$0$", "$a_1^n$"],
+      "clozeOptions": [
+        "$n a_1$",
+        "$a_1$",
+        "$0$",
+        "$a_1^n$"
+      ],
       "tfStatement": "級數 $1 - 2 + 4 - 8 + \\cdots + (-2)^7$ 共有 $8$ 項，公比為 $-2$，故總和為 $\\dfrac{1\\cdot(1 - (-2)^8)}{1 - (-2)} = -85$。",
       "tfAnswer": true,
       "tfReason": "正確！從 $(-2)^0$ 到 $(-2)^7$ 共 $8$ 項，代入公式得 $\\frac{1 - 256}{3} = \\frac{-255}{3} = -85$。"
@@ -127,11 +179,15 @@
     "id": "CON-10-2-U02-05",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 2,
     "unitTitle": "級數",
     "section": "甲、級數",
-    "curriculumCodes": ["N-10-6"],
+    "curriculumCodes": [
+      "N-10-6"
+    ],
     "category": "方法",
     "name": "由前 $n$ 項和 $S_n$ 反求一般項 $a_n$",
     "enName": "Recovering General Term from Partial Sum",
@@ -152,7 +208,12 @@
       ],
       "clozeTemplate": "由前 $n$ 項和 $S_n$ 反求一般項時，除須在 $n \\ge 2$ 計算 $a_n = S_n - S_{n-1}$ 外，還必須單獨檢驗首項 {{blank}} 是否符合該式。",
       "clozeAnswer": "$a_1 = S_1$",
-      "clozeOptions": ["$a_1 = S_1$", "$a_0 = S_0$", "$a_2 = S_2$", "$a_1 = S_1 - S_0$"],
+      "clozeOptions": [
+        "$a_1 = S_1$",
+        "$a_0 = S_0$",
+        "$a_2 = S_2$",
+        "$a_1 = S_1 - S_0$"
+      ],
       "tfStatement": "若數列的前 $n$ 項和為 $S_n = n^2 + 2n + 5$，則對所有正整數 $n \\ge 1$，其一般項皆可寫為 $a_n = 2n + 1$。",
       "tfAnswer": false,
       "tfReason": "錯誤！$a_1 = S_1 = 8$，但代入 $2n+1$ 得 $3 \\neq 8$，故 $a_n = 2n+1$ 僅對 $n \\ge 2$ 成立，必須分段書寫。"
@@ -162,11 +223,15 @@
     "id": "CON-10-2-U02-06",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 2,
     "unitTitle": "級數",
     "section": "乙、常用級數的和公式",
-    "curriculumCodes": ["N-10-6"],
+    "curriculumCodes": [
+      "N-10-6"
+    ],
     "category": "公式",
     "name": "連續正整數和與平方和公式",
     "enName": "Sum of First n Integers & Squares",
@@ -180,7 +245,11 @@
     "quiz": {
       "mcqPrompt": "利用平方和公式計算 $1^2 + 2^2 + 3^2 + \\cdots + 9^2$ 的值為何？",
       "mcqCorrect": "$285$",
-      "mcqDistractors": ["$204$", "$385$", "$45$"],
+      "mcqDistractors": [
+        "$204$",
+        "$385$",
+        "$45$"
+      ],
       "clozeTemplate": "前 $n$ 個連續正整數的平方和公式為 $1^2 + 2^2 + \\cdots + n^2 = $ {{blank}}。",
       "clozeAnswer": "$\\dfrac{n(n+1)(2n+1)}{6}$",
       "clozeOptions": [
@@ -198,11 +267,15 @@
     "id": "CON-10-2-U02-07",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 2,
     "unitTitle": "級數",
     "section": "乙、常用級數的和公式",
-    "curriculumCodes": ["N-10-6"],
+    "curriculumCodes": [
+      "N-10-6"
+    ],
     "category": "公式",
     "name": "連續正整數立方和公式",
     "enName": "Sum of First n Cubes",
@@ -216,7 +289,11 @@
     "quiz": {
       "mcqPrompt": "計算 $1^3 + 2^3 + 3^3 + \\cdots + 8^3$ 的總和為何？",
       "mcqCorrect": "$1296$",
-      "mcqDistractors": ["$36$", "$204$", "$2592$"],
+      "mcqDistractors": [
+        "$36$",
+        "$204$",
+        "$2592$"
+      ],
       "clozeTemplate": "前 $n$ 個正整數的立方和公式滿足驚人恆等式：$1^3 + 2^3 + \\cdots + n^3 = $ {{blank}}。",
       "clozeAnswer": "$(1 + 2 + \\cdots + n)^2$",
       "clozeOptions": [
@@ -234,11 +311,15 @@
     "id": "CON-10-2-U02-08",
     "bookId": "math2",
     "book": "數學 2",
-    "track": ["必修"],
+    "track": [
+      "必修"
+    ],
     "unitNumber": 2,
     "unitTitle": "級數",
     "section": "乙、常用級數的和公式",
-    "curriculumCodes": ["N-10-6"],
+    "curriculumCodes": [
+      "N-10-6"
+    ],
     "category": "方法",
     "name": "截段差值法、倍數提次方與奇偶平方和技巧",
     "enName": "Segment Subtraction & Factoring Powers in Series",
@@ -259,7 +340,12 @@
       ],
       "clozeTemplate": "令 $S_n = 1^2 + 2^2 + \\cdots + n^2$，則截段級數 $11^2 + 12^2 + \\cdots + 20^2$ 應表示為 {{blank}}。",
       "clozeAnswer": "$S_{20} - S_{10}$",
-      "clozeOptions": ["$S_{20} - S_{10}$", "$S_{20} - S_{11}$", "$S_{10}$", "$S_{20} - S_9$"],
+      "clozeOptions": [
+        "$S_{20} - S_{10}$",
+        "$S_{20} - S_{11}$",
+        "$S_{10}$",
+        "$S_{20} - S_9$"
+      ],
       "tfStatement": "計算奇數平方和 $1^2 + 3^2 + 5^2 + \\cdots + 19^2$ 時，可用 $(1^2 + 2^2 + \\cdots + 20^2) - 4(1^2 + 2^2 + \\cdots + 10^2)$ 求得。",
       "tfAnswer": true,
       "tfReason": "正確！全體 $1^2\\sim 20^2$ 扣掉偶數 $2^2, 4^2, \\dots, 20^2 = 2^2(1^2+\\cdots+10^2)$，剩下的正好是 $1^2+3^2+\\cdots+19^2$。"

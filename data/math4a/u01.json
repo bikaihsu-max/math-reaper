@@ -3,11 +3,15 @@
     "id": "CON-11A-2-U01-01",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 1,
     "unitTitle": "空間概念",
     "section": "甲、點、線、面的基本事實",
-    "curriculumCodes": ["S-11A-1"],
+    "curriculumCodes": [
+      "S-11A-1"
+    ],
     "category": "定理",
     "name": "決定唯一平面的四大條件",
     "enName": "Conditions Determining a Unique Plane",
@@ -15,7 +19,7 @@
     "statement": "由空間幾何基本公理出發（不共線三點決定唯一平面；若一直線上有兩相異點落在某平面上，則該直線完全落於此平面上；兩相異平面若有公共點，則交集必為一直線），可推得決定空間中唯一平面的四大充要條件：(1) 不共線的三點；(2) 一條直線與不在此直線上的一點；(3) 相交於一點的兩條相異直線；(4) 兩條相異的平行直線。",
     "conditions": "四項條件皆須排除退化情形：三點不可共線、點不可落在直線上、兩直線不可重合，亦不可為不共面的歪斜線。",
     "explanation": "把平面想像成桌面：三腳架（不共線三點）永遠穩穩撐出唯一平面；而後三個條件本質上都能在線與點中抓出「不共線的三個點」，因此同樣能唯一鎖定一個平面。",
-    "example": "空間中有 $5$ 個相異點 $A, B, C, D, E$，其中僅 $A, B, C$ 共線（構成直線 $L$），且無四點共面（即 $L$ 與直線 $DE$ 歪斜）。過 $L$ 與 $D$ 或 $E$ 可得 $2$ 個平面；過直線 $DE$ 與 $A, B, C$ 各得 $3$ 個平面，共可決定 $2 + 3 = 5$ 個相異平面。",
+    "example": "空間中有 $5$ 個相異點 $A, B, C, D, E$，其中僅 $A, B, C$ 共線（構成直線 $L$），且五點不共面（即直線 $L$ 與直線 $DE$ 互為歪斜線）。過 $L$ 與 $D$、過 $L$ 與 $E$ 各得 $1$ 個（共 $2$ 個）平面；過直線 $DE$ 分別與 $A, B, C$ 各得 $1$ 個（共 $3$ 個）平面，共可決定 $2 + 3 = 5$ 個相異平面。",
     "pitfall": "三大常見誤判：(1) 漏掉「不共線」三個字——若三點共線，過此三點的平面有無窮多個；(2) 誤以為任意兩條直線都能決定平面（歪斜線完全無法共面）；(3) 誤以為空間中任意四點必共面。",
     "importance": 3,
     "quiz": {
@@ -43,11 +47,15 @@
     "id": "CON-11A-2-U01-02",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 1,
     "unitTitle": "空間概念",
     "section": "乙、直線與直線的關係",
-    "curriculumCodes": ["S-11A-1"],
+    "curriculumCodes": [
+      "S-11A-1"
+    ],
     "category": "定義",
     "name": "空間中兩直線的四種位置關係",
     "enName": "Relative Positions of Two Lines in Space",
@@ -61,10 +69,19 @@
     "quiz": {
       "mcqPrompt": "在正方體 $ABCD-EFGH$（$ABCD$ 為底面，$EFGH$ 為對應頂面）的 $12$ 條稜線所在直線中，與直線 $AB$ 互為歪斜線的共有幾條？",
       "mcqCorrect": "$4$ 條",
-      "mcqDistractors": ["$2$ 條", "$3$ 條", "$6$ 條"],
+      "mcqDistractors": [
+        "$2$ 條",
+        "$3$ 條",
+        "$6$ 條"
+      ],
       "clozeTemplate": "空間中兩條既不相交、也不共面的直線，在幾何上互稱為 {{blank}}。",
       "clozeAnswer": "歪斜線",
-      "clozeOptions": ["歪斜線", "平行線", "公垂線", "異面平行線"],
+      "clozeOptions": [
+        "歪斜線",
+        "平行線",
+        "公垂線",
+        "異面平行線"
+      ],
       "tfStatement": "在三維空間中，若兩條相異直線沒有任何交點，則這兩條直線必定互相平行。",
       "tfAnswer": false,
       "tfReason": "錯誤！在空間中，沒有交點的兩條直線除了互相平行之外，還可能不共面而互為歪斜線。"
@@ -74,11 +91,15 @@
     "id": "CON-11A-2-U01-03",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 1,
     "unitTitle": "空間概念",
     "section": "乙、直線與直線的關係",
-    "curriculumCodes": ["S-11A-1"],
+    "curriculumCodes": [
+      "S-11A-1"
+    ],
     "category": "性質",
     "name": "歪斜線的判定與空間平行遞移性",
     "enName": "Skew Lines Criterion & Transitivity of Parallelism",
@@ -114,11 +135,15 @@
     "id": "CON-11A-2-U01-04",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 1,
     "unitTitle": "空間概念",
     "section": "丙、直線與平面的關係",
-    "curriculumCodes": ["S-11A-1"],
+    "curriculumCodes": [
+      "S-11A-1"
+    ],
     "category": "定義",
     "name": "直線與平面的位置關係及線面垂直判定",
     "enName": "Line-Plane Relationship & Perpendicularity Criterion",
@@ -154,11 +179,15 @@
     "id": "CON-11A-2-U01-05",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 1,
     "unitTitle": "空間概念",
     "section": "丁、平面與平面的關係",
-    "curriculumCodes": ["S-11A-1"],
+    "curriculumCodes": [
+      "S-11A-1"
+    ],
     "category": "定義",
     "name": "兩平面的位置關係、兩面角與其平面角",
     "enName": "Relative Positions of Two Planes & Dihedral Angle",
@@ -172,7 +201,11 @@
     "quiz": {
       "mcqPrompt": "在正方體 $ABCD-EFGH$（底面 $ABCD$，對應頂面 $EFGH$）中，對角面 $CDEF$ 與底面 $ABCD$ 所夾的銳兩面角大小為何？",
       "mcqCorrect": "$45^\\circ$",
-      "mcqDistractors": ["$30^\\circ$", "$60^\\circ$", "$90^\\circ$"],
+      "mcqDistractors": [
+        "$30^\\circ$",
+        "$60^\\circ$",
+        "$90^\\circ$"
+      ],
       "clozeTemplate": "度量兩面角的大小時，須在交線 $L$ 上任取一點 $P$，分別在兩半平面內作 {{blank}} 的射線，兩射線所夾之角即為其平面角。",
       "clozeAnswer": "垂直於交線 $L$",
       "clozeOptions": [
@@ -190,11 +223,15 @@
     "id": "CON-11A-2-U01-06",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 1,
     "unitTitle": "空間概念",
     "section": "丁、平面與平面的關係",
-    "curriculumCodes": ["S-11A-1"],
+    "curriculumCodes": [
+      "S-11A-1"
+    ],
     "category": "定理",
     "name": "兩平面垂直的判定與性質",
     "enName": "Perpendicular Planes Criterion & Properties",
@@ -230,11 +267,15 @@
     "id": "CON-11A-2-U01-07",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 1,
     "unitTitle": "空間概念",
     "section": "戊、三垂線定理",
-    "curriculumCodes": ["S-11A-1"],
+    "curriculumCodes": [
+      "S-11A-1"
+    ],
     "category": "定理",
     "name": "三垂線定理及其逆定理",
     "enName": "Theorem of Three Perpendiculars",
@@ -248,7 +289,11 @@
     "quiz": {
       "mcqPrompt": "已知點 $P$ 對平面 $E$ 的垂足為 $Q$ 且 $\\overline{PQ}=6$；直線 $L$ 落在平面 $E$ 上，自 $Q$ 作 $QR \\perp L$ 交 $L$ 於 $R$ 得 $\\overline{QR}=8$。若點 $S$ 在直線 $L$ 上且 $\\overline{RS}=24$，則線段 $\\overline{PS}$ 的長度為何？",
       "mcqCorrect": "$26$",
-      "mcqDistractors": ["$10$", "$24$", "$28$"],
+      "mcqDistractors": [
+        "$10$",
+        "$24$",
+        "$28$"
+      ],
       "clozeTemplate": "三垂線定理指出：設 $PQ \\perp E$、直線 $L \\subset E$ 且 $R \\in L$，若 $QR \\perp L$，則可推得 {{blank}}。",
       "clozeAnswer": "$PR \\perp L$",
       "clozeOptions": [
@@ -257,7 +302,7 @@
         "$PQ \\perp QR$",
         "$PR \\parallel L$"
       ],
-      "tfStatement": "已知點 $P$ 對平面 $E$ 的垂足為 $Q$，直線 $L$ 落在平面 $E$ 上且點 $R \\in L$，若 $PR \\perp L$，則由三垂線定理的逆定理必可推得 $QR \\perp L$。",
+      "tfStatement": "已知點 $P$ 在平面 $E$ 外，自 $P$ 對平面 $E$ 作垂線得垂足 $Q$，直線 $L$ 落在平面 $E$ 上且不過 $Q$，點 $R \\in L$；若 $PR \\perp L$，則由三垂線定理的逆定理必可推得 $QR \\perp L$。",
       "tfAnswer": true,
       "tfReason": "正確！在 $PQ \\perp E$ 且 $L \\subset E$ 的前提下，$QR \\perp L$ 與 $PR \\perp L$ 互為充要條件。"
     }
@@ -266,11 +311,15 @@
     "id": "CON-11A-2-U01-08",
     "bookId": "math4a",
     "book": "數學 4A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 1,
     "unitTitle": "空間概念",
     "section": "戊、三垂線定理",
-    "curriculumCodes": ["S-11A-1"],
+    "curriculumCodes": [
+      "S-11A-1"
+    ],
     "category": "公式",
     "name": "正四面體的高、兩面角與體積特徵",
     "enName": "Height, Dihedral Angle & Volume of a Regular Tetrahedron",

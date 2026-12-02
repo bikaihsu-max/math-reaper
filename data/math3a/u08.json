@@ -3,11 +3,15 @@
     "id": "CON-11A-1-U08-01",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 8,
     "unitTitle": "平面向量",
     "section": "甲、向量的表示法",
-    "curriculumCodes": ["G-11A-1"],
+    "curriculumCodes": [
+      "G-11A-1"
+    ],
     "category": "定義",
     "name": "平面向量的幾何定義、相等向量、零向量與反向量",
     "enName": "Geometric Definition of Vectors, Equal, Zero & Opposite Vectors",
@@ -28,7 +32,12 @@
       ],
       "clozeTemplate": "兩個非零向量稱為「相等向量」，其充要條件為兩者長度相等且 {{blank}}，與起點位置無關。",
       "clozeAnswer": "方向相同",
-      "clozeOptions": ["方向相同", "起點重合", "互相平行", "位於同一直線上"],
+      "clozeOptions": [
+        "方向相同",
+        "起點重合",
+        "互相平行",
+        "位於同一直線上"
+      ],
       "tfStatement": "因為零向量 $\\vec{0}$ 的長度為 $0$，所以零向量等於實數 $0$，可以寫作 $\\vec{0} = 0$。",
       "tfAnswer": false,
       "tfReason": "錯誤！零向量 $\\vec{0}$ 是向量，而 $0$ 是實數（純量），兩者型別不同不可畫等號，正確寫法為 $|\\vec{0}| = 0$。"
@@ -38,11 +47,15 @@
     "id": "CON-11A-1-U08-02",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 8,
     "unitTitle": "平面向量",
     "section": "甲、向量的表示法",
-    "curriculumCodes": ["G-11A-1"],
+    "curriculumCodes": [
+      "G-11A-1"
+    ],
     "category": "公式",
     "name": "向量的坐標表示法、位置向量與長度公式",
     "enName": "Component Form, Position Vector & Magnitude Formula",
@@ -56,7 +69,11 @@
     "quiz": {
       "mcqPrompt": "坐標平面上已知起點 $A(4, -2)$ 與向量 $\\overrightarrow{AB} = (-5, 7)$，則終點 $B$ 的坐標為何？",
       "mcqCorrect": "$(-1, 5)$",
-      "mcqDistractors": ["$(9, -9)$", "$(1, -5)$", "$(-9, 9)$"],
+      "mcqDistractors": [
+        "$(9, -9)$",
+        "$(1, -5)$",
+        "$(-9, 9)$"
+      ],
       "clozeTemplate": "在直角坐標平面上，已知起點 $A(x_1, y_1)$ 與終點 $B(x_2, y_2)$，則向量 $\\overrightarrow{AB}$ 的坐標表示法為 {{blank}}。",
       "clozeAnswer": "$(x_2 - x_1,\\; y_2 - y_1)$",
       "clozeOptions": [
@@ -74,11 +91,15 @@
     "id": "CON-11A-1-U08-03",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 8,
     "unitTitle": "平面向量",
     "section": "甲、向量的表示法",
-    "curriculumCodes": ["G-11A-1"],
+    "curriculumCodes": [
+      "G-11A-1"
+    ],
     "category": "公式",
     "name": "單位向量與向量的極坐標（方向角）表示法",
     "enName": "Unit Vector & Polar (Direction Angle) Representation",
@@ -114,11 +135,15 @@
     "id": "CON-11A-1-U08-04",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 8,
     "unitTitle": "平面向量",
     "section": "乙、向量的加法與減法",
-    "curriculumCodes": ["G-11A-1"],
+    "curriculumCodes": [
+      "G-11A-1"
+    ],
     "category": "定義",
     "name": "向量加法的三角形法則、平行四邊形法則與運算性質",
     "enName": "Vector Addition: Triangle & Parallelogram Laws",
@@ -132,10 +157,19 @@
     "quiz": {
       "mcqPrompt": "平面上任意五點 $A, B, C, D, E$，試化簡向量和 $\\overrightarrow{AD} + \\overrightarrow{BC} + \\overrightarrow{DB} + \\overrightarrow{CE}$ 的結果為何？",
       "mcqCorrect": "$\\overrightarrow{AE}$",
-      "mcqDistractors": ["$\\overrightarrow{EA}$", "$\\vec{0}$", "$\\overrightarrow{AC}$"],
+      "mcqDistractors": [
+        "$\\overrightarrow{EA}$",
+        "$\\vec{0}$",
+        "$\\overrightarrow{AC}$"
+      ],
       "clozeTemplate": "向量加法在幾何上滿足「首尾相接」的三角形法則，即對任意三點 $A, B, C$ 恆有 $\\overrightarrow{AB} + \\overrightarrow{BC} = $ {{blank}}。",
       "clozeAnswer": "$\\overrightarrow{AC}$",
-      "clozeOptions": ["$\\overrightarrow{AC}$", "$\\overrightarrow{CA}$", "$\\overrightarrow{BA}$", "$\\vec{0}$"],
+      "clozeOptions": [
+        "$\\overrightarrow{AC}$",
+        "$\\overrightarrow{CA}$",
+        "$\\overrightarrow{BA}$",
+        "$\\vec{0}$"
+      ],
       "tfStatement": "對任意兩向量 $\\vec{a}, \\vec{b}$，恆有 $|\\vec{a} + \\vec{b}| = |\\vec{a}| + |\\vec{b}|$。",
       "tfAnswer": false,
       "tfReason": "錯誤！向量加法滿足三角不等式 $|\\vec{a} + \\vec{b}| \\le |\\vec{a}| + |\\vec{b}|$，僅當 $\\vec{a}, \\vec{b}$ 同向或至少其一為 $\\vec{0}$ 時等號才成立。"
@@ -145,11 +179,15 @@
     "id": "CON-11A-1-U08-05",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 8,
     "unitTitle": "平面向量",
     "section": "乙、向量的加法與減法",
-    "curriculumCodes": ["G-11A-1"],
+    "curriculumCodes": [
+      "G-11A-1"
+    ],
     "category": "性質",
     "name": "向量減法的幾何意義與拆解技巧",
     "enName": "Vector Subtraction & Decomposition",
@@ -185,11 +223,15 @@
     "id": "CON-11A-1-U08-06",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 8,
     "unitTitle": "平面向量",
     "section": "丙、向量的係數積",
-    "curriculumCodes": ["G-11A-1"],
+    "curriculumCodes": [
+      "G-11A-1"
+    ],
     "category": "定義",
     "name": "向量的係數積定義與運算性質",
     "enName": "Scalar Multiplication of Vectors",
@@ -203,10 +245,19 @@
     "quiz": {
       "mcqPrompt": "已知向量 $\\vec{a} = (3, -2)$、$\\vec{b} = (-2, 6)$，且向量 $\\vec{x}$ 滿足 $2\\vec{x} - \\vec{a} = \\vec{b} + \\vec{a}$，則 $\\vec{x}$ 之坐標為何？",
       "mcqCorrect": "$(2, 1)$",
-      "mcqDistractors": ["$(1, 4)$", "$(4, 2)$", "$(-2, 1)$"],
+      "mcqDistractors": [
+        "$(1, 4)$",
+        "$(4, 2)$",
+        "$(-2, 1)$"
+      ],
       "clozeTemplate": "設 $r$ 為實數且 $\\vec{a}$ 為非零向量，則係數積 $r\\vec{a}$ 的長度恆滿足 $|r\\vec{a}| = $ {{blank}}。",
       "clozeAnswer": "$|r||\\vec{a}|$",
-      "clozeOptions": ["$|r||\\vec{a}|$", "$r|\\vec{a}|$", "$r^2|\\vec{a}|$", "$|r\\vec{a}|^2$"],
+      "clozeOptions": [
+        "$|r||\\vec{a}|$",
+        "$r|\\vec{a}|$",
+        "$r^2|\\vec{a}|$",
+        "$|r\\vec{a}|^2$"
+      ],
       "tfStatement": "若實數 $r$ 與向量 $\\vec{a}$ 滿足 $r\\vec{a} = \\vec{0}$，則必然有 $r = 0$ 或 $\\vec{a} = \\vec{0}$。",
       "tfAnswer": true,
       "tfReason": "正確！若 $r \\neq 0$，等式兩邊同乘 $\\frac{1}{r}$ 即得 $\\vec{a} = \\vec{0}$，故兩者至少必有一者為零。"
@@ -216,15 +267,19 @@
     "id": "CON-11A-1-U08-07",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 8,
     "unitTitle": "平面向量",
     "section": "丙、向量的係數積",
-    "curriculumCodes": ["G-11A-1"],
+    "curriculumCodes": [
+      "G-11A-1"
+    ],
     "category": "定理",
     "name": "兩向量平行的充要條件",
     "enName": "Condition for Parallel Vectors",
-    "symbol": "\\vec{a} \\parallel \\vec{b} \\iff \\vec{a} = t\\vec{b}\\; (t \\in \\mathbb{R}) \\iff a_1 b_2 - a_2 b_1 = 0",
+    "symbol": "\\vec{a} \\parallel \\vec{b} \\iff \\vec{a} = t\\vec{b}\\; (t \\neq 0) \\iff a_1 b_2 - a_2 b_1 = 0\\quad (\\vec{a}, \\vec{b} \\neq \\vec{0})",
     "statement": "設 $\\vec{a} = (a_1, a_2)$ 與 $\\vec{b} = (b_1, b_2)$ 為兩非零向量，則 $\\vec{a}$ 與 $\\vec{b}$ 平行（包含同向或反向）的充要條件為：存在唯一非零實數 $t$ 使 $\\vec{a} = t\\vec{b}$；以坐標表示則等價於「外項乘積減內項乘積為零」，即 $a_1 b_2 - a_2 b_1 = 0$。",
     "conditions": "僅在 $b_1 \\neq 0$ 且 $b_2 \\neq 0$ 時才可改寫成比例式 $\\dfrac{a_1}{b_1} = \\dfrac{a_2}{b_2}$；若向量分量可能為 $0$（含未知數時尤須注意），務必使用交叉相乘相減形式 $a_1 b_2 - a_2 b_1 = 0$。",
     "explanation": "平行就是「其中一個是另一個的伸縮倍數」，在坐標上對應二階行列式 $\\begin{vmatrix} a_1 & a_2 \\\\ b_1 & b_2 \\end{vmatrix} = a_1 b_2 - a_2 b_1 = 0$（圍出的平行四邊形面積為 $0$，自然就共線平行了！）。",
@@ -234,7 +289,11 @@
     "quiz": {
       "mcqPrompt": "已知非零向量 $\\vec{u} = (k, 3)$ 與 $\\vec{v} = (k + 2, 6)$ 平行，則實數 $k$ 之值為何？",
       "mcqCorrect": "$2$",
-      "mcqDistractors": ["$-2$", "$1$", "$4$"],
+      "mcqDistractors": [
+        "$-2$",
+        "$1$",
+        "$4$"
+      ],
       "clozeTemplate": "兩非零向量 $\\vec{a} = (a_1, a_2)$ 與 $\\vec{b} = (b_1, b_2)$ 平行的充要條件（適用所有分量含 $0$ 的情況）為 {{blank}}。",
       "clozeAnswer": "$a_1 b_2 - a_2 b_1 = 0$",
       "clozeOptions": [
@@ -252,11 +311,15 @@
     "id": "CON-11A-1-U08-08",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 8,
     "unitTitle": "平面向量",
     "section": "丁、向量的線性組合",
-    "curriculumCodes": ["G-11A-1"],
+    "curriculumCodes": [
+      "G-11A-1"
+    ],
     "category": "定理",
     "name": "平面向量線性組合的唯一分解定理",
     "enName": "Unique Linear Combination Decomposition Theorem",
@@ -270,10 +333,19 @@
     "quiz": {
       "mcqPrompt": "設 $\\vec{a} = (1, 2)$、$\\vec{b} = (3, -1)$，若向量 $\\vec{v} = (7, 0)$ 可表為 $\\vec{v} = x\\vec{a} + y\\vec{b}$，則實數對 $(x, y)$ 為何？",
       "mcqCorrect": "$(1, 2)$",
-      "mcqDistractors": ["$(2, 1)$", "$(-1, 2)$", "$(1, -2)$"],
+      "mcqDistractors": [
+        "$(2, 1)$",
+        "$(-1, 2)$",
+        "$(1, -2)$"
+      ],
       "clozeTemplate": "設 $\\vec{a}, \\vec{b}$ 為平面上兩非零向量，欲使平面上任一向量 $\\vec{v}$ 皆可唯一表為 $\\vec{v} = x\\vec{a} + y\\vec{b}$，必須滿足的前提條件是 $\\vec{a}$ 與 $\\vec{b}$ {{blank}}。",
       "clozeAnswer": "不平行",
-      "clozeOptions": ["不平行", "互相垂直", "長度相等", "皆為單位向量"],
+      "clozeOptions": [
+        "不平行",
+        "互相垂直",
+        "長度相等",
+        "皆為單位向量"
+      ],
       "tfStatement": "若非零向量 $\\vec{a}, \\vec{b}$ 不平行，且實數 $x, y$ 滿足 $(2x - y)\\vec{a} + (x + y - 3)\\vec{b} = \\vec{0}$，則必有 $x = 1$ 且 $y = 2$。",
       "tfAnswer": true,
       "tfReason": "正確！由線性組合唯一分解定理，係數皆須為 $0$，即 $2x - y = 0$ 且 $x + y - 3 = 0$，聯立解得 $x = 1, y = 2$。"
@@ -283,11 +355,15 @@
     "id": "CON-11A-1-U08-09",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 8,
     "unitTitle": "平面向量",
     "section": "丁、向量的線性組合",
-    "curriculumCodes": ["G-11A-1"],
+    "curriculumCodes": [
+      "G-11A-1"
+    ],
     "category": "性質",
     "name": "線性組合係數範圍對應的幾何區域",
     "enName": "Geometric Regions of Linear Combination Coefficients",
@@ -301,7 +377,11 @@
     "quiz": {
       "mcqPrompt": "平面上不共線三點 $O, A, B$ 構成的 $\\triangle OAB$ 面積為 $5$。若點 $P$ 滿足 $\\overrightarrow{OP} = x\\overrightarrow{OA} + y\\overrightarrow{OB}$，其中 $0 \\le x \\le 2$ 且 $0 \\le y \\le 3$，則所有滿足條件的點 $P$ 所構成區域的面積為何？",
       "mcqCorrect": "$60$",
-      "mcqDistractors": ["$30$", "$15$", "$120$"],
+      "mcqDistractors": [
+        "$30$",
+        "$15$",
+        "$120$"
+      ],
       "clozeTemplate": "設 $O, A, B$ 不共線且 $\\overrightarrow{OP} = x\\overrightarrow{OA} + y\\overrightarrow{OB}$。若點 $P$ 落於 $\\triangle OAB$ 內部（含邊界），則係數 $(x, y)$ 滿足的充要條件為 {{blank}}。",
       "clozeAnswer": "$x \\ge 0,\\; y \\ge 0$ 且 $x + y \\le 1$",
       "clozeOptions": [
@@ -319,11 +399,15 @@
     "id": "CON-11A-1-U08-10",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 8,
     "unitTitle": "平面向量",
     "section": "戊、向量的分點公式",
-    "curriculumCodes": ["G-11A-1"],
+    "curriculumCodes": [
+      "G-11A-1"
+    ],
     "category": "公式",
     "name": "向量的分點公式與三點共線充要條件",
     "enName": "Section Formula & Collinearity Condition",
@@ -344,7 +428,12 @@
       ],
       "clozeTemplate": "設點 $O$ 不在直線 $AB$ 上，則 $A, B, P$ 三點共線的充要條件為 $\\overrightarrow{OP} = x\\overrightarrow{OA} + y\\overrightarrow{OB}$ 且實數 $x, y$ 滿足 {{blank}}。",
       "clozeAnswer": "$x + y = 1$",
-      "clozeOptions": ["$x + y = 1$", "$x - y = 1$", "$x + y = 0$", "$xy = 1$"],
+      "clozeOptions": [
+        "$x + y = 1$",
+        "$x - y = 1$",
+        "$x + y = 0$",
+        "$xy = 1$"
+      ],
       "tfStatement": "若點 $P$ 滿足 $\\overrightarrow{OP} = \\dfrac{4}{3}\\overrightarrow{OA} - \\dfrac{1}{3}\\overrightarrow{OB}$（其中 $O, A, B$ 不共線），則 $A, B, P$ 三點共線且 $P$ 在直線 $AB$ 上（位於線段 $\\overline{AB}$ 之外）。",
       "tfAnswer": true,
       "tfReason": "正確！係數和 $\\frac{4}{3} + \\left(-\\frac{1}{3}\\right) = 1$ 保證 $A, B, P$ 三點共線，而係數含負值代表 $P$ 為外分點，落在線段 $\\overline{AB}$ 之外。"
@@ -354,11 +443,15 @@
     "id": "CON-11A-1-U08-11",
     "bookId": "math3a",
     "book": "數學 3A",
-    "track": ["數A"],
+    "track": [
+      "數A"
+    ],
     "unitNumber": 8,
     "unitTitle": "平面向量",
     "section": "戊、向量的分點公式",
-    "curriculumCodes": ["G-11A-1"],
+    "curriculumCodes": [
+      "G-11A-1"
+    ],
     "category": "公式",
     "name": "三角形重心與內心的向量公式",
     "enName": "Centroid & Incenter Vector Formulas",
@@ -379,7 +472,12 @@
       ],
       "clozeTemplate": "若點 $G$ 為 $\\triangle ABC$ 的重心，則向量和 $\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = $ {{blank}}。",
       "clozeAnswer": "$\\vec{0}$",
-      "clozeOptions": ["$\\vec{0}$", "$\\overrightarrow{AB} + \\overrightarrow{AC}$", "$3\\overrightarrow{OG}$", "$0$"],
+      "clozeOptions": [
+        "$\\vec{0}$",
+        "$\\overrightarrow{AB} + \\overrightarrow{AC}$",
+        "$3\\overrightarrow{OG}$",
+        "$0$"
+      ],
       "tfStatement": "在 $\\triangle ABC$ 中，設三邊長 $a = \\overline{BC}, b = \\overline{CA}, c = \\overline{AB}$，則內心 $I$ 滿足 $\\overrightarrow{AI} = \\dfrac{c}{a + b + c}\\overrightarrow{AB} + \\dfrac{b}{a + b + c}\\overrightarrow{AC}$。",
       "tfAnswer": false,
       "tfReason": "錯誤！係數配對寫反了：$\\overrightarrow{AB}$ 應配 $B$ 的對邊 $b = \\overline{CA}$，而 $\\overrightarrow{AC}$ 應配 $C$ 的對邊 $c = \\overline{AB}$，正確為 $\\overrightarrow{AI} = \\dfrac{b}{a+b+c}\\overrightarrow{AB} + \\dfrac{c}{a+b+c}\\overrightarrow{AC}$。"
