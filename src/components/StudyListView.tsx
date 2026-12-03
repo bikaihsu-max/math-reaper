@@ -70,6 +70,7 @@ export const StudyListView: React.FC<StudyListViewProps> = ({
   const [expandedId, setExpandedId] = useState<string | null>(focusConceptId ?? null);
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [searchAllBooks, setSearchAllBooks] = useState(false);
 
   const handleCopyId = (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
@@ -109,10 +110,11 @@ export const StudyListView: React.FC<StudyListViewProps> = ({
   const { filteredConcepts, isCrossBookIdSearch } = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const isCodeQuery = /^con-[\da-z-]+$/i.test(q) || /^u\d{2}-\d{2}$/i.test(q);
+    const useAllBooks = searchAllBooks && q.length > 0;
 
-    const inCurrentBook = concepts.filter((item) => {
+    const inCurrentBook = (useAllBooks ? allConcepts : concepts).filter((item) => {
       if (!isCodeQuery) {
-        if (unitFilter !== 'all' && item.unitNumber !== unitFilter) return false;
+        if (!useAllBooks && unitFilter !== 'all' && item.unitNumber !== unitFilter) return false;
         if (categoryFilter !== '全部' && item.category !== categoryFilter) return false;
 
         const rec = getRecord(item.id);
@@ -137,8 +139,8 @@ export const StudyListView: React.FC<StudyListViewProps> = ({
       }
     }
 
-    return { filteredConcepts: inCurrentBook, isCrossBookIdSearch: false };
-  }, [concepts, unitFilter, categoryFilter, statusFilter, searchQuery, getRecord]);
+    return { filteredConcepts: inCurrentBook, isCrossBookIdSearch: useAllBooks };
+  }, [concepts, unitFilter, categoryFilter, statusFilter, searchQuery, searchAllBooks, getRecord]);
 
   const toggleReveal = (id: string) => {
     setRevealedIds((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -210,6 +212,15 @@ export const StudyListView: React.FC<StudyListViewProps> = ({
           </select>
         </div>
 
+        <label className="search-all-toggle">
+          <input
+            type="checkbox"
+            checked={searchAllBooks}
+            onChange={(e) => setSearchAllBooks(e.target.checked)}
+          />
+          <span>關鍵字搜尋範圍延伸至全 10 冊（學測／分科總複習用）</span>
+        </label>
+
         {/* 類型膠囊列 */}
         <div className="chip-scroll">
           {CATEGORIES.map((cat) => (
@@ -272,7 +283,7 @@ export const StudyListView: React.FC<StudyListViewProps> = ({
       )}
       {isCrossBookIdSearch && (
         <div className="cross-book-hint">
-          已依觀念編碼跨冊搜尋全 10 冊（共找到 {filteredConcepts.length} 則）
+          已跨冊搜尋全 10 冊（共找到 {filteredConcepts.length} 則）
         </div>
       )}
       {filteredConcepts.length === 0 ? (

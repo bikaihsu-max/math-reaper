@@ -23,6 +23,7 @@ import { QuizView } from './components/QuizView';
 import { FlashcardView } from './components/FlashcardView';
 import { ShareModal } from './components/ShareModal';
 import { HelpModal } from './components/HelpModal';
+import { ExamPackId } from './data/examPacks';
 import {
   clearUrlSearchParams,
   parseDeepLinkFromSearch,
@@ -57,9 +58,11 @@ export const App: React.FC = () => {
   const [listUnitFilter, setListUnitFilter] = useState<number | 'all'>(
     () => initialDeepLink?.listUnitFilter ?? 'all'
   );
-  const [flashcardUnitFilter, setFlashcardUnitFilter] = useState<number | 'all'>(
-    () => initialDeepLink?.flashcardUnitFilter ?? 'all'
-  );
+  const [flashcardScope, setFlashcardScope] = useState<string>(() => {
+    if (initialDeepLink?.flashcardScope) return initialDeepLink.flashcardScope;
+    const f = initialDeepLink?.flashcardUnitFilter;
+    return f === undefined || f === 'all' ? 'all' : `unit-${f}`;
+  });
   const [focusConceptId, setFocusConceptId] = useState<string | null>(
     () => initialDeepLink?.focusConceptId ?? null
   );
@@ -92,7 +95,7 @@ export const App: React.FC = () => {
     clearUrlSearchParams();
     setActiveBookId(nextBookId);
     setListUnitFilter('all');
-    setFlashcardUnitFilter('all');
+    setFlashcardScope('all');
     setFocusConceptId(null);
     setQuizLaunchConfig(null);
     try {
@@ -140,7 +143,23 @@ export const App: React.FC = () => {
 
   const handleStartUnitFlashcard = (unitNumber: number | 'all') => {
     clearUrlSearchParams();
-    setFlashcardUnitFilter(unitNumber);
+    setFlashcardScope(unitNumber === 'all' ? 'all' : `unit-${unitNumber}`);
+    setActiveTab('flashcard');
+  };
+
+  const handleStartPackQuiz = (target: ExamPackId | 'allWeak') => {
+    clearUrlSearchParams();
+    setQuizLaunchConfig(
+      target === 'allWeak'
+        ? { token: Date.now(), scopeKind: 'allWeak', autostart: false }
+        : { token: Date.now(), scopeKind: 'pack', packId: target, autostart: false }
+    );
+    setActiveTab('quiz');
+  };
+
+  const handleStartPackFlashcard = (scope: string) => {
+    clearUrlSearchParams();
+    setFlashcardScope(scope);
     setActiveTab('flashcard');
   };
 
@@ -269,6 +288,9 @@ export const App: React.FC = () => {
             onStartUnitQuiz={handleStartUnitQuiz}
             onStartUnitFlashcard={handleStartUnitFlashcard}
             onShareUnit={handleShareUnit}
+            onSelectBook={handleSelectBook}
+            onStartPackQuiz={handleStartPackQuiz}
+            onStartPackFlashcard={handleStartPackFlashcard}
           />
         )}
 
@@ -305,9 +327,10 @@ export const App: React.FC = () => {
         {activeTab === 'flashcard' && (
           <FlashcardView
             key={activeBook.id}
+            bookId={activeBook.id}
             concepts={activeBook.concepts}
             units={activeBook.units}
-            initialUnitFilter={flashcardUnitFilter}
+            initialScope={flashcardScope}
             getRecord={getRecord}
             onToggleStar={toggleStar}
             onSetMastery={setMastery}

@@ -1,10 +1,14 @@
 import { allConcepts, BOOKS_BY_ID } from '../data/books';
+import { EXAM_PACKS_BY_ID, ExamPackId, isExamPackId } from '../data/examPacks';
 import { ConceptItem, QuizMode, ReadyBookId, TabId } from '../types';
+
+export type QuizScopeKind = 'units' | 'weak' | 'starred' | 'pack' | 'allWeak';
 
 export interface QuizLaunchConfig {
   token: number;
-  scopeKind: 'units' | 'weak' | 'starred';
+  scopeKind: QuizScopeKind;
   units?: number[];
+  packId?: ExamPackId;
   mode?: QuizMode;
   count?: number;
   autostart?: boolean;
@@ -15,6 +19,7 @@ export interface ParsedDeepLink {
   tab: TabId;
   listUnitFilter?: number | 'all';
   flashcardUnitFilter?: number | 'all';
+  flashcardScope?: string;
   focusConceptId?: string;
   quizConfig?: QuizLaunchConfig;
   bannerLabel?: string;
@@ -24,8 +29,9 @@ export type ShareModalPayload =
   | {
       kind: 'quiz';
       bookId: ReadyBookId;
-      scopeKind: 'units' | 'weak' | 'starred';
+      scopeKind: QuizScopeKind;
       selectedUnits: number[];
+      packId?: ExamPackId;
       mode: QuizMode;
       questionCount: number;
     }
@@ -91,8 +97,9 @@ export function formatUnitNumbersCompact(units: number[], totalUnits: number): s
 
 export function buildQuizShareUrl(params: {
   bookId: ReadyBookId;
-  scopeKind: 'units' | 'weak' | 'starred';
+  scopeKind: QuizScopeKind;
   selectedUnits: number[];
+  packId?: ExamPackId;
   mode: QuizMode;
   questionCount: number;
   autostart: boolean;
@@ -101,12 +108,20 @@ export function buildQuizShareUrl(params: {
   const allUnitNums = book.units.map((u) => u.unitNumber);
   const sp = new URLSearchParams();
 
-  sp.set('book', params.bookId);
-  sp.set('tab', 'quiz');
+  if (params.scopeKind === 'pack' && params.packId) {
+    sp.set('pack', params.packId);
+    sp.set('tab', 'quiz');
+  } else if (params.scopeKind === 'allWeak') {
+    sp.set('tab', 'quiz');
+    sp.set('scope', 'allweak');
+  } else {
+    sp.set('book', params.bookId);
+    sp.set('tab', 'quiz');
+  }
 
   if (params.scopeKind === 'weak' || params.scopeKind === 'starred') {
     sp.set('scope', params.scopeKind);
-  } else {
+  } else if (params.scopeKind === 'units') {
     const validSorted = [...new Set(params.selectedUnits)]
       .filter((n) => allUnitNums.includes(n))
       .sort((a, b) => a - b);
@@ -187,11 +202,50 @@ export function parseDeepLinkFromSearch(search: string): ParsedDeepLink | null {
   const rawMode = sp.get('mode')?.trim();
   const rawCount = sp.get('count')?.trim();
   const rawAuto = sp.get('autostart')?.trim();
+  const rawPack = sp.get('pack')?.trim();
 
   const hasAnyParam = Boolean(
-    rawBook || rawTab || rawUnits || rawUnit || rawScope || rawMode || rawCount || rawAuto
+    rawBook || rawTab || rawUnits || rawUnit || rawScope || rawMode || rawCount || rawAuto || rawPack
   );
   if (!hasAnyParam) return null;
+
+  const parseMode = (): QuizMode =>
+    rawMode && VALID_MODES.has(rawMode as QuizMode) ? (rawMode as QuizMode) : 'mixed';
+  const parseCount = (): number => {
+    if (!rawCount) return 10;
+    if (rawCount.toLowerCase() === 'all') return 999;
+    const n = Number(rawCount);
+    return Number.isInteger(n) && n > 0 ? Math.min(999, n) : 10;
+  };
+  const parseAuto = () => rawAuto === '1' || rawAuto?.toLowerCase() === 'true';
+
+  // 2. 跨冊大考範圍（學測數 A／數 B、分科選修）與跨冊總錯題本
+  const isAllWeak = rawScope?.toLowerCase() === 'allweak';
+  if (isExamPackId(rawPack) || isAllWeak) {
+    const fallbackBook: ReadyBookId =
+      rawBook && rawBook in BOOKS_BY_ID
+        ? (rawBook as ReadyBookId)
+        : isExamPackId(rawPack)
+          ? EXAM_PACKS_BY_ID[rawPack].bookIds[0]
+          : 'math2';
+    const packTab = rawTab === 'flashcard' ? 'flashcard' : 'quiz';
+    const packScope = isExamPackId(rawPack) ? `pack-${rawPack}` : 'allWeak';
+    if (packTab === 'flashcard') {
+      return { bookId: fallbackBook, tab: 'flashcard', flashcardScope: packScope };
+    }
+    return {
+      bookId: fallbackBook,
+      tab: 'quiz',
+      quizConfig: {
+        token: Date.now(),
+        scopeKind: isExamPackId(rawPack) ? 'pack' : 'allWeak',
+        packId: isExamPackId(rawPack) ? rawPack : undefined,
+        mode: parseMode(),
+        count: parseCount(),
+        autostart: parseAuto()
+      }
+    };
+  }
 
   const bookId: ReadyBookId =
     rawBook && rawBook in BOOKS_BY_ID ? (rawBook as ReadyBookId) : 'math2';

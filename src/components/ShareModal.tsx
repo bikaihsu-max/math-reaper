@@ -12,6 +12,7 @@ import {
   X
 } from 'lucide-react';
 import { BOOKS_BY_ID } from '../data/books';
+import { EXAM_PACKS_BY_ID } from '../data/examPacks';
 import {
   buildConceptShareUrl,
   buildQuizShareUrl,
@@ -95,12 +96,23 @@ export const ShareModal: React.FC<ShareModalProps> = ({ payload, onClose }) => {
         ? '不熟／錯題'
         : payload.scopeKind === 'starred'
           ? '★ 星號收藏'
-          : formatUnitNumbersCompact(payload.selectedUnits, book.units.length);
+          : payload.scopeKind === 'allWeak'
+            ? '跨冊總錯題本'
+            : payload.scopeKind === 'pack' && payload.packId
+              ? EXAM_PACKS_BY_ID[payload.packId].desc
+              : formatUnitNumbersCompact(payload.selectedUnits, book.units.length);
+    const headText =
+      payload.scopeKind === 'pack' && payload.packId
+        ? EXAM_PACKS_BY_ID[payload.packId].label
+        : payload.scopeKind === 'allWeak'
+          ? '全 10 冊'
+          : book.title;
     const countText = payload.questionCount >= 999 ? '全部題目' : `${payload.questionCount} 題`;
     const url = buildQuizShareUrl({
       bookId: payload.bookId,
       scopeKind: payload.scopeKind,
       selectedUnits: payload.selectedUnits,
+      packId: payload.packId,
       mode: payload.mode,
       questionCount: payload.questionCount,
       autostart
@@ -109,7 +121,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({ payload, onClose }) => {
     return {
       title: '派發這份死神測驗',
       subtitle: '投出 QR Code 或貼進班群，學生點開即同步相同範圍',
-      summaryLine: `${book.title}｜${scopeText}｜${QUIZ_MODE_LABELS[payload.mode]}｜${countText}`,
+      summaryLine: `${headText}｜${scopeText}｜${QUIZ_MODE_LABELS[payload.mode]}｜${countText}`,
       conceptName: null,
       url,
       fileName: `math-reaper-quiz-${payload.bookId}.png`,

@@ -12,8 +12,14 @@ import {
   Swords,
   X
 } from 'lucide-react';
-import { ReadyBookBundle } from '../data/books';
-import { ConceptUserRecord, CurriculumData } from '../types';
+import { allConcepts, READY_BOOKS, ReadyBookBundle } from '../data/books';
+import {
+  EXAM_PACKS,
+  ExamPackId,
+  getAllWeakConcepts,
+  getPackConcepts
+} from '../data/examPacks';
+import { ConceptUserRecord, CurriculumData, ReadyBookId } from '../types';
 
 interface UnitsViewProps {
   activeBook: ReadyBookBundle;
@@ -25,6 +31,9 @@ interface UnitsViewProps {
   onStartUnitQuiz: (scope: string) => void;
   onStartUnitFlashcard: (unitNumber: number | 'all') => void;
   onShareUnit: (unitNumber: number) => void;
+  onSelectBook: (bookId: ReadyBookId) => void;
+  onStartPackQuiz: (target: ExamPackId | 'allWeak') => void;
+  onStartPackFlashcard: (scope: string) => void;
 }
 
 export const UnitsView: React.FC<UnitsViewProps> = ({
@@ -36,7 +45,10 @@ export const UnitsView: React.FC<UnitsViewProps> = ({
   onOpenUnitList,
   onStartUnitQuiz,
   onStartUnitFlashcard,
-  onShareUnit
+  onShareUnit,
+  onSelectBook,
+  onStartPackQuiz,
+  onStartPackFlashcard
 }) => {
   const [showCurriculumModal, setShowCurriculumModal] = useState(false);
 
@@ -52,7 +64,13 @@ export const UnitsView: React.FC<UnitsViewProps> = ({
     ? Math.round((totalQuizCorrect / totalQuizAnswered) * 100)
     : 0;
 
-  const plannedBooks = curriculum.books.filter((b) => b.status === 'planned');
+  const overallMastered = allConcepts.filter(
+    (c) => getRecord(c.id).mastery === 'mastered'
+  ).length;
+  const overallPct = allConcepts.length
+    ? Math.round((overallMastered / allConcepts.length) * 100)
+    : 0;
+  const allWeakCount = getAllWeakConcepts(getRecord).length;
 
   const activeBookCurriculumEntries = useMemo(() => {
     const codeSet = new Set<string>();
@@ -246,26 +264,104 @@ export const UnitsView: React.FC<UnitsViewProps> = ({
         </div>
       </section>
 
-      {/* 未來冊別藍圖 */}
+      {/* 全 10 冊收割總覽與跨冊大考 */}
       <section className="section-block">
         <div className="section-header">
           <div>
-            <h3>其餘冊別擴充藍圖</h3>
-            <p className="section-sub">已對齊 113 龍騰全 10 冊與 108 課綱分流</p>
+            <h3>全 10 冊收割總覽</h3>
+            <p className="section-sub">
+              共 {allConcepts.length} 則觀念・已斬獲 {overallMastered} 則（{overallPct}%）
+            </p>
           </div>
         </div>
-        <div className="roadmap-grid">
-          {plannedBooks.map((book) => (
-            <div key={book.id} className="roadmap-card">
-              <div className="roadmap-top">
-                <span className="roadmap-title">{book.title}</span>
-                <Lock size={13} className="muted-icon" />
+
+        <div className="pack-dash-grid">
+          {EXAM_PACKS.map((pack) => {
+            const list = getPackConcepts(pack.id);
+            const done = list.filter((c) => getRecord(c.id).mastery === 'mastered').length;
+            const pct = list.length ? Math.round((done / list.length) * 100) : 0;
+            return (
+              <div key={pack.id} className="pack-dash-card">
+                <div className="pack-dash-top">
+                  <strong>{pack.label}</strong>
+                  <span className="pct-badge">{pct}%</span>
+                </div>
+                <span className="roadmap-meta">
+                  {pack.desc}・{done}/{list.length} 則
+                </span>
+                <div className="mini-progress-track">
+                  <div className="mini-progress-fill" style={{ width: `${pct}%` }} />
+                </div>
+                <div className="pack-dash-actions">
+                  <button className="chip-action accent" onClick={() => onStartPackQuiz(pack.id)}>
+                    <Swords size={13} />
+                    <span>大考抽考</span>
+                  </button>
+                  <button
+                    className="chip-action"
+                    onClick={() => onStartPackFlashcard(`pack-${pack.id}`)}
+                  >
+                    <Sparkles size={13} />
+                    <span>閃卡</span>
+                  </button>
+                </div>
               </div>
-              <span className="roadmap-meta">
-                {book.grade}・{book.track}
-              </span>
+            );
+          })}
+          <div className="pack-dash-card danger">
+            <div className="pack-dash-top">
+              <strong>跨冊總錯題本</strong>
+              <span className="wrong-tag">{allWeakCount} 則</span>
             </div>
-          ))}
+            <span className="roadmap-meta">全 10 冊所有「不熟／曾答錯」觀念一次狙擊</span>
+            <div className="pack-dash-actions">
+              <button
+                className="chip-action accent"
+                disabled={allWeakCount === 0}
+                onClick={() => onStartPackQuiz('allWeak')}
+              >
+                <Flame size={13} />
+                <span>錯題重練</span>
+              </button>
+              <button
+                className="chip-action"
+                disabled={allWeakCount === 0}
+                onClick={() => onStartPackFlashcard('allWeak')}
+              >
+                <Sparkles size={13} />
+                <span>閃卡</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="book-dash-list">
+          {READY_BOOKS.map((book) => {
+            const done = book.concepts.filter(
+              (c) => getRecord(c.id).mastery === 'mastered'
+            ).length;
+            const pct = book.concepts.length
+              ? Math.round((done / book.concepts.length) * 100)
+              : 0;
+            const isActive = book.id === activeBook.id;
+            return (
+              <button
+                key={book.id}
+                type="button"
+                className={`book-dash-row ${isActive ? 'active' : ''}`}
+                onClick={() => onSelectBook(book.id)}
+                title={`切換至 ${book.title}`}
+              >
+                <span className="book-dash-name">{book.shortTitle}</span>
+                <span className="book-dash-bar">
+                  <span className="mini-progress-fill" style={{ width: `${pct}%` }} />
+                </span>
+                <span className="book-dash-pct">
+                  {done}/{book.concepts.length}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </section>
 

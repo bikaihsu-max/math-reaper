@@ -2171,3 +2171,176 @@ textarea {
   color: var(--text-secondary);
   line-height: 1.65;
 }
+
+/* F03: 跨冊大考範圍與全 10 冊總儀表板 */
+.pack-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.pack-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  text-align: left;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.pack-pill strong {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.pack-pill span {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.pack-pill:hover {
+  border-color: var(--accent);
+}
+
+.pack-pill.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.pack-pill.active strong {
+  color: var(--accent);
+}
+
+.pack-pill.danger {
+  grid-column: 1 / -1;
+}
+
+.pack-dash-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.pack-dash-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.pack-dash-card.danger {
+  grid-column: 1 / -1;
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.pack-dash-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pack-dash-top strong {
+  font-size: 0.94rem;
+  font-weight: 800;
+}
+
+.pack-dash-actions {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.pack-dash-actions .chip-action:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.book-dash-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.book-dash-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  cursor: pointer;
+  transition: 0.15s ease;
+  text-align: left;
+}
+
+.book-dash-row:hover {
+  border-color: var(--accent);
+}
+
+.book-dash-row.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.book-dash-name {
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.book-dash-bar {
+  flex: 1;
+  height: 5px;
+  background: var(--bg-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+}
+
+.book-dash-pct {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.search-all-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.search-all-toggle input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+@media (max-width: 520px) {
+  .pack-grid,
+  .pack-dash-grid,
+  .book-dash-list {
+    grid-template-columns: 1fr;
+  }
+}

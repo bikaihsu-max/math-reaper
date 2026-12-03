@@ -9,52 +9,67 @@ import {
   Star
 } from 'lucide-react';
 import { BookUnitMeta, ConceptItem, ConceptUserRecord, MasteryLevel } from '../types';
+import {
+  EXAM_PACKS,
+  ExamPackId,
+  getAllWeakConcepts,
+  getPackConcepts,
+  isExamPackId
+} from '../data/examPacks';
 import { MathFormula, MathText } from './MathText';
 
 interface FlashcardViewProps {
+  bookId: string;
   concepts: ConceptItem[];
   units: BookUnitMeta[];
-  initialUnitFilter: number | 'all';
+  initialScope: string;
   getRecord: (id: string) => ConceptUserRecord;
   onToggleStar: (id: string) => void;
   onSetMastery: (id: string, mastery: MasteryLevel) => void;
 }
 
 export const FlashcardView: React.FC<FlashcardViewProps> = ({
+  bookId,
   concepts,
   units,
-  initialUnitFilter,
+  initialScope,
   getRecord,
   onToggleStar,
   onSetMastery
 }) => {
-  const [scope, setScope] = useState<string>(
-    initialUnitFilter === 'all' ? 'all' : `unit-${initialUnitFilter}`
-  );
+  const [scope, setScope] = useState<string>(initialScope);
   const [direction, setDirection] = useState<'name-to-def' | 'formula-to-name'>('name-to-def');
   const [shuffleSeed, setShuffleSeed] = useState(0);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
 
   React.useEffect(() => {
-    setScope(initialUnitFilter === 'all' ? 'all' : `unit-${initialUnitFilter}`);
+    setScope(initialScope);
     setIndex(0);
     setFlipped(false);
-  }, [initialUnitFilter]);
+  }, [initialScope]);
 
   const deck = useMemo(() => {
-    const base = concepts.filter((c) => {
-      if (scope.startsWith('unit-')) {
-        const uNum = Number(scope.replace('unit-', ''));
-        return c.unitNumber === uNum;
-      }
-      if (scope === 'starred') return getRecord(c.id).starred;
-      if (scope === 'weak') {
-        const rec = getRecord(c.id);
-        return rec.mastery !== 'mastered';
-      }
-      return true;
-    });
+    let base: ConceptItem[];
+    const packId = scope.startsWith('pack-') ? scope.slice(5) : null;
+    if (isExamPackId(packId)) {
+      base = getPackConcepts(packId as ExamPackId);
+    } else if (scope === 'allWeak') {
+      base = getAllWeakConcepts(getRecord);
+    } else {
+      base = concepts.filter((c) => {
+        if (scope.startsWith('unit-')) {
+          const uNum = Number(scope.replace('unit-', ''));
+          return c.unitNumber === uNum;
+        }
+        if (scope === 'starred') return getRecord(c.id).starred;
+        if (scope === 'weak') {
+          const rec = getRecord(c.id);
+          return rec.mastery !== 'mastered';
+        }
+        return true;
+      });
+    }
 
     if (shuffleSeed === 0) return base;
     const copy = [...base];
@@ -95,6 +110,14 @@ export const FlashcardView: React.FC<FlashcardViewProps> = ({
           ))}
           <option value="weak">尚未斬獲</option>
           <option value="starred">★ 星號收藏</option>
+          <optgroup label="跨冊大考範圍">
+            {EXAM_PACKS.map((pack) => (
+              <option key={pack.id} value={`pack-${pack.id}`}>
+                {pack.label}（{pack.desc}）
+              </option>
+            ))}
+            <option value="allWeak">跨冊總錯題本（全 10 冊）</option>
+          </optgroup>
         </select>
 
         <button
@@ -152,7 +175,8 @@ export const FlashcardView: React.FC<FlashcardViewProps> = ({
                 <div className="fc-badges">
                   <span className={`cat-badge cat-${current.category}`}>{current.category}</span>
                   <span className="unit-mini-tag">
-                    U{String(current.unitNumber).padStart(2, '0')} {current.unitTitle}
+                    {current.bookId !== bookId ? `${current.book}・` : ''}U
+                    {String(current.unitNumber).padStart(2, '0')} {current.unitTitle}
                   </span>
                 </div>
 

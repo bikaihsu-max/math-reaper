@@ -20,7 +20,15 @@ import {
   QuizMode,
   ReadyBookId
 } from '../types';
-import { QuizLaunchConfig, ShareModalPayload } from '../utils/shareLink';
+import { QuizLaunchConfig, QuizScopeKind, ShareModalPayload } from '../utils/shareLink';
+import { BOOKS_BY_ID } from '../data/books';
+import {
+  EXAM_PACKS,
+  ExamPackId,
+  getAllWeakConcepts,
+  getPackConcepts,
+  isWeakRecord
+} from '../data/examPacks';
 import { MathFormula, MathText } from './MathText';
 
 interface QuizViewProps {
@@ -134,8 +142,9 @@ export const QuizView: React.FC<QuizViewProps> = ({
   onShareQuiz
 }) => {
   const allUnitNums = useMemo(() => units.map((u) => u.unitNumber), [units]);
-  const [scopeKind, setScopeKind] = useState<'units' | 'weak' | 'starred'>('units');
+  const [scopeKind, setScopeKind] = useState<QuizScopeKind>('units');
   const [selectedUnits, setSelectedUnits] = useState<number[]>(allUnitNums);
+  const [selectedPack, setSelectedPack] = useState<ExamPackId>('gsat_a');
   const [mode, setMode] = useState<QuizMode>('mixed');
   const [questionCount, setQuestionCount] = useState<number>(10);
 
@@ -150,6 +159,33 @@ export const QuizView: React.FC<QuizViewProps> = ({
   const [stage, setStage] = useState<'setup' | 'playing' | 'summary'>('setup');
   const consumedTokenRef = useRef<number | null>(null);
 
+  const resolvePool = (
+    scope: QuizScopeKind,
+    unitNums: number[],
+    packId: ExamPackId
+  ): ConceptItem[] => {
+    if (scope === 'pack') return getPackConcepts(packId);
+    if (scope === 'allWeak') return getAllWeakConcepts(getRecord);
+    return concepts.filter((c) => {
+      if (scope === 'starred') return getRecord(c.id).starred;
+      if (scope === 'weak') return isWeakRecord(getRecord(c.id));
+      return unitNums.includes(c.unitNumber);
+    });
+  };
+
+  // 誘答選項一律取自同一冊，跨冊抽考時也不會出現他冊名詞
+  const buildQuestions = (pool: ConceptItem[], quizMode: QuizMode, count: number) =>
+    shuffle(pool)
+      .slice(0, Math.min(count, pool.length))
+      .map((c, idx) =>
+        buildQuestionForConcept(
+          c,
+          quizMode,
+          BOOKS_BY_ID[c.bookId as ReadyBookId]?.concepts ?? concepts,
+          idx
+        )
+      );
+
   useEffect(() => {
     if (!launchConfig) return;
     if (consumedTokenRef.current === launchConfig.token) return;
@@ -158,27 +194,20 @@ export const QuizView: React.FC<QuizViewProps> = ({
     const nextScope = launchConfig.scopeKind;
     const validUnits = launchConfig.units?.filter((n) => allUnitNums.includes(n));
     const nextUnits = validUnits && validUnits.length > 0 ? validUnits : allUnitNums;
+    const nextPack = launchConfig.packId ?? 'gsat_a';
     const nextMode = launchConfig.mode ?? 'mixed';
     const nextCount = launchConfig.count ?? 10;
 
     setScopeKind(nextScope);
     setSelectedUnits(nextUnits);
+    setSelectedPack(nextPack);
     setMode(nextMode);
     setQuestionCount(nextCount);
 
     if (launchConfig.autostart) {
-      const pool = concepts.filter((c) => {
-        if (nextScope === 'starred') return getRecord(c.id).starred;
-        if (nextScope === 'weak') {
-          const rec = getRecord(c.id);
-          return rec.mastery === 'learning' || rec.wrongCount > 0;
-        }
-        return nextUnits.includes(c.unitNumber);
-      });
+      const pool = resolvePool(nextScope, nextUnits, nextPack);
       if (pool.length > 0) {
-        const picked = shuffle(pool).slice(0, Math.min(nextCount, pool.length));
-        const built = picked.map((c, idx) => buildQuestionForConcept(c, nextMode, concepts, idx));
-        setQuestions(built);
+        setQuestions(buildQuestions(pool, nextMode, nextCount));
         setCurrentIndex(0);
         setSelectedOption(null);
         setAnswers([]);
@@ -191,6 +220,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
     } else {
       setStage('setup');
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [launchConfig, allUnitNums, concepts, getRecord]);
 
   const toggleUnit = (uNum: number) => {
@@ -205,23 +235,16 @@ export const QuizView: React.FC<QuizViewProps> = ({
     setSelectedUnits(nums);
   };
 
-  const scopedPool = useMemo(() => {
-    return concepts.filter((c) => {
-      if (scopeKind === 'starred') return getRecord(c.id).starred;
-      if (scopeKind === 'weak') {
-        const rec = getRecord(c.id);
-        return rec.mastery === 'learning' || rec.wrongCount > 0;
-      }
-      return selectedUnits.includes(c.unitNumber);
-    });
-  }, [concepts, scopeKind, selectedUnits, getRecord]);
+  const scopedPool = useMemo(
+    () => resolvePool(scopeKind, selectedUnits, selectedPack),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [concepts, scopeKind, selectedUnits, selectedPack, getRecord]
+  );
 
   const startQuiz = (customPool?: ConceptItem[]) => {
     const source = customPool ?? scopedPool;
     if (source.length === 0) return;
-    const picked = shuffle(source).slice(0, Math.min(questionCount, source.length));
-    const built = picked.map((c, idx) => buildQuestionForConcept(c, mode, concepts, idx));
-    setQuestions(built);
+    setQuestions(buildQuestions(source, mode, questionCount));
     setCurrentIndex(0);
     setSelectedOption(null);
     setAnswers([]);
@@ -271,10 +294,9 @@ export const QuizView: React.FC<QuizViewProps> = ({
   };
 
   if (stage === 'setup') {
-    const weakCount = concepts.filter(
-      (c) => getRecord(c.id).mastery === 'learning' || getRecord(c.id).wrongCount > 0
-    ).length;
+    const weakCount = concepts.filter((c) => isWeakRecord(getRecord(c.id))).length;
     const starredCount = concepts.filter((c) => getRecord(c.id).starred).length;
+    const allWeakCount = getAllWeakConcepts(getRecord).length;
 
     return (
       <div className="view-container">
@@ -283,12 +305,45 @@ export const QuizView: React.FC<QuizViewProps> = ({
             <Swords size={22} className="icon-red" />
             <div>
               <h2>死神觀念測驗</h2>
-              <p className="section-sub">支援自訂跨單元複選與段考範圍快捷抽考</p>
+              <p className="section-sub">支援自訂跨單元複選、段考範圍與學測／分科跨冊抽考</p>
             </div>
           </div>
 
           <div className="setup-group">
-            <label className="setup-label">1. 快速範圍／段考組合</label>
+            <label className="setup-label">0. 跨冊大考範圍（不受上方冊別限制）</label>
+            <div className="pack-grid">
+              {EXAM_PACKS.map((pack) => {
+                const active = scopeKind === 'pack' && selectedPack === pack.id;
+                return (
+                  <button
+                    key={pack.id}
+                    type="button"
+                    className={`pack-pill ${active ? 'active' : ''}`}
+                    onClick={() => {
+                      setScopeKind('pack');
+                      setSelectedPack(pack.id);
+                    }}
+                  >
+                    <strong>{pack.label}</strong>
+                    <span>
+                      {pack.desc}・{getPackConcepts(pack.id).length} 則
+                    </span>
+                  </button>
+                );
+              })}
+              <button
+                type="button"
+                className={`pack-pill danger ${scopeKind === 'allWeak' ? 'active' : ''}`}
+                onClick={() => setScopeKind('allWeak')}
+              >
+                <strong>跨冊總錯題本</strong>
+                <span>全 10 冊不熟／錯題・{allWeakCount} 則</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="setup-group">
+            <label className="setup-label">1. 本冊範圍／段考組合（{BOOKS_BY_ID[bookId].title}）</label>
             <div className="scope-grid">
               <button
                 className={`choice-pill ${
@@ -437,6 +492,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                   bookId,
                   scopeKind,
                   selectedUnits,
+                  packId: scopeKind === 'pack' ? selectedPack : undefined,
                   mode,
                   questionCount
                 })
@@ -481,7 +537,8 @@ export const QuizView: React.FC<QuizViewProps> = ({
           <div className="quiz-q-badges">
             <span className="kind-badge">{kindLabel(q.kind)}</span>
             <span className="unit-mini-tag">
-              U{String(q.concept.unitNumber).padStart(2, '0')}・{q.concept.category}
+              {q.concept.bookId !== bookId ? `${q.concept.book}・` : ''}U
+              {String(q.concept.unitNumber).padStart(2, '0')}・{q.concept.category}
             </span>
           </div>
 
