@@ -99,3 +99,18 @@ VITE_TEACHER_EMAILS=老師的email@gmail.com
 | 6 | 本班・總斬獲數 | `showOnLeaderboard` (ASC)、`isBannedFromLeaderboard` (ASC)、`classId` (ASC)、`masteredCount` (DESC) |
 | 7 | 全站・精準勝率（≥20 題） | `showOnLeaderboard` (ASC)、`isBannedFromLeaderboard` (ASC)、`qualifiedAccuracy` (DESC) |
 | 8 | 本班・精準勝率（≥20 題） | `showOnLeaderboard` (ASC)、`isBannedFromLeaderboard` (ASC)、`classId` (ASC)、`qualifiedAccuracy` (DESC) |
+
+
+---
+
+## 7. F12 即時對戰系統開通（Firebase Realtime Database，Spark 免費方案 0 元）
+
+1. 前往 Firebase Console → 專案 `math-reaper` → 左側選單 **Build → Realtime Database** → 點 **Create Database**。
+2. 區域建議選 **Singapore (`asia-southeast1`)**（延遲最低），安全規則先選 **Start in locked mode**。
+3. 建立完成後，複製頁面上方的資料庫網址（形如 `https://math-reaper-default-rtdb.asia-southeast1.firebasedatabase.app`）：
+   - **本機開發**：加一行 `VITE_FIREBASE_DATABASE_URL=<該網址>` 到 `C:\Projects\math-reaper\.env.local`。
+   - **GitHub Pages 正式站**：至 GitHub Repo → **Settings → Secrets and variables → Actions** → 新增 Secret：`VITE_FIREBASE_DATABASE_URL`。
+4. **發佈 Realtime Database 安全規則**：
+   - 於 Realtime Database → **Rules** 分頁，貼入專案根目錄 [`database.rules.json`](./database.rules.json) 的完整內容並點 **Publish**。
+5. **更新 Firestore 安全規則（供教師後台一鍵切換防外流權限）**：
+   - 於 Firestore Database → **Rules** 分頁，同步加入 [`firestore.rules`](./firestore.rules) 中新增的 `match /app_config/{docId}` 規則（保留老師白名單 Email），點 **Publish**。

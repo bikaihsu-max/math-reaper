@@ -17,7 +17,8 @@ import {
   Volume2,
   VolumeX,
   X,
-  XCircle
+  XCircle,
+  Zap
 } from 'lucide-react';
 import {
   BookExamPreset,
@@ -75,6 +76,7 @@ interface QuizViewProps {
   getGlobalBookStats?: (bookId: ReadyBookId) => BookGlobalStatsDoc | null;
   ensureGlobalBookStats?: (bookIds: ReadyBookId[]) => void;
   onShareQuiz: (payload: Extract<ShareModalPayload, { kind: 'quiz' }>) => void;
+  onOpenBattle?: () => void;
 }
 
 function toStatQuestionType(kind: BuiltQuestion['kind']): StatQuestionType {
@@ -194,7 +196,8 @@ export const QuizView: React.FC<QuizViewProps> = ({
   onQuizComplete,
   getGlobalBookStats,
   ensureGlobalBookStats,
-  onShareQuiz
+  onShareQuiz,
+  onOpenBattle
 }) => {
   const allUnitNums = useMemo(() => units.map((u) => u.unitNumber), [units]);
   const [scopeKind, setScopeKind] = useState<QuizScopeKind>('units');
@@ -492,6 +495,23 @@ export const QuizView: React.FC<QuizViewProps> = ({
               <span>{soundMuted ? '已靜音' : '音效開'}</span>
             </button>
           </div>
+
+          {onOpenBattle && (
+            <button
+              type="button"
+              className="battle-launch-banner"
+              onClick={onOpenBattle}
+            >
+              <div className="blb-icon">
+                <Zap size={20} />
+              </div>
+              <div className="blb-text">
+                <strong>⚡ 死神即時對戰大廳（1v1・多人混戰・紅藍分隊）</strong>
+                <span>開房產生 6 碼房號與 QR Code，和同學同步搶答 PK 或全班團戰！</span>
+              </div>
+              <ArrowRight size={17} className="blb-arrow" />
+            </button>
+          )}
 
           <div className="setup-group">
             <label className="setup-label">0. 跨冊大考範圍（不受上方冊別限制）</label>

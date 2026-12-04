@@ -265,3 +265,112 @@ export type CloudSyncState =
   | 'syncing'
   | 'synced'
   | 'error';
+
+/** F12 即時對戰防外流權限策略（教師後台一鍵切換，存於 Firestore app_config/battle） */
+export type BattleAccessPolicy = 'open' | 'host_roster_only' | 'roster_only';
+
+export interface BattleAppConfig {
+  accessPolicy: BattleAccessPolicy;
+  updatedAt: string;
+  updatedBy?: string;
+}
+
+/** F12 對戰模式：1v1 單挑／多人混戰（Kahoot 風）／紅藍分隊賽 */
+export type BattleMode = '1v1' | 'ffa' | 'team';
+
+export type BattleTeam = 'red' | 'blue';
+
+export type BattlePhase = 'lobby' | 'playing' | 'reveal' | 'finished';
+
+export type BattleScopeKind = 'book' | 'pack' | 'all';
+
+/** 存入 RTDB 的精簡題目規格（絕不傳題目本文，省 95% 流量） */
+export interface BattleQuestionSpec {
+  /** 觀念編號 CON-... */
+  c: string;
+  /** 題型 */
+  k: 'mcq' | 'reverse-mcq' | 'cloze' | 'tf';
+  /** 確定性選項洗牌種子 */
+  s: number;
+}
+
+export interface BattleRoomMeta {
+  code: string;
+  hostUid: string;
+  hostName: string;
+  /** 房主是否處於「老師主持投影模式」（不下場作答、控場投影） */
+  hostSpectator: boolean;
+  mode: BattleMode;
+  maxPlayers: number;
+  scopeKind: BattleScopeKind;
+  bookId: ReadyBookId;
+  units: number[];
+  packId?: string;
+  scopeLabel: string;
+  quizMode: QuizMode;
+  questionCount: number;
+  timeLimitSec: number;
+  /** 揭曉後是否自動倒數進下一題（false 表示由房主手動按下一題，方便課堂講解） */
+  autoAdvance: boolean;
+  /** 開房時之權限快照（供未歸班玩家入房檢查） */
+  accessPolicy: BattleAccessPolicy;
+  createdAt: number;
+  roundNo: number;
+}
+
+export interface BattleRoomState {
+  phase: BattlePhase;
+  qIndex: number;
+  /** 當前題目開始的伺服器校準時間戳 (ms) */
+  qStartAt: number;
+  /** 進入 reveal 階段的伺服器時間戳 (ms) */
+  revealAt?: number;
+  updatedAt: number;
+}
+
+export interface BattlePlayer {
+  uid: string;
+  nickname: string;
+  avatarEmoji: string;
+  classId: string | null;
+  team: BattleTeam;
+  ready: boolean;
+  online: boolean;
+  isSpectator: boolean;
+  score: number;
+  combo: number;
+  maxCombo: number;
+  correctCount: number;
+  answeredCount: number;
+  joinedAt: number;
+}
+
+export interface BattleAnswerRecord {
+  /** 所選選項索引（-1 表示超時未答） */
+  o: number;
+  ok: boolean;
+  /** 作答耗時 (ms) */
+  ms: number;
+  /** 本題獲得分數 */
+  pts: number;
+  at: number;
+}
+
+export interface BattleReaction {
+  id: number;
+  uid: string;
+  nickname: string;
+  avatarEmoji: string;
+  kind: 'emoji' | 'phrase';
+  text: string;
+  at: number;
+}
+
+export interface BattleRoomSnapshot {
+  meta: BattleRoomMeta;
+  state: BattleRoomState;
+  questions: BattleQuestionSpec[];
+  players: Record<string, BattlePlayer>;
+  answers: Record<string, Record<string, BattleAnswerRecord>>;
+  reactions: Record<string, BattleReaction>;
+}

@@ -24,6 +24,8 @@ export interface ParsedDeepLink {
   focusConceptId?: string;
   quizConfig?: QuizLaunchConfig;
   bannerLabel?: string;
+  /** F12 即時對戰房間直達代碼（?room=XXXXXX） */
+  roomCode?: string;
 }
 
 export type ShareModalPayload =
@@ -189,9 +191,25 @@ export function buildConceptShareUrl(conceptId: string): string {
   return `${getBaseUrl()}?${sp.toString()}`;
 }
 
+export function buildBattleRoomUrl(roomCode: string): string {
+  const sp = new URLSearchParams();
+  sp.set('room', roomCode.trim().toUpperCase());
+  return `${getBaseUrl()}?${sp.toString()}`;
+}
+
 export function parseDeepLinkFromSearch(search: string): ParsedDeepLink | null {
   if (!search) return null;
   const sp = new URLSearchParams(search);
+
+  // 0. F12 即時對戰房間直達（優先級最高，掃碼立即進入房間）
+  const rawRoom = sp.get('room')?.trim().toUpperCase();
+  if (rawRoom && /^[A-Z0-9]{4,8}$/.test(rawRoom)) {
+    return {
+      bookId: 'math2',
+      tab: 'quiz',
+      roomCode: rawRoom
+    };
+  }
 
   // 1. 單一觀念直達（優先級最高，自動辨識冊別與單元）
   const rawConcept = sp.get('concept')?.trim();

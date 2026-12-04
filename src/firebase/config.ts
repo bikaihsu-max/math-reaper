@@ -1,5 +1,6 @@
 import { FirebaseApp, getApps, initializeApp } from 'firebase/app';
 import { Auth, getAuth, GoogleAuthProvider } from 'firebase/auth';
+import { Database, getDatabase, goOffline, goOnline } from 'firebase/database';
 import { Firestore, getFirestore } from 'firebase/firestore';
 
 /**
@@ -12,7 +13,8 @@ const firebaseConfig = {
   projectId: (import.meta.env.VITE_FIREBASE_PROJECT_ID ?? '').trim(),
   storageBucket: (import.meta.env.VITE_FIREBASE_STORAGE_BUCKET ?? '').trim(),
   messagingSenderId: (import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID ?? '').trim(),
-  appId: (import.meta.env.VITE_FIREBASE_APP_ID ?? '').trim()
+  appId: (import.meta.env.VITE_FIREBASE_APP_ID ?? '').trim(),
+  databaseURL: (import.meta.env.VITE_FIREBASE_DATABASE_URL ?? '').trim()
 };
 
 export const isFirebaseConfigured = Boolean(
@@ -20,6 +22,11 @@ export const isFirebaseConfigured = Boolean(
     firebaseConfig.authDomain &&
     firebaseConfig.projectId &&
     firebaseConfig.appId
+);
+
+/** F12 即時對戰是否已設定 Realtime Database URL */
+export const isRealtimeBattleConfigured = Boolean(
+  isFirebaseConfigured && firebaseConfig.databaseURL
 );
 
 const teacherEmailSet = new Set(
@@ -37,6 +44,7 @@ export function isTeacherEmail(email?: string | null): boolean {
 let cachedApp: FirebaseApp | null = null;
 let cachedAuth: Auth | null = null;
 let cachedDb: Firestore | null = null;
+let cachedRtdb: Database | null = null;
 
 export function getFirebaseApp(): FirebaseApp | null {
   if (!isFirebaseConfigured) return null;
@@ -62,6 +70,37 @@ export function getFirebaseDb(): Firestore | null {
     cachedDb = getFirestore(app);
   }
   return cachedDb;
+}
+
+/**
+ * 取得 Firebase Realtime Database 實例（僅 F12 對戰使用）。
+ * 預設啟動後不主動連線，由對戰視窗透過 connectBattleRtdb / disconnectBattleRtdb 按需連線，
+ * 避免一般刷題學生佔用 Spark 免費版 100 同時連線名額。
+ */
+export function getFirebaseRtdb(): Database | null {
+  if (!isRealtimeBattleConfigured) return null;
+  const app = getFirebaseApp();
+  if (!app) return null;
+  if (!cachedRtdb) {
+    cachedRtdb = getDatabase(app, firebaseConfig.databaseURL);
+  }
+  return cachedRtdb;
+}
+
+export function connectBattleRtdb(): Database | null {
+  const rtdb = getFirebaseRtdb();
+  if (!rtdb) return null;
+  goOnline(rtdb);
+  return rtdb;
+}
+
+export function disconnectBattleRtdb(): void {
+  if (!cachedRtdb) return;
+  try {
+    goOffline(cachedRtdb);
+  } catch {
+    // 忽略斷線例外
+  }
 }
 
 export function createGoogleProvider(): GoogleAuthProvider {

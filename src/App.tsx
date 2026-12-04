@@ -15,7 +15,8 @@ import {
   Trophy,
   Upload,
   UserCircle2,
-  X
+  X,
+  Zap
 } from 'lucide-react';
 import { BOOKS_BY_ID, curriculumData, READY_BOOKS } from './data/books';
 import { ConceptItem, QuizAnswerBatchItem, ReadyBookId, TabId } from './types';
@@ -31,6 +32,7 @@ import { HelpModal } from './components/HelpModal';
 import { AccountModal } from './components/AccountModal';
 import { TeacherDashboardModal } from './components/TeacherDashboardModal';
 import { LeaderboardModal } from './components/LeaderboardModal';
+import { BattleModal } from './components/BattleModal';
 import { ExamPackId } from './data/examPacks';
 import {
   clearUrlSearchParams,
@@ -83,6 +85,12 @@ export const App: React.FC = () => {
   const [showAccountModal, setShowAccountModal] = useState(false);
   const [showTeacherModal, setShowTeacherModal] = useState(false);
   const [showLeaderboardModal, setShowLeaderboardModal] = useState(false);
+  const [showBattleModal, setShowBattleModal] = useState<boolean>(() =>
+    Boolean(initialDeepLink?.roomCode)
+  );
+  const [pendingRoomCode, setPendingRoomCode] = useState<string | null>(
+    () => initialDeepLink?.roomCode ?? null
+  );
   const [backupNotice, setBackupNotice] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -263,6 +271,14 @@ export const App: React.FC = () => {
             </button>
           )}
           <button
+            className="icon-btn battle-entry-btn"
+            onClick={() => setShowBattleModal(true)}
+            title="死神即時對戰（1v1 單挑・多人混戰・紅藍分隊・老師投影）"
+            aria-label="即時對戰"
+          >
+            <Zap size={17} />
+          </button>
+          <button
             className="icon-btn leaderboard-entry-btn"
             onClick={() => setShowLeaderboardModal(true)}
             title="班級／全站排行榜（週榜・最高連斬・總斬獲・精準勝率）"
@@ -388,6 +404,7 @@ export const App: React.FC = () => {
             getGlobalBookStats={globalBookStats.getBookStats}
             ensureGlobalBookStats={globalBookStats.ensureBooksLoaded}
             onShareQuiz={handleShareQuiz}
+            onOpenBattle={() => setShowBattleModal(true)}
           />
         )}
 
@@ -424,6 +441,23 @@ export const App: React.FC = () => {
         cloud={cloud}
         onOpenAccountSettings={() => setShowAccountModal(true)}
       />
+      <BattleModal
+        open={showBattleModal}
+        onClose={() => {
+          setShowBattleModal(false);
+          clearUrlSearchParams();
+        }}
+        cloud={cloud}
+        activeBookId={activeBookId}
+        initialRoomCode={pendingRoomCode}
+        onClearInitialRoomCode={() => {
+          setPendingRoomCode(null);
+          clearUrlSearchParams();
+        }}
+        onOpenAccountSettings={() => setShowAccountModal(true)}
+        onRecordResult={recordQuizResult}
+        onQuizComplete={handleQuizComplete}
+      />
       {cloud.isTeacher && cloud.user?.email && (
         <TeacherDashboardModal
           open={showTeacherModal}
@@ -434,6 +468,7 @@ export const App: React.FC = () => {
             setShowTeacherModal(false);
             handleShareConcept(concept);
           }}
+          onOpenBattle={() => setShowBattleModal(true)}
         />
       )}
 

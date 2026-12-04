@@ -1,0 +1,43 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$roomCode": {
+        ".read": "auth != null",
+        ".write": "auth != null && (!data.exists() || data.child('meta/hostUid').val() === auth.uid)",
+        "meta": {
+          ".write": "auth != null && (!data.exists() || data.child('hostUid').val() === auth.uid || (root.child('rooms/' + $roomCode + '/players/' + auth.uid).exists() && root.child('rooms/' + $roomCode + '/players/' + data.child('hostUid').val() + '/online').val() === false))",
+          ".validate": "newData.hasChildren(['code', 'hostUid', 'mode', 'questionCount', 'timeLimitSec']) && newData.child('code').val() === $roomCode && newData.child('questionCount').isNumber() && newData.child('questionCount').val() >= 3 && newData.child('questionCount').val() <= 30 && newData.child('timeLimitSec').isNumber() && newData.child('timeLimitSec').val() >= 8 && newData.child('timeLimitSec').val() <= 45"
+        },
+        "state": {
+          ".write": "auth != null && (root.child('rooms/' + $roomCode + '/meta/hostUid').val() === auth.uid || !root.child('rooms/' + $roomCode + '/meta').exists())",
+          ".validate": "newData.hasChildren(['phase', 'qIndex', 'updatedAt'])"
+        },
+        "questions": {
+          ".write": "auth != null && (root.child('rooms/' + $roomCode + '/meta/hostUid').val() === auth.uid || !root.child('rooms/' + $roomCode + '/meta').exists())"
+        },
+        "players": {
+          "$uid": {
+            ".write": "auth != null && (auth.uid === $uid || root.child('rooms/' + $roomCode + '/meta/hostUid').val() === auth.uid)",
+            ".validate": "!newData.exists() || (newData.child('uid').val() === $uid && newData.child('nickname').isString() && newData.child('nickname').val().length <= 16)"
+          }
+        },
+        "answers": {
+          "$qIndex": {
+            "$uid": {
+              ".write": "auth != null && ((auth.uid === $uid && !data.exists()) || root.child('rooms/' + $roomCode + '/meta/hostUid').val() === auth.uid)",
+              ".validate": "!newData.exists() || (newData.hasChildren(['o', 'ok', 'ms', 'pts', 'at']) && newData.child('pts').isNumber() && newData.child('pts').val() >= 0 && newData.child('pts').val() <= 2500)"
+            }
+          }
+        },
+        "reactions": {
+          "$uid": {
+            ".write": "auth != null && (auth.uid === $uid || root.child('rooms/' + $roomCode + '/meta/hostUid').val() === auth.uid)",
+            ".validate": "!newData.exists() || (newData.child('uid').val() === $uid && newData.child('text').isString() && newData.child('text').val().length <= 16)"
+          }
+        }
+      }
+    }
+  }
+}

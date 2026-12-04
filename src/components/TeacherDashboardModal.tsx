@@ -7,13 +7,17 @@ import {
   Download,
   RefreshCw,
   Share2,
+  Shield,
   Trash2,
   Upload,
   Users,
-  X
+  X,
+  Zap
 } from 'lucide-react';
 import { BOOKS_BY_ID, READY_BOOKS } from '../data/books';
 import {
+  BattleAccessPolicy,
+  BattleAppConfig,
   BookGlobalStatsDoc,
   ClassStatsDoc,
   ConceptItem,
@@ -25,10 +29,12 @@ import {
 import {
   batchImportRoster,
   deleteRosterEntry,
+  fetchBattleAppConfig,
   fetchBookGlobalStats,
   fetchClassStats,
   fetchRosterByClass,
-  fetchRosterClasses
+  fetchRosterClasses,
+  updateBattleAppConfig
 } from '../firebase/cloudService';
 import { normalizeCounters, parseRosterText } from '../firebase/helpers';
 import { MathText } from './MathText';
@@ -39,6 +45,7 @@ interface TeacherDashboardModalProps {
   teacherEmail: string;
   activeBookId: ReadyBookId;
   onShareConcept: (concept: ConceptItem) => void;
+  onOpenBattle?: () => void;
 }
 
 type StatsFilterType = 'all' | StatQuestionType;
@@ -56,9 +63,18 @@ export const TeacherDashboardModal: React.FC<TeacherDashboardModalProps> = ({
   onClose,
   teacherEmail,
   activeBookId,
-  onShareConcept
+  onShareConcept,
+  onOpenBattle
 }) => {
-  const [activeSubTab, setActiveSubTab] = useState<'stats' | 'roster'>('stats');
+  const [activeSubTab, setActiveSubTab] = useState<'stats' | 'roster' | 'battle'>('stats');
+
+  // F12 即時對戰防外流權限控制
+  const [battleConfig, setBattleConfig] = useState<BattleAppConfig>({
+    accessPolicy: 'open',
+    updatedAt: ''
+  });
+  const [savingBattlePolicy, setSavingBattlePolicy] = useState(false);
+  const [battlePolicyNotice, setBattlePolicyNotice] = useState<string | null>(null);
 
   // 統計檢視狀態
   const [statsScope, setStatsScope] = useState<'class' | 'global'>('class');
@@ -114,6 +130,9 @@ export const TeacherDashboardModal: React.FC<TeacherDashboardModalProps> = ({
   useEffect(() => {
     if (!open) return;
     loadRosterClasses();
+    fetchBattleAppConfig(true)
+      .then((cfg) => setBattleConfig(cfg))
+      .catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
@@ -312,6 +331,24 @@ export const TeacherDashboardModal: React.FC<TeacherDashboardModalProps> = ({
     }
   };
 
+  const handleSelectBattlePolicy = async (policy: BattleAccessPolicy) => {
+    if (savingBattlePolicy) return;
+    setSavingBattlePolicy(true);
+    setBattlePolicyNotice(null);
+    try {
+      const saved = await updateBattleAppConfig(policy, teacherEmail);
+      setBattleConfig(saved);
+      setBattlePolicyNotice('已更新全站即時對戰權限設定（立即生效）。');
+    } catch (err) {
+      console.error('[TeacherDashboard] 更新對戰權限失敗', err);
+      setBattlePolicyNotice(
+        '儲存失敗！請確認 Firestore Rules 已補上 app_config/{docId} 並發佈至 Firebase Console。'
+      );
+    } finally {
+      setSavingBattlePolicy(false);
+    }
+  };
+
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal-sheet teacher-modal-sheet" onClick={(e) => e.stopPropagation()}>
@@ -348,7 +385,17 @@ export const TeacherDashboardModal: React.FC<TeacherDashboardModalProps> = ({
               onClick={() => setActiveSubTab('roster')}
             >
               <Users size={15} />
-              <span>班級名冊管理（自動歸班）</span>
+              <span>班級名冊管理</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeSubTab === 'battle'}
+              className={`share-mode-btn ${activeSubTab === 'battle' ? 'active' : ''}`}
+              onClick={() => setActiveSubTab('battle')}
+            >
+              <Zap size={15} />
+              <span>對戰權限</span>
             </button>
           </div>
 
@@ -554,7 +601,7 @@ export const TeacherDashboardModal: React.FC<TeacherDashboardModalProps> = ({
                 </div>
               )}
             </div>
-          ) : (
+          ) : activeSubTab === 'roster' ? (
             <div className="teacher-panel-stack">
               <div className="cloud-info-box">
                 <div className="cloud-info-head">
@@ -639,6 +686,72 @@ export const TeacherDashboardModal: React.FC<TeacherDashboardModalProps> = ({
                   </div>
                 )}
               </div>
+            </div>
+          ) : (
+            <div className="teacher-panel-stack">
+              <div className="cloud-info-box">
+                <div className="cloud-info-head">
+                  <Shield size={16} />
+                  <strong>F12 即時對戰防外流權限控管（Spark 100 同時連線保護）</strong>
+                </div>
+                <p>
+                  若網址外流至校外，外校生仍可免登入於本機離線刷題（0 消耗 Firebase
+                  額度）；透過下方開關可隨時控管誰能使用即時對戰，確保上課帶班開團戰永遠暢通。
+                </p>
+              </div>
+
+              <div className="battle-policy-grid">
+                {[
+                  {
+                    id: 'open' as BattleAccessPolicy,
+                    title: '🌐 全站開放對戰',
+                    desc: '任何 Google 登入帳號皆可自由建立房間與加入對戰（適合課外自由推坑與跨班 PK）。'
+                  },
+                  {
+                    id: 'host_roster_only' as BattleAccessPolicy,
+                    title: '🏫 房主限名冊內（推薦平衡）',
+                    desc: '僅教師與名冊內學生可建立房間；拿到 6 碼房號或 QR Code 的朋友登入即可加入（方便學生用私人 Gmail 或約友同樂）。'
+                  },
+                  {
+                    id: 'roster_only' as BattleAccessPolicy,
+                    title: '🔒 僅限名冊內對戰（最嚴格防外流）',
+                    desc: '建立與加入房間皆限教師及已歸班名冊學生，將 100 同時連線免費額度 100% 保留給校內學生。'
+                  }
+                ].map((opt) => {
+                  const active = battleConfig.accessPolicy === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      disabled={savingBattlePolicy}
+                      className={`battle-policy-option ${active ? 'active' : ''}`}
+                      onClick={() => handleSelectBattlePolicy(opt.id)}
+                    >
+                      <div className="bpo-head">
+                        <strong>{opt.title}</strong>
+                        {active && <span className="bpo-active-tag">目前啟用</span>}
+                      </div>
+                      <p>{opt.desc}</p>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {battlePolicyNotice && <div className="backup-notice">{battlePolicyNotice}</div>}
+
+              {onOpenBattle && (
+                <button
+                  type="button"
+                  className="primary-btn full-width"
+                  onClick={() => {
+                    onClose();
+                    onOpenBattle();
+                  }}
+                >
+                  <Zap size={16} />
+                  <span>前往死神即時對戰（開啟老師主持投影房）</span>
+                </button>
+              )}
             </div>
           )}
         </div>

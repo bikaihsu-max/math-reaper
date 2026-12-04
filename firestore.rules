@@ -117,7 +117,14 @@ service cloud.firestore {
       allow delete: if isTeacher();
     }
 
-    // 6. 遠期預留（F13 不雅暱稱／作弊檢舉佇列）
+    // 6. 全站功能設定（app_config/battle：F12 即時對戰防外流權限開關）
+    //    所有人可讀取目前開放狀態；僅教師可切換權限模式
+    match /app_config/{docId} {
+      allow read: if true;
+      allow write: if isTeacher();
+    }
+
+    // 7. 遠期預留（F13 不雅暱稱／作弊檢舉佇列）
     match /moderation_reports/{reportId} {
       allow create: if isSignedIn();
       allow read, update, delete: if isTeacher();

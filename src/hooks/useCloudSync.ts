@@ -21,6 +21,7 @@ import {
 } from '../firebase/config';
 import {
   clearLeaderboardCache,
+  recordBattleOutcome,
   saveProgressToCloud,
   submitQuizBatchStats,
   syncUserProfileOnSignIn,
@@ -54,6 +55,7 @@ export interface UseCloudSyncResult {
     items: QuizAnswerBatchItem[],
     sessionMaxCombo: number
   ) => Promise<void>;
+  reportBattleOutcome: (won: boolean) => Promise<void>;
   clearError: () => void;
 }
 
@@ -294,6 +296,19 @@ export function useCloudSync({
     [user]
   );
 
+  const reportBattleOutcome = useCallback(
+    async (won: boolean) => {
+      if (!isFirebaseConfigured || !user || !profileRef.current) return;
+      try {
+        const updated = await recordBattleOutcome(profileRef.current, won);
+        setProfile(updated);
+      } catch (err) {
+        console.error('[MathReaper CloudSync] 對戰戰績累計失敗', err);
+      }
+    },
+    [user]
+  );
+
   const clearError = useCallback(() => setErrorMessage(null), []);
 
   const isTeacher = Boolean(
@@ -314,6 +329,7 @@ export function useCloudSync({
     syncNow,
     savePreferences,
     reportQuizCompletion,
+    reportBattleOutcome,
     clearError
   };
 }

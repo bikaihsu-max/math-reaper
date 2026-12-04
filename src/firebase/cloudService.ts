@@ -15,6 +15,8 @@ import {
   writeBatch
 } from 'firebase/firestore';
 import {
+  BattleAccessPolicy,
+  BattleAppConfig,
   BookGlobalStatsDoc,
   ClassStatsDoc,
   LeaderboardMetric,
@@ -707,4 +709,94 @@ export async function fetchLeaderboard(params: {
     }
     throw err;
   }
+}
+
+const BATTLE_CONFIG_TTL_MS = 5 * 60 * 1000;
+let cachedBattleConfig: { fetchedAt: number; data: BattleAppConfig } | null = null;
+
+/** 讀取 F12 即時對戰防外流權限設定（Firestore app_config/battle，含 5 分鐘記憶體快取） */
+export async function fetchBattleAppConfig(forceRefresh = false): Promise<BattleAppConfig> {
+  if (!forceRefresh && cachedBattleConfig && Date.now() - cachedBattleConfig.fetchedAt < BATTLE_CONFIG_TTL_MS) {
+    return cachedBattleConfig.data;
+  }
+
+  const fallback: BattleAppConfig = { accessPolicy: 'open', updatedAt: '' };
+  const db = getFirebaseDb();
+  if (!db) return fallback;
+
+  try {
+    const snap = await getDoc(doc(db, 'app_config', 'battle'));
+    if (!snap.exists()) {
+      cachedBattleConfig = { fetchedAt: Date.now(), data: fallback };
+      return fallback;
+    }
+    const raw = snap.data() as Partial<BattleAppConfig>;
+    const validPolicies: BattleAccessPolicy[] = ['open', 'host_roster_only', 'roster_only'];
+    const policy: BattleAccessPolicy =
+      raw.accessPolicy && validPolicies.includes(raw.accessPolicy) ? raw.accessPolicy : 'open';
+    const data: BattleAppConfig = {
+      accessPolicy: policy,
+      updatedAt: raw.updatedAt ?? '',
+      updatedBy: raw.updatedBy
+    };
+    cachedBattleConfig = { fetchedAt: Date.now(), data };
+    return data;
+  } catch {
+    return fallback;
+  }
+}
+
+/** 教師後台：一鍵切換 F12 即時對戰防外流權限模式 */
+export async function updateBattleAppConfig(
+  accessPolicy: BattleAccessPolicy,
+  teacherEmail: string
+): Promise<BattleAppConfig> {
+  const db = getFirebaseDb();
+  if (!db) {
+    throw new Error('Firebase 尚未設定');
+  }
+  const data: BattleAppConfig = {
+    accessPolicy,
+    updatedAt: new Date().toISOString(),
+    updatedBy: normalizeEmail(teacherEmail)
+  };
+  await setDoc(doc(db, 'app_config', 'battle'), data, { merge: true });
+  cachedBattleConfig = { fetchedAt: Date.now(), data };
+  return data;
+}
+
+/** F12 對戰結算：累計戰績（battlePlayed / battleWins）至個人檔案與排行榜摘要 */
+export async function recordBattleOutcome(
+  profile: UserCloudProfile,
+  won: boolean
+): Promise<UserCloudProfile> {
+  const db = getFirebaseDb();
+  if (!db) return profile;
+
+  const nowIso = new Date().toISOString();
+  const nextProfile: UserCloudProfile = {
+    ...profile,
+    competitive: {
+      ...profile.competitive,
+      battlePlayed: (profile.competitive?.battlePlayed ?? 0) + 1,
+      battleWins: (profile.competitive?.battleWins ?? 0) + (won ? 1 : 0)
+    },
+    updatedAt: nowIso
+  };
+
+  const batch = writeBatch(db);
+  batch.set(
+    doc(db, 'users', profile.uid),
+    {
+      competitive: nextProfile.competitive,
+      updatedAt: nowIso
+    },
+    { merge: true }
+  );
+  batch.set(doc(db, 'leaderboard_profiles', profile.uid), buildLeaderboardDoc(nextProfile), {
+    merge: true
+  });
+  await batch.commit();
+  clearLeaderboardCache();
+  return nextProfile;
 }
