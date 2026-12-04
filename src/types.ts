@@ -214,6 +214,8 @@ export interface LeaderboardProfileDoc {
   masteredCount: number;
   totalQuizAnswered: number;
   totalQuizCorrect: number;
+  /** F11 精準勝率榜排序分（滿 20 題為 0–1000 代表 0.0%–100.0%，未滿 20 題為 -1） */
+  qualifiedAccuracy?: number;
   streakDays: number;
   eloRating: number;
   rankTier: UserCompetitiveMeta['rankTier'];
@@ -222,6 +224,19 @@ export interface LeaderboardProfileDoc {
   battlePlayed: number;
   isBannedFromLeaderboard: boolean;
   updatedAt: string;
+}
+
+/** F11 排行榜範圍（本班／全站 Top 20） */
+export type LeaderboardScope = 'class' | 'global';
+
+/** F11 排行榜指標（本週答對／最高連斬／總斬獲／精準勝率） */
+export type LeaderboardMetric = 'weekly' | 'combo' | 'mastered' | 'accuracy';
+
+export interface LeaderboardQueryResult {
+  entries: LeaderboardProfileDoc[];
+  weekKey: string;
+  fetchedAt: number;
+  fromCache: boolean;
 }
 
 /** 班級名冊單筆（roster/{normalizedEmail}，嚴禁存放真實姓名） */

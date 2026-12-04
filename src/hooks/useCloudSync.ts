@@ -20,6 +20,7 @@ import {
   isTeacherEmail
 } from '../firebase/config';
 import {
+  clearLeaderboardCache,
   saveProgressToCloud,
   submitQuizBatchStats,
   syncUserProfileOnSignIn,
@@ -253,6 +254,7 @@ export function useCloudSync({
       setErrorMessage(null);
       try {
         const updated = await updateUserPreferences(profileRef.current, updates);
+        clearLeaderboardCache();
         setProfile(updated);
         setLastSyncedAt(new Date().toISOString());
         setSyncState('synced');
@@ -280,6 +282,7 @@ export function useCloudSync({
           sessionMaxCombo,
           storeRef.current
         );
+        clearLeaderboardCache();
         setProfile(updated);
         setLastSyncedAt(new Date().toISOString());
         setSyncState('synced');

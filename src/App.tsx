@@ -12,6 +12,7 @@ import {
   Sparkles,
   Sun,
   Swords,
+  Trophy,
   Upload,
   UserCircle2,
   X
@@ -29,6 +30,7 @@ import { ShareModal } from './components/ShareModal';
 import { HelpModal } from './components/HelpModal';
 import { AccountModal } from './components/AccountModal';
 import { TeacherDashboardModal } from './components/TeacherDashboardModal';
+import { LeaderboardModal } from './components/LeaderboardModal';
 import { ExamPackId } from './data/examPacks';
 import {
   clearUrlSearchParams,
@@ -80,6 +82,7 @@ export const App: React.FC = () => {
   const [showBackupModal, setShowBackupModal] = useState(false);
   const [showAccountModal, setShowAccountModal] = useState(false);
   const [showTeacherModal, setShowTeacherModal] = useState(false);
+  const [showLeaderboardModal, setShowLeaderboardModal] = useState(false);
   const [backupNotice, setBackupNotice] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -260,6 +263,14 @@ export const App: React.FC = () => {
             </button>
           )}
           <button
+            className="icon-btn leaderboard-entry-btn"
+            onClick={() => setShowLeaderboardModal(true)}
+            title="班級／全站排行榜（週榜・最高連斬・總斬獲・精準勝率）"
+            aria-label="排行榜"
+          >
+            <Trophy size={17} />
+          </button>
+          <button
             className={`icon-btn account-entry-btn ${cloud.user ? 'signed-in' : ''}`}
             onClick={() => setShowAccountModal(true)}
             title={
@@ -405,6 +416,13 @@ export const App: React.FC = () => {
           setShowBackupModal(true);
         }}
         onOpenTeacherDashboard={() => setShowTeacherModal(true)}
+        onOpenLeaderboard={() => setShowLeaderboardModal(true)}
+      />
+      <LeaderboardModal
+        open={showLeaderboardModal}
+        onClose={() => setShowLeaderboardModal(false)}
+        cloud={cloud}
+        onOpenAccountSettings={() => setShowAccountModal(true)}
       />
       {cloud.isTeacher && cloud.user?.email && (
         <TeacherDashboardModal

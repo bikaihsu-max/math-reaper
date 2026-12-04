@@ -78,6 +78,24 @@ VITE_TEACHER_EMAILS=老師的email@gmail.com
 
 ## 四、Spark 免費額度防護機制
 - **24 小時前端快取**：`global_stats/{bookId}` 載入後存於瀏覽器 `localStorage` 24 小時，學生刷題不會重複消耗讀取次數。
+- **3 分鐘排行榜記憶體快取**：F11 排行榜查詢（全站限 Top 20、本班限 Top 50）於瀏覽器記憶體快取 3 分鐘，避免切換指標重複讀取。
 - **結算批次寫入**：一場 10 題測驗僅於答完最後一題時以 `writeBatch`＋原子 `increment` 合併送出（每冊 1 次寫入＋班級 1 次寫入），不逐題打資料庫。
 - **Debounce 進度同步**：勾星號、改熟悉度或寫筆記會合併等待約 2.8 秒後才寫入一次雲端。
 - **社群內建瀏覽器偵測**：自動偵測 LINE／IG／FB／Threads WebView，提醒學生改用 Chrome／Safari 避免 Google OAuth 被封鎖。
+
+---
+
+## 五、F11 排行榜 Firestore 複合索引清單（8 組）
+
+開啟 F11 班級／全站排行榜前，需於 Firebase Console → **Firestore Database → Indexes → Composite** 建立以下 8 組索引（集合名稱皆為 `leaderboard_profiles`，Query scope 選 **Collection**；亦可直接使用本專案根目錄的 [`firestore.indexes.json`](./firestore.indexes.json)，或在 App 以教師帳號切換榜單時點擊畫面自動出現的「一鍵前往 Firebase 建立此索引」連結）：
+
+| 編號 | 對應榜單 | 欄位與排序（依序） |
+| :-: | :--- | :--- |
+| 1 | 全站・本週答對 | `showOnLeaderboard` (ASC)、`isBannedFromLeaderboard` (ASC)、`weekKey` (ASC)、`weeklyCorrect` (DESC) |
+| 2 | 本班・本週答對 | `showOnLeaderboard` (ASC)、`isBannedFromLeaderboard` (ASC)、`classId` (ASC)、`weekKey` (ASC)、`weeklyCorrect` (DESC) |
+| 3 | 全站・最高連斬 | `showOnLeaderboard` (ASC)、`isBannedFromLeaderboard` (ASC)、`maxCombo` (DESC) |
+| 4 | 本班・最高連斬 | `showOnLeaderboard` (ASC)、`isBannedFromLeaderboard` (ASC)、`classId` (ASC)、`maxCombo` (DESC) |
+| 5 | 全站・總斬獲數 | `showOnLeaderboard` (ASC)、`isBannedFromLeaderboard` (ASC)、`masteredCount` (DESC) |
+| 6 | 本班・總斬獲數 | `showOnLeaderboard` (ASC)、`isBannedFromLeaderboard` (ASC)、`classId` (ASC)、`masteredCount` (DESC) |
+| 7 | 全站・精準勝率（≥20 題） | `showOnLeaderboard` (ASC)、`isBannedFromLeaderboard` (ASC)、`qualifiedAccuracy` (DESC) |
+| 8 | 本班・精準勝率（≥20 題） | `showOnLeaderboard` (ASC)、`isBannedFromLeaderboard` (ASC)、`classId` (ASC)、`qualifiedAccuracy` (DESC) |

@@ -27,6 +27,7 @@ interface AccountModalProps {
   cloud: UseCloudSyncResult;
   onOpenBackup: () => void;
   onOpenTeacherDashboard: () => void;
+  onOpenLeaderboard: () => void;
 }
 
 const RANK_TIER_LABELS: Record<string, string> = {
@@ -42,7 +43,8 @@ export const AccountModal: React.FC<AccountModalProps> = ({
   onClose,
   cloud,
   onOpenBackup,
-  onOpenTeacherDashboard
+  onOpenTeacherDashboard,
+  onOpenLeaderboard
 }) => {
   const [nickname, setNickname] = useState('');
   const [avatarEmoji, setAvatarEmoji] = useState<string>(AVATAR_EMOJIS[0]);
@@ -328,7 +330,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                 <form className="pref-card" onSubmit={handleSavePrefs}>
                   <div className="pref-card-head">
                     <Trophy size={16} className="icon-amber" />
-                    <strong>排行榜與對戰公開檔案（F11／F12 預留）</strong>
+                    <strong>排行榜公開檔案設定</strong>
                   </div>
 
                   <label className="pref-field">
@@ -388,19 +390,26 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                 </form>
               )}
 
-              {/* 未來擴充模組預留插槽 */}
+              {/* 排行榜直達入口與未來對戰預留 */}
               {cloud.profile && (
                 <div className="future-feature-grid">
-                  <div className="future-feature-card">
+                  <button
+                    type="button"
+                    className="future-feature-card interactive"
+                    onClick={() => {
+                      onClose();
+                      onOpenLeaderboard();
+                    }}
+                  >
                     <div className="future-feature-head">
                       <Trophy size={15} className="icon-amber" />
                       <strong>班級／全站排行榜</strong>
-                      <span className="soon-badge">F11 預留</span>
+                      <span className="live-badge">立即查看</span>
                     </div>
                     <p>
-                      你的週答對數、最高連斬與總斬獲已開始寫入排行摘要，排行榜開放後即可無縫上榜。
+                      比拼本週答對、最高連斬、總斬獲與精準勝率（≥20 題），支援本班與全站 Top 20 切榜。
                     </p>
-                  </div>
+                  </button>
                   <div className="future-feature-card">
                     <div className="future-feature-head">
                       <Sparkles size={15} className="icon-indigo" />

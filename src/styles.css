@@ -3104,3 +3104,590 @@ textarea {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   F11: 班級／全站排行榜（LeaderboardModal）
+   ========================================================= */
+
+.leaderboard-entry-btn {
+  color: var(--amber);
+}
+
+.leaderboard-entry-btn:hover {
+  border-color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.future-feature-card.interactive {
+  text-align: left;
+  cursor: pointer;
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--amber) 45%, var(--border));
+  transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+}
+
+.future-feature-card.interactive:hover {
+  border-color: var(--amber);
+  background: var(--amber-soft);
+  transform: translateY(-1px);
+}
+
+.live-badge {
+  margin-left: auto;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.leaderboard-modal-sheet {
+  max-width: 580px;
+}
+
+.lb-header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lb-week-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.spin-icon {
+  animation: lbSpin 0.85s linear infinite;
+}
+
+@keyframes lbSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.lb-guest-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 18px 14px;
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--amber-soft) 80%, var(--bg-subtle)),
+    var(--bg-subtle)
+  );
+  border: 1px solid color-mix(in srgb, var(--amber) 35%, var(--border));
+}
+
+.lb-guest-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lb-guest-hero h4 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.lb-guest-hero p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.lb-content-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lb-teacher-class-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.lb-teacher-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.lb-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.lb-metric-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 6px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.lb-metric-btn:hover {
+  border-color: var(--amber);
+  color: var(--text);
+}
+
+.lb-metric-btn.active {
+  background: var(--amber-soft);
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.lb-metric-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  padding: 0 2px;
+}
+
+.lb-updated-time {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 前三名頒獎台 */
+.lb-podium-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  align-items: stretch;
+}
+
+.lb-podium-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding: 12px 8px;
+  border-radius: 14px;
+  background: var(--bg-subtle);
+  border: 1.5px solid var(--border);
+  position: relative;
+}
+
+.lb-podium-card.rank-1 {
+  border-color: color-mix(in srgb, #f59e0b 65%, var(--border));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--amber-soft) 90%, var(--bg-subtle)),
+    var(--bg-subtle)
+  );
+}
+
+.lb-podium-card.rank-2 {
+  border-color: color-mix(in srgb, #94a3b8 55%, var(--border));
+}
+
+.lb-podium-card.rank-3 {
+  border-color: color-mix(in srgb, #d97706 45%, var(--border));
+}
+
+.lb-podium-card.is-me {
+  box-shadow: 0 0 0 2px var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.lb-podium-medal {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.lb-podium-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  font-size: 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lb-podium-name {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  max-width: 100%;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.lb-podium-name > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lb-podium-score {
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: var(--amber);
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+
+.lb-podium-sub {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+/* 第 4 名以下列表 */
+.lb-rows-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 34vh;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.lb-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.lb-row.is-me {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 55%, var(--bg-subtle));
+}
+
+.lb-row-rank {
+  min-width: 30px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.lb-row-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lb-row-identity {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lb-row-name-line {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.85rem;
+}
+
+.lb-row-name-line strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lb-row-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.lb-row-score {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lb-me-tag {
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.lb-class-pill {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+/* 空狀態、載入與錯誤提示 */
+.lb-empty-card,
+.lb-error-card {
+  padding: 18px 14px;
+  border-radius: 14px;
+  background: var(--bg-subtle);
+  border: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.lb-empty-card p,
+.lb-error-card p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.lb-error-card {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--amber) 50%, var(--border));
+}
+
+.lb-error-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--amber);
+  font-size: 0.88rem;
+}
+
+.lb-teacher-index-box {
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.lb-loading-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lb-skeleton-row {
+  height: 52px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  opacity: 0.65;
+}
+
+/* 底部我的排名 / 上榜引導列 */
+.lb-my-footer {
+  margin-top: 2px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.lb-my-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.lb-optin-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lb-optin-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.8rem;
+}
+
+.lb-optin-copy span {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+.lb-optin-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lb-my-rank-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lb-my-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+}
+
+.lb-my-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  font-size: 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lb-my-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lb-my-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.84rem;
+}
+
+.lb-my-rank-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.lb-my-rank-badge.muted {
+  background: var(--bg-card);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.lb-my-hint {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.lb-my-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.lb-my-score {
+  font-size: 0.94rem;
+  font-weight: 900;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 520px) {
+  .lb-metric-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .lb-podium-grid {
+    grid-template-columns: 1fr;
+  }
+  .lb-podium-card {
+    flex-direction: row;
+    text-align: left;
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .lb-podium-score {
+    margin-left: auto;
+    margin-top: 0;
+  }
+  .lb-podium-sub {
+    display: none;
+  }
+  .lb-my-rank-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .lb-my-right {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+  }
+}

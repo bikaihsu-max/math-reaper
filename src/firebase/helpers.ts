@@ -14,6 +14,22 @@ import {
 /** 顯示全體答對率的最低樣本門檻（避免人數過少時數據失真） */
 export const MIN_PUBLIC_STAT_SAMPLES = 10;
 
+/** F11 精準勝率榜的最低累計作答題數門檻 */
+export const MIN_ACCURACY_LEADERBOARD_ANSWERS = 20;
+
+/**
+ * 計算 F11 精準勝率榜排序分數：
+ * - 未滿 20 題回傳 -1（排除於勝率榜外）
+ * - 滿 20 題回傳 0–1000（代表 0.0%–100.0%，精確至小數第一位）
+ */
+export function computeQualifiedAccuracy(answered: number, correct: number): number {
+  if (answered < MIN_ACCURACY_LEADERBOARD_ANSWERS || answered <= 0) {
+    return -1;
+  }
+  const safeCorrect = Math.max(0, Math.min(correct, answered));
+  return Math.round((safeCorrect / answered) * 1000);
+}
+
 /** 頭像表情符號預設選項（供個人檔案、F11 排行榜與 F12 即時對戰使用） */
 export const AVATAR_EMOJIS = ['💀', '🔥', '⚡', '🦊', '🦉', '👑', '🎯', '🐉', '🌙', '⚔️'] as const;
 
@@ -179,6 +195,10 @@ export function buildLeaderboardDoc(profile: UserCloudProfile): LeaderboardProfi
     masteredCount: profile.stats.masteredCount,
     totalQuizAnswered: profile.stats.totalQuizAnswered,
     totalQuizCorrect: profile.stats.totalQuizCorrect,
+    qualifiedAccuracy: computeQualifiedAccuracy(
+      profile.stats.totalQuizAnswered,
+      profile.stats.totalQuizCorrect
+    ),
     streakDays: profile.stats.streakDays,
     eloRating: profile.competitive.eloRating,
     rankTier: profile.competitive.rankTier,

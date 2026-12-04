@@ -6,7 +6,10 @@ import {
   getDoc,
   getDocs,
   increment,
+  limit,
+  orderBy,
   query,
+  QueryConstraint,
   setDoc,
   where,
   writeBatch
@@ -14,6 +17,10 @@ import {
 import {
   BookGlobalStatsDoc,
   ClassStatsDoc,
+  LeaderboardMetric,
+  LeaderboardProfileDoc,
+  LeaderboardQueryResult,
+  LeaderboardScope,
   QuizAnswerBatchItem,
   ReadyBookId,
   RosterClassMeta,
@@ -39,10 +46,29 @@ import {
 
 const GLOBAL_STATS_CACHE_PREFIX = 'math_reaper_global_stats_cache_v1_';
 const GLOBAL_STATS_TTL_MS = 24 * 60 * 60 * 1000; // 24 小時本機快取，大幅節省 Spark 讀取額度
+const LEADERBOARD_CACHE_TTL_MS = 3 * 60 * 1000; // 3 分鐘記憶體快取，避免反覆切換分頁重複讀取
 
 interface CachedBookStats {
   fetchedAt: number;
   data: BookGlobalStatsDoc;
+}
+
+const leaderboardMemoryCache = new Map<string, LeaderboardQueryResult>();
+
+/** Firestore 缺少複合索引時的專屬錯誤（攜帶一鍵建立索引直達連結） */
+export class LeaderboardIndexRequiredError extends Error {
+  readonly indexUrl: string | null;
+
+  constructor(message: string, indexUrl: string | null) {
+    super(message);
+    this.name = 'LeaderboardIndexRequiredError';
+    this.indexUrl = indexUrl;
+  }
+}
+
+/** 清除排行榜前端記憶體快取（於使用者更新暱稱／上榜設定或測驗結算後呼叫） */
+export function clearLeaderboardCache(): void {
+  leaderboardMemoryCache.clear();
 }
 
 /** 登入後讀取個人名冊歸班、雲端檔案與學習紀錄，並與本機進度無損合併 */
@@ -551,4 +577,134 @@ export async function deleteRosterEntry(email: string, classId: string): Promise
     },
     { merge: true }
   );
+}
+
+/**
+ * F11：讀取班級／全站排行榜（含 3 分鐘前端記憶體快取）
+ * - 查詢條件明確包含 showOnLeaderboard == true 與 isBannedFromLeaderboard == false，
+ *   完全符合 firestore.rules 靜態安全規則驗證。
+ * - 全站限制 Top 20、本班限制 Top 50，將 Spark 每日讀取量壓到最低。
+ */
+export async function fetchLeaderboard(params: {
+  scope: LeaderboardScope;
+  metric: LeaderboardMetric;
+  classId?: string | null;
+  forceRefresh?: boolean;
+}): Promise<LeaderboardQueryResult> {
+  const { scope, metric, classId, forceRefresh = false } = params;
+  const currentWeek = getIsoWeekKey();
+
+  if (scope === 'class' && !classId) {
+    return {
+      entries: [],
+      weekKey: currentWeek,
+      fetchedAt: Date.now(),
+      fromCache: false
+    };
+  }
+
+  const cacheKey = `${scope}:${scope === 'class' ? classId : 'all'}:${metric}:${
+    metric === 'weekly' ? currentWeek : 'ever'
+  }`;
+
+  if (!forceRefresh) {
+    const cached = leaderboardMemoryCache.get(cacheKey);
+    if (cached && Date.now() - cached.fetchedAt < LEADERBOARD_CACHE_TTL_MS) {
+      return { ...cached, fromCache: true };
+    }
+  }
+
+  const db = getFirebaseDb();
+  if (!db) {
+    return {
+      entries: [],
+      weekKey: currentWeek,
+      fetchedAt: Date.now(),
+      fromCache: false
+    };
+  }
+
+  const constraints: QueryConstraint[] = [
+    where('showOnLeaderboard', '==', true),
+    where('isBannedFromLeaderboard', '==', false)
+  ];
+
+  if (scope === 'class' && classId) {
+    constraints.push(where('classId', '==', classId));
+  }
+
+  if (metric === 'weekly') {
+    constraints.push(where('weekKey', '==', currentWeek));
+    constraints.push(orderBy('weeklyCorrect', 'desc'));
+  } else if (metric === 'combo') {
+    constraints.push(orderBy('maxCombo', 'desc'));
+  } else if (metric === 'mastered') {
+    constraints.push(orderBy('masteredCount', 'desc'));
+  } else {
+    constraints.push(where('qualifiedAccuracy', '>=', 0));
+    constraints.push(orderBy('qualifiedAccuracy', 'desc'));
+  }
+
+  constraints.push(limit(scope === 'class' ? 50 : 20));
+
+  try {
+    const snap = await getDocs(query(collection(db, 'leaderboard_profiles'), ...constraints));
+    let entries = snap.docs.map((d) => d.data() as LeaderboardProfileDoc);
+
+    // 前端過濾 0 分紀錄並加上次要排序（同分時依作答數／斬獲數穩定排序）
+    if (metric === 'weekly') {
+      entries = entries
+        .filter((e) => e.weeklyCorrect > 0)
+        .sort(
+          (a, b) =>
+            b.weeklyCorrect - a.weeklyCorrect ||
+            (b.weeklyAnswered > 0 ? b.weeklyCorrect / b.weeklyAnswered : 0) -
+              (a.weeklyAnswered > 0 ? a.weeklyCorrect / a.weeklyAnswered : 0) ||
+            b.maxCombo - a.maxCombo
+        );
+    } else if (metric === 'combo') {
+      entries = entries
+        .filter((e) => e.maxCombo > 0)
+        .sort((a, b) => b.maxCombo - a.maxCombo || b.totalQuizCorrect - a.totalQuizCorrect);
+    } else if (metric === 'mastered') {
+      entries = entries
+        .filter((e) => e.masteredCount > 0)
+        .sort((a, b) => b.masteredCount - a.masteredCount || b.totalQuizCorrect - a.totalQuizCorrect);
+    } else {
+      entries = entries
+        .filter((e) => (e.qualifiedAccuracy ?? -1) >= 0 && e.totalQuizAnswered >= 20)
+        .sort(
+          (a, b) =>
+            (b.qualifiedAccuracy ?? -1) - (a.qualifiedAccuracy ?? -1) ||
+            b.totalQuizAnswered - a.totalQuizAnswered
+        );
+    }
+
+    const result: LeaderboardQueryResult = {
+      entries,
+      weekKey: currentWeek,
+      fetchedAt: Date.now(),
+      fromCache: false
+    };
+    leaderboardMemoryCache.set(cacheKey, result);
+    return result;
+  } catch (err) {
+    const code =
+      err && typeof err === 'object' && 'code' in err
+        ? String((err as { code?: string }).code ?? '')
+        : '';
+    const message =
+      err && typeof err === 'object' && 'message' in err
+        ? String((err as { message?: string }).message ?? '')
+        : '';
+
+    if (code === 'failed-precondition' || /requires an index/i.test(message)) {
+      const urlMatch = message.match(/https:\/\/console\.firebase\.google\.com\/[^\s"']+/);
+      throw new LeaderboardIndexRequiredError(
+        '排行榜查詢所需的 Firestore 複合索引尚未建立或仍在建置中。',
+        urlMatch ? urlMatch[0] : null
+      );
+    }
+    throw err;
+  }
 }
