@@ -2344,3 +2344,763 @@ textarea {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* =========================================================
+   F10 雲端同步、帳號設定（含 F11/F12 預留欄位）與教師後台
+   ========================================================= */
+
+.account-entry-btn {
+  position: relative;
+}
+
+.account-entry-btn.signed-in {
+  border-color: color-mix(in srgb, var(--indigo) 55%, var(--border));
+  background: var(--indigo-soft);
+}
+
+.teacher-entry-btn {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.header-avatar-emoji {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.header-sync-dot {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--bg-elevated);
+  background: var(--green);
+}
+
+.header-sync-dot.syncing {
+  background: var(--amber);
+}
+
+.header-sync-dot.error {
+  background: var(--accent);
+}
+
+.icon-green {
+  color: var(--green);
+}
+
+.icon-muted {
+  color: var(--text-muted);
+}
+
+/* 測驗回饋框：全體答對率膠囊 */
+.feedback-public-stat {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.feedback-stat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+}
+
+.feedback-stat-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.feedback-stat-nums {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--text);
+}
+
+.feedback-stat-nums strong {
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.feedback-stat-nums small {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.progress-fill.warn-fill {
+  background: linear-gradient(90deg, var(--accent), var(--amber));
+}
+
+/* 帳號彈窗與教師後台彈窗 */
+.account-modal-sheet {
+  max-width: 560px;
+}
+
+.teacher-modal-sheet {
+  max-width: 680px;
+}
+
+.cloud-section-stack,
+.teacher-panel-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cloud-info-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.cloud-info-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.86rem;
+  margin-bottom: 6px;
+}
+
+.cloud-info-box p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.cloud-info-box code {
+  font-size: 0.76rem;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+
+.inapp-warning-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--amber-soft);
+  border: 1px solid color-mix(in srgb, var(--amber) 50%, var(--border));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inapp-warning-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--amber);
+  font-size: 0.86rem;
+}
+
+.inapp-warning-box p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.cloud-error-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+  color: var(--accent);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.cloud-benefit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.cloud-benefit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.81rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.cloud-benefit-item svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.cloud-privacy-note {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.cloud-privacy-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* 已登入個人摘要卡片 */
+.profile-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.profile-avatar-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.profile-identity {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.profile-name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.94rem;
+}
+
+.role-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.role-pill.teacher {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.role-pill.class-tag {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.role-pill.guest {
+  background: var(--bg-card);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.profile-email {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-sync-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.sync-dot.syncing {
+  background: var(--amber);
+}
+
+.sync-dot.error {
+  background: var(--accent);
+}
+
+/* 個人數據摘要 4 格 */
+.cloud-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.cloud-stat-tile {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cst-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.cst-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 1.02rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 排行榜與公開檔案偏好設定 */
+.pref-card {
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pref-card-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.85rem;
+}
+
+.pref-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.77rem;
+  color: var(--text-secondary);
+}
+
+.text-input,
+.select-input,
+.roster-textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 0.84rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.text-input:focus,
+.select-input:focus,
+.roster-textarea:focus {
+  border-color: var(--indigo);
+}
+
+.compact-input {
+  padding: 7px 10px;
+  font-size: 0.8rem;
+}
+
+.emoji-picker-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.emoji-chip {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.14s ease;
+}
+
+.emoji-chip:hover {
+  border-color: var(--indigo);
+}
+
+.emoji-chip.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: scale(1.06);
+}
+
+.toggle-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.toggle-row input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.toggle-row span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.toggle-row small {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* 未來模組預留卡（F11 / F12 / F13） */
+.future-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.future-feature-card {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px dashed var(--border);
+  background: color-mix(in srgb, var(--bg-subtle) 65%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.future-feature-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 0.8rem;
+}
+
+.future-feature-card p {
+  margin: 0;
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.soon-badge {
+  margin-left: auto;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--indigo-soft);
+  color: var(--indigo);
+}
+
+.account-footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+
+/* 教師後台 */
+.teacher-filter-card {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.teacher-filter-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.teacher-select-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.teacher-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.teacher-summary-nums {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.teacher-stat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 46vh;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.teacher-stat-row {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tsr-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tsr-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tsr-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--indigo);
+}
+
+.tsr-book {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+.tsr-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mini-icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mini-icon-btn:hover {
+  border-color: var(--indigo);
+  color: var(--text);
+}
+
+.mini-icon-btn.danger:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tsr-name {
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.tsr-meter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tsr-meter-row .progress-track {
+  flex: 1;
+}
+
+.tsr-rate {
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tsr-rate.rate-low {
+  color: var(--accent);
+}
+
+.tsr-rate.rate-mid {
+  color: var(--amber);
+}
+
+.tsr-rate.rate-high {
+  color: var(--green);
+}
+
+.progress-fill.rate-low {
+  background: var(--accent);
+}
+
+.progress-fill.rate-mid {
+  background: var(--amber);
+}
+
+.progress-fill.rate-high {
+  background: var(--green);
+}
+
+.roster-textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.roster-import-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.roster-preview-text {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.roster-inspect-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.roster-inspect-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.84rem;
+}
+
+.roster-inspect-head .select-input {
+  max-width: 240px;
+}
+
+.roster-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 32vh;
+  overflow-y: auto;
+}
+
+.roster-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+}
+
+.roster-seat {
+  font-weight: 700;
+  color: var(--indigo);
+  min-width: 44px;
+}
+
+.roster-email {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.77rem;
+}
+
+@media (max-width: 520px) {
+  .future-feature-grid,
+  .teacher-select-row {
+    grid-template-columns: 1fr;
+  }
+}

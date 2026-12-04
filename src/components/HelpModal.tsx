@@ -118,10 +118,10 @@ export const HelpModal: React.FC<HelpModalProps> = ({ open, onClose }) => {
               <div className="help-tip-box">
                 <div className="help-tip-head">
                   <Save size={15} />
-                  <span>學習進度與換手機備份</span>
+                  <span>本機進度備份與 Google 雲端同步</span>
                 </div>
                 <p>
-                  所有收割紀錄、星號收藏與個人筆記皆存在本機瀏覽器，無須註冊帳號。換手機或清除瀏覽器資料前，記得點右上角「備份」下載 <code>.json</code> 檔，之後即可一鍵還原。
+                  免登入即可使用，所有紀錄皆存在本機瀏覽器。點右上角「帳號」以 Google 登入可自動合併進度、跨裝置同步、自動歸班並預先累積未來排行榜數據；若從 LINE／IG 開啟，請先點右上角切換至 Chrome 或 Safari 再登入。
                 </p>
               </div>
             </div>

@@ -12,4 +12,5 @@ source_pdfs/
 Thumbs.db
 .env
 .env.*
+!.env.example
 *.log

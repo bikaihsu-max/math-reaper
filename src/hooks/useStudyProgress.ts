@@ -15,7 +15,8 @@ const DEFAULT_STORE: StudyStore = {
   records: {},
   theme: 'dark',
   totalQuizAnswered: 0,
-  totalQuizCorrect: 0
+  totalQuizCorrect: 0,
+  maxCombo: 0
 };
 
 // 向下相容遷移：將舊版小寫 ID 自動轉為 02_題庫編碼規範 v0.11 之 CON 大寫編碼
@@ -50,7 +51,9 @@ function loadStore(): StudyStore {
       records: migrateRecordsMap(parsed.records),
       theme: parsed.theme === 'light' ? 'light' : 'dark',
       totalQuizAnswered: parsed.totalQuizAnswered ?? 0,
-      totalQuizCorrect: parsed.totalQuizCorrect ?? 0
+      totalQuizCorrect: parsed.totalQuizCorrect ?? 0,
+      maxCombo: typeof parsed.maxCombo === 'number' ? parsed.maxCombo : 0,
+      updatedAt: typeof parsed.updatedAt === 'string' ? parsed.updatedAt : undefined
     };
   } catch {
     return DEFAULT_STORE;
@@ -157,6 +160,30 @@ export function useStudyProgress() {
     });
   }, []);
 
+  const recordSessionMaxCombo = useCallback((sessionCombo: number) => {
+    if (sessionCombo <= 0) return;
+    setStore((prev) => {
+      const nextMax = Math.max(prev.maxCombo ?? 0, sessionCombo);
+      if (nextMax === (prev.maxCombo ?? 0)) return prev;
+      return {
+        ...prev,
+        maxCombo: nextMax,
+        updatedAt: new Date().toISOString()
+      };
+    });
+  }, []);
+
+  const replaceStore = useCallback((nextStore: StudyStore) => {
+    setStore({
+      records: migrateRecordsMap(nextStore.records),
+      theme: nextStore.theme === 'light' ? 'light' : 'dark',
+      totalQuizAnswered: nextStore.totalQuizAnswered ?? 0,
+      totalQuizCorrect: nextStore.totalQuizCorrect ?? 0,
+      maxCombo: nextStore.maxCombo ?? 0,
+      updatedAt: nextStore.updatedAt ?? new Date().toISOString()
+    });
+  }, []);
+
   const toggleTheme = useCallback(() => {
     setStore((prev) => ({
       ...prev,
@@ -215,6 +242,8 @@ export function useStudyProgress() {
     cycleMastery,
     saveNote,
     recordQuizResult,
+    recordSessionMaxCombo,
+    replaceStore,
     toggleTheme,
     resetProgress,
     exportProgressJson,

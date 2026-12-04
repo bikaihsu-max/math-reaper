@@ -1,5 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import {
+  BarChart3,
   BookOpen,
   Download,
   HelpCircle,
@@ -12,17 +13,22 @@ import {
   Sun,
   Swords,
   Upload,
+  UserCircle2,
   X
 } from 'lucide-react';
 import { BOOKS_BY_ID, curriculumData, READY_BOOKS } from './data/books';
-import { ConceptItem, ReadyBookId, TabId } from './types';
+import { ConceptItem, QuizAnswerBatchItem, ReadyBookId, TabId } from './types';
 import { useStudyProgress } from './hooks/useStudyProgress';
+import { useCloudSync } from './hooks/useCloudSync';
+import { useGlobalBookStats } from './hooks/useGlobalBookStats';
 import { UnitsView } from './components/UnitsView';
 import { StudyListView } from './components/StudyListView';
 import { QuizView } from './components/QuizView';
 import { FlashcardView } from './components/FlashcardView';
 import { ShareModal } from './components/ShareModal';
 import { HelpModal } from './components/HelpModal';
+import { AccountModal } from './components/AccountModal';
+import { TeacherDashboardModal } from './components/TeacherDashboardModal';
 import { ExamPackId } from './data/examPacks';
 import {
   clearUrlSearchParams,
@@ -72,6 +78,8 @@ export const App: React.FC = () => {
   const [sharePayload, setSharePayload] = useState<ShareModalPayload | null>(null);
   const [showHelpModal, setShowHelpModal] = useState(false);
   const [showBackupModal, setShowBackupModal] = useState(false);
+  const [showAccountModal, setShowAccountModal] = useState(false);
+  const [showTeacherModal, setShowTeacherModal] = useState(false);
   const [backupNotice, setBackupNotice] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -84,11 +92,25 @@ export const App: React.FC = () => {
     setMastery,
     saveNote,
     recordQuizResult,
+    recordSessionMaxCombo,
+    replaceStore,
     toggleTheme,
     resetProgress,
     exportProgressJson,
     importProgressJson
   } = useStudyProgress();
+
+  const cloud = useCloudSync({
+    store,
+    onMergedStore: replaceStore
+  });
+
+  const globalBookStats = useGlobalBookStats();
+
+  const handleQuizComplete = (items: QuizAnswerBatchItem[], sessionMaxCombo: number) => {
+    recordSessionMaxCombo(sessionMaxCombo);
+    void cloud.reportQuizCompletion(items, sessionMaxCombo);
+  };
 
   const handleSelectBook = (nextBookId: ReadyBookId) => {
     if (nextBookId === activeBookId) return;
@@ -227,6 +249,37 @@ export const App: React.FC = () => {
         </div>
 
         <div className="header-actions">
+          {cloud.isTeacher && (
+            <button
+              className="icon-btn teacher-entry-btn"
+              onClick={() => setShowTeacherModal(true)}
+              title="教師後台：全班答對率統計與名冊歸班"
+              aria-label="教師後台"
+            >
+              <BarChart3 size={17} />
+            </button>
+          )}
+          <button
+            className={`icon-btn account-entry-btn ${cloud.user ? 'signed-in' : ''}`}
+            onClick={() => setShowAccountModal(true)}
+            title={
+              cloud.user
+                ? `帳號與雲端同步（${cloud.profile?.nickname ?? cloud.user.email ?? '已登入'}）`
+                : '帳號與雲端同步'
+            }
+            aria-label="帳號與雲端同步"
+          >
+            {cloud.user ? (
+              <span className="header-avatar-emoji">
+                {cloud.profile?.avatarEmoji ?? '💀'}
+              </span>
+            ) : (
+              <UserCircle2 size={18} />
+            )}
+            {cloud.configured && cloud.user && (
+              <span className={`header-sync-dot ${cloud.syncState}`} />
+            )}
+          </button>
           <button
             className="icon-btn"
             onClick={() => setShowHelpModal(true)}
@@ -320,6 +373,9 @@ export const App: React.FC = () => {
             launchConfig={quizLaunchConfig}
             getRecord={getRecord}
             onRecordResult={recordQuizResult}
+            onQuizComplete={handleQuizComplete}
+            getGlobalBookStats={globalBookStats.getBookStats}
+            ensureGlobalBookStats={globalBookStats.ensureBooksLoaded}
             onShareQuiz={handleShareQuiz}
           />
         )}
@@ -340,6 +396,28 @@ export const App: React.FC = () => {
 
       <ShareModal payload={sharePayload} onClose={() => setSharePayload(null)} />
       <HelpModal open={showHelpModal} onClose={() => setShowHelpModal(false)} />
+      <AccountModal
+        open={showAccountModal}
+        onClose={() => setShowAccountModal(false)}
+        cloud={cloud}
+        onOpenBackup={() => {
+          setBackupNotice(null);
+          setShowBackupModal(true);
+        }}
+        onOpenTeacherDashboard={() => setShowTeacherModal(true)}
+      />
+      {cloud.isTeacher && cloud.user?.email && (
+        <TeacherDashboardModal
+          open={showTeacherModal}
+          onClose={() => setShowTeacherModal(false)}
+          teacherEmail={cloud.user.email}
+          activeBookId={activeBookId}
+          onShareConcept={(concept) => {
+            setShowTeacherModal(false);
+            handleShareConcept(concept);
+          }}
+        />
+      )}
 
       {showBackupModal && (
         <div className="modal-backdrop" onClick={() => setShowBackupModal(false)}>

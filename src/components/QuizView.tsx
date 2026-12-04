@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   ArrowRight,
   Award,
+  BarChart3,
   Check,
   CheckCircle2,
   Flame,
@@ -14,12 +15,16 @@ import {
 } from 'lucide-react';
 import {
   BookExamPreset,
+  BookGlobalStatsDoc,
   BookUnitMeta,
   ConceptItem,
   ConceptUserRecord,
+  QuizAnswerBatchItem,
   QuizMode,
-  ReadyBookId
+  ReadyBookId,
+  StatQuestionType
 } from '../types';
+import { extractPublicAccuracy } from '../firebase/helpers';
 import { QuizLaunchConfig, QuizScopeKind, ShareModalPayload } from '../utils/shareLink';
 import { BOOKS_BY_ID } from '../data/books';
 import {
@@ -39,7 +44,27 @@ interface QuizViewProps {
   launchConfig: QuizLaunchConfig | null;
   getRecord: (id: string) => ConceptUserRecord;
   onRecordResult: (id: string, isCorrect: boolean) => void;
+  onQuizComplete?: (items: QuizAnswerBatchItem[], sessionMaxCombo: number) => void;
+  getGlobalBookStats?: (bookId: ReadyBookId) => BookGlobalStatsDoc | null;
+  ensureGlobalBookStats?: (bookIds: ReadyBookId[]) => void;
   onShareQuiz: (payload: Extract<ShareModalPayload, { kind: 'quiz' }>) => void;
+}
+
+function toStatQuestionType(kind: BuiltQuestion['kind']): StatQuestionType {
+  if (kind === 'cloze') return 'cloze';
+  if (kind === 'tf') return 'tf';
+  return 'mcq';
+}
+
+function statTypeLabel(type: StatQuestionType): string {
+  switch (type) {
+    case 'mcq':
+      return '選擇題';
+    case 'cloze':
+      return '條件填空';
+    case 'tf':
+      return '觀念是非';
+  }
 }
 
 interface BuiltQuestion {
@@ -139,6 +164,9 @@ export const QuizView: React.FC<QuizViewProps> = ({
   launchConfig,
   getRecord,
   onRecordResult,
+  onQuizComplete,
+  getGlobalBookStats,
+  ensureGlobalBookStats,
   onShareQuiz
 }) => {
   const allUnitNums = useMemo(() => units.map((u) => u.unitNumber), [units]);
@@ -158,6 +186,24 @@ export const QuizView: React.FC<QuizViewProps> = ({
   const [maxCombo, setMaxCombo] = useState(0);
   const [stage, setStage] = useState<'setup' | 'playing' | 'summary'>('setup');
   const consumedTokenRef = useRef<number | null>(null);
+  const reportedCountRef = useRef<number>(0);
+
+  const flushQuizBatch = (
+    allAnswers: Array<{ q: BuiltQuestion; chosen: string; ok: boolean }>,
+    sessionMaxCombo: number
+  ) => {
+    if (!onQuizComplete) return;
+    if (allAnswers.length <= reportedCountRef.current) return;
+    const pending = allAnswers.slice(reportedCountRef.current);
+    reportedCountRef.current = allAnswers.length;
+    const batchItems: QuizAnswerBatchItem[] = pending.map((a) => ({
+      conceptId: a.q.concept.id,
+      bookId: (a.q.concept.bookId as ReadyBookId) || bookId,
+      questionType: toStatQuestionType(a.q.kind),
+      isCorrect: a.ok
+    }));
+    onQuizComplete(batchItems, sessionMaxCombo);
+  };
 
   const resolvePool = (
     scope: QuizScopeKind,
@@ -207,7 +253,12 @@ export const QuizView: React.FC<QuizViewProps> = ({
     if (launchConfig.autostart) {
       const pool = resolvePool(nextScope, nextUnits, nextPack);
       if (pool.length > 0) {
-        setQuestions(buildQuestions(pool, nextMode, nextCount));
+        const built = buildQuestions(pool, nextMode, nextCount);
+        reportedCountRef.current = 0;
+        ensureGlobalBookStats?.(
+          built.map((item) => (item.concept.bookId as ReadyBookId) || bookId)
+        );
+        setQuestions(built);
         setCurrentIndex(0);
         setSelectedOption(null);
         setAnswers([]);
@@ -244,7 +295,12 @@ export const QuizView: React.FC<QuizViewProps> = ({
   const startQuiz = (customPool?: ConceptItem[]) => {
     const source = customPool ?? scopedPool;
     if (source.length === 0) return;
-    setQuestions(buildQuestions(source, mode, questionCount));
+    const built = buildQuestions(source, mode, questionCount);
+    reportedCountRef.current = 0;
+    ensureGlobalBookStats?.(
+      built.map((item) => (item.concept.bookId as ReadyBookId) || bookId)
+    );
+    setQuestions(built);
     setCurrentIndex(0);
     setSelectedOption(null);
     setAnswers([]);
@@ -257,18 +313,25 @@ export const QuizView: React.FC<QuizViewProps> = ({
     if (selectedOption !== null) return;
     const q = questions[currentIndex];
     const ok = option === q.correctAnswer;
+    const nextCombo = ok ? combo + 1 : 0;
+    const nextMaxCombo = Math.max(maxCombo, nextCombo);
+    const nextAnswers = [...answers, { q, chosen: option, ok }];
+
     setSelectedOption(option);
     onRecordResult(q.concept.id, ok);
-    setAnswers((prev) => [...prev, { q, chosen: option, ok }]);
-    if (ok) {
-      setCombo((c) => {
-        const next = c + 1;
-        setMaxCombo((m) => Math.max(m, next));
-        return next;
-      });
-    } else {
-      setCombo(0);
+    setAnswers(nextAnswers);
+    setCombo(nextCombo);
+    setMaxCombo(nextMaxCombo);
+
+    // 答完最後一題瞬間打包上報本場統計（單次批次寫入，防中途關閉漏記）
+    if (currentIndex + 1 >= questions.length) {
+      flushQuizBatch(nextAnswers, nextMaxCombo);
     }
+  };
+
+  const handleAbortQuiz = () => {
+    flushQuizBatch(answers, maxCombo);
+    setStage('setup');
   };
 
   const handleNext = () => {
@@ -276,6 +339,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
       setCurrentIndex((i) => i + 1);
       setSelectedOption(null);
     } else {
+      flushQuizBatch(answers, maxCombo);
       setStage('summary');
     }
   };
@@ -512,11 +576,19 @@ export const QuizView: React.FC<QuizViewProps> = ({
     const isAnswered = selectedOption !== null;
     const isCorrect = selectedOption === q.correctAnswer;
     const pct = Math.round(((currentIndex + (isAnswered ? 1 : 0)) / questions.length) * 100);
+    const statType = toStatQuestionType(q.kind);
+    const publicAccuracy = isAnswered
+      ? extractPublicAccuracy(
+          getGlobalBookStats?.((q.concept.bookId as ReadyBookId) || bookId),
+          q.concept.id,
+          statType
+        )
+      : null;
 
     return (
       <div className="view-container">
         <div className="quiz-topbar">
-          <button className="ghost-btn compact" onClick={() => setStage('setup')}>
+          <button className="ghost-btn compact" onClick={handleAbortQuiz}>
             <X size={15} />
             <span>結束</span>
           </button>
@@ -616,6 +688,30 @@ export const QuizView: React.FC<QuizViewProps> = ({
                   <MathText text={q.concept.pitfall} />
                 </span>
               </div>
+              {publicAccuracy && (
+                <div className="feedback-public-stat">
+                  <div className="feedback-stat-head">
+                    <span className="feedback-stat-title">
+                      <BarChart3 size={14} />
+                      <span>
+                        {publicAccuracy.scope === 'type'
+                          ? `全體${statTypeLabel(statType)}答對率`
+                          : '此觀念全體答對率'}
+                      </span>
+                    </span>
+                    <span className="feedback-stat-nums">
+                      <strong>{publicAccuracy.rate}%</strong>
+                      <small>（共 {publicAccuracy.answered} 人次作答）</small>
+                    </span>
+                  </div>
+                  <div className="progress-track thin">
+                    <div
+                      className={`progress-fill ${publicAccuracy.rate < 50 ? 'warn-fill' : ''}`}
+                      style={{ width: `${publicAccuracy.rate}%` }}
+                    />
+                  </div>
+                </div>
+              )}
               <button className="primary-btn full-width" onClick={handleNext}>
                 <span>{currentIndex + 1 < questions.length ? '下一題' : '查看測驗成績單'}</span>
                 <ArrowRight size={16} />

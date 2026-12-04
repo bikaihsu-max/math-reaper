@@ -1,0 +1,126 @@
+rules_version = '2';
+
+// 《死神數學》Firestore Security Rules（F10 正式規則＋F11/F12/F13 預留防護）
+// 部署前請務必將下方 isTeacher() 內的 Email 改為老師本人的登入帳號（全部小寫）！
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.uid != null;
+    }
+
+    function authEmail() {
+      return isSignedIn() && request.auth.token.email != null
+        ? request.auth.token.email.lower()
+        : '';
+    }
+
+    // ★ 請將老師的 Google Email（小寫）填入此白名單，與前端 VITE_TEACHER_EMAILS 保持一致
+    function isTeacher() {
+      return isSignedIn() && authEmail() in [
+        'your-teacher-email@gmail.com'
+      ];
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // 1. 使用者主檔（users/{uid}）：僅本人與教師可讀；禁止學生自升教師權限或解除封鎖
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isTeacher();
+
+      allow create: if isOwner(uid)
+        && request.resource.data.uid == uid
+        && (request.resource.data.role == 'student' || isTeacher())
+        && request.resource.data.moderation.isBannedFromLeaderboard == false
+        && request.resource.data.moderation.nicknameLocked == false;
+
+      allow update: if isTeacher() || (
+        isOwner(uid)
+        && request.resource.data.uid == uid
+        && (request.resource.data.role == resource.data.role || isTeacher())
+        && request.resource.data.moderation == resource.data.moderation
+      );
+
+      allow delete: if isTeacher();
+
+      // 1-1. 個人私密學習進度與筆記（users/{uid}/private/study_store）：嚴格僅限本人讀寫
+      match /private/{docId} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+
+    // 2. 公開排行榜摘要（leaderboard_profiles/{uid}，為 F11 預留，嚴格不含 Email／座號／筆記）
+    match /leaderboard_profiles/{uid} {
+      allow read: if isOwner(uid)
+        || isTeacher()
+        || (
+          isSignedIn()
+          && resource.data.showOnLeaderboard == true
+          && resource.data.isBannedFromLeaderboard == false
+        );
+
+      allow create: if isOwner(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.isBannedFromLeaderboard == false
+        && request.resource.data.nickname is string
+        && request.resource.data.nickname.size() <= 16
+        && request.resource.data.weeklyCorrect >= 0
+        && request.resource.data.weeklyCorrect <= 120;
+
+      // 限制單次更新增量上限（防腳本灌水洗榜），並禁止自行解除封鎖
+      allow update: if isTeacher() || (
+        isOwner(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.isBannedFromLeaderboard == resource.data.isBannedFromLeaderboard
+        && request.resource.data.nickname is string
+        && request.resource.data.nickname.size() <= 16
+        && request.resource.data.weeklyCorrect <= resource.data.weeklyCorrect + 120
+        && request.resource.data.totalQuizCorrect <= resource.data.totalQuizCorrect + 120
+        && request.resource.data.masteredCount <= 800
+      );
+
+      allow delete: if isTeacher();
+    }
+
+    // 3. 班級名冊（roster/{normalizedEmail}，不存真實姓名）
+    //    學生僅能 get 自己 Email 對應的單筆文件以自動歸班，絕不可 list 全班名冊
+    match /roster/{emailId} {
+      allow get: if isTeacher() || (isSignedIn() && authEmail() == emailId);
+      allow list, create, update, delete: if isTeacher();
+    }
+
+    // 3-1. 班級清單索引（roster_meta/classes）：僅教師可讀寫
+    match /roster_meta/{docId} {
+      allow read, write: if isTeacher();
+    }
+
+    // 4. 全站匿名答對率彙總（global_stats/{bookId}，每冊 1 份文件）
+    //    所有人皆可讀取（支援未登入學生查看答對率）；登入使用者可批次累加；禁止一般使用者刪除
+    match /global_stats/{bookId} {
+      allow read: if true;
+      allow create, update: if isSignedIn();
+      allow delete: if isTeacher();
+    }
+
+    // 5. 班級答對率彙總（class_stats/{classId}，每班 1 份文件）
+    //    僅教師可檢視；僅教師或已歸班至該班之學生可累加
+    match /class_stats/{classId} {
+      allow read: if isTeacher();
+      allow create, update: if isTeacher() || (
+        isSignedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.classId == classId
+      );
+      allow delete: if isTeacher();
+    }
+
+    // 6. 遠期預留（F13 不雅暱稱／作弊檢舉佇列）
+    match /moderation_reports/{reportId} {
+      allow create: if isSignedIn();
+      allow read, update, delete: if isTeacher();
+    }
+  }
+}

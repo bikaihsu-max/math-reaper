@@ -1,0 +1,648 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  AlertTriangle,
+  BarChart3,
+  Check,
+  Copy,
+  Download,
+  RefreshCw,
+  Share2,
+  Trash2,
+  Upload,
+  Users,
+  X
+} from 'lucide-react';
+import { BOOKS_BY_ID, READY_BOOKS } from '../data/books';
+import {
+  BookGlobalStatsDoc,
+  ClassStatsDoc,
+  ConceptItem,
+  ReadyBookId,
+  RosterClassMeta,
+  RosterEntry,
+  StatQuestionType
+} from '../types';
+import {
+  batchImportRoster,
+  deleteRosterEntry,
+  fetchBookGlobalStats,
+  fetchClassStats,
+  fetchRosterByClass,
+  fetchRosterClasses
+} from '../firebase/cloudService';
+import { normalizeCounters, parseRosterText } from '../firebase/helpers';
+import { MathText } from './MathText';
+
+interface TeacherDashboardModalProps {
+  open: boolean;
+  onClose: () => void;
+  teacherEmail: string;
+  activeBookId: ReadyBookId;
+  onShareConcept: (concept: ConceptItem) => void;
+}
+
+type StatsFilterType = 'all' | StatQuestionType;
+type StatsSortMode = 'hardest' | 'easiest' | 'most';
+
+interface StatRowItem {
+  concept: ConceptItem;
+  answered: number;
+  correct: number;
+  rate: number;
+}
+
+export const TeacherDashboardModal: React.FC<TeacherDashboardModalProps> = ({
+  open,
+  onClose,
+  teacherEmail,
+  activeBookId,
+  onShareConcept
+}) => {
+  const [activeSubTab, setActiveSubTab] = useState<'stats' | 'roster'>('stats');
+
+  // 統計檢視狀態
+  const [statsScope, setStatsScope] = useState<'class' | 'global'>('class');
+  const [selectedClassId, setSelectedClassId] = useState<string>('');
+  const [customClassInput, setCustomClassInput] = useState<string>('');
+  const [selectedBookFilter, setSelectedBookFilter] = useState<ReadyBookId | 'all'>(activeBookId);
+  const [questionTypeFilter, setQuestionTypeFilter] = useState<StatsFilterType>('all');
+  const [sortMode, setSortMode] = useState<StatsSortMode>('hardest');
+  const [minSamples, setMinSamples] = useState<number>(1);
+  const [loadingStats, setLoadingStats] = useState(false);
+  const [statsError, setStatsError] = useState<string | null>(null);
+  const [classStatsDoc, setClassStatsDoc] = useState<ClassStatsDoc | null>(null);
+  const [globalStatsDoc, setGlobalStatsDoc] = useState<BookGlobalStatsDoc | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  // 名冊管理狀態
+  const [rosterClasses, setRosterClasses] = useState<RosterClassMeta[]>([]);
+  const [rosterText, setRosterText] = useState('');
+  const [importingRoster, setImportingRoster] = useState(false);
+  const [rosterNotice, setRosterNotice] = useState<string | null>(null);
+  const [inspectClassId, setInspectClassId] = useState<string>('');
+  const [inspectRows, setInspectRows] = useState<RosterEntry[]>([]);
+  const [loadingRoster, setLoadingRoster] = useState(false);
+
+  // 建立全 10 冊觀念索引 Map（供快速對照顯示觀念名稱與單元）
+  const conceptMap = useMemo(() => {
+    const map = new Map<string, ConceptItem>();
+    for (const book of READY_BOOKS) {
+      for (const c of book.concepts) {
+        map.set(c.id, c);
+      }
+    }
+    return map;
+  }, []);
+
+  const parsedRosterPreview = useMemo(() => parseRosterText(rosterText), [rosterText]);
+
+  const loadRosterClasses = async () => {
+    try {
+      const classes = await fetchRosterClasses();
+      setRosterClasses(classes);
+      if (classes.length > 0 && !selectedClassId) {
+        setSelectedClassId(classes[0].classId);
+      }
+      if (classes.length > 0 && !inspectClassId) {
+        setInspectClassId(classes[0].classId);
+      }
+    } catch (err) {
+      console.error('[TeacherDashboard] 讀取班級清單失敗', err);
+    }
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    loadRosterClasses();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  const loadStats = async (forceRefresh = false) => {
+    setLoadingStats(true);
+    setStatsError(null);
+    try {
+      if (statsScope === 'global') {
+        const targetBook: ReadyBookId =
+          selectedBookFilter === 'all' ? activeBookId : selectedBookFilter;
+        const docData = await fetchBookGlobalStats(targetBook, forceRefresh);
+        setGlobalStatsDoc(docData);
+      } else {
+        const targetClass = (selectedClassId || customClassInput).trim();
+        if (!targetClass) {
+          setClassStatsDoc(null);
+          setLoadingStats(false);
+          return;
+        }
+        const docData = await fetchClassStats(targetClass);
+        setClassStatsDoc(docData);
+      }
+    } catch (err) {
+      console.error('[TeacherDashboard] 讀取統計失敗', err);
+      setStatsError('讀取統計資料失敗，請確認已設定正確的教師白名單與 Firestore Rules。');
+    } finally {
+      setLoadingStats(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!open || activeSubTab !== 'stats') return;
+    loadStats(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, activeSubTab, statsScope, selectedClassId, selectedBookFilter]);
+
+  useEffect(() => {
+    if (!open || activeSubTab !== 'roster' || !inspectClassId) {
+      setInspectRows([]);
+      return;
+    }
+    setLoadingRoster(true);
+    fetchRosterByClass(inspectClassId)
+      .then((rows) => setInspectRows(rows))
+      .catch(() => setInspectRows([]))
+      .finally(() => setLoadingRoster(false));
+  }, [open, activeSubTab, inspectClassId]);
+
+  const statRows: StatRowItem[] = useMemo(() => {
+    const sourceConcepts =
+      statsScope === 'global' ? globalStatsDoc?.concepts : classStatsDoc?.concepts;
+    if (!sourceConcepts) return [];
+
+    const rows: StatRowItem[] = [];
+    for (const [conceptId, rawCounters] of Object.entries(sourceConcepts)) {
+      const concept = conceptMap.get(conceptId);
+      if (!concept) continue;
+      if (
+        statsScope === 'class' &&
+        selectedBookFilter !== 'all' &&
+        concept.bookId !== selectedBookFilter
+      ) {
+        continue;
+      }
+
+      const c = normalizeCounters(rawCounters);
+      const answered =
+        questionTypeFilter === 'mcq'
+          ? c.mcqA
+          : questionTypeFilter === 'cloze'
+            ? c.clozeA
+            : questionTypeFilter === 'tf'
+              ? c.tfA
+              : c.totalA;
+      const correct =
+        questionTypeFilter === 'mcq'
+          ? c.mcqC
+          : questionTypeFilter === 'cloze'
+            ? c.clozeC
+            : questionTypeFilter === 'tf'
+              ? c.tfC
+              : c.totalC;
+
+      if (answered < minSamples) continue;
+
+      rows.push({
+        concept,
+        answered,
+        correct,
+        rate: answered > 0 ? Math.round((correct / answered) * 100) : 0
+      });
+    }
+
+    rows.sort((a, b) => {
+      if (sortMode === 'hardest') return a.rate - b.rate || b.answered - a.answered;
+      if (sortMode === 'easiest') return b.rate - a.rate || b.answered - a.answered;
+      return b.answered - a.answered || a.rate - b.rate;
+    });
+
+    return rows;
+  }, [
+    classStatsDoc,
+    conceptMap,
+    globalStatsDoc,
+    minSamples,
+    questionTypeFilter,
+    selectedBookFilter,
+    sortMode,
+    statsScope
+  ]);
+
+  const summaryStats = useMemo(() => {
+    let totalA = 0;
+    let totalC = 0;
+    for (const r of statRows) {
+      totalA += r.answered;
+      totalC += r.correct;
+    }
+    return {
+      conceptsCovered: statRows.length,
+      totalAnswered: totalA,
+      avgRate: totalA > 0 ? Math.round((totalC / totalA) * 100) : 0
+    };
+  }, [statRows]);
+
+  if (!open) return null;
+
+  const handleCopyConceptId = async (id: string) => {
+    try {
+      await navigator.clipboard.writeText(id);
+      setCopiedId(id);
+      window.setTimeout(() => setCopiedId(null), 1500);
+    } catch {
+      // 忽略
+    }
+  };
+
+  const handleExportCsv = () => {
+    const header = ['觀念編號', '冊別', '單元', '觀念名稱', '作答人次', '答對人次', '答對率(%)'];
+    const lines = [
+      header.join(','),
+      ...statRows.map((r) =>
+        [
+          r.concept.id,
+          r.concept.book,
+          `U${String(r.concept.unitNumber).padStart(2, '0')} ${r.concept.unitTitle}`,
+          `"${r.concept.name.replace(/"/g, '""')}"`,
+          r.answered,
+          r.correct,
+          r.rate
+        ].join(',')
+      )
+    ];
+    const bom = '\uFEFF';
+    const blob = new Blob([bom + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const tag = statsScope === 'class' ? selectedClassId || 'class' : `global-${selectedBookFilter}`;
+    a.href = url;
+    a.download = `math-reaper-stats-${tag}-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleImportRoster = async () => {
+    if (parsedRosterPreview.rows.length === 0) return;
+    setImportingRoster(true);
+    setRosterNotice(null);
+    try {
+      const res = await batchImportRoster(parsedRosterPreview.rows, teacherEmail);
+      setRosterNotice(
+        `已成功匯入 ${res.imported} 筆名冊（更新班級：${res.touchedClasses.join('、')}）！學生登入後將自動歸班。`
+      );
+      setRosterText('');
+      await loadRosterClasses();
+      if (res.touchedClasses.length > 0) {
+        setInspectClassId(res.touchedClasses[0]);
+        setSelectedClassId(res.touchedClasses[0]);
+      }
+    } catch (err) {
+      console.error('[TeacherDashboard] 匯入名冊失敗', err);
+      setRosterNotice('匯入失敗，請確認你的教師 Email 已加入 firestore.rules 白名單。');
+    } finally {
+      setImportingRoster(false);
+    }
+  };
+
+  const handleDeleteRosterRow = async (entry: RosterEntry) => {
+    if (!window.confirm(`確定要從 ${entry.classId} 名冊中移除 ${entry.email} 嗎？`)) return;
+    try {
+      await deleteRosterEntry(entry.email, entry.classId);
+      setInspectRows((prev) => prev.filter((r) => r.email !== entry.email));
+      await loadRosterClasses();
+    } catch (err) {
+      console.error('[TeacherDashboard] 刪除名冊失敗', err);
+    }
+  };
+
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <div className="modal-sheet teacher-modal-sheet" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-header">
+          <div className="share-modal-head-title">
+            <div className="share-title-row">
+              <BarChart3 size={19} className="icon-red" />
+              <h3>教師後台｜班級統計與自動歸班</h3>
+            </div>
+            <p className="modal-sub">登入身分：{teacherEmail}（教師白名單驗證通過）</p>
+          </div>
+          <button className="icon-btn" onClick={onClose} aria-label="關閉教師後台">
+            <X size={20} />
+          </button>
+        </div>
+
+        <div className="modal-body">
+          <div className="help-role-tabs" role="tablist">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeSubTab === 'stats'}
+              className={`share-mode-btn ${activeSubTab === 'stats' ? 'active' : ''}`}
+              onClick={() => setActiveSubTab('stats')}
+            >
+              <BarChart3 size={15} />
+              <span>全班答對率排行</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeSubTab === 'roster'}
+              className={`share-mode-btn ${activeSubTab === 'roster' ? 'active' : ''}`}
+              onClick={() => setActiveSubTab('roster')}
+            >
+              <Users size={15} />
+              <span>班級名冊管理（自動歸班）</span>
+            </button>
+          </div>
+
+          {activeSubTab === 'stats' ? (
+            <div className="teacher-panel-stack">
+              {/* 來源與篩選列 */}
+              <div className="teacher-filter-card">
+                <div className="teacher-filter-row">
+                  <button
+                    type="button"
+                    className={`choice-pill ${statsScope === 'class' ? 'active' : ''}`}
+                    onClick={() => setStatsScope('class')}
+                  >
+                    班級統計
+                  </button>
+                  <button
+                    type="button"
+                    className={`choice-pill ${statsScope === 'global' ? 'active' : ''}`}
+                    onClick={() => {
+                      setStatsScope('global');
+                      if (selectedBookFilter === 'all') setSelectedBookFilter(activeBookId);
+                    }}
+                  >
+                    全站匿名統計
+                  </button>
+                  <button
+                    type="button"
+                    className="ghost-btn compact"
+                    onClick={() => loadStats(true)}
+                    disabled={loadingStats}
+                  >
+                    <RefreshCw size={13} />
+                    <span>重整</span>
+                  </button>
+                </div>
+
+                {statsScope === 'class' && (
+                  <div className="teacher-select-row">
+                    <select
+                      className="select-input"
+                      value={selectedClassId}
+                      onChange={(e) => setSelectedClassId(e.target.value)}
+                    >
+                      <option value="">-- 選擇已匯入班級 --</option>
+                      {rosterClasses.map((c) => (
+                        <option key={c.classId} value={c.classId}>
+                          {c.classId}（{c.count} 人）
+                        </option>
+                      ))}
+                    </select>
+                    <input
+                      type="text"
+                      className="text-input compact-input"
+                      placeholder="或手動輸入班級碼如 115-313"
+                      value={customClassInput}
+                      onChange={(e) => setCustomClassInput(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' && customClassInput.trim()) {
+                          setSelectedClassId(customClassInput.trim());
+                        }
+                      }}
+                    />
+                  </div>
+                )}
+
+                <div className="teacher-select-row">
+                  <select
+                    className="select-input"
+                    value={selectedBookFilter}
+                    onChange={(e) =>
+                      setSelectedBookFilter(e.target.value as ReadyBookId | 'all')
+                    }
+                  >
+                    {statsScope === 'class' && <option value="all">全部 10 冊</option>}
+                    {READY_BOOKS.map((b) => (
+                      <option key={b.id} value={b.id}>
+                        {b.title}
+                      </option>
+                    ))}
+                  </select>
+
+                  <select
+                    className="select-input"
+                    value={questionTypeFilter}
+                    onChange={(e) => setQuestionTypeFilter(e.target.value as StatsFilterType)}
+                  >
+                    <option value="all">全部題型</option>
+                    <option value="mcq">名義／公式選擇</option>
+                    <option value="cloze">關鍵條件填空</option>
+                    <option value="tf">觀念抓錯是非</option>
+                  </select>
+
+                  <select
+                    className="select-input"
+                    value={sortMode}
+                    onChange={(e) => setSortMode(e.target.value as StatsSortMode)}
+                  >
+                    <option value="hardest">最易錯優先</option>
+                    <option value="most">作答人次最多</option>
+                    <option value="easiest">答對率最高</option>
+                  </select>
+
+                  <select
+                    className="select-input"
+                    value={minSamples}
+                    onChange={(e) => setMinSamples(Number(e.target.value))}
+                  >
+                    <option value={1}>不限人次</option>
+                    <option value={3}>≥ 3 人次</option>
+                    <option value={10}>≥ 10 人次</option>
+                  </select>
+                </div>
+              </div>
+
+              {statsError && (
+                <div className="cloud-error-box">
+                  <AlertTriangle size={15} />
+                  <span>{statsError}</span>
+                </div>
+              )}
+
+              {/* 摘要與匯出 */}
+              <div className="teacher-summary-bar">
+                <div className="teacher-summary-nums">
+                  <span>涵蓋觀念：{summaryStats.conceptsCovered} 則</span>
+                  <span>累計作答：{summaryStats.totalAnswered} 人次</span>
+                  <span>平均答對率：{summaryStats.avgRate}%</span>
+                </div>
+                {statRows.length > 0 && (
+                  <button type="button" className="secondary-btn compact" onClick={handleExportCsv}>
+                    <Download size={14} />
+                    <span>匯出 CSV</span>
+                  </button>
+                )}
+              </div>
+
+              {/* 統計排行列表 */}
+              {loadingStats ? (
+                <div className="empty-state">讀取雲端統計中...</div>
+              ) : statRows.length === 0 ? (
+                <div className="empty-state">
+                  {statsScope === 'class' && !selectedClassId && !customClassInput
+                    ? '請先選擇班級，或至「班級名冊管理」匯入學生名單。'
+                    : '目前篩選條件下尚無作答紀錄（學生完成測驗結算後會自動累計於此）。'}
+                </div>
+              ) : (
+                <div className="teacher-stat-list">
+                  {statRows.slice(0, 80).map((row) => {
+                    const tone = row.rate < 50 ? 'low' : row.rate < 75 ? 'mid' : 'high';
+                    return (
+                      <div key={row.concept.id} className="teacher-stat-row">
+                        <div className="tsr-top">
+                          <div className="tsr-meta">
+                            <span className="tsr-id">{row.concept.id}</span>
+                            <span className="tsr-book">
+                              {BOOKS_BY_ID[row.concept.bookId as ReadyBookId]?.shortTitle ??
+                                row.concept.book}
+                              ・U{String(row.concept.unitNumber).padStart(2, '0')}
+                            </span>
+                          </div>
+                          <div className="tsr-actions">
+                            <button
+                              type="button"
+                              className="mini-icon-btn"
+                              title="複製觀念編號"
+                              onClick={() => handleCopyConceptId(row.concept.id)}
+                            >
+                              {copiedId === row.concept.id ? (
+                                <Check size={13} />
+                              ) : (
+                                <Copy size={13} />
+                              )}
+                            </button>
+                            <button
+                              type="button"
+                              className="mini-icon-btn"
+                              title="分享此觀念 QR Code"
+                              onClick={() => onShareConcept(row.concept)}
+                            >
+                              <Share2 size={13} />
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="tsr-name">
+                          <MathText text={row.concept.name} />
+                        </div>
+
+                        <div className="tsr-meter-row">
+                          <div className="progress-track thin">
+                            <div
+                              className={`progress-fill rate-${tone}`}
+                              style={{ width: `${row.rate}%` }}
+                            />
+                          </div>
+                          <span className={`tsr-rate rate-${tone}`}>
+                            {row.rate}%（{row.correct}/{row.answered}）
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="teacher-panel-stack">
+              <div className="cloud-info-box">
+                <div className="cloud-info-head">
+                  <Users size={16} />
+                  <strong>批次匯入班級名冊（嚴格不存真實姓名）</strong>
+                </div>
+                <p>
+                  每行一筆，支援逗號或直接從 Excel／試算表貼上（Tab 分隔），格式為：
+                  <code>學校Email, 班級代碼, 座號</code>。例如：
+                  <code>s1150001@ylsh.ilc.edu.tw, 115-313, 01</code>。學生以該 Email 登入 Google 時即自動歸班。
+                </p>
+              </div>
+
+              <textarea
+                className="roster-textarea"
+                rows={6}
+                placeholder={
+                  's1150001@ylsh.ilc.edu.tw, 115-313, 01\ns1150002@ylsh.ilc.edu.tw, 115-313, 02'
+                }
+                value={rosterText}
+                onChange={(e) => setRosterText(e.target.value)}
+              />
+
+              <div className="roster-import-bar">
+                <span className="roster-preview-text">
+                  已解析 {parsedRosterPreview.rows.length} 筆有效名單
+                  {parsedRosterPreview.skippedLines > 0
+                    ? `（略過 ${parsedRosterPreview.skippedLines} 行表頭或空白）`
+                    : ''}
+                </span>
+                <button
+                  type="button"
+                  className="primary-btn"
+                  disabled={parsedRosterPreview.rows.length === 0 || importingRoster}
+                  onClick={handleImportRoster}
+                >
+                  <Upload size={15} />
+                  <span>{importingRoster ? '匯入中...' : '寫入雲端名冊'}</span>
+                </button>
+              </div>
+
+              {rosterNotice && <div className="backup-notice">{rosterNotice}</div>}
+
+              {/* 已匯入班級檢視 */}
+              <div className="roster-inspect-block">
+                <div className="roster-inspect-head">
+                  <strong>已匯入班級清單</strong>
+                  <select
+                    className="select-input"
+                    value={inspectClassId}
+                    onChange={(e) => setInspectClassId(e.target.value)}
+                  >
+                    <option value="">-- 選擇班級檢視 --</option>
+                    {rosterClasses.map((c) => (
+                      <option key={c.classId} value={c.classId}>
+                        {c.classId}（{c.count} 人）
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {loadingRoster ? (
+                  <div className="empty-state">讀取名冊中...</div>
+                ) : inspectRows.length === 0 ? (
+                  <div className="empty-state">尚未選擇班級，或該班尚無名冊紀錄。</div>
+                ) : (
+                  <div className="roster-list">
+                    {inspectRows.map((entry) => (
+                      <div key={entry.email} className="roster-row">
+                        <span className="roster-seat">{entry.seatNo || '--'} 號</span>
+                        <span className="roster-email">{entry.email}</span>
+                        <button
+                          type="button"
+                          className="mini-icon-btn danger"
+                          title="移出此班名冊"
+                          onClick={() => handleDeleteRosterRow(entry)}
+                        >
+                          <Trash2 size={13} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
