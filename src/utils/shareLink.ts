@@ -1,6 +1,6 @@
 import { allConcepts, BOOKS_BY_ID } from '../data/books';
 import { EXAM_PACKS_BY_ID, ExamPackId, isExamPackId } from '../data/examPacks';
-import { ConceptItem, QuizMode, ReadyBookId, TabId } from '../types';
+import { ConceptItem, QuizChallengeMode, QuizMode, ReadyBookId, TabId } from '../types';
 
 export type QuizScopeKind = 'units' | 'weak' | 'starred' | 'pack' | 'allWeak';
 
@@ -10,6 +10,7 @@ export interface QuizLaunchConfig {
   units?: number[];
   packId?: ExamPackId;
   mode?: QuizMode;
+  challenge?: QuizChallengeMode;
   count?: number;
   autostart?: boolean;
 }
@@ -33,6 +34,7 @@ export type ShareModalPayload =
       selectedUnits: number[];
       packId?: ExamPackId;
       mode: QuizMode;
+      challenge?: QuizChallengeMode;
       questionCount: number;
     }
   | {
@@ -52,7 +54,15 @@ export const QUIZ_MODE_LABELS: Record<QuizMode, string> = {
   tf: '觀念抓錯是非'
 };
 
+export const QUIZ_CHALLENGE_LABELS: Record<QuizChallengeMode, string> = {
+  normal: '標準模式',
+  timed: '限時 15 秒',
+  survival: '三命生存戰',
+  reaper: '死神地獄（15 秒＋三命）'
+};
+
 const VALID_MODES = new Set<QuizMode>(['mixed', 'mcq', 'cloze', 'tf']);
+const VALID_CHALLENGES = new Set<QuizChallengeMode>(['normal', 'timed', 'survival', 'reaper']);
 const VALID_TABS = new Set<TabId>(['units', 'list', 'quiz', 'flashcard']);
 
 function getBaseUrl(): string {
@@ -101,6 +111,7 @@ export function buildQuizShareUrl(params: {
   selectedUnits: number[];
   packId?: ExamPackId;
   mode: QuizMode;
+  challenge?: QuizChallengeMode;
   questionCount: number;
   autostart: boolean;
 }): string {
@@ -132,6 +143,10 @@ export function buildQuizShareUrl(params: {
 
   if (params.mode !== 'mixed') {
     sp.set('mode', params.mode);
+  }
+
+  if (params.challenge && params.challenge !== 'normal') {
+    sp.set('challenge', params.challenge);
   }
 
   if (params.questionCount !== 10) {
@@ -200,17 +215,31 @@ export function parseDeepLinkFromSearch(search: string): ParsedDeepLink | null {
   const rawUnit = sp.get('unit')?.trim();
   const rawScope = sp.get('scope')?.trim();
   const rawMode = sp.get('mode')?.trim();
+  const rawChallenge = sp.get('challenge')?.trim();
   const rawCount = sp.get('count')?.trim();
   const rawAuto = sp.get('autostart')?.trim();
   const rawPack = sp.get('pack')?.trim();
 
   const hasAnyParam = Boolean(
-    rawBook || rawTab || rawUnits || rawUnit || rawScope || rawMode || rawCount || rawAuto || rawPack
+    rawBook ||
+      rawTab ||
+      rawUnits ||
+      rawUnit ||
+      rawScope ||
+      rawMode ||
+      rawChallenge ||
+      rawCount ||
+      rawAuto ||
+      rawPack
   );
   if (!hasAnyParam) return null;
 
   const parseMode = (): QuizMode =>
     rawMode && VALID_MODES.has(rawMode as QuizMode) ? (rawMode as QuizMode) : 'mixed';
+  const parseChallenge = (): QuizChallengeMode =>
+    rawChallenge && VALID_CHALLENGES.has(rawChallenge as QuizChallengeMode)
+      ? (rawChallenge as QuizChallengeMode)
+      : 'normal';
   const parseCount = (): number => {
     if (!rawCount) return 10;
     if (rawCount.toLowerCase() === 'all') return 999;
@@ -241,6 +270,7 @@ export function parseDeepLinkFromSearch(search: string): ParsedDeepLink | null {
         scopeKind: isExamPackId(rawPack) ? 'pack' : 'allWeak',
         packId: isExamPackId(rawPack) ? rawPack : undefined,
         mode: parseMode(),
+        challenge: parseChallenge(),
         count: parseCount(),
         autostart: parseAuto()
       }
@@ -255,7 +285,7 @@ export function parseDeepLinkFromSearch(search: string): ParsedDeepLink | null {
   let tab: TabId = 'units';
   if (rawTab && VALID_TABS.has(rawTab as TabId)) {
     tab = rawTab as TabId;
-  } else if (rawUnits || rawScope || rawMode || rawCount || rawAuto) {
+  } else if (rawUnits || rawScope || rawMode || rawChallenge || rawCount || rawAuto) {
     tab = 'quiz';
   } else if (rawUnit) {
     tab = 'list';
@@ -306,6 +336,7 @@ export function parseDeepLinkFromSearch(search: string): ParsedDeepLink | null {
         scopeKind,
         units,
         mode,
+        challenge: parseChallenge(),
         count,
         autostart
       }

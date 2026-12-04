@@ -18,6 +18,7 @@ import {
   buildQuizShareUrl,
   buildUnitShareUrl,
   formatUnitNumbersCompact,
+  QUIZ_CHALLENGE_LABELS,
   QUIZ_MODE_LABELS,
   ShareModalPayload
 } from '../utils/shareLink';
@@ -108,12 +109,17 @@ export const ShareModal: React.FC<ShareModalProps> = ({ payload, onClose }) => {
           ? '全 10 冊'
           : book.title;
     const countText = payload.questionCount >= 999 ? '全部題目' : `${payload.questionCount} 題`;
+    const challengeTag =
+      payload.challenge && payload.challenge !== 'normal'
+        ? `｜${QUIZ_CHALLENGE_LABELS[payload.challenge]}`
+        : '';
     const url = buildQuizShareUrl({
       bookId: payload.bookId,
       scopeKind: payload.scopeKind,
       selectedUnits: payload.selectedUnits,
       packId: payload.packId,
       mode: payload.mode,
+      challenge: payload.challenge,
       questionCount: payload.questionCount,
       autostart
     });
@@ -121,7 +127,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({ payload, onClose }) => {
     return {
       title: '派發這份死神測驗',
       subtitle: '投出 QR Code 或貼進班群，學生點開即同步相同範圍',
-      summaryLine: `${headText}｜${scopeText}｜${QUIZ_MODE_LABELS[payload.mode]}｜${countText}`,
+      summaryLine: `${headText}｜${scopeText}｜${QUIZ_MODE_LABELS[payload.mode]}${challengeTag}｜${countText}`,
       conceptName: null,
       url,
       fileName: `math-reaper-quiz-${payload.bookId}.png`,

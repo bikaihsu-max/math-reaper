@@ -7,9 +7,15 @@ import {
   Check,
   CheckCircle2,
   Flame,
+  Heart,
   QrCode,
   RotateCcw,
+  Shield,
+  Skull,
   Swords,
+  Timer,
+  Volume2,
+  VolumeX,
   X,
   XCircle
 } from 'lucide-react';
@@ -20,12 +26,28 @@ import {
   ConceptItem,
   ConceptUserRecord,
   QuizAnswerBatchItem,
+  QuizChallengeMode,
   QuizMode,
   ReadyBookId,
   StatQuestionType
 } from '../types';
 import { extractPublicAccuracy } from '../firebase/helpers';
-import { QuizLaunchConfig, QuizScopeKind, ShareModalPayload } from '../utils/shareLink';
+import {
+  QUIZ_CHALLENGE_LABELS,
+  QuizLaunchConfig,
+  QuizScopeKind,
+  ShareModalPayload
+} from '../utils/shareLink';
+import {
+  isSoundMuted,
+  playCorrectFeedback,
+  playCountdownTick,
+  playDefeatFeedback,
+  playTimeoutFeedback,
+  playVictoryFeedback,
+  playWrongFeedback,
+  setSoundMuted
+} from '../utils/soundFeedback';
 import { BOOKS_BY_ID } from '../data/books';
 import {
   EXAM_PACKS,
@@ -35,6 +57,11 @@ import {
   isWeakRecord
 } from '../data/examPacks';
 import { MathFormula, MathText } from './MathText';
+
+const TIMED_SECONDS = 15;
+const TIMED_DURATION_MS = TIMED_SECONDS * 1000;
+const SURVIVAL_MAX_LIVES = 3;
+const TIMEOUT_CHOICE = '__TIMEOUT__';
 
 interface QuizViewProps {
   bookId: ReadyBookId;
@@ -174,19 +201,32 @@ export const QuizView: React.FC<QuizViewProps> = ({
   const [selectedUnits, setSelectedUnits] = useState<number[]>(allUnitNums);
   const [selectedPack, setSelectedPack] = useState<ExamPackId>('gsat_a');
   const [mode, setMode] = useState<QuizMode>('mixed');
+  const [challengeMode, setChallengeMode] = useState<QuizChallengeMode>('normal');
   const [questionCount, setQuestionCount] = useState<number>(10);
+  const [soundMuted, setSoundMutedState] = useState<boolean>(() => isSoundMuted());
 
   const [questions, setQuestions] = useState<BuiltQuestion[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
-  const [answers, setAnswers] = useState<Array<{ q: BuiltQuestion; chosen: string; ok: boolean }>>(
-    []
-  );
+  const [answers, setAnswers] = useState<
+    Array<{ q: BuiltQuestion; chosen: string; ok: boolean; timedOut?: boolean }>
+  >([]);
   const [combo, setCombo] = useState(0);
   const [maxCombo, setMaxCombo] = useState(0);
+  const [lives, setLives] = useState(SURVIVAL_MAX_LIVES);
+  const [isDefeated, setIsDefeated] = useState(false);
+  const [timeLeftMs, setTimeLeftMs] = useState(TIMED_DURATION_MS);
   const [stage, setStage] = useState<'setup' | 'playing' | 'summary'>('setup');
   const consumedTokenRef = useRef<number | null>(null);
   const reportedCountRef = useRef<number>(0);
+  const lastTickSecRef = useRef<number | null>(null);
+
+  const isTimed = challengeMode === 'timed' || challengeMode === 'reaper';
+  const isSurvival = challengeMode === 'survival' || challengeMode === 'reaper';
+
+  const handleToggleSound = () => {
+    setSoundMutedState((prev) => setSoundMuted(!prev));
+  };
 
   const flushQuizBatch = (
     allAnswers: Array<{ q: BuiltQuestion; chosen: string; ok: boolean }>,
@@ -242,12 +282,14 @@ export const QuizView: React.FC<QuizViewProps> = ({
     const nextUnits = validUnits && validUnits.length > 0 ? validUnits : allUnitNums;
     const nextPack = launchConfig.packId ?? 'gsat_a';
     const nextMode = launchConfig.mode ?? 'mixed';
+    const nextChallenge = launchConfig.challenge ?? 'normal';
     const nextCount = launchConfig.count ?? 10;
 
     setScopeKind(nextScope);
     setSelectedUnits(nextUnits);
     setSelectedPack(nextPack);
     setMode(nextMode);
+    setChallengeMode(nextChallenge);
     setQuestionCount(nextCount);
 
     if (launchConfig.autostart) {
@@ -255,6 +297,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
       if (pool.length > 0) {
         const built = buildQuestions(pool, nextMode, nextCount);
         reportedCountRef.current = 0;
+        lastTickSecRef.current = null;
         ensureGlobalBookStats?.(
           built.map((item) => (item.concept.bookId as ReadyBookId) || bookId)
         );
@@ -264,6 +307,9 @@ export const QuizView: React.FC<QuizViewProps> = ({
         setAnswers([]);
         setCombo(0);
         setMaxCombo(0);
+        setLives(SURVIVAL_MAX_LIVES);
+        setIsDefeated(false);
+        setTimeLeftMs(TIMED_DURATION_MS);
         setStage('playing');
       } else {
         setStage('setup');
@@ -297,6 +343,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
     if (source.length === 0) return;
     const built = buildQuestions(source, mode, questionCount);
     reportedCountRef.current = 0;
+    lastTickSecRef.current = null;
     ensureGlobalBookStats?.(
       built.map((item) => (item.concept.bookId as ReadyBookId) || bookId)
     );
@@ -306,28 +353,82 @@ export const QuizView: React.FC<QuizViewProps> = ({
     setAnswers([]);
     setCombo(0);
     setMaxCombo(0);
+    setLives(SURVIVAL_MAX_LIVES);
+    setIsDefeated(false);
+    setTimeLeftMs(TIMED_DURATION_MS);
     setStage('playing');
   };
 
   const handleSelectOption = (option: string) => {
     if (selectedOption !== null) return;
     const q = questions[currentIndex];
-    const ok = option === q.correctAnswer;
+    if (!q) return;
+
+    const timedOut = option === TIMEOUT_CHOICE;
+    const ok = !timedOut && option === q.correctAnswer;
     const nextCombo = ok ? combo + 1 : 0;
     const nextMaxCombo = Math.max(maxCombo, nextCombo);
-    const nextAnswers = [...answers, { q, chosen: option, ok }];
+    const nextLives = !ok && isSurvival ? Math.max(0, lives - 1) : lives;
+    const defeatedNow = !ok && isSurvival && nextLives <= 0;
+    const nextAnswers = [...answers, { q, chosen: option, ok, timedOut }];
 
     setSelectedOption(option);
     onRecordResult(q.concept.id, ok);
     setAnswers(nextAnswers);
     setCombo(nextCombo);
     setMaxCombo(nextMaxCombo);
+    if (!ok && isSurvival) {
+      setLives(nextLives);
+    }
+    if (defeatedNow) {
+      setIsDefeated(true);
+    }
 
-    // 答完最後一題瞬間打包上報本場統計（單次批次寫入，防中途關閉漏記）
-    if (currentIndex + 1 >= questions.length) {
+    // 播放即時音效與手機微震動回饋
+    if (ok) {
+      playCorrectFeedback(nextCombo);
+    } else if (timedOut) {
+      playTimeoutFeedback();
+    } else {
+      playWrongFeedback();
+    }
+
+    // 答完最後一題或三命歸零陣亡時，立刻打包上報本場統計（單次批次寫入，防中途關閉漏記）
+    if (currentIndex + 1 >= questions.length || defeatedNow) {
       flushQuizBatch(nextAnswers, nextMaxCombo);
     }
   };
+
+  // 保存最新選答函式參照，供限時倒數計時器到期時安全呼叫
+  const handleSelectOptionRef = useRef(handleSelectOption);
+  handleSelectOptionRef.current = handleSelectOption;
+
+  // F04：死神限時 15 秒倒數計時器（答題後自動暫停，換題重設）
+  useEffect(() => {
+    if (stage !== 'playing' || !isTimed || selectedOption !== null) return;
+
+    const deadline = Date.now() + TIMED_DURATION_MS;
+    setTimeLeftMs(TIMED_DURATION_MS);
+    lastTickSecRef.current = null;
+
+    const timerId = window.setInterval(() => {
+      const remaining = Math.max(0, deadline - Date.now());
+      setTimeLeftMs(remaining);
+
+      if (remaining > 0) {
+        const secCeil = Math.ceil(remaining / 1000);
+        if (secCeil <= 5 && secCeil >= 1 && lastTickSecRef.current !== secCeil) {
+          lastTickSecRef.current = secCeil;
+          playCountdownTick(secCeil <= 3);
+        }
+      } else {
+        window.clearInterval(timerId);
+        handleSelectOptionRef.current(TIMEOUT_CHOICE);
+      }
+    }, 80);
+
+    return () => window.clearInterval(timerId);
+  }, [stage, isTimed, currentIndex, selectedOption]);
 
   const handleAbortQuiz = () => {
     flushQuizBatch(answers, maxCombo);
@@ -335,11 +436,18 @@ export const QuizView: React.FC<QuizViewProps> = ({
   };
 
   const handleNext = () => {
-    if (currentIndex + 1 < questions.length) {
+    if (!isDefeated && currentIndex + 1 < questions.length) {
       setCurrentIndex((i) => i + 1);
       setSelectedOption(null);
+      setTimeLeftMs(TIMED_DURATION_MS);
+      lastTickSecRef.current = null;
     } else {
       flushQuizBatch(answers, maxCombo);
+      if (isDefeated) {
+        playDefeatFeedback();
+      } else {
+        playVictoryFeedback();
+      }
       setStage('summary');
     }
   };
@@ -365,12 +473,24 @@ export const QuizView: React.FC<QuizViewProps> = ({
     return (
       <div className="view-container">
         <div className="quiz-setup-card">
-          <div className="setup-header">
-            <Swords size={22} className="icon-red" />
-            <div>
-              <h2>死神觀念測驗</h2>
-              <p className="section-sub">支援自訂跨單元複選、段考範圍與學測／分科跨冊抽考</p>
+          <div className="setup-header setup-header-spread">
+            <div className="setup-header-main">
+              <Swords size={22} className="icon-red" />
+              <div>
+                <h2>死神觀念測驗</h2>
+                <p className="section-sub">支援自訂跨單元複選、段考範圍、限時生存與跨冊抽考</p>
+              </div>
             </div>
+            <button
+              type="button"
+              className={`sound-toggle-pill ${soundMuted ? 'muted' : 'active'}`}
+              onClick={handleToggleSound}
+              title={soundMuted ? '目前靜音（點此開啟答題音效與微震動）' : '目前開啟音效與微震動（點此靜音）'}
+              aria-label={soundMuted ? '開啟音效與震動' : '靜音'}
+            >
+              {soundMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
+              <span>{soundMuted ? '已靜音' : '音效開'}</span>
+            </button>
           </div>
 
           <div className="setup-group">
@@ -515,7 +635,54 @@ export const QuizView: React.FC<QuizViewProps> = ({
           </div>
 
           <div className="setup-group">
-            <label className="setup-label">3. 題數設定</label>
+            <label className="setup-label">3. 死神挑戰規則（音效＋震動回饋）</label>
+            <div className="challenge-grid">
+              {[
+                {
+                  id: 'normal' as QuizChallengeMode,
+                  title: '標準練習',
+                  desc: '無時間限制・無限生命，專心練觀念',
+                  icon: <Shield size={15} />
+                },
+                {
+                  id: 'timed' as QuizChallengeMode,
+                  title: `限時 ${TIMED_SECONDS} 秒`,
+                  desc: `每題倒數 ${TIMED_SECONDS} 秒，超時視同踩雷`,
+                  icon: <Timer size={15} />
+                },
+                {
+                  id: 'survival' as QuizChallengeMode,
+                  title: '三命生存戰',
+                  desc: `起始 ${SURVIVAL_MAX_LIVES} 顆愛心，答錯 3 題立即陣亡`,
+                  icon: <Heart size={15} />
+                },
+                {
+                  id: 'reaper' as QuizChallengeMode,
+                  title: '死神地獄',
+                  desc: `限時 ${TIMED_SECONDS} 秒 ＋ 三命生存雙重壓迫`,
+                  icon: <Skull size={15} />
+                }
+              ].map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  className={`challenge-card ${challengeMode === c.id ? 'active' : ''} ${
+                    c.id === 'reaper' ? 'danger' : ''
+                  }`}
+                  onClick={() => setChallengeMode(c.id)}
+                >
+                  <div className="challenge-card-head">
+                    {c.icon}
+                    <strong>{c.title}</strong>
+                  </div>
+                  <span>{c.desc}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="setup-group">
+            <label className="setup-label">4. 題數設定</label>
             <div className="count-row">
               {([5, 10, 20, 999].includes(questionCount)
                 ? [5, 10, 20, 999]
@@ -542,7 +709,12 @@ export const QuizView: React.FC<QuizViewProps> = ({
               <span>
                 {scopedPool.length === 0
                   ? '請至少勾選一個單元或確認範圍內有題目'
-                  : `開始挑戰（共 ${Math.min(questionCount, scopedPool.length)} 題）`}
+                  : challengeMode === 'normal'
+                    ? `開始挑戰（共 ${Math.min(questionCount, scopedPool.length)} 題）`
+                    : `開始「${QUIZ_CHALLENGE_LABELS[challengeMode]}」（共 ${Math.min(
+                        questionCount,
+                        scopedPool.length
+                      )} 題）`}
               </span>
             </button>
 
@@ -558,6 +730,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                   selectedUnits,
                   packId: scopeKind === 'pack' ? selectedPack : undefined,
                   mode,
+                  challenge: challengeMode,
                   questionCount
                 })
               }
@@ -574,8 +747,12 @@ export const QuizView: React.FC<QuizViewProps> = ({
   if (stage === 'playing') {
     const q = questions[currentIndex];
     const isAnswered = selectedOption !== null;
-    const isCorrect = selectedOption === q.correctAnswer;
+    const isTimedOut = selectedOption === TIMEOUT_CHOICE;
+    const isCorrect = !isTimedOut && selectedOption === q.correctAnswer;
     const pct = Math.round(((currentIndex + (isAnswered ? 1 : 0)) / questions.length) * 100);
+    const timePct = Math.max(0, Math.min(100, (timeLeftMs / TIMED_DURATION_MS) * 100));
+    const timeSecDisplay = (timeLeftMs / 1000).toFixed(1);
+    const isTimeCritical = isTimed && !isAnswered && timeLeftMs <= 5000;
     const statType = toStatQuestionType(q.kind);
     const publicAccuracy = isAnswered
       ? extractPublicAccuracy(
@@ -588,14 +765,25 @@ export const QuizView: React.FC<QuizViewProps> = ({
     return (
       <div className="view-container">
         <div className="quiz-topbar">
-          <button className="ghost-btn compact" onClick={handleAbortQuiz}>
-            <X size={15} />
-            <span>結束</span>
-          </button>
+          <div className="quiz-topbar-left">
+            <button className="ghost-btn compact" onClick={handleAbortQuiz}>
+              <X size={15} />
+              <span>結束</span>
+            </button>
+            <button
+              type="button"
+              className={`mini-icon-btn ${soundMuted ? '' : 'sound-on'}`}
+              onClick={handleToggleSound}
+              title={soundMuted ? '已靜音（點此開啟音效與震動）' : '音效開（點此靜音）'}
+              aria-label={soundMuted ? '開啟音效' : '靜音'}
+            >
+              {soundMuted ? <VolumeX size={14} /> : <Volume2 size={14} />}
+            </button>
+          </div>
           <span className="quiz-counter">
             {currentIndex + 1} / {questions.length}
           </span>
-          <span className={`combo-pill ${combo >= 2 ? 'hot' : ''}`}>
+          <span className={`combo-pill ${combo >= 5 ? 'blazing' : combo >= 2 ? 'hot' : ''}`}>
             <Flame size={14} />
             <span>{combo} 連斬</span>
           </span>
@@ -604,6 +792,52 @@ export const QuizView: React.FC<QuizViewProps> = ({
         <div className="progress-track thin">
           <div className="progress-fill" style={{ width: `${pct}%` }} />
         </div>
+
+        {(isTimed || isSurvival) && (
+          <div className={`challenge-hud ${isTimeCritical ? 'critical' : ''}`}>
+            <div className="challenge-hud-row">
+              {isSurvival ? (
+                <div className="lives-row" aria-label={`剩餘生命 ${lives} / ${SURVIVAL_MAX_LIVES}`}>
+                  {Array.from({ length: SURVIVAL_MAX_LIVES }).map((_, idx) => {
+                    const alive = idx < lives;
+                    return (
+                      <Heart
+                        key={idx}
+                        size={17}
+                        className={`life-heart ${alive ? 'alive' : 'lost'}`}
+                        fill={alive ? 'currentColor' : 'none'}
+                      />
+                    );
+                  })}
+                  <span className="lives-label">
+                    {lives > 0 ? `剩 ${lives} 命` : '生命歸零'}
+                  </span>
+                </div>
+              ) : (
+                <span className="hud-mode-tag">
+                  <Timer size={13} />
+                  <span>死神限時戰</span>
+                </span>
+              )}
+
+              {isTimed && (
+                <span className={`timer-readout ${isTimeCritical ? 'urgent' : ''}`}>
+                  <Timer size={14} />
+                  <span>{isAnswered ? (isTimedOut ? '0.0s 超時' : `${timeSecDisplay}s 鎖定`) : `${timeSecDisplay}s`}</span>
+                </span>
+              )}
+            </div>
+
+            {isTimed && (
+              <div className="timer-bar-track">
+                <div
+                  className={`timer-bar-fill ${isTimeCritical ? 'urgent' : ''}`}
+                  style={{ width: `${timePct}%` }}
+                />
+              </div>
+            )}
+          </div>
+        )}
 
         <div className="quiz-card">
           <div className="quiz-q-badges">
@@ -670,12 +904,23 @@ export const QuizView: React.FC<QuizViewProps> = ({
                 {isCorrect ? (
                   <>
                     <CheckCircle2 size={18} />
-                    <span>斬獲成功！觀念精準</span>
+                    <span>{combo >= 3 ? `斬獲成功！${combo} 連斬發威！` : '斬獲成功！觀念精準'}</span>
+                  </>
+                ) : isTimedOut ? (
+                  <>
+                    <Timer size={18} />
+                    <span>
+                      時間到！已自動加入不熟複習清單
+                      {isDefeated ? '（生命歸零）' : isSurvival ? `（剩餘 ${lives} 命）` : ''}
+                    </span>
                   </>
                 ) : (
                   <>
                     <XCircle size={18} />
-                    <span>中陷阱了！已自動加入不熟複習清單</span>
+                    <span>
+                      中陷阱了！已自動加入不熟複習清單
+                      {isDefeated ? '（生命歸零）' : isSurvival ? `（剩餘 ${lives} 命）` : ''}
+                    </span>
                   </>
                 )}
               </div>
@@ -713,7 +958,13 @@ export const QuizView: React.FC<QuizViewProps> = ({
                 </div>
               )}
               <button className="primary-btn full-width" onClick={handleNext}>
-                <span>{currentIndex + 1 < questions.length ? '下一題' : '查看測驗成績單'}</span>
+                <span>
+                  {isDefeated
+                    ? '💀 生命歸零・查看戰報'
+                    : currentIndex + 1 < questions.length
+                      ? '下一題'
+                      : '查看測驗成績單'}
+                </span>
                 <ArrowRight size={16} />
               </button>
             </div>
@@ -726,16 +977,31 @@ export const QuizView: React.FC<QuizViewProps> = ({
   // 結算畫面
   const correctTotal = answers.filter((a) => a.ok).length;
   const wrongItems = answers.filter((a) => !a.ok);
-  const score = questions.length ? Math.round((correctTotal / questions.length) * 100) : 0;
+  const timeoutTotal = answers.filter((a) => a.timedOut).length;
+  const denom = isDefeated ? Math.max(1, answers.length) : Math.max(1, questions.length);
+  const score = Math.round((correctTotal / denom) * 100);
 
   return (
     <div className="view-container">
-      <div className="summary-card">
-        <Award size={44} className={score >= 80 ? 'icon-amber' : 'icon-indigo'} />
-        <h2>試煉完成！</h2>
+      <div className={`summary-card ${isDefeated ? 'defeated' : ''}`}>
+        {isDefeated ? (
+          <Skull size={46} className="icon-red" />
+        ) : (
+          <Award size={44} className={score >= 80 ? 'icon-amber' : 'icon-indigo'} />
+        )}
+        {challengeMode !== 'normal' && (
+          <span className={`summary-challenge-pill ${isDefeated ? 'defeated' : ''}`}>
+            {QUIZ_CHALLENGE_LABELS[challengeMode]}
+            {isSurvival && !isDefeated ? `・剩餘 ${lives} 命過關` : ''}
+          </span>
+        )}
+        <h2>{isDefeated ? '三命耗盡・挑戰陣亡！' : '試煉完成！'}</h2>
         <div className="summary-score">{score} 分</div>
         <p className="section-sub">
-          答對 {correctTotal} / {questions.length} 題・最高連斬 {maxCombo} 題
+          {isDefeated
+            ? `撐過 ${answers.length} / ${questions.length} 題（答對 ${correctTotal} 題）・最高連斬 ${maxCombo} 題`
+            : `答對 ${correctTotal} / ${questions.length} 題・最高連斬 ${maxCombo} 題`}
+          {timeoutTotal > 0 ? `・超時 ${timeoutTotal} 題` : ''}
         </p>
 
         <div className="summary-actions">
@@ -767,7 +1033,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                   {idx + 1}. <MathText text={item.q.concept.name} />
                 </span>
                 <span className={`review-badge ${item.ok ? 'ok' : 'bad'}`}>
-                  {item.ok ? '正確' : '錯誤'}
+                  {item.ok ? '正確' : item.timedOut ? '超時' : '錯誤'}
                 </span>
               </div>
               <p className="review-exp">

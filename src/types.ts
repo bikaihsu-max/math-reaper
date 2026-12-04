@@ -6,6 +6,9 @@ export type MaskMode = 'none' | 'hide-statement' | 'hide-name';
 
 export type QuizMode = 'mixed' | 'mcq' | 'cloze' | 'tf';
 
+/** F04 死神測驗挑戰規則（標準／每題限時 15 秒／三命生存戰／死神雙重地獄） */
+export type QuizChallengeMode = 'normal' | 'timed' | 'survival' | 'reaper';
+
 export type TabId = 'units' | 'list' | 'quiz' | 'flashcard';
 
 export type ReadyBookId =
