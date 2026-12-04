@@ -596,6 +596,23 @@ export const BattleModal: React.FC<BattleModalProps> = ({
     return () => window.clearInterval(checker);
   }, [open, roomCode, myUid]);
 
+  // 本題選項作答分布統計（供 reveal 階段與老師投影講解用；須放在所有早退 return 之前）
+  const optionDist = useMemo(() => {
+    if (!currentQuestion) return [];
+    const counts = currentQuestion.options.map(() => 0);
+    let total = 0;
+    for (const rec of Object.values(currentQAnswers)) {
+      if (rec.o >= 0 && rec.o < counts.length) {
+        counts[rec.o] += 1;
+        total += 1;
+      }
+    }
+    return counts.map((c) => ({
+      count: c,
+      pct: total > 0 ? Math.round((c / total) * 100) : 0
+    }));
+  }, [currentQuestion, currentQAnswers]);
+
   if (!open) return null;
 
   const handleToggleSound = () => {
@@ -814,23 +831,6 @@ export const BattleModal: React.FC<BattleModalProps> = ({
   const canClaimHost = Boolean(hostOfflineSince && Date.now() - hostOfflineSince > 6000);
   const createBook = BOOKS_BY_ID[createBookId];
 
-  // 本題選項作答分布統計（供 reveal 階段與老師投影講解用）
-  const optionDist = useMemo(() => {
-    if (!currentQuestion) return [];
-    const counts = currentQuestion.options.map(() => 0);
-    let total = 0;
-    for (const rec of Object.values(currentQAnswers)) {
-      if (rec.o >= 0 && rec.o < counts.length) {
-        counts[rec.o] += 1;
-        total += 1;
-      }
-    }
-    return counts.map((c) => ({
-      count: c,
-      pct: total > 0 ? Math.round((c / total) * 100) : 0
-    }));
-  }, [currentQuestion, currentQAnswers]);
-
   const timePct = snapshot
     ? Math.max(0, Math.min(100, (timeLeftMs / (snapshot.meta.timeLimitSec * 1000)) * 100))
     : 100;
@@ -961,8 +961,8 @@ export const BattleModal: React.FC<BattleModalProps> = ({
                         : cloud.profile.classId
                           ? `${cloud.profile.classId} 班`
                           : '一般登入'}
-                      ・{cloud.profile.competitive.battleWins} 勝 /{' '}
-                      {cloud.profile.competitive.battlePlayed} 場
+                      ・{cloud.profile.competitive?.battleWins ?? 0} 勝 /{' '}
+                      {cloud.profile.competitive?.battlePlayed ?? 0} 場
                     </span>
                   </div>
                 </div>

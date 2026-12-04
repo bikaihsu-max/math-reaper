@@ -82,7 +82,12 @@ export function getFirebaseRtdb(): Database | null {
   const app = getFirebaseApp();
   if (!app) return null;
   if (!cachedRtdb) {
-    cachedRtdb = getDatabase(app, firebaseConfig.databaseURL);
+    try {
+      cachedRtdb = getDatabase(app, firebaseConfig.databaseURL);
+    } catch (err) {
+      console.error('[MathReaper] Realtime Database 初始化失敗', err);
+      return null;
+    }
   }
   return cachedRtdb;
 }
@@ -90,7 +95,11 @@ export function getFirebaseRtdb(): Database | null {
 export function connectBattleRtdb(): Database | null {
   const rtdb = getFirebaseRtdb();
   if (!rtdb) return null;
-  goOnline(rtdb);
+  try {
+    goOnline(rtdb);
+  } catch {
+    // 忽略連線狀態切換例外
+  }
   return rtdb;
 }
 
