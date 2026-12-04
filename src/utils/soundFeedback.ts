@@ -200,3 +200,24 @@ export function playDefeatFeedback(): void {
   ]);
   triggerVibrate([80, 45, 110]);
 }
+
+/** F05：閃卡翻面輕觸回饋 */
+export function playCardFlipFeedback(): void {
+  playSequence([
+    { freq: 420, endFreq: 560, startOffset: 0, duration: 0.055, type: 'sine', gain: 0.06 }
+  ]);
+  triggerVibrate(10);
+}
+
+/** F05：閃卡星號收藏切換輕提示 */
+export function playStarToggleFeedback(starred: boolean): void {
+  playSequence(
+    starred
+      ? [
+          { freq: 660, startOffset: 0, duration: 0.06, type: 'sine', gain: 0.08 },
+          { freq: 990, startOffset: 0.05, duration: 0.09, type: 'sine', gain: 0.09 }
+        ]
+      : [{ freq: 520, endFreq: 390, startOffset: 0, duration: 0.07, type: 'sine', gain: 0.07 }]
+  );
+  triggerVibrate(12);
+}
