@@ -323,7 +323,7 @@
     "category": "方法",
     "name": "反證法（歸謬證法）",
     "enName": "Proof by Contradiction",
-    "symbol": "\\neg P \\implies \\bot \\therefore P",
+    "symbol": "\\text{假設結論不成立} \\implies \\text{導出矛盾} \\therefore \\text{原結論成立}",
     "statement": "為證明某命題成立，先假設「原命題的結論不成立」，再經由嚴謹邏輯推演導出與已知事實或假設相違背的矛盾，進而確定原結論必成立的證明方法。",
     "conditions": "推論過程中每一步皆須嚴格無誤，且矛盾必須確實來自「結論不成立」之假設。",
     "explanation": "高中數學首次正式運用反證法即在於證明「$\\sqrt{2}$ 是無理數」：假設 $\\sqrt{2}$ 可表為最簡分數 $\\dfrac{q}{p}$，卻推出更小正整數分母的等值分數（或推出 $p, q$ 皆為偶數），與最簡分數矛盾。",

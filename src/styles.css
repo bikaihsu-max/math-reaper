@@ -1075,12 +1075,28 @@ textarea {
 }
 
 .fc-big-formula {
-  font-size: 1.25rem;
-  padding: 12px 16px;
+  font-size: clamp(0.92rem, 3.6vw, 1.2rem);
+  padding: 14px 12px;
   background: var(--bg-subtle);
   border-radius: 14px;
+  width: 100%;
   max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fc-big-formula .math-display,
+.quiz-formula-hint .math-display {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.fc-big-formula .katex-display,
+.quiz-formula-hint .katex-display {
+  margin: 0.15em 0;
 }
 
 .fc-hint {
